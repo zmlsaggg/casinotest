@@ -28,9 +28,23 @@ The verdict is deliberately conservative:
 
 ## Important limits
 
-The app does not scrape or execute casino pages. Browser same-origin/CORS rules prevent reliable inspection of arbitrary third-party page contents. No official registry is bundled as authoritative yet: import a dataset assembled from primary sources and preserve each record's source URL and snapshot date.
+The app does not scrape or execute casino pages. Browser same-origin/CORS rules prevent reliable inspection of arbitrary third-party page contents. The UKGC CSV register can be imported locally. Sweden's Spelinspektionen and Malta's MGA are linked as direct live manual lookups; their interactive portals are not scraped or mirrored by this browser-only app.
 
 A provider catalogue match does not cryptographically authenticate the game currently running in a casino iframe. A digital-signature check is only meaningful when the regulator/provider publishes a trusted reference signature for the exact build. A test certificate reference is evidence of a reported test, not a live check that the current casino is serving that binary.
+
+
+## Sweden and Malta regulator lookups
+
+The interface links directly to the primary regulator services:
+
+- **Sweden — Spelinspektionen:** [official licence register](https://www2.spelinspektionen.se/licens-o-tillstand/licensregister/). The authority states that the register contains all operators with valid licences or permits and, for online gambling/betting licensees, their gaming-site URLs.
+- **Malta — Malta Gaming Authority (MGA):** [Licensee Register](https://mgalicenseeregister.mga.org.mt/), [URL Checker](https://mgaurlchecker.mga.org.mt/) and [Unauthorised URLs](https://www.mga.org.mt/player-hub/unauthorised-urls/). The MGA says its register supports lookup by licensee name, authorisation status, URL and gaming service; the URL checker is a separate interactive service.
+
+These regulator sites are dynamic interactive applications. The app opens them directly for manual confirmation instead of scraping them, proxying requests, or pretending a cross-origin response is available. The manual lookup does not import records or automatically upgrade a verdict. Compare the exact legal entity, current status, permitted service and submitted domain. Use the MGA unauthorised-URL notices as adverse evidence where applicable.
+
+## GitHub Pages deployment
+
+GitHub Pages is deployed from the Vite production build, not from the uncompiled TypeScript source. The Pages workflow runs `npm install`, `npm run build`, then publishes `dist/`. Vite uses a relative asset base so the app works under the project URL path (`/<repository>/`).
 
 ## Dataset format
 
