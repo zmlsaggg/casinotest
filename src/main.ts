@@ -179,12 +179,14 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   button.querySelector("span")!.textContent = "Scanning…";
   const domain = rootDomain(inspection.hostname);
+  const submittedUrl = new URL(inspection.normalizedUrl);
+  const domainOnlyScan = submittedUrl.pathname === "/";
   result.classList.remove("hidden");
   result.innerHTML = `
     <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Collecting evidence</h2></div><span class="verdict">SCANNING</span></div>
-    <p class="result-summary">Checks are running against the root domain <strong>${escapeHtml(domain)}</strong>, even if you pasted a slot URL.</p>
+    <p class="result-summary">${domainOnlyScan ? "Casino-domain checks are running. Game/provider checks are intentionally skipped because you submitted only the root domain." : `Casino checks are running against <strong>${escapeHtml(domain)}</strong>; game clues are evaluated only if the page identifies a specific slot.`}</p>
     <ol class="scan-progress" id="scan-progress">
-      <li data-step="page" class="running"><i></i><span>Reading page title, publisher metadata and game clues</span><b>RUNNING</b></li>
+      <li data-step="page" class="running"><i></i><span>Reading casino identity and publisher metadata</span><b>RUNNING</b></li>
       <li data-step="licence" class="running"><i></i><span>Matching exact domain against official regulator records</span><b>WAITING</b></li>
       <li data-step="rdap" class="running"><i></i><span>Checking domain registration and nameservers</span><b>WAITING</b></li>
       <li data-step="reviews" class="running"><i></i><span>Searching independent review platforms for the root domain</span><b>WAITING</b></li>
@@ -212,7 +214,7 @@ form.addEventListener("submit", async (event) => {
       detail: note, sourceUrl: metadata.method === "reader" ? "https://r.jina.ai/" : undefined
     }));
     if (metadata.pageTitle) metadataEvidence.push({ level: "info", label: "Page title", detail: metadata.pageTitle });
-    if (metadata.providerName) metadataEvidence.push({
+    if (!domainOnlyScan && metadata.providerName) metadataEvidence.push({
       level: "info", label: "Game provider clue from page metadata",
       detail: `The page references ${metadata.providerName}. This is a publisher-side clue, not an authenticated game API.`
     });
@@ -226,8 +228,8 @@ form.addEventListener("submit", async (event) => {
     step("reviews", reputation.some((item) => item.label === "Reputation search unavailable") ? "unavailable" : "done");
     const allEvidence = [...verification.evidence, ...metadataEvidence, ...rdap, ...reputation];
     const score = calculateTrustScore(allEvidence);
-    const verdict = verification.verdict === "suspicious" ? "suspicious" : verification.verdict === "verified" && score >= 75 ? "verified" : "unverified";
-    const title = verdict === "verified" ? "Strong primary evidence found" : verdict === "suspicious" ? "Conflicting or adverse evidence" : "More evidence needed";
+    const verdict = verification.verdict === "fake" ? "fake" : verification.verdict === "real" && score >= 75 ? "real" : "no-enough-info";
+    const title = verdict === "real" ? "Official operator evidence matched" : verdict === "fake" ? "Strong conflicting or adverse evidence" : "Not enough current evidence";
     const summary = verdict === "verified"
       ? "An active regulator record matches the exact root domain. Supporting checks are shown below; this is not a guarantee of fair play."
       : verdict === "suspicious"
