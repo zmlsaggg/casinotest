@@ -155,8 +155,16 @@ function renderCoverage() {
   document.querySelector("#hero-records")!.textContent = `${total.toLocaleString("en")} official`;
   regulatorCount.textContent = `${synced.length} registers · ${total.toLocaleString("en")} records`;
   coverageSummary.textContent = `${synced.length} REGISTERS · ${total.toLocaleString("en")} RECORDS`;
-  datasetStatus.textContent = `${total.toLocaleString("en")} licence records (${withDomains.toLocaleString("en")} with domains) · ${warnings.toLocaleString("en")} warning records${registry.generatedAt ? ` · snapshot ${registry.generatedAt.slice(0, 10)}` : ""}`;
+  const failed = registry.regulators.filter((regulator) => regulator.status === "unavailable");
+  const partial = registry.regulators.filter((regulator) => regulator.status === "partial");
+  const health = failed.length
+    ? ` · ${failed.length} register${failed.length === 1 ? "" : "s"} unavailable (${failed.map((regulator) => regulator.code).join(", ")})`
+    : partial.length
+      ? ` · ${partial.length} register${partial.length === 1 ? "" : "s"} partial (${partial.map((regulator) => regulator.code).join(", ")})`
+      : " · all registers healthy";
+  datasetStatus.textContent = `${total.toLocaleString("en")} licence records (${withDomains.toLocaleString("en")} with domains) · ${warnings.toLocaleString("en")} warning records${registry.generatedAt ? ` · snapshot ${registry.generatedAt.slice(0, 10)}` : ""}${health}`;
   datasetStatus.classList.add("loaded");
+  datasetStatus.classList.toggle("degraded", failed.length > 0 || partial.length > 0);
   coverageUpdated.textContent = registry.generatedAt ? `Snapshot generated ${new Date(registry.generatedAt).toLocaleString()}. Registers refresh on a daily schedule.` : "Snapshot date unavailable.";
   const cards = registry.regulators.map((regulator) => `
     <article class="coverage-card glass">

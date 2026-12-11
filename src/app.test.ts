@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
 
-const registry = JSON.parse(readFileSync("public/data/registry.json", "utf8"));
+// Vite serves JSON imports in tests exactly as the app consumes them at runtime.
+import registry from "../public/data/registry.json";
 
 async function mount() {
   document.body.innerHTML = `<div id="app"></div>`;

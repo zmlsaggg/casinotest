@@ -194,3 +194,5 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
 .dataset-copy span.loaded{color:var(--mint)}
 @media(max-width:900px){.coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.coverage{padding:20px}.coverage-grid,.coverage-actions{grid-template-columns:1fr}.score-panel{flex-direction:column;align-items:flex-start;gap:12px}.check-row>details>summary{grid-template-columns:64px minmax(0,1fr) 14px}.check-summary{display:none}}
+
+#dataset-status.degraded { color: #f0b46d; }
