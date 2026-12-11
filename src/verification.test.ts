@@ -16,12 +16,13 @@ const dataset: VerificationDataset = {
   deniedUrls: []
 };
 
-function run(overrides: Partial<{ operatorName: string; legalEntity: string; licenseNumber: string; gameTitle: string; providerName: string; softwareVersion: string; digitalSignature: string; dataset: VerificationDataset }> = {}) {
+function run(overrides: Partial<{ operatorName: string; legalEntity: string; licenseNumber: string; gameTitle: string; providerName: string; softwareVersion: string; digitalSignature: string; dataset: VerificationDataset }> & { url?: string } = {}) {
+  const { url, ...claims } = overrides;
   return verifySubmission({
-    inspection: inspectUrl("https://example.test/slots/example"),
+    inspection: inspectUrl(url ?? "https://example.test/slots/example"),
     operatorName: "Example Casino", legalEntity: "Example Holdings Ltd", licenseNumber: "LIC-1",
     gameTitle: "Example Megaways", providerName: "Example Games", softwareVersion: "", digitalSignature: "",
-    dataset, ...overrides
+    dataset, ...claims
   });
 }
 
@@ -42,8 +43,10 @@ describe("research-based casino and game evidence", () => {
     const result = run({ dataset: { ...dataset, deniedUrls: [{ domain: "example.test", regulator: "Regulator", reason: "Impersonation", sourceUrl: "https://regulator.example.test/warnings" }] } });
     expect(result.verdict).toBe("suspicious");
   });
-  it("does not verify a similar-looking domain", () => {
-    expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["example.test"] }] }, operatorName: "Example Casino" , legalEntity: "Example Holdings Ltd", licenseNumber: "LIC-1" }).verdict).toBe("unverified");
+  it("flags a lookalike hostname as a warning as well as a domain mismatch", () => {
+    const result = run({ url: "https://examp1e.test", });
+    expect(result.verdict).toBe("suspicious");
+    expect(result.evidence.some((item) => item.label === "Possible lookalike domain")).toBe(true);
   });
   it("keeps stale data Unverified", () => expect(run({ dataset: { ...dataset, updatedAt: "2020-01-01" } }).verdict).toBe("unverified"));
   it("rejects malformed or unsafe dataset sources", () => {
