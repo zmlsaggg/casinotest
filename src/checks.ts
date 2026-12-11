@@ -136,6 +136,17 @@ export function checkLicence(context: CheckContext): CheckResult {
     const source = licence.sourceUrl;
     const licenceRef = licence.licenceNumber ? ` licence ${licence.licenceNumber}` : "";
     const domainText = coverage === "exact" ? context.hostname : `${context.root} (listed domain: ${licence.domains.join(", ")})`;
+    if (evaluated.kind === "expired" && (licence.status === "conditional" || licence.statusDetail)) {
+      // Assessment-in-progress records: the regulator has the exact domain on file but has
+      // not published a final status. Keep the association, drop the certainty.
+      evidence.push({
+        id: `licence.${licence.id}`, checkId: "licence", state: "ok", source: "registry", weight: tier === 1 ? 30 : 22, sourceUrl: source, checkedAt: now(),
+        label: `Licence on file, assessment status: ${licence.regulator}`,
+        detail: `${licence.licensee}${licenceRef} is listed by ${licence.regulatorName} for ${domainText}. The register shows “${licence.statusDetail ?? "assessment in progress"}”${licence.expires ? ` with a stated expiry of ${licence.expires}` : ""}, so the licence is on file but not published as a final unconditional grant.`
+      });
+      positive += tier === 1 ? 30 : 22;
+      continue;
+    }
     if (evaluated.kind === "adverse") {
       danger = true;
       evidence.push({

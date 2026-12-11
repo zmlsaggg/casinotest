@@ -1,8 +1,7 @@
 import "./style.css";
 import { EMPTY_REGISTRY, normalizeHost, registrableDomain, validateRegistry, type RegistryDataset, type RegistryIndex, buildIndex, type LicenceRecord, evaluateStatus } from "./registry";
 import { runScan, type ScanReport, type ScanVerdict } from "./verify";
-import type { CheckResult, EvidenceItem, CheckState } from "./checks";
-import { readPage } from "./page-reader";
+import type { CheckResult, CheckState } from "./checks";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root element #app was not found.");
@@ -125,6 +124,7 @@ const coverageGrid = document.querySelector<HTMLElement>("#coverage-grid")!;
 const coverageActions = document.querySelector<HTMLElement>("#coverage-actions")!;
 const coverageSummary = document.querySelector<HTMLElement>("#coverage-summary")!;
 const coverageUpdated = document.querySelector<HTMLElement>("#coverage-updated")!;
+const regulatorList = document.querySelector<HTMLElement>("#regulator-list")!;
 const regulatorCount = document.querySelector<HTMLElement>("#regulator-count")!;
 const heroRecords = document.querySelector<HTMLElement>("#hero-records")!;
 
@@ -166,6 +166,8 @@ function renderCoverage() {
       <a href="${safeUrl(regulator.sourceUrl) ?? "#"}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>
     </article>`).join("");
   coverageGrid.innerHTML = cards;
+  regulatorList.innerHTML = registry.regulators.map((regulator) => `
+    <div class="regulator-row"><span>${escapeHtml(regulator.name)}</span><b>${regulator.licenceCount.toLocaleString("en")} · ${regulator.status.toUpperCase()}</b></div>`).join("");
   coverageActions.innerHTML = DIRECT_PORTALS.map((portal) => `
     <a class="portal-link" href="${portal.url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(portal.name)}</strong><span>${escapeHtml(portal.note)}</span><b>${escapeHtml(portal.code)}</b></a>`).join("");
 }
@@ -333,5 +335,5 @@ if (prefill) {
   setTimeout(() => form.requestSubmit(), 400);
 }
 
-export { readPage, registrableDomain, normalizeHost };
+export { registrableDomain, normalizeHost };
 export type { LicenceRecord };

@@ -19,13 +19,33 @@ function parseProvider(html) {
     .replace(/<[^>]+>/g, "\n")
     .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
     .split("\n").map((line) => line.trim()).filter(Boolean).join("\n");
-  const licenceNumbers = [...new Set([...text.matchAll(/\b\d{4}\/\d{2}\.\d{3}\.\d{3}\b/g)].map((match) => match[0]))];
+  const licenceNumbers = [...new Set([
+    ...[...text.matchAll(/\b\d{4}\/\d{2}\.\d{3}\.\d{3}\b/g)].map((match) => match[0]),
+    ...[...text.matchAll(/Nummer vergunning\s*\n?\s*(\d{3,6})/gi)].map((match) => match[1])
+  ])];
+  const validity = text.match(/Geldig\s*\n?\s*(\d{1,2} [a-z]+ \d{4})\s*[–-]\s*(\d{1,2} [a-z]+ \d{4})/i);
   const brands = [...new Set([...text.matchAll(/Merken?\s*\n([^\n]{1,80})/g)].flatMap((match) => match[1].split(/[,;]/).map((brand) => brand.trim()).filter(Boolean)))];
-  const sitesBlock = text.match(/Websites?\s*\n([^\n]{1,300})/i)?.[1] ?? "";
+  const sitesBlock = (text.match(/^Website[s]?\s*$/im) ? text.split(/^Website[s]?\s*$/im)[1]?.split(/^#{0,2}\s*(?:Gegevens|Vergunning|Producten|Contact)/im)[0] : "") ?? "";
   const domains = [...new Set([...sitesBlock.matchAll(DOMAIN_PATTERN)].map((match) => match[0].toLowerCase()))];
   const name = html.match(/<h1[^>]*>([\s\S]{2,140}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const status = /Ingetrokken|Geschorst|Vervallen/i.test(text) ? "adverse" : "active";
-  return { name, licenceNumbers, brands, domains, status };
+  const nlDate = (value) => {
+    const months = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+    const match = /^(\d{1,2}) ([a-z]+) (\d{4})$/i.exec(String(value ?? "").trim());
+    if (!match) return undefined;
+    const month = months.findIndex((name) => name === match[2].toLowerCase());
+    if (month === -1) return undefined;
+    return new Date(Date.UTC(Number(match[3]), month, Number(match[1]))).toISOString().slice(0, 10);
+  };
+  return {
+    name,
+    licenceNumbers,
+    brands,
+    domains,
+    status,
+    issued: nlDate(validity?.[1]),
+    expires: nlDate(validity?.[2])
+  };
 }
 
 export async function syncKansspelautoriteit() {
@@ -74,11 +94,18 @@ export async function syncKansspelautoriteit() {
     }
   }
   if (!providers?.length) {
-    const dom = parseHtml(index);
-    const links = [...new Set([
+    // Provider detail pages are server-rendered; discover their IDs via navigation and sitemap.
+    let links = [...new Set([
       ...anchors(index, SOURCE).map((anchor) => anchor.url).filter((url) => /\/kansspelwijzer\/\d+$/.test(url)),
-      ...dom.elements.filter((element) => /\/kansspelwijzer\/\d+/.test(element.attrs["data-href"] ?? element.attrs.href ?? "")).map((element) => element.attrs["data-href"] ?? element.attrs.href)
+      ...parseHtml(index).elements.filter((element) => /\/kansspelwijzer\/\d+/.test(element.attrs["data-href"] ?? element.attrs.href ?? "")).map((element) => element.attrs["data-href"] ?? element.attrs.href)
     ])];
+    if (!links.length) {
+      try {
+        const sitemap = await fetchText("https://openovergokken.nl/sitemap.xml", { timeout: 30_000, retries: 0 });
+        links = [...new Set([...sitemap.matchAll(/https:\/\/openovergokken\.nl\/kansspelwijzer\/\d+/g)].map((match) => match[0]))];
+        debug.sitemapProviders = links.length;
+      } catch (error) { debug.sitemap = String(error).slice(0, 160); }
+    }
     const limited = links.slice(0, MAX_PROVIDERS);
     providers = (await mapSeries(limited, async (url) => {
       try {
@@ -102,6 +129,8 @@ export async function syncKansspelautoriteit() {
         licenceType: "Dutch remote gambling licence",
         activities: ["Online casino / sports betting"],
         status: provider.status,
+        issued: provider.issued,
+        expires: provider.expires,
         domains: [domain],
         sourceUrl: provider.url,
         checkedAt: new Date().toISOString().slice(0, 10)

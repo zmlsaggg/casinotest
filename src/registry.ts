@@ -72,7 +72,10 @@ const COUNTRY_SUFFIXES = new Set([
   "co.uk", "org.uk", "me.uk", "ltd.uk", "plc.uk", "com.au", "net.au", "org.au", "co.nz",
   "co.za", "com.br", "com.mx", "com.ar", "com.co", "com.sg", "com.hk", "com.tw", "co.jp",
   "co.kr", "com.tr", "com.ua", "com.pl", "co.il", "com.my", "com.ph", "co.th", "co.id",
-  "com.vn", "com.ng", "co.ke", "com.eg", "co.ae", "com.sa"
+  "com.vn", "com.ng", "co.ke", "com.eg", "co.ae", "com.sa",
+  "bet.br", "bet.ar", "bet.mx", "bet.co", "bet.pe", "bet.cl", "bet.pt", "bet.ng", "bet.ke",
+  "com.gh", "com.uy", "com.py", "com.ec", "com.bo", "com.do", "com.gt", "com.pa", "com.ve",
+  "co.ao", "co.mz", "com.na", "com.bd", "com.np", "com.pk", "com.lk", "com.tw", "com.kh", "com.mm"
 ]);
 
 export function normalizeHost(value: string): string {
