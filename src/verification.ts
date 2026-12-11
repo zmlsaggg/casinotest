@@ -160,31 +160,37 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
     detail: `This hostname resembles ${lookalike}, which appears in the imported operator register. Similarity is a warning signal, not proof of impersonation.`
   });
 
-  const operator = dataset.operators.find((row) =>
+  const domainOperator = dataset.operators.find((row) =>
+    row.domains.some((registered) => domainMatches(domain, registered))
+  );
+  const namedOperator = dataset.operators.find((row) =>
     same(row.name, input.operatorName) || (row.tradingNames ?? []).some((name) => same(name, input.operatorName))
   );
+  // Prefer an exact registered-domain hit: it works even when the casino blocks scraping.
+  const operator = domainOperator ?? namedOperator;
   let operatorConfirmed = false;
-  if (input.operatorName.trim()) {
-    if (!operator) {
-      evidence.push({ level: "warning", label: "Operator not in loaded register", detail: "No matching operator exists in the imported register. This is not proof that the operator is unlicensed." });
-    } else {
-      const legalEntityMatches = !input.legalEntity.trim() || same(operator.name, input.legalEntity);
-      const licenseMatches = !input.licenseNumber.trim() || same(operator.licenseNumber, input.licenseNumber);
-      const hostMatches = operator.domains.some((registered) => domainMatches(domain, registered));
-      const activityMatches = !operator.permittedActivities?.length || operator.permittedActivities.some((activity) => /remote.*casino|casino.*remote|online.*casino/i.test(activity));
-      if (operator.status !== "active") {
-        evidence.push({ level: operator.status === "suspended" || operator.status === "revoked" ? "danger" : "warning", label: `Licence status: ${operator.status}`, detail: `${operator.regulator} lists licence ${operator.licenseNumber} as ${operator.status}.`, sourceUrl: operator.sourceUrl });
-      }
-      if (!legalEntityMatches) evidence.push({ level: "danger", label: "Legal entity mismatch", detail: `The register identifies the licensee as ${operator.name}, not ${input.legalEntity}.`, sourceUrl: operator.sourceUrl });
-      if (!licenseMatches) evidence.push({ level: "danger", label: "Licence number mismatch", detail: `The official record lists ${operator.licenseNumber}, not the supplied number.`, sourceUrl: operator.sourceUrl });
-      if (!hostMatches) evidence.push({ level: "danger", label: "Exact website domain mismatch", detail: `The domain ${domain} is not listed for ${operator.name}. A licence belonging to the same brand or company does not automatically cover another domain.`, sourceUrl: operator.sourceUrl });
-      if (!activityMatches) evidence.push({ level: "danger", label: "Licence scope does not show remote casino activity", detail: "The imported record does not list a matching remote/online casino activity.", sourceUrl: operator.sourceUrl });
-      if (operator.status === "active" && legalEntityMatches && licenseMatches && hostMatches && activityMatches) {
-        operatorConfirmed = true;
-        evidence.push({ level: "info", label: "Licensee, licence and domain match", detail: `${operator.name} / ${operator.licenseNumber} is listed as active by ${operator.regulator} for this domain.`, sourceUrl: operator.sourceUrl });
-      }
+  if (operator) {
+    const legalEntityMatches = !input.legalEntity.trim() || same(operator.name, input.legalEntity);
+    const licenseMatches = !input.licenseNumber.trim() || same(operator.licenseNumber, input.licenseNumber);
+    const hostMatches = operator.domains.some((registered) => domainMatches(domain, registered));
+    const activityMatches = !operator.permittedActivities?.length || operator.permittedActivities.some((activity) => /remote.*casino|casino.*remote|online.*casino/i.test(activity));
+    if (domainOperator) evidence.push({ level: "info", label: "Operator found by exact domain", detail: `${domain} is listed under ${operator.name} in the ${operator.regulator} register. No manual operator name was needed.`, sourceUrl: operator.sourceUrl });
+    if (operator.status !== "active") {
+      evidence.push({ level: operator.status === "suspended" || operator.status === "revoked" ? "danger" : "warning", label: `Licence status: ${operator.status}`, detail: `${operator.regulator} lists licence ${operator.licenseNumber} as ${operator.status}.`, sourceUrl: operator.sourceUrl });
     }
-  } else evidence.push({ level: "warning", label: "Operator not supplied", detail: "Enter the casino brand or trading name to compare it with the regulator register." });
+    if (!legalEntityMatches) evidence.push({ level: "danger", label: "Legal entity mismatch", detail: `The register identifies the licensee as ${operator.name}, not ${input.legalEntity}.`, sourceUrl: operator.sourceUrl });
+    if (!licenseMatches) evidence.push({ level: "danger", label: "Licence number mismatch", detail: `The official record lists ${operator.licenseNumber}, not the supplied number.`, sourceUrl: operator.sourceUrl });
+    if (!hostMatches) evidence.push({ level: "danger", label: "Exact website domain mismatch", detail: `The domain ${domain} is not listed for ${operator.name}. A licence belonging to the same brand or company does not automatically cover another domain.`, sourceUrl: operator.sourceUrl });
+    if (!activityMatches) evidence.push({ level: "danger", label: "Licence scope does not show remote casino activity", detail: "The imported record does not list a matching remote/online casino activity.", sourceUrl: operator.sourceUrl });
+    if (operator.status === "active" && legalEntityMatches && licenseMatches && hostMatches && activityMatches) {
+      operatorConfirmed = true;
+      evidence.push({ level: "info", label: "Licensee, licence and domain match", detail: `${operator.name} / ${operator.licenseNumber} is listed as active by ${operator.regulator} for this domain.`, sourceUrl: operator.sourceUrl });
+    }
+  } else if (input.operatorName.trim()) {
+    evidence.push({ level: "warning", label: "Operator not in loaded register", detail: "No matching operator or exact website domain exists in the loaded official register. This is not proof that the operator is unlicensed." });
+  } else {
+    evidence.push({ level: "warning", label: "No exact domain match in loaded register", detail: "The domain was checked automatically, but no exact match was found in the loaded regulator data. No manual company details are required for this result." });
+  }
 
   const game = dataset.games.find((row) => same(row.title, input.gameTitle));
   let gameConfirmed = false;
