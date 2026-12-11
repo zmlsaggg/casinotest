@@ -144,7 +144,15 @@ export function checkLicence(context: CheckContext): CheckResult {
   const tiers = new Set<"tier1" | "tier2">();
   let positive = 0;
   let danger = false;
-  for (const licence of matches.slice(0, 6)) {
+  // Cross-jurisdiction records for the same operator are supporting evidence; lead with the
+  // strongest (exact domain, then active) and cap the listing so the report stays readable.
+  const ordered = [...matches].sort((a, b) => {
+    const rank = (licence: typeof a) =>
+      (licenceDomainCoverage(licence, context.root, context.hostname) === "exact" ? 2 : 0) +
+      (evaluateStatus(licence, context.now).kind === "active" ? 1 : 0);
+    return rank(b) - rank(a);
+  });
+  for (const licence of ordered.slice(0, 6)) {
     const coverage = licenceDomainCoverage(licence, context.root, context.hostname);
     const evaluated = evaluateStatus(licence, context.now);
     const tier = regulatorTier(licence.regulator);
@@ -230,7 +238,7 @@ export function checkLicence(context: CheckContext): CheckResult {
     evidence.push({
       id: "licence.multi", checkId: "licence", state: "info", source: "registry", weight: 6, checkedAt: now(),
       label: "Licensed in more than one jurisdiction",
-      detail: `The domain appears in ${matches.length} regulator records across ${tiers.size} jurisdiction tiers. Regulators may show different statuses for the same group; the linked records are the primary source.`
+      detail: `The brand appears in ${matches.length + secondary.length} regulator records across ${tiers.size} jurisdiction tiers. Regulators may show different statuses for the same group; the linked records are the primary source.`
     });
   }
   const expiry = matches

@@ -85,7 +85,7 @@ export function scoreEvidence(evidence: EvidenceItem[]): number {
   // Diminishing returns on stacked positives keep one loud signal from gaming the score.
   // The curve is calibrated so a verified regulator record (50-60 points of weight for an
   // active licence plus its domain) lands clearly in the licensed band.
-  const positiveScore = 100 * (1 - Math.exp(-positive / 72));
+  const positiveScore = 100 * (1 - Math.exp(-positive / 62));
   return Math.max(0, Math.min(100, Math.round(positiveScore + negative)));
 }
 
@@ -99,6 +99,9 @@ function decide(base: {
   const { evidence, licenceMatches, hostname, root, index } = base;
   const score = scoreEvidence(evidence);
   const matches = licenceMatches.filter((licence) => licenceDomainCoverage(licence, root, hostname) !== "none");
+  // A regulator record that names this exact domain is stronger evidence than one that
+  // only matches on the brand or the licensee name.
+  const exactDomain = matches.some((licence) => licenceDomainCoverage(licence, root, hostname) === "exact");
   // `now` must be threaded through: without it an assessment-in-progress record whose
   // stated expiry has passed is classified as expired instead of conditional.
   const evaluated = matches.map((licence) => evaluateStatus(licence, Date.now()));
@@ -117,8 +120,8 @@ function decide(base: {
   if (adverseStatus || warningListed || decisiveNegative || (lookalike && score < 45)) {
     return { verdict: "high-risk", score };
   }
-  if (active && score >= 55) return { verdict: "licensed", score };
-  if (assessmentOnFile && score >= 45) return { verdict: "licensed", score };
+  if (active && (score >= 55 || (exactDomain && score >= 50))) return { verdict: "licensed", score };
+  if (assessmentOnFile && (score >= 45 || (exactDomain && score >= 40))) return { verdict: "licensed", score };
   if ((active || assessmentOnFile || expired) && score >= 18) return { verdict: "licensed-flags", score };
   if (score >= 32) return { verdict: "licensed-flags", score };
   return { verdict: "unverified", score };

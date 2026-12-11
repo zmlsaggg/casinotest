@@ -19,36 +19,60 @@ const MISS_LIMIT = 60;
 
 const DOMAIN_PATTERN = /\b(?:[a-z0-9][a-z0-9-]*\.)+(?:nl|com|eu|de|be|io|co|net|org)\b/gi;
 
+/**
+ * The Kansspelwijzer provider page is server-rendered with a stable label/value
+ * layout (see regulator-probe.json -> ksa-page-text). Parse it by labels instead of
+ * by page-wide regexes so brands and websites stay attached to the right licence.
+ */
 function parseProvider(html) {
-  const text = html
+  const lines = html
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, "\n")
-    .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
-    .split("\n").map((line) => line.trim()).filter(Boolean).join("\n");
-  const licenceNumbers = [...new Set([
-    ...[...text.matchAll(/\b\d{4}\/\d{2}\.\d{3}\.\d{3}\b/g)].map((match) => match[0]),
-    ...[...text.matchAll(/Nummer vergunning\s*\n?\s*(\d{3,6})/gi)].map((match) => match[1])
-  ])];
-  const validity = text.match(/Geldig\s*\n?\s*(\d{1,2} [a-z]+ \d{4})\s*[–-]\s*(\d{1,2} [a-z]+ \d{4})/i);
-  const brands = [...new Set([...text.matchAll(/Merken?\s*\n([^\n]{1,80})/g)].flatMap((match) => match[1].split(/[,;]/).map((brand) => brand.trim()).filter(Boolean)))];
-  const sections = text.split(/\n(?=Website[s]?\s*\n)/i);
-  const sitesBlock = sections.find((section) => /^Website[s]?\s*\n/i.test(section))?.split(/\n(?=Gegevens|Vergunning|Producten|Contact)/i)[0] ?? "";
-  const domains = [...new Set([...sitesBlock.matchAll(DOMAIN_PATTERN)].map((match) => match[0].toLowerCase()))];
-  const name = html.match(/<h1[^>]*>([\s\S]{2,140}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-  const status = /Ingetrokken|Geschorst|Vervallen/i.test(text) ? "adverse" : "active";
+    .replace(/<\/(?:p|div|li|h[1-6]|tr|td|th|span)>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .split("\n").map((line) => line.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const indexOf = (label) => lines.findIndex((line) => line.toLowerCase() === label.toLowerCase());
+  const after = (label, max = 6) => {
+    const at = indexOf(label);
+    if (at === -1) return [];
+    return lines.slice(at + 1, at + 1 + max).filter((line) => !/^(Merknaam|Website|Gegevens|Vergunning|Producten|Contact|Apps|Producten)/i.test(line));
+  };
+  const firstAfter = (label) => after(label, 1)[0];
+
+  const licenceHolder = firstAfter("Publicatie") ?? firstAfter("Vergunninghouder");
+  const brands = indexOf("Merknaam") !== -1
+    ? after("Merknaam", 1)
+    : after("Merknamen", 8);
+  const websiteCandidates = [...after("Website", 4), ...after("Websites", 10)];
+  const domains = [...new Set(websiteCandidates
+    .flatMap((line) => line.split(/[,\s]+/))
+    .map((value) => value.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[/?#].*$/, "").trim())
+    .filter((value) => /^[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(value))
+    .filter((value) => !/(openovergokken|kansspelautoriteit|google|apple)\./.test(value)))];
+  const licenceIndex = lines.findIndex((line) => /^Nummer vergunning/i.test(line));
+  const licenceNumbers = licenceIndex === -1 ? [] : [
+    ...(lines[licenceIndex].match(/^Nummer vergunning\s+(\d{3,6})$/i) ?? []).slice(1),
+    ...lines.slice(licenceIndex + 1, licenceIndex + 3).filter((line) => /^\d{3,6}$/.test(line))
+  ];
+  const validity = html.match(/Geldig[\s\S]{0,60}?(\d{1,2}\s+[a-z]+\s+\d{4})\s*[–\-]\s*(\d{1,2}\s+[a-z]+\s+\d{4})/i)
+    ?? lines.find((line) => /^Geldig/i.test(line))?.match(/(\d{1,2}\s+[a-z]+\s+\d{4})\s*[–\-]\s*(\d{1,2}\s+[a-z]+\s+\d{4})/i);
+  const name = licenceHolder ?? html.match(/<h1[^>]*>([\s\S]{2,140}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const status = /Ingetrokken|Geschorst|Vervallen/i.test(lines.join(" ")) ? "adverse" : "active";
   const nlDate = (value) => {
     const months = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
     const match = /^(\d{1,2}) ([a-z]+) (\d{4})$/i.exec(String(value ?? "").trim());
     if (!match) return undefined;
-    const month = months.findIndex((name) => name === match[2].toLowerCase());
+    const month = months.findIndex((month) => month === match[2].toLowerCase());
     if (month === -1) return undefined;
     return new Date(Date.UTC(Number(match[3]), month, Number(match[1]))).toISOString().slice(0, 10);
   };
   return {
     name,
-    licenceNumbers,
-    brands,
+    licenceNumbers: [...new Set(licenceNumbers.map((line) => line.replace(/\D/g, "")).filter((value) => value.length >= 3))],
+    brands: [...new Set(brands.filter((brand) => brand.length >= 2 && !/^(Merknaam|Merknamen)$/i.test(brand)))].slice(0, 8),
     domains,
     status,
     issued: nlDate(validity?.[1]),
