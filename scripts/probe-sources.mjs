@@ -112,6 +112,33 @@ try {
   results["xlsx-inspection"] = { error: String(error).slice(0, 300) };
 }
 
+// GGL whitelist markup inspection
+try {
+  const ggl = await fetch("https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist", {
+    headers: { "User-Agent": BROWSER_UA, Accept: "text/html" }
+  });
+  const html = await ggl.text();
+  const index = html.search(/Aurora Alea|Aktion Mensch/i);
+  results["ggl-markup"] = {
+    status: ggl.status,
+    bytes: html.length,
+    pagination: [...html.matchAll(/page[=\"]{1,2}(\d+)/gi)].slice(0, 12).map((match) => match[0]),
+    sample: html.slice(Math.max(0, index - 500), index + 3500).replace(/\s+/g, " ")
+  };
+  const page2 = await fetch("https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist?tx_solr%5Bpage%5D=2", {
+    headers: { "User-Agent": BROWSER_UA, Accept: "text/html" }
+  });
+  const html2 = await page2.text();
+  results["ggl-page2"] = {
+    status: page2.status,
+    bytes: html2.length,
+    firstProvider: html2.match(/h3[^>]*>([\s\S]{2,120}?)<\/h3>/)?.[1]?.replace(/<[^>]+>/g, " ").trim(),
+    sameAsPage1: html === html2
+  };
+} catch (error) {
+  results["ggl-markup"] = { error: String(error).slice(0, 200) };
+}
+
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));
