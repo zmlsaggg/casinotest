@@ -1,6 +1,7 @@
 import "./style.css";
 import { inspectUrl } from "./domain";
 import { EMPTY_DATASET, lookupDomainRdap, validateDataset, verifySubmission, type Evidence, type VerificationDataset } from "./verification";
+import { importUkgcBusinessRegister } from "./ukgc-csv";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root element #app was not found.");
@@ -60,7 +61,18 @@ app.innerHTML = `
           <label class="import-button" for="dataset-file">Import JSON</label>
           <input id="dataset-file" type="file" accept=".json,application/json" hidden />
         </div>
-        <p class="privacy-note"><span>◈</span> Your input and imported files stay in this browser session.</p>
+        <div class="dataset-source">
+          <div class="dataset-source-heading"><strong>UK Gambling Commission register</strong><span>Official business data · Great Britain</span></div>
+          <label class="snapshot-date">Register “Last updated” date<input id="ukgc-date" type="date" /></label>
+          <div class="dataset-source-actions">
+            <label class="import-button" for="ukgc-files">Import 4 UKGC CSVs</label>
+            <input id="ukgc-files" type="file" accept=".csv,text/csv" multiple hidden />
+            <a href="https://www.gamblingcommission.gov.uk/public-register/businesses/download" target="_blank" rel="noopener noreferrer">Get official CSV files ↗</a>
+            <a href="https://www.gamblingcommission.gov.uk/terms-of-use" target="_blank" rel="noopener noreferrer">Reuse terms ↗</a>
+          </div>
+          <p>Download businesses, licences, domain names and trading names CSVs. The four files are joined locally by account number. Enter the date shown on the register page, not today’s date.</p>
+        </div>
+        <p class="privacy-note"><span>◈</span> Your input and imported files stay in this browser session. No CSV data is uploaded.</p>
       </section>
     </section>
 
@@ -103,6 +115,25 @@ document.querySelector<HTMLInputElement>("#dataset-file")!.addEventListener("cha
     dataset = EMPTY_DATASET;
     status.textContent = error instanceof Error ? error.message : "Could not read dataset.";
     status.classList.remove("loaded");
+  }
+});
+
+document.querySelector<HTMLInputElement>("#ukgc-files")!.addEventListener("change", async (event) => {
+  const picker = event.currentTarget as HTMLInputElement;
+  const files = Array.from(picker.files ?? []);
+  if (!files.length) return;
+  try {
+    const snapshotDate = document.querySelector<HTMLInputElement>("#ukgc-date")!.value;
+    const source = await Promise.all(files.map(async (file) => ({ name: file.name, text: await file.text() })));
+    dataset = validateDataset(importUkgcBusinessRegister(source, snapshotDate));
+    status.textContent = `UKGC loaded: ${dataset.operators.length} licence records · ${new Set(dataset.operators.map((row) => row.name)).size} licensees · ${dataset.updatedAt}`;
+    status.classList.add("loaded");
+  } catch (error) {
+    dataset = EMPTY_DATASET;
+    status.textContent = error instanceof Error ? error.message : "Could not import UKGC CSV files.";
+    status.classList.remove("loaded");
+  } finally {
+    picker.value = "";
   }
 });
 
