@@ -23,7 +23,7 @@ function collectJsonLd(value: unknown, output: Record<string, unknown>[]): void 
   if (item.itemListElement) collectJsonLd(item.itemListElement, output);
 }
 
-function extractHtml(html: string): Omit<PageMetadata, "method" | "notes"> {
+function pageLicenseNumber(text: string): string | undefined {\n  const match = text.match(/\\b(?:licen[cs]e|licen[cs]e number|licen[cs]e no\\.?|licen[cs]e #)\\s*(?::|#|no\\.?|number)?\\s*([A-Z0-9][A-Z0-9/-]{3,30})/i);\n  return clean(match?.[1]);\n}\n\nfunction extractHtml(html: string): Omit<PageMetadata, "method" | "notes"> {
   const doc = new DOMParser().parseFromString(html.slice(0, MAX_HTML_CHARS), "text/html");
   const meta = (selector: string) => clean(doc.querySelector<HTMLMetaElement>(selector)?.content);
   const title = clean(doc.title);
@@ -62,7 +62,7 @@ function extractReaderText(text: string): Omit<PageMetadata, "method" | "notes">
   const operatorLine = lines.find((line) => /casino|gaming|entertainment|betting/i.test(line) && line.length <= 100);
   const gameLine = lines.find((line) => /slot|megaways|jackpot|roulette|blackjack/i.test(line) && line.length <= 100);
   const provider = text.match(/(?:powered by|game provider|provider)[:\s-]{1,12}([A-Z][A-Za-z0-9 &'’.-]{2,45})/i)?.[1];
-  return { pageTitle, operatorName: operatorLine ? clean(operatorLine) : undefined, gameTitle: gameLine ? clean(gameLine) : undefined, providerName: clean(provider) };
+  return { pageTitle, operatorName: operatorLine ? clean(operatorLine) : undefined, legalEntity: undefined, licenseNumber: pageLicenseNumber(text), gameTitle: gameLine ? clean(gameLine) : undefined, providerName: clean(provider) };
 }
 
 function isPublicHostname(hostname: string): boolean {
