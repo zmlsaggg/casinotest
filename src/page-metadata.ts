@@ -57,13 +57,22 @@ function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method
   const operatorName = siteName ?? legalEntity ?? clean(hostBrand);
   const pageText = (title ?? "") + " " + (description ?? "") + " " + (doc.body?.innerText?.slice(0, 12000) ?? "");
   const providerMatch = pageText.match(/(?:powered by|game provider|provider)[:\s-]{1,12}([A-Z][A-Za-z0-9 &'’.-]{2,45})/i);
+  const providerHints: Array<[string, string]> = [
+    ["pragmaticplay", "Pragmatic Play"], ["evolution", "Evolution"], ["playngo", "Playngo"],
+    ["hacksawgaming", "Hacksaw Gaming"], ["relaxgaming", "Relax Gaming"], ["netent", "NetEnt"],
+    ["microgaming", "Microgaming"], ["nolimitcity", "Nolimit City"], ["yggdrasil", "Yggdrasil"],
+    ["quickspin", "Quickspin"], ["redtiger", "Red Tiger"], ["bgaming", "BGaming"], ["spribe", "Spribe"]
+  ];
+  const resourceUrls = Array.from(doc.querySelectorAll<HTMLScriptElement | HTMLIFrameElement>("script[src], iframe[src]")).map((node) => node.src);
+  const providerResource = resourceUrls.find((src) => providerHints.some(([key]) => src.toLowerCase().includes(key)));
+  const providerFromResource = providerResource ? providerHints.find(([key]) => providerResource.toLowerCase().includes(key))?.[1] : undefined;
   return {
     operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,
     pageTitle: title,
     legalEntity,
     licenseNumber: pageLicenseNumber(pageText),
     gameTitle: getName(game) ?? meta('meta[property="og:title"]'),
-    providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1])
+    providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1]) ?? providerFromResource
   };
 }
 
