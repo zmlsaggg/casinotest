@@ -93,7 +93,21 @@ The main interface has one field: paste a casino homepage URL or a direct slot U
 
 ## Weighted trust score
 
-Every scan shows a 0–100 evidence score. Weights are intentionally asymmetric:
+Every scan shows a 0–100 evidence score. The current implementation starts from a neutral baseline of 25 and applies capped signal weights:
+
+| Evidence | Score impact |
+|---|---:|
+| Exact root-domain hit in an official operator register | +48 |
+| Active licensee, licence and domain match | +22 |
+| Exact game/provider catalogue match | +18 |
+| Independent test certificate reference | +10 |
+| RDAP record | +4 |
+| HTTPS | +2 |
+| Recognised review/community platform in search results | +4 per source, capped at +20 |
+| Possible lookalike domain | -18 |
+| Recently registered domain | -5 |
+| Licence/provider/legal-identity conflicts or official warnings | Severity-weighted negative score, up to -100 |
+
 
 | Signal | Weighting principle |
 |---|---|
