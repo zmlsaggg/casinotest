@@ -47,6 +47,7 @@ export interface VerificationResult {
   evidence: Evidence[];
   domain: string;
   datasetUpdatedAt?: string;
+  trustScore: number;
 }
 export interface VerificationClaims {
   inspection: UrlInspection;
@@ -139,12 +140,43 @@ function looksLikeKnownDomain(host: string, dataset: VerificationDataset): strin
   return undefined;
 }
 
+
+/** Transparent, capped evidence weights. Missing evidence is neutral, not proof of fraud. */
+export function calculateTrustScore(evidence: Evidence[]): number {
+  let score = 25;
+  for (const item of evidence) {
+    const label = item.label.toLowerCase();
+    if (label === "operator found by exact domain") score += 48;
+    else if (label === "licensee, licence and domain match") score += 22;
+    else if (label === "game title and provider match") score += 18;
+    else if (label === "testing certificate reference available") score += 10;
+    else if (label === "domain registration record found") score += 4;
+    else if (label === "https enabled") score += 2;
+    else if (label === "independent review footprint") {
+      const count = Number(item.detail.match(/mention (\d+)/i)?.[1] ?? 1);
+      score += Math.min(5, count) * 4;
+    } else if (label === "registration date") score += 2;
+    else if (label === "publisher metadata extracted" || label === "page title") score += 1;
+    else if (label === "domain appears on regulator warning list") score -= 100;
+    else if (label.startsWith("licence status: suspended") || label.startsWith("licence status: revoked")) score -= 80;
+    else if (label === "legal entity mismatch" || label === "licence number mismatch" || label === "exact website domain mismatch" || label.includes("licence scope")) score -= 55;
+    else if (label === "provider mismatch") score -= 25;
+    else if (label.includes("digital signature mismatch")) score -= 40;
+    else if (label.includes("software version mismatch")) score -= 30;
+    else if (label === "possible lookalike domain") score -= 18;
+    else if (label === "recently registered domain") score -= 5;
+    else if (label === "no https") score -= 3;
+    else if (item.level === "danger") score -= 35;
+  }
+  return Math.max(0, Math.min(100, Math.round(score)));
+}
+
 export function verifySubmission(input: VerificationClaims): VerificationResult {
   const { inspection, dataset } = input;
   const evidence: Evidence[] = inspection.signals.map((signal) => ({ ...signal }));
   const domain = inspection.hostname ?? "";
   if (!domain || !inspection.normalizedUrl) {
-    return { verdict: "suspicious", title: "Invalid address", summary: inspection.summary, evidence, domain };
+    return { verdict: "suspicious", title: "Invalid address", summary: inspection.summary, evidence, domain, trustScore: 0 };
   }
 
   const denied = (dataset.deniedUrls ?? []).find((record) => domainMatches(domain, record.domain));
@@ -233,7 +265,8 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
   } else evidence.push({ level: "warning", label: "Dataset date missing", detail: "The imported snapshot has no updatedAt date; its freshness cannot be established." });
 
   const hasDanger = evidence.some((item) => item.level === "danger");
-  const verdict = hasDanger ? "suspicious" : operatorConfirmed && gameConfirmed && datasetFresh && !lookalike ? "verified" : "unverified";
+  const trustScore = calculateTrustScore(evidence);
+  const verdict = hasDanger ? "suspicious" : operatorConfirmed && datasetFresh && !lookalike && trustScore >= 75 ? "verified" : "unverified";
   return {
     verdict,
     title: verdict === "verified" ? "Primary records match" : verdict === "suspicious" ? "Conflicting or adverse evidence" : "Not enough current evidence",
@@ -244,7 +277,8 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
         : "Some checks are missing, inconclusive or stale. Missing records, young domains and HTTPS alone do not prove a site is fake.",
     evidence,
     domain,
-    datasetUpdatedAt: dataset.updatedAt
+    datasetUpdatedAt: dataset.updatedAt,
+    trustScore
   };
 }
 
