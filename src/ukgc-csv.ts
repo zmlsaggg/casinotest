@@ -77,7 +77,7 @@ export function importUkgcBusinessRegister(files: UkgcCsvFile[], snapshotDate: s
     throw new Error("Enter the register's own “Last updated” date as YYYY-MM-DD.");
   }
   const parsed = files.map((file) => ({ name: file.name, rows: parseCsv(file.text) }));
-  const grouped = new Map<string, Row>();
+  const grouped = new Map<string, Row[]>();
   for (const file of parsed) {
     const kind = classify(file.rows);
     if (kind === "unknown") throw new Error(`Could not identify the UKGC CSV type for “${file.name}”. Select the four original register CSV files.`);
