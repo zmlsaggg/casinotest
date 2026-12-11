@@ -1,40 +1,100 @@
 import "./style.css";
 import { inspectUrl } from "./domain";
 import { EMPTY_DATASET, lookupDomainRdap, validateDataset, verifySubmission, type Evidence, type VerificationDataset } from "./verification";
+import { importUkgcBusinessRegister } from "./ukgc-csv";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root element #app was not found.");
 
 app.innerHTML = `
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
   <main class="shell">
-    <header class="topbar"><a class="brand" href="/" aria-label="Slot Verifier home"><span class="brand-mark">SV</span><span>slot<span class="brand-light">verifier</span></span></a><span class="top-note">Independent game & casino checks</span></header>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Slot Verifier home">
+        <span class="brand-mark"><span>SV</span></span>
+        <span class="brand-name">slot<span>verifier</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#method">How it works</a><a href="#signals">What we check</a></nav>
+      <span class="top-note"><i></i> Browser-only verification</span>
+    </header>
+
     <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> TRUST, NOT GUESSWORK</div>
-      <h1>Is this slot<br /><span>the real deal?</span></h1>
-      <p class="intro">Check casino identity, domain registration and game-provider claims against evidence you supply from primary sources. Everything runs in your browser.</p>
-      <form id="check-form" class="check-form">
-        <label class="sr-only" for="slot-url">Casino or slot URL</label><input id="slot-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="Casino or slot URL…" required />
-        <button type="submit">Run checks <span aria-hidden="true">↗</span></button>
-        <div class="fields">
-          <label>Casino / operator<input id="operator-name" placeholder="e.g. Example Casino" /></label>
-          <label>Slot title<input id="game-title" placeholder="e.g. Book of…" /></label>
-          <label>Claimed provider<input id="provider-name" placeholder="e.g. Pragmatic Play" /></label>
-          <label>Legal licensee<input id="legal-entity" placeholder="Company from casino terms" /></label>
-          <label>Licence number<input id="license-number" placeholder="Licence reference" /></label>
-          <label>Game software version<input id="software-version" placeholder="Optional version" /></label>
-          <label>Game build signature<input id="digital-signature" placeholder="Optional SHA/signature" /></label>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT CASINO INTELLIGENCE</div>
+        <h1>Know what’s<br />behind the <em>spin.</em></h1>
+        <p class="intro">A deeper look at casino domains, licence claims and slot-game identity. We compare claims with primary-source evidence — not casino badges or marketing copy.</p>
+        <div class="hero-proof">
+          <span><b class="proof-icon">✓</b> No account required</span>
+          <span><b class="proof-icon">⌁</b> Runs in your browser</span>
+          <span><b class="proof-icon">↗</b> Sources attached</span>
         </div>
-      </form>
-      <div class="dataset-row"><label class="import-button" for="dataset-file">Import regulator + provider JSON</label><input id="dataset-file" type="file" accept=".json,application/json" hidden /><span id="dataset-status">No datasets loaded · checks will remain Unverified unless evidence is imported</span></div>
-      <p class="privacy-note">No backend · no account · no API key · imported data stays in this browser session.</p>
+      </div>
+
+      <section class="scanner-card glass reveal" aria-labelledby="scan-title">
+        <div class="scanner-top">
+          <div><span class="card-kicker">NEW SCAN</span><h2 id="scan-title">Check a casino or slot</h2></div>
+          <span class="live-pill"><i></i> READY</span>
+        </div>
+        <form id="check-form" class="check-form">
+          <label class="field-label" for="slot-url">WEBSITE OR GAME URL</label>
+          <div class="url-field"><span class="url-icon">↗</span><input id="slot-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://casino.example/slots/…" required /><span class="secure-mark">⌑</span></div>
+          <div class="field-grid">
+            <label>Casino / operator<input id="operator-name" placeholder="Brand name" /></label>
+            <label>Slot title<input id="game-title" placeholder="Exact game title" /></label>
+            <label>Claimed provider<input id="provider-name" placeholder="Game studio" /></label>
+          </div>
+          <details class="advanced">
+            <summary>Advanced identity & game details <span>OPTIONAL</span></summary>
+            <div class="field-grid advanced-grid">
+              <label>Legal licensee<input id="legal-entity" placeholder="Company from terms" /></label>
+              <label>Licence number<input id="license-number" placeholder="Licence reference" /></label>
+              <label>Game software version<input id="software-version" placeholder="Version" /></label>
+              <label>Game build signature<input id="digital-signature" placeholder="SHA / signature" /></label>
+            </div>
+          </details>
+          <button class="scan-button" type="submit"><span>Run verification</span><b>↗</b></button>
+        </form>
+        <div class="dataset-panel">
+          <div class="dataset-icon">⇧</div>
+          <div class="dataset-copy"><strong>Bring your source data</strong><span id="dataset-status">No regulator or provider dataset loaded</span></div>
+          <label class="import-button" for="dataset-file">Import JSON</label>
+          <input id="dataset-file" type="file" accept=".json,application/json" hidden />
+        </div>
+        <div class="dataset-source">
+          <div class="dataset-source-heading"><strong>UK Gambling Commission register</strong><span>Official business data · Great Britain</span></div>
+          <label class="snapshot-date">Register “Last updated” date<input id="ukgc-date" type="date" /></label>
+          <div class="dataset-source-actions">
+            <label class="import-button" for="ukgc-files">Import 4 UKGC CSVs</label>
+            <input id="ukgc-files" type="file" accept=".csv,text/csv" multiple hidden />
+            <a href="https://www.gamblingcommission.gov.uk/public-register/businesses/download" target="_blank" rel="noopener noreferrer">Get official CSV files ↗</a>
+            <a href="https://www.gamblingcommission.gov.uk/terms-of-use" target="_blank" rel="noopener noreferrer">Reuse terms ↗</a>
+          </div>
+          <p>Download businesses, licences, domain names and trading names CSVs. The four files are joined locally by account number. Enter the date shown on the register page, not today’s date.</p>
+        </div>
+        <p class="privacy-note"><span>◈</span> Your input and imported files stay in this browser session. No CSV data is uploaded.</p>
+      </section>
     </section>
-    <section id="result" class="result hidden" aria-live="polite"></section>
-    <section class="how">
-      <div><span class="step">01</span><h2>Casino identity</h2><p>Compare the exact domain and operator with an imported regulator record.</p></div>
-      <div><span class="step">02</span><h2>Game provenance</h2><p>Match the title and claimed provider against an imported official catalogue.</p></div>
-      <div><span class="step">03</span><h2>Domain intelligence</h2><p>Retrieve public RDAP registration metadata where the registry allows browser access.</p></div>
+
+    <section id="result" class="result glass hidden" aria-live="polite"></section>
+
+    <section class="trust-strip glass reveal" id="method">
+      <div class="trust-heading"><span class="card-kicker">THE VERIFICATION MODEL</span><h2>Evidence over appearance.</h2><p>One green badge on a casino site means nothing by itself. Independent records matter.</p></div>
+      <div class="trust-step"><span>01</span><div><strong>Identity</strong><p>Legal entity, licence and exact domain.</p></div></div>
+      <div class="trust-step"><span>02</span><div><strong>Warnings</strong><p>Regulator notices and lookalike domains.</p></div></div>
+      <div class="trust-step"><span>03</span><div><strong>Game build</strong><p>Provider, version and published test data.</p></div></div>
     </section>
-    <footer><span>Slot Verifier <span id="year"></span></span><span>Evidence-led · Missing data is not proof of fraud</span></footer>
+
+    <section class="signals-section" id="signals">
+      <div class="section-heading"><div><span class="card-kicker">WHAT WE LOOK FOR</span><h2>Small details. Big difference.</h2></div><p>Checks are weighted by evidence quality. Weak signals never become proof on their own.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card glass reveal"><span class="feature-number">01 / DOMAIN</span><div class="feature-symbol">⌘</div><h3>Copycat addresses</h3><p>Compare the exact hostname with registered domains and flag suspiciously similar spellings.</p></article>
+        <article class="feature-card glass reveal"><span class="feature-number">02 / LICENCE</span><div class="feature-symbol">◇</div><h3>Real licence details</h3><p>Check legal licensee, number, status, permitted activity and the website URL in regulator records.</p></article>
+        <article class="feature-card glass reveal"><span class="feature-number">03 / GAME</span><div class="feature-symbol">✳</div><h3>Game provenance</h3><p>Compare title and provider, then version, signature and independent test references when published.</p></article>
+      </div>
+    </section>
+
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark"><span>SV</span></span><span class="brand-name">slot<span>verifier</span></span></a><span>Evidence-led · Missing data is not proof of fraud</span><span>© <span id="year"></span></span></footer>
   </main>`;
 document.querySelector("#year")!.textContent = String(new Date().getFullYear());
 
@@ -49,10 +109,31 @@ document.querySelector<HTMLInputElement>("#dataset-file")!.addEventListener("cha
   if (!file) return;
   try {
     dataset = validateDataset(JSON.parse(await file.text()));
-    status.textContent = `Loaded ${dataset.operators.length} operators and ${dataset.games.length} games${dataset.updatedAt ? ` · snapshot ${dataset.updatedAt}` : ""}`;
+    status.textContent = `Loaded ${dataset.operators.length} operators · ${dataset.games.length} games · ${dataset.deniedUrls?.length ?? 0} warning domains${dataset.updatedAt ? ` · ${dataset.updatedAt}` : ""}`;
+    status.classList.add("loaded");
   } catch (error) {
     dataset = EMPTY_DATASET;
     status.textContent = error instanceof Error ? error.message : "Could not read dataset.";
+    status.classList.remove("loaded");
+  }
+});
+
+document.querySelector<HTMLInputElement>("#ukgc-files")!.addEventListener("change", async (event) => {
+  const picker = event.currentTarget as HTMLInputElement;
+  const files = Array.from(picker.files ?? []);
+  if (!files.length) return;
+  try {
+    const snapshotDate = document.querySelector<HTMLInputElement>("#ukgc-date")!.value;
+    const source = await Promise.all(files.map(async (file) => ({ name: file.name, text: await file.text() })));
+    dataset = validateDataset(importUkgcBusinessRegister(source, snapshotDate));
+    status.textContent = `UKGC loaded: ${dataset.operators.length} licence records · ${new Set(dataset.operators.map((row) => row.name)).size} licensees · ${dataset.updatedAt}`;
+    status.classList.add("loaded");
+  } catch (error) {
+    dataset = EMPTY_DATASET;
+    status.textContent = error instanceof Error ? error.message : "Could not import UKGC CSV files.";
+    status.classList.remove("loaded");
+  } finally {
+    picker.value = "";
   }
 });
 
@@ -70,18 +151,23 @@ form.addEventListener("submit", async (event) => {
     dataset
   });
   result.classList.remove("hidden");
-  result.innerHTML = '<p class="result-summary">Checking local evidence and querying public RDAP…</p>';
+  result.innerHTML = '<p class="result-summary">Comparing evidence and querying public RDAP…</p>';
   const rdap = await lookupDomainRdap(verification.domain);
   renderResult(verification.verdict, verification.title, verification.summary, verification.domain, [...verification.evidence, ...rdap], verification.datasetUpdatedAt);
 });
 
 function renderResult(verdict: string, title: string, summary: string, domain: string, evidence: Evidence[], updatedAt?: string) {
-  const rows = evidence.map((item) => `<li class="signal ${item.level}"><span class="signal-dot"></span><div><strong>${escapeHtml(item.label)}</strong><p>${escapeHtml(item.detail)}</p>${item.sourceUrl ? `<a href="${safeExternalUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>` : ""}</div></li>`).join("");
+  const rows = evidence.map((item) => `
+    <li class="signal-row ${item.level}">
+      <span class="signal-dot"></span><div class="signal-content"><strong>${escapeHtml(item.label)}</strong><p>${escapeHtml(item.detail)}</p>
+      ${item.sourceUrl ? `<a href="${safeExternalUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>` : ""}</div>
+    </li>`).join("");
   result.innerHTML = `
-    <div class="result-head"><div><span class="result-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict.toUpperCase()}</span></div>
-    <p class="result-summary">${escapeHtml(summary)}</p><div class="host"><span>DOMAIN</span><strong>${escapeHtml(domain)}</strong></div>
-    <ul class="signals">${rows || '<li class="empty-signal">No evidence.</li>'}</ul>
-    <p class="disclaimer">RDAP confirms domain registration metadata, not casino licensing. Verdicts use only the imported dataset and supplied claims. A Verified result means the imported records matched; always open primary sources and check freshness.${updatedAt ? ` Dataset snapshot: ${escapeHtml(updatedAt)}.` : ""}</p>`;
+    <div class="result-head"><div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict.toUpperCase()}</span></div>
+    <p class="result-summary">${escapeHtml(summary)}</p>
+    <div class="result-domain"><span>CHECKED DOMAIN</span><strong>${escapeHtml(domain)}</strong></div>
+    <ul class="signals-list">${rows || '<li class="empty-signal">No evidence to display.</li>'}</ul>
+    <p class="disclaimer">RDAP confirms domain registration metadata, not casino licensing. A positive result only means current imported primary records match the claims; it does not certify the live game binary or guarantee operator honesty.${updatedAt ? ` Dataset snapshot: ${escapeHtml(updatedAt)}.` : ""}</p>`;
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function safeExternalUrl(value: string): string {

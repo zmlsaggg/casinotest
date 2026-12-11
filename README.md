@@ -36,6 +36,20 @@ A provider catalogue match does not cryptographically authenticate the game curr
 
 See [src/verification-schema.example.json](src/verification-schema.example.json). Operator records support legal name, trading names, exact domains, licence status, jurisdiction and permitted activities. Game records can include software version, certificate reference, test house, digital signature and RTP. `deniedUrls` stores official regulator warnings with a source URL.
 
+
+## UK Gambling Commission CSV import
+
+The scanner can import the four official business-register CSV exports directly in the browser:
+
+1. Open the [UKGC business-register download page](https://www.gamblingcommission.gov.uk/public-register/businesses/download).
+2. Download the four CSV files: businesses, licences, domain names and trading names.
+3. Read the register's own **Last updated** date from the [business register page](https://www.gamblingcommission.gov.uk/public-register/businesses) and enter that date in the scanner.
+4. Select all four CSV files together using **Import 4 UKGC CSVs**.
+
+The importer joins rows by the regulator's account number, keeps active domains and trading names, and creates one operator record per licence. It processes the selected files in memory in the browser; it does not upload them, persist them, or bundle a copy of the register in this repository. The import contains no slot-provider catalogue or unauthorised-URL warning list, so game checks still require a separate primary-source dataset and the overall result remains Unverified until the required evidence is present.
+
+**Coverage is limited to the UKGC business register for Great Britain.** It is not a worldwide casino directory and does not establish licensing in other jurisdictions. The register describes domains and trading names as supplied by licensees; the Commission notes that it cannot guarantee third-party supplied details. Review the [UKGC terms of use](https://www.gamblingcommission.gov.uk/terms-of-use) before copying, publishing or redistributing register material. This importer is a local user-initiated check, not a republication service.
+
 ## Research references
 
 - UK Gambling Commission player guidance: https://www.gamblingcommission.gov.uk/public-and-players/guide/what-to-look-at-before-you-gamble
