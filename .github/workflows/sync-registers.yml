@@ -52,5 +52,18 @@ jobs:
             echo "Registry snapshot has no changes."
           else
             git commit -m "chore(data): sync public gambling registers"
-            git push
+            # The branch is shared with development pushes: rebase and retry instead of
+            # dropping a completed multi-minute sync because of a non-fast-forward.
+            for attempt in 1 2 3 4 5; do
+              if git push; then
+                echo "Snapshot pushed on attempt $attempt."
+                exit 0
+              fi
+              echo "Push rejected (attempt $attempt); rebasing on origin and retrying."
+              git fetch origin
+              git rebase --autostash origin/${{ github.ref_name }} || git rebase --abort
+              sleep 5
+            done
+            echo "Snapshot could not be pushed after 5 attempts." >&2
+            exit 1
           fi
