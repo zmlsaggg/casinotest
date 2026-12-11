@@ -269,10 +269,20 @@ export function checkClaimedEntity(context: CheckContext, entity?: string): Chec
 
 export function checkWarnings(context: CheckContext): CheckResult {
   const evidence: EvidenceItem[] = [];
+  const matchedLicences = findLicencesForDomain(context.index, context.root);
+  const warningLicenceKeys = new Set(
+    matchedLicences.flatMap((licence) => [normalizeHost(licence.licenceNumber ?? "")]).filter(Boolean)
+  );
   const warnings = context.registry.warnings.filter((warning) => {
-    if (!warning.domain) return false;
-    const domain = normalizeHost(warning.domain);
-    return domain === context.hostname || domain === context.root || context.hostname.endsWith(`.${domain}`);
+    if (warning.domain) {
+      const domain = normalizeHost(warning.domain);
+      return domain === context.hostname || domain === context.root || context.hostname.endsWith(`.${domain}`);
+    }
+    if (warning.licenceNumber) {
+      const key = normalizeHost(warning.licenceNumber);
+      return warningLicenceKeys.has(key) || matchedLicences.some((licence) => licence.licenceNumber === warning.licenceNumber);
+    }
+    return false;
   });
   for (const warning of warnings.slice(0, 4)) {
     evidence.push({ id: `warning.${warning.domain}.${warning.regulator}`, checkId: "warnings", state: "fail", source: "registry", weight: -100, sourceUrl: warning.sourceUrl, checkedAt: now(), label: `Listed by ${warning.regulatorName}`, detail: warning.reason });

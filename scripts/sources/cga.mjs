@@ -168,13 +168,23 @@ export async function syncCga() {
 
 export async function cgaLicenceByNumber(licenceNumber) {
   const safe = String(licenceNumber).trim();
-
   if (!/^(?:OGL|CGA)\/[0-9]{4}\/[0-9]{1,5}\/[0-9]{3,4}$/i.test(safe)) return undefined;
-  const html = await fetchText(`https://cga.cw/register/verify/${safe}`, { timeout: 20_000 });
-  const text = stripTags(html);
-  const holder = text.match(/License holder\s*([A-Za-z0-9 .,'&()\-]{2,80})/i)?.[1]?.trim();
-  const status = text.match(/Status\s*(Assessment in progress|Active|Expired|Revoked|Suspended|Indefinite)/i)?.[1];
-  const domains = [...text.matchAll(/^\s*\*{0,2}([a-z0-9.-]+\.[a-z]{2,})\*{0,2}\s+Approved\s*$/gim)].map((match) => match[1].toLowerCase());
-  if (!holder && !status) return undefined;
-  return { licenceNumber: safe, licensee: holder, status, domains, sourceUrl: `https://cga.cw/register/verify/${safe}` };
+  const sourceUrl = `https://cga.cw/register/verify/${safe}`;
+  try {
+    const html = await fetchText(sourceUrl, { timeout: 20_000, retries: 0, browser: true });
+    const text = stripTags(html).replace(/\s+/g, " ");
+    if (!/licen[cs]e holder|approved domains|assessment in progress/i.test(text)) return undefined;
+    const segment = text.split(/Approved domains/i)[0] ?? text;
+    const licensee = segment.match(/License holder\s*([A-Za-z0-9 .,'&()\-]{2,90})/i)?.[1]
+      ?.replace(/\b(License number|Type|Status|Issued).*$/i, "").trim();
+    const status = text.match(/Status\s*(Assessment in progress|Active|Expired|Revoked|Suspended|Indefinite)/i)?.[1];
+    const domainsBlock = text.match(/Approved domains([\s\S]{0,4000}?)License holder/i)?.[1] ?? "";
+    const domains = [...new Set([...domainsBlock.matchAll(/\b([a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+\.[a-z]{2,})\b/gi)]
+      .map((match) => match[1].toLowerCase())
+      .filter((domain) => !domain.includes("cga.cw")))];
+    if (!licensee && !status && !domains.length) return undefined;
+    return { licenceNumber: safe, licensee, status, domains, sourceUrl };
+  } catch {
+    return undefined;
+  }
 }

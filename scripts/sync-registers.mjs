@@ -84,8 +84,42 @@ function normalizeRecord(record) {
   };
 }
 
+/**
+ * Curaçao publishes licensee names but not domains in bulk. Resolve domains for
+ * B2C licences through the CGA public verification page, with a persisted cache
+ * so each licence is only queried once.
+ */
+async function resolveCgaDomains(records, cache) {
+  const { cgaLicenceByNumber } = await import("./sources/cga.mjs");
+  const MAX_LOOKUPS = Number(process.env.CGA_DOMAIN_LOOKUPS ?? 250);
+  const fresh = records.filter((record) => record.regulator === "CGA" && record.licenceType === "B2C" && !record.domains.length).slice(0, MAX_LOOKUPS);
+  let resolved = 0;
+  const { mapSeries } = await import("./lib/http.mjs");
+  await mapSeries(fresh, async (record) => {
+    const cached = cache[record.licenceNumber];
+    if (cached) {
+      if (cached.domains?.length) record.domains = cached.domains;
+      if (cached.status) record.statusDetail = `${record.statusDetail ?? ""}${record.statusDetail ? " " : ""}Certificate check: ${cached.status}.`.trim();
+      return;
+    }
+    try {
+      const result = await cgaLicenceByNumber(record.licenceNumber);
+      if (!result) return;
+      cache[record.licenceNumber] = { domains: result.domains ?? [], status: result.status, checkedAt: new Date().toISOString() };
+      if (result.domains?.length) { record.domains = result.domains; resolved++; }
+      if (result.status && /active/i.test(result.status) && record.status === "conditional") {
+        record.statusDetail = `${record.statusDetail ?? ""} The CGA certificate page for this licence currently displays “${result.status}”.`.trim();
+      }
+    } catch { /* individual lookups may fail; keep the register record */ }
+  }, 60);
+  return resolved;
+}
+
 async function main() {
   const previous = await readPrevious();
+  const cachePath = resolve(dirname(fileURLToPath(import.meta.url)), "..", ".registry-cache", "cga-domains.json");
+  let domainCache = {};
+  try { domainCache = JSON.parse(await readFile(cachePath, "utf8")); } catch { /* first run */ }
   const previousLicences = previous?.licences ?? [];
   const previousWarnings = previous?.warnings ?? [];
   const licences = [];
@@ -156,6 +190,17 @@ async function main() {
     }
   }
 
+  if (!ONLY.length || ONLY.includes("CGA")) {
+    try {
+      const resolved = await resolveCgaDomains(licences, domainCache);
+      report.cgaDomainsResolved = resolved;
+      await mkdir(dirname(cachePath), { recursive: true });
+      await writeFile(cachePath, JSON.stringify(domainCache));
+    } catch (error) {
+      console.warn("[sync] CGA domain resolution failed:", error.message);
+    }
+  }
+
   const curated = CURATED_LICENCES.map(normalizeRecord);
   licences.push(...curated);
   const deduped = dedupeRecords(licences);
@@ -172,7 +217,13 @@ async function main() {
       status: "manual"
     });
   }
-  if (!ONLY.length) warnings.push(...previousWarnings.filter((warning) => !warnings.some((entry) => warning.domain && entry.domain === warning.domain && warning.regulator === entry.regulator)));
+  // Enforcement records already in the snapshot are carried forward; they describe
+  // historic licence actions and stay relevant even if a newer register omits them.
+  if (!ONLY.length) {
+    warnings.push(...previousWarnings.filter((warning) => !warnings.some((entry) =>
+      (warning.licenceNumber && entry.licenceNumber === warning.licenceNumber) ||
+      (warning.domain && entry.domain === warning.domain && warning.regulator === entry.regulator))));
+  }
 
   const dataset = {
     version: 2,
