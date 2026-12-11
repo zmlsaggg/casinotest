@@ -52,6 +52,66 @@ for (const url of targets) {
     results[url] = { error: String(error).slice(0, 300), ms: Date.now() - started };
   }
 }
+// XLSX internal names + samples (Swedish export)
+try {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 40_000);
+  const response = await fetch("https://www.spelinspektionen.se/api/export/licenseRegistryExcel", {
+    headers: { "User-Agent": BROWSER_UA, Accept: "*/*" },
+    signal: controller.signal
+  });
+  clearTimeout(timer);
+  const buffer = new Uint8Array(await response.arrayBuffer());
+  const { inflateRawSync } = await import("node:zlib");
+  const view = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+  let end = -1;
+  for (let i = buffer.length - 22; i >= Math.max(0, buffer.length - 66_000); i--) if (view.getUint32(i, true) === 0x06054b50) { end = i; break; }
+  const names = [];
+  if (end !== -1) {
+    const count = view.getUint16(end + 10, true);
+    let offset = view.getUint32(end + 16, true);
+    for (let i = 0; i < count; i++) {
+      if (view.getUint32(offset, true) !== 0x02014b50) break;
+      const nameLength = view.getUint16(offset + 28, true);
+      names.push(new TextDecoder().decode(buffer.subarray(offset + 46, offset + 46 + nameLength)));
+      offset += 46 + nameLength + view.getUint16(offset + 30, true) + view.getUint16(offset + 32, true);
+    }
+  }
+  const readEntry = (name) => {
+    let offset = view.getUint32(end + 16, true);
+    const count = view.getUint16(end + 10, true);
+    for (let i = 0; i < count; i++) {
+      if (view.getUint32(offset, true) !== 0x02014b50) return undefined;
+      const nameLength = view.getUint16(offset + 28, true);
+      const localHeader = view.getUint32(offset + 42, true);
+      const entryName = new TextDecoder().decode(buffer.subarray(offset + 46, offset + 46 + nameLength));
+      if (entryName === name) {
+        const method = view.getUint16(offset + 10, true);
+        const compressedSize = view.getUint32(offset + 20, true);
+        const localNameLength = view.getUint16(localHeader + 26, true);
+        const localExtra = view.getUint16(localHeader + 28, true);
+        const start = localHeader + 30 + localNameLength + localExtra;
+        const compressed = buffer.subarray(start, start + compressedSize);
+        return method === 0 ? new TextDecoder().decode(compressed) : new TextDecoder().decode(inflateRawSync(compressed));
+      }
+      offset += 46 + nameLength + view.getUint16(offset + 30, true) + view.getUint16(offset + 32, true);
+    }
+    return undefined;
+  };
+  const sheetName = names.find((name) => /worksheets\/sheet1\.xml$/.test(name)) ?? names.find((name) => /worksheets\/.*\.xml$/.test(name));
+  const sheet = sheetName ? readEntry(sheetName) : undefined;
+  const shared = readEntry("xl/sharedStrings.xml");
+  results["xlsx-inspection"] = {
+    status: response.status,
+    bytes: buffer.byteLength,
+    names: names.slice(0, 20),
+    sheetSample: sheet?.replace(/\s+/g, " ").slice(0, 2500),
+    sharedSample: shared?.replace(/\s+/g, " ").slice(0, 1500)
+  };
+} catch (error) {
+  results["xlsx-inspection"] = { error: String(error).slice(0, 300) };
+}
+
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));

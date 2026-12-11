@@ -80,9 +80,11 @@ export async function syncGgl() {
     seen.add(key);
     const online = provider.activities.some((activity) => /Virtuelle Automatenspiele|Online-Poker|Online-Casinospiele|Sportwetten/i.test(activity));
     if (!online) continue;
+    const domainCounts = new Map();
     for (const domain of provider.domains) {
+      domainCounts.set(domain, (domainCounts.get(domain) ?? 0) + 1);
       records.push({
-        id: `GGL:${provider.name}:${domain}`,
+        id: `GGL:${provider.name}:${domain}${(domainCounts.get(domain) ?? 1) > 1 ? `#${domainCounts.get(domain)}` : ""}`,
         regulator: "GGL",
         regulatorName: "Gemeinsame Glücksspielbehörde der Länder",
         jurisdiction: "DE",

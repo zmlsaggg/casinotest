@@ -43,6 +43,26 @@ async function readPrevious() {
 
 const sanitize = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 
+/** Regulator sites repeat rows across paginated views; keep the richest unique record. */
+function dedupeRecords(records) {
+  const best = new Map();
+  for (const record of records) {
+    const key = `${record.regulator}|${record.licensee.toLowerCase()}|${record.licenceNumber}|${record.licenceType ?? ""}|${record.domains.join(",")}`;
+    const existing = best.get(key);
+    if (!existing) { best.set(key, record); continue; }
+    const score = (item) => (item.domains.length ? 4 : 0) + (item.expires ? 2 : 0) + (item.issued ? 1 : 0) + (item.licenceNumber ? 1 : 0);
+    if (score(record) > score(existing)) best.set(key, record);
+  }
+  const usedIds = new Set();
+  return [...best.values()].map((record) => {
+    let id = record.id;
+    let suffix = 2;
+    while (usedIds.has(id)) id = `${record.id}#${suffix++}`;
+    usedIds.add(id);
+    return { ...record, id };
+  });
+}
+
 function normalizeRecord(record) {
   return {
     id: sanitize(record.id),
@@ -138,6 +158,9 @@ async function main() {
 
   const curated = CURATED_LICENCES.map(normalizeRecord);
   licences.push(...curated);
+  const deduped = dedupeRecords(licences);
+  licences.length = 0;
+  licences.push(...deduped);
   if (!regulators.some((regulator) => regulator.code === "CERTIFIED")) {
     regulators.push({
       code: "CERTIFIED",
