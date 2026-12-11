@@ -54,7 +54,7 @@ async function readTextLimited(response: Response, maxBytes: number): Promise<st
   } finally { reader.releaseLock(); }
   return output + decoder.decode();
 }
-function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method" | "notes"> {
+function extractHtml(html: string, hostname: string, pathname: string): Omit<PageMetadata, "method" | "notes"> {
   const doc = new DOMParser().parseFromString(html.slice(0, MAX_HTML_CHARS), "text/html");
   const meta = (selector: string) => clean(doc.querySelector<HTMLMetaElement>(selector)?.content);
   const title = clean(doc.title);
@@ -89,7 +89,7 @@ function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method
     pageTitle: title,
     legalEntity,
     licenseNumber: pageLicenseNumber(pageText),
-    gameTitle: getName(game) ?? meta('meta[property="og:title"]'),
+    gameTitle: getName(game) ?? (/(?:slots?|games?)/i.test(pathname) ? meta("meta[property=\"og:title\"]") : undefined),
     providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1]) ?? providerFromResource
   };
 }
@@ -141,7 +141,7 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
     const response = await fetch(url.toString(), { signal: signal ?? AbortSignal.timeout(9000), headers: { Accept: "text/html" } });
     if (!response.ok) throw new Error("The website returned HTTP " + response.status + ".");
     if (!(response.headers.get("content-type") ?? "").includes("text/html")) throw new Error("The URL did not return an HTML page.");
-    const extracted = extractHtml(await readTextLimited(response, MAX_HTML_CHARS), url.hostname);
+    const extracted = extractHtml(await readTextLimited(response, MAX_HTML_CHARS), url.hostname, url.pathname);
     if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName) {
       return { ...extracted, method: "direct-html", notes: ["Extracted from page metadata/JSON-LD. Publisher-supplied values are unverified claims."] };
     }
