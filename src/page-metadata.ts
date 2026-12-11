@@ -1,5 +1,7 @@
 export interface PageMetadata {
   operatorName?: string;
+  legalEntity?: string;
+  licenseNumber?: string;
   gameTitle?: string;
   providerName?: string;
   pageTitle?: string;
@@ -23,7 +25,18 @@ function collectJsonLd(value: unknown, output: Record<string, unknown>[]): void 
   if (item.itemListElement) collectJsonLd(item.itemListElement, output);
 }
 
-function pageLicenseNumber(text: string): string | undefined {\n  const match = text.match(/\\b(?:licen[cs]e|licen[cs]e number|licen[cs]e no\\.?|licen[cs]e #)\\s*(?::|#|no\\.?|number)?\\s*([A-Z0-9][A-Z0-9/-]{3,30})/i);\n  return clean(match?.[1]);\n}\n\nfunction extractHtml(html: string): Omit<PageMetadata, "method" | "notes"> {
+function getName(value: unknown): string | undefined {
+  if (typeof value === "string") return clean(value);
+  if (value && typeof value === "object") return clean((value as Record<string, unknown>).name);
+  return undefined;
+}
+
+function pageLicenseNumber(text: string): string | undefined {
+  const match = text.match(/\b(?:licen[cs]e(?:\s+(?:number|no\.?))?|licen[cs]e\s*#)\s*[:#]?\s*([A-Z0-9][A-Z0-9/-]{3,30})/i);
+  return clean(match?.[1]);
+}
+
+function extractHtml(html: string): Omit<PageMetadata, "method" | "notes"> {
   const doc = new DOMParser().parseFromString(html.slice(0, MAX_HTML_CHARS), "text/html");
   const meta = (selector: string) => clean(doc.querySelector<HTMLMetaElement>(selector)?.content);
   const title = clean(doc.title);
@@ -33,26 +46,22 @@ function pageLicenseNumber(text: string): string | undefined {\n  const match = 
   doc.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
     try { collectJsonLd(JSON.parse(script.textContent ?? ""), structured); } catch { /* malformed publisher JSON-LD */ }
   });
-  const getName = (value: unknown): string | undefined => {
-    if (typeof value === "string") return clean(value);
-    if (value && typeof value === "object") return clean((value as Record<string, unknown>).name);
-    return undefined;
-  };
   const typed = (pattern: RegExp) => structured.find((item) => {
     const types = Array.isArray(item["@type"]) ? item["@type"].join(" ") : String(item["@type"] ?? "");
     return pattern.test(types);
   });
   const organization = typed(/Organization|Corporation|Brand|Casino/i);
   const game = typed(/VideoGame|Game|SoftwareApplication|Product/i);
-  const operatorName = getName(organization) ?? siteName;
-  const gameTitle = getName(game) ?? meta('meta[property="og:title"]');
-  const providerName = getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator);
+  const legalEntity = getName(organization);
+  const operatorName = siteName ?? legalEntity;
   const pageText = (title ?? "") + " " + (description ?? "") + " " + (doc.body?.innerText?.slice(0, 12000) ?? "");
   const providerMatch = pageText.match(/(?:powered by|game provider|provider)[:\s-]{1,12}([A-Z][A-Za-z0-9 &'’.-]{2,45})/i);
   return {
     operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,
-    gameTitle: gameTitle && gameTitle !== title ? gameTitle : undefined,
-    providerName: providerName ?? clean(providerMatch?.[1])
+    legalEntity,
+    licenseNumber: pageLicenseNumber(pageText),
+    gameTitle: getName(game) ?? meta('meta[property="og:title"]'),
+    providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1])
   };
 }
 
@@ -62,20 +71,25 @@ function extractReaderText(text: string): Omit<PageMetadata, "method" | "notes">
   const operatorLine = lines.find((line) => /casino|gaming|entertainment|betting/i.test(line) && line.length <= 100);
   const gameLine = lines.find((line) => /slot|megaways|jackpot|roulette|blackjack/i.test(line) && line.length <= 100);
   const provider = text.match(/(?:powered by|game provider|provider)[:\s-]{1,12}([A-Z][A-Za-z0-9 &'’.-]{2,45})/i)?.[1];
-  return { pageTitle, operatorName: operatorLine ? clean(operatorLine) : undefined, legalEntity: undefined, licenseNumber: pageLicenseNumber(text), gameTitle: gameLine ? clean(gameLine) : undefined, providerName: clean(provider) };
+  return {
+    pageTitle,
+    operatorName: operatorLine ? clean(operatorLine) : undefined,
+    legalEntity: undefined,
+    licenseNumber: pageLicenseNumber(text),
+    gameTitle: gameLine ? clean(gameLine) : undefined,
+    providerName: clean(provider)
+  };
 }
 
 function isPublicHostname(hostname: string): boolean {
-  const host = hostname.toLowerCase().replace(/^\\[|\\]$/g, "");
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
   if (!host.includes(".") || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return false;
   if (host.includes(":")) {
-    return !(
-      host === "::" || host === "::1" || host.startsWith("fc") || host.startsWith("fd") ||
+    return !(host === "::" || host === "::1" || host.startsWith("fc") || host.startsWith("fd") ||
       host.startsWith("fe8") || host.startsWith("fe9") || host.startsWith("fea") || host.startsWith("feb") ||
-      host.startsWith("::ffff:127.") || host.startsWith("::ffff:10.") || host.startsWith("::ffff:192.168.")
-    );
+      host.startsWith("::ffff:127.") || host.startsWith("::ffff:10.") || host.startsWith("::ffff:192.168."));
   }
-  if (/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(host)) {
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
     const octets = host.split(".").map(Number);
     if (octets.some((part) => part > 255)) return false;
     const [a, b] = octets;
@@ -91,15 +105,15 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
   let url: URL;
   try { url = new URL(/^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl); }
   catch { return { method: "unavailable", notes: ["The URL could not be parsed."] }; }
-  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
-    return { method: "unavailable", notes: ["Only HTTP(S) URLs without embedded credentials can be inspected."] };
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || !isPublicHostname(url.hostname)) {
+    return { method: "unavailable", notes: ["Only public HTTP(S) website URLs without embedded credentials can be inspected. Local, private-network and single-label hosts are blocked."] };
   }
   try {
     const response = await fetch(url.toString(), { signal: signal ?? AbortSignal.timeout(9000), headers: { Accept: "text/html" } });
     if (!response.ok) throw new Error("The website returned HTTP " + response.status + ".");
     if (!(response.headers.get("content-type") ?? "").includes("text/html")) throw new Error("The URL did not return an HTML page.");
     const extracted = extractHtml((await response.text()).slice(0, MAX_HTML_CHARS));
-    if (extracted.operatorName || extracted.gameTitle || extracted.providerName) {
+    if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName) {
       return { ...extracted, method: "direct-html", notes: ["Extracted from page metadata/JSON-LD. Publisher-supplied values are unverified claims."] };
     }
     throw new Error("The page exposed no useful structured casino or game metadata.");
@@ -108,7 +122,7 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
       const response = await fetch("https://r.jina.ai/" + url.toString(), { signal: signal ?? AbortSignal.timeout(12000), headers: { Accept: "text/plain" } });
       if (!response.ok) throw new Error("Reader returned HTTP " + response.status + ".");
       const extracted = extractReaderText((await response.text()).slice(0, 500_000));
-      if (extracted.operatorName || extracted.gameTitle || extracted.providerName || extracted.pageTitle) {
+      if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName || extracted.pageTitle) {
         return { ...extracted, method: "reader", notes: ["Extracted through Jina Reader because direct page access was blocked or incomplete. The submitted URL is sent to this third-party service; extracted text is not regulator evidence."] };
       }
       throw new Error("No useful metadata was found in the readable page text.");
