@@ -27,33 +27,43 @@ function run(overrides: Partial<{ operatorName: string; legalEntity: string; lic
 }
 
 describe("research-based casino and game evidence", () => {
-  it("verifies only exact current operator/domain and game/provider matches", () => expect(run().verdict).toBe("verified"));
+  it("verifies only exact current operator/domain and game/provider matches", () => expect(run().verdict).toBe("real"));
+  it("does not penalize a casino homepage for having no slot or provider metadata", () => {
+    const result = run({ url: "https://example.test/", gameTitle: "", providerName: "" });
+    expect(result.verdict).toBe("real");
+    expect(result.evidence.some((item) => /game details not supplied|provider claim not supplied|game not in loaded catalogue/i.test(item.label))).toBe(false);
+    expect(result.evidence.some((item) => item.label === "Licensee, licence and domain match")).toBe(true);
+  });
+  it("does not mark a clean but unlisted homepage Fake", () => {
+    const result = run({ url: "https://unknown.test/", gameTitle: "", providerName: "", dataset: EMPTY_DATASET });
+    expect(result.verdict).toBe("no-enough-info");
+  });
   it("finds the licensee automatically from the exact domain without manual operator details", () => {
     const result = run({ operatorName: "", legalEntity: "", licenseNumber: "" });
-    expect(result.verdict).toBe("verified");
+    expect(result.verdict).toBe("real");
     expect(result.evidence.some((item) => item.label === "Operator found by exact domain")).toBe(true);
   });
-  it("does not treat a missing operator record as proof of fraud", () => expect(run({ dataset: EMPTY_DATASET }).verdict).toBe("unverified"));
-  it("flags an exact domain mismatch", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["lookalike.test"] }] } }).verdict).toBe("suspicious"));
-  it("flags a licence number mismatch", () => expect(run({ licenseNumber: "FAKE-9" }).verdict).toBe("suspicious"));
-  it("flags a legal entity mismatch", () => expect(run({ legalEntity: "Different Ltd" }).verdict).toBe("suspicious"));
-  it("flags an inactive licence", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], status: "suspended" }] } }).verdict).toBe("suspicious"));
-  it("flags an out-of-scope licence", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], permittedActivities: ["B2B software"] }] } }).verdict).toBe("suspicious"));
-  it("flags a provider mismatch", () => expect(run({ providerName: "Wrong Provider" }).verdict).toBe("suspicious"));
+  it("does not treat a missing operator record as proof of fraud", () => expect(run({ dataset: EMPTY_DATASET }).verdict).toBe("no-enough-info"));
+  it("flags an exact domain mismatch", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["lookalike.test"] }] } }).verdict).toBe("fake"));
+  it("flags a licence number mismatch", () => expect(run({ licenseNumber: "FAKE-9" }).verdict).toBe("fake"));
+  it("flags a legal entity mismatch", () => expect(run({ legalEntity: "Different Ltd" }).verdict).toBe("fake"));
+  it("flags an inactive licence", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], status: "suspended" }] } }).verdict).toBe("fake"));
+  it("flags an out-of-scope licence", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], permittedActivities: ["B2B software"] }] } }).verdict).toBe("fake"));
+  it("flags a provider mismatch", () => expect(run({ providerName: "Wrong Provider" }).verdict).toBe("fake"));
   it("flags software version and digital signature mismatches", () => {
-    expect(run({ softwareVersion: "9.9" }).verdict).toBe("suspicious");
-    expect(run({ digitalSignature: "sha256:wrong" }).verdict).toBe("suspicious");
+    expect(run({ softwareVersion: "9.9" }).verdict).toBe("fake");
+    expect(run({ digitalSignature: "sha256:wrong" }).verdict).toBe("fake");
   });
   it("flags a domain on the regulator's unauthorised URL list", () => {
     const result = run({ dataset: { ...dataset, deniedUrls: [{ domain: "example.test", regulator: "Regulator", reason: "Impersonation", sourceUrl: "https://regulator.example.test/warnings" }] } });
-    expect(result.verdict).toBe("suspicious");
+    expect(result.verdict).toBe("fake");
   });
   it("flags a lookalike hostname as a warning as well as a domain mismatch", () => {
     const result = run({ url: "https://examp1e.test", });
-    expect(result.verdict).toBe("suspicious");
+    expect(result.verdict).toBe("fake");
     expect(result.evidence.some((item) => item.label === "Possible lookalike domain")).toBe(true);
   });
-  it("keeps stale data Unverified", () => expect(run({ dataset: { ...dataset, updatedAt: "2020-01-01" } }).verdict).toBe("unverified"));
+  it("keeps stale data Unverified", () => expect(run({ dataset: { ...dataset, updatedAt: "2020-01-01" } }).verdict).toBe("no-enough-info"));
   it("rejects malformed or unsafe dataset sources", () => {
     expect(() => validateDataset({ operators: "nope", games: [] })).toThrow();
     expect(() => validateDataset({ operators: [{ ...dataset.operators[0], sourceUrl: "javascript:alert(1)" }], games: [] })).toThrow();
