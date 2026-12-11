@@ -91,11 +91,13 @@ function normalizeRecord(record) {
  */
 async function resolveCgaDomains(records, cache) {
   const { cgaLicenceByNumber } = await import("./sources/cga.mjs");
-  const MAX_LOOKUPS = Number(process.env.CGA_DOMAIN_LOOKUPS ?? 250);
+  const MAX_LOOKUPS = Number(process.env.CGA_DOMAIN_LOOKUPS ?? 400);
+  const deadline = Date.now() + Number(process.env.CGA_BUDGET_MS ?? 4 * 60_000);
   const fresh = records.filter((record) => record.regulator === "CGA" && record.licenceType === "B2C" && !record.domains.length).slice(0, MAX_LOOKUPS);
   let resolved = 0;
   const { mapSeries } = await import("./lib/http.mjs");
   await mapSeries(fresh, async (record) => {
+    if (Date.now() > deadline) return;
     const cached = cache[record.licenceNumber];
     if (cached) {
       if (cached.domains?.length) record.domains = cached.domains;

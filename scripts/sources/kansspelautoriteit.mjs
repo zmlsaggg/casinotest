@@ -1,4 +1,4 @@
-import { fetchText, mapSeries } from "../lib/http.mjs";
+import { fetchText, poolMap } from "../lib/http.mjs";
 import { anchors, parseHtml } from "../lib/html.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 
@@ -57,34 +57,35 @@ function parseProvider(html) {
 }
 
 export async function syncKansspelautoriteit() {
-  const debug = { scanned: 0, hits: 0 };
+  const budgetMs = Number(process.env.KSA_BUDGET_MS ?? 9 * 60_000);
+  const deadline = Date.now() + budgetMs;
+  const debug = { mode: "id-scan", hits: 0, misses: 0, requests: 0 };
+  const ids = Array.from({ length: MAX_ID }, (_, index) => index + 1);
+  const parsedById = new Map();
+  const outcomes = await poolMap(ids, async (id) => {
+    if (Date.now() > deadline) return { id, timedOut: true };
+    const url = `${DETAIL}/${id}`;
+    try {
+      const html = await fetchText(url, { timeout: 15_000, retries: 0, browser: true });
+      const parsed = parseProvider(html);
+      const looksReal = Boolean(parsed.name) && (parsed.licenceNumbers.length > 0 || parsed.domains.length > 0);
+      return { id, url, parsed, looksReal };
+    } catch {
+      return { id, failed: true };
+    }
+  }, { concurrency: 8, deadline });
+
+  let trailingMisses = 0;
   const records = [];
   const seenLicences = new Set();
-  let misses = 0;
-  let id = 1;
-  const missed = [];
-  while (id <= MAX_ID && misses < MISS_LIMIT) {
-    const url = `${DETAIL}/${id}`;
-    let html = "";
-    try {
-      html = await fetchText(url, { timeout: 20_000, retries: 0, browser: true });
-    } catch {
-      misses++;
-      id++;
-      continue;
-    }
-    const parsed = parseProvider(html);
-    const looksReal = parsed.name && (parsed.licenceNumbers.length || parsed.domains.length);
-    if (!looksReal) {
-      misses++;
-      if (missed.length < 8) missed.push({ id, name: parsed.name ?? null, bytes: html.length });
-      id++;
-      continue;
-    }
-    misses = 0;
+  for (const outcome of outcomes) {
+    if (!outcome || outcome.error || outcome.timedOut) { debug.requests++; continue; }
+    debug.requests++;
+    if (!outcome.looksReal) { debug.misses++; continue; }
+    const { id, url, parsed } = outcome;
     debug.hits++;
     const licenceKey = parsed.licenceNumbers[0] ?? `id-${id}`;
-    if (seenLicences.has(licenceKey)) { id++; debug.scanned++; continue; }
+    if (seenLicences.has(licenceKey)) continue;
     seenLicences.add(licenceKey);
     for (const domain of parsed.domains) {
       records.push({
@@ -126,11 +127,9 @@ export async function syncKansspelautoriteit() {
         checkedAt: new Date().toISOString().slice(0, 10)
       });
     }
-    debug.scanned++;
-    id++;
   }
-  debug.idsScanned = id;
-  debug.missed = missed;
+  debug.records = records.length;
+  debug.elapsedMs = budgetMs - Math.max(0, deadline - Date.now());
   if (!records.length) {
     const error = new Error(`Kansspelwijzer produced zero records (${JSON.stringify(debug).slice(0, 300)})`);
     error.debug = debug;
@@ -142,7 +141,7 @@ export async function syncKansspelautoriteit() {
       code: "KSA",
       name: "Kansspelautoriteit",
       jurisdiction: "NL",
-      coverage: "Official Dutch licence register (Kansspelwijzer). Each online-casino licensee is listed with its licence numbers, brands and approved websites.",
+      coverage: "Official Dutch licence register (Kansspelwijzer). Provider pages list licence numbers, brands and approved websites for every online-casino licensee.",
       sourceUrl: SOURCE,
       licenceCount: records.length,
       status: "synced"

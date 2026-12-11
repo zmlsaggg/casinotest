@@ -73,4 +73,37 @@ export async function mapSeries(items, worker, delayMs = 120) {
   return output;
 }
 
+/**
+ * Bounded-concurrency runner for enumerations that must finish inside a CI job.
+ * Keeps the in-flight count small so a regulator endpoint is never hammered, and
+ * stops early once the shared deadline passes.
+ */
+export async function poolMap(items, worker, { concurrency = 6, deadline = Infinity, delayMs = 0 } = {}) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  const run = async () => {
+    while (cursor < items.length) {
+      if (Date.now() > deadline) return;
+      const position = cursor++;
+      try {
+        results[position] = await worker(items[position], position);
+      } catch (error) {
+        results[position] = { error };
+      }
+      if (delayMs) await sleep(delayMs);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, run));
+  return results;
+}
+
+/** Runs the given tasks concurrently, returning whatever finished before the deadline. */
+export async function raceDeadline(tasks, deadline) {
+  const budget = Math.max(1_000, deadline - Date.now());
+  return Promise.allSettled(tasks.map((task) => Promise.race([
+    task,
+    new Promise((resolve) => setTimeout(() => resolve(undefined), budget))
+  ])));
+}
+
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
