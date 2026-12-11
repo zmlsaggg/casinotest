@@ -1,18 +1,18 @@
 {
-  "startedAt": "2026-12-11T23:28:46.733Z",
+  "startedAt": "2026-12-11T23:42:35.457Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4515,
-      "ms": 973,
+      "ms": 814,
       "extra": []
     },
     {
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 1614,
+      "ms": 1726,
       "extra": [
         "30 enforcement records"
       ],
@@ -25,7 +25,7 @@
       "code": "SPELINSPEKTIONEN",
       "status": "ok",
       "records": 184,
-      "ms": 1561,
+      "ms": 1627,
       "extra": [],
       "debug": {
         "bytes": 187847,
@@ -60,7 +60,7 @@
       "code": "GGL",
       "status": "ok",
       "records": 135,
-      "ms": 1221,
+      "ms": 1242,
       "extra": [],
       "debug": {
         "providers": 50,
@@ -70,27 +70,28 @@
     },
     {
       "code": "KSA",
-      "status": "error",
-      "error": "Kansspelwijzer produced zero records ({\"https://openovergokken.nl/kansspelwijzer/\":{\"bytes\":62699,\"links\":0},\"sitemapProviders\":0,\"indexSample\":\"<!DOCTYPE html> <html lang=\\\"nl\\\" dir=\\\"ltr\\\"> <head> <meta charset=\\\"utf-8\\\" /> <meta name=\\\"description\\\" content=\\\"Kijk op deze pagina welke aanbieders een vergunning hebben van de Kansspelautoriteit om gokspelen aan te bieden\\\" /> <link rel=\\\"canonical\\\" href=\\\"https://openovergokken.nl/k)",
-      "ms": 1314,
+      "status": "ok",
+      "records": 571,
+      "ms": 32179,
+      "extra": [],
       "debug": {
-        "https://openovergokken.nl/kansspelwijzer/": {
-          "bytes": 62699,
-          "links": 0
-        },
-        "sitemapProviders": 0,
-        "indexSample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"Kijk op deze pagina welke aanbieders een vergunning hebben van de Kansspelautoriteit om gokspelen aan te bieden\" /> <link rel=\"canonical\" href=\"https://openovergokken.nl/kansspelwijzer\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <link rel=\"alternate\" hreflang=\"nl\" href=\"https://openovergokken.nl/kansspelwijzer\" /> <title>Kansspelwijzer | Openovergokken</title> <link rel=\"stylesheet\" media=\"all\" href=\"/sites/default/files/css/css_FUstnDQyPbh5DipT7mbPPDtyD9k9qAZ8O7ZYT73MxRs.css?delta=0&amp;language=nl&amp;theme=toptasks_sub_theme_openovergokken&amp;include=eJyFjlGOhCAQRC8kMnsi0mipxBZIN7h6-3UczczHJPtZr15TeJQCcdhyUvRuCHxEtSMihLjpEifxabM9BqpcDhCHMFYhz3BrwK9eN85z6mb7T9-WCQuOVwS2l5qJ21CwGA5aGmyFQ5zv4opNJqFRKE96N2_S1pirP64n9I1Ac4oaVrhy7r-W7Zubkze66zFqPSmaknIhndU9kzu_ZxUk3TQkWUzKiF-dm5kJ1EOMlp1hfr66K3UUu90MlfkSH48PVat"
+        "mode": "id-scan",
+        "hits": 522,
+        "misses": 178,
+        "requests": 700,
+        "records": 571,
+        "elapsedMs": 32176
       }
     },
     {
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 221
+      "ms": 176
     }
   ],
-  "cgaDomainsResolved": 5,
-  "finishedAt": "2026-12-11T23:29:39.123Z",
-  "licenceCount": 4329,
+  "cgaDomainsResolved": 8,
+  "finishedAt": "2026-12-11T23:44:24.929Z",
+  "licenceCount": 4900,
   "warningCount": 290
 }
