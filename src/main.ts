@@ -184,7 +184,7 @@ form.addEventListener("submit", async (event) => {
   result.classList.remove("hidden");
   result.innerHTML = `
     <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Collecting evidence</h2></div><span class="verdict">SCANNING</span></div>
-    <p class="result-summary">${domainOnlyScan ? "Casino-domain checks are running. Game/provider checks are intentionally skipped because you submitted only the root domain." : `Casino checks are running against <strong>${escapeHtml(domain)}</strong>; game clues are evaluated only if the page identifies a specific slot.`}</p>
+    <p class="result-summary">${domainOnlyScan ? "Casino-domain checks are running. Game/provider checks are intentionally skipped because you submitted only the root domain." : `Casino and page-level checks are running against <strong>${escapeHtml(domain)}</strong>; provider checks are enabled for non-root URLs.`}</p>
     <ol class="scan-progress" id="scan-progress">
       <li data-step="page" class="running"><i></i><span>Reading casino identity and publisher metadata</span><b>RUNNING</b></li>
       <li data-step="licence" class="running"><i></i><span>Matching exact domain against official regulator records</span><b>WAITING</b></li>
