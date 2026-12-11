@@ -28,6 +28,11 @@ function run(overrides: Partial<{ operatorName: string; legalEntity: string; lic
 
 describe("research-based casino and game evidence", () => {
   it("verifies only exact current operator/domain and game/provider matches", () => expect(run().verdict).toBe("verified"));
+  it("finds the licensee automatically from the exact domain without manual operator details", () => {
+    const result = run({ operatorName: "", legalEntity: "", licenseNumber: "" });
+    expect(result.verdict).toBe("verified");
+    expect(result.evidence.some((item) => item.label === "Operator found by exact domain")).toBe(true);
+  });
   it("does not treat a missing operator record as proof of fraud", () => expect(run({ dataset: EMPTY_DATASET }).verdict).toBe("unverified"));
   it("flags an exact domain mismatch", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["lookalike.test"] }] } }).verdict).toBe("suspicious"));
   it("flags a licence number mismatch", () => expect(run({ licenseNumber: "FAKE-9" }).verdict).toBe("suspicious"));
