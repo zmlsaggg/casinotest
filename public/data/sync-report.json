@@ -1,49 +1,53 @@
 {
-  "startedAt": "2026-12-11T22:57:34.828Z",
+  "startedAt": "2026-12-11T22:58:56.946Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4515,
-      "ms": 547,
+      "ms": 1316,
       "extra": []
     },
     {
       "code": "CGA",
       "status": "ok",
-      "records": 0,
-      "ms": 2813,
+      "records": 605,
+      "ms": 2822,
       "extra": [
         "30 enforcement records"
-      ]
+      ],
+      "debug": {
+        "pages": 20,
+        "rowsScanned": 829
+      }
     },
     {
       "code": "SPELINSPEKTIONEN",
       "status": "error",
       "error": "Spelinspektionen produced zero online-casino records",
-      "ms": 737
+      "ms": 2472
     },
     {
       "code": "GGL",
       "status": "ok",
       "records": 98,
-      "ms": 30364,
+      "ms": 31759,
       "extra": []
     },
     {
       "code": "KSA",
       "status": "error",
-      "error": "fetch failed",
-      "ms": 1324
+      "error": "Kansspelwijzer produced zero records",
+      "ms": 1278
     },
     {
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 55
+      "ms": 237
     }
   ],
-  "finishedAt": "2026-12-11T22:58:10.684Z",
-  "licenceCount": 4614,
-  "warningCount": 290
+  "finishedAt": "2026-12-11T22:59:36.863Z",
+  "licenceCount": 5219,
+  "warningCount": 320
 }
