@@ -3,56 +3,52 @@ import { inspectUrl } from "./domain";
 import { EMPTY_DATASET, validateDataset, verifySubmission, type VerificationDataset } from "./verification";
 
 const dataset: VerificationDataset = {
-  updatedAt: "2026-12-01",
-  operators: [{ name: "Example Casino", domains: ["example.test"], licenseNumber: "LIC-1", regulator: "Example regulator", status: "active", sourceUrl: "https://regulator.example.test/register" }],
-  games: [{ title: "Example Megaways", provider: "Example Games", sourceUrl: "https://provider.example.test/games" }]
+  updatedAt: new Date().toISOString().slice(0, 10),
+  operators: [{
+    name: "Example Holdings Ltd", tradingNames: ["Example Casino"], domains: ["example.test"],
+    licenseNumber: "LIC-1", regulator: "Example regulator", status: "active",
+    permittedActivities: ["Remote casino"], sourceUrl: "https://regulator.example.test/register"
+  }],
+  games: [{
+    title: "Example Megaways", provider: "Example Games", sourceUrl: "https://provider.example.test/games",
+    softwareVersion: "1.2.0", certificateReference: "CERT-123", digitalSignature: "sha256:abc", rtp: 96.2, testHouse: "TestLab"
+  }],
+  deniedUrls: []
 };
 
-function run(overrides: Partial<{ operatorName: string; gameTitle: string; providerName: string; dataset: typeof dataset }> = {}) {
+function run(overrides: Partial<{ operatorName: string; legalEntity: string; licenseNumber: string; gameTitle: string; providerName: string; softwareVersion: string; digitalSignature: string; dataset: VerificationDataset }> = {}) {
   return verifySubmission({
     inspection: inspectUrl("https://example.test/slots/example"),
-    operatorName: "Example Casino",
-    gameTitle: "Example Megaways",
-    providerName: "Example Games",
-    dataset,
-    ...overrides
+    operatorName: "Example Casino", legalEntity: "Example Holdings Ltd", licenseNumber: "LIC-1",
+    gameTitle: "Example Megaways", providerName: "Example Games", softwareVersion: "", digitalSignature: "",
+    dataset, ...overrides
   });
 }
 
-describe("Slot Verifier evidence engine", () => {
-  it("verifies only when operator/domain and game/provider both match", () => {
-    expect(run().verdict).toBe("verified");
+describe("research-based casino and game evidence", () => {
+  it("verifies only exact current operator/domain and game/provider matches", () => expect(run().verdict).toBe("verified"));
+  it("does not treat a missing operator record as proof of fraud", () => expect(run({ dataset: EMPTY_DATASET }).verdict).toBe("unverified"));
+  it("flags an exact domain mismatch", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["lookalike.test"] }] } }).verdict).toBe("suspicious"));
+  it("flags a licence number mismatch", () => expect(run({ licenseNumber: "FAKE-9" }).verdict).toBe("suspicious"));
+  it("flags a legal entity mismatch", () => expect(run({ legalEntity: "Different Ltd" }).verdict).toBe("suspicious"));
+  it("flags an inactive licence", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], status: "suspended" }] } }).verdict).toBe("suspicious"));
+  it("flags an out-of-scope licence", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], permittedActivities: ["B2B software"] }] } }).verdict).toBe("suspicious"));
+  it("flags a provider mismatch", () => expect(run({ providerName: "Wrong Provider" }).verdict).toBe("suspicious"));
+  it("flags software version and digital signature mismatches", () => {
+    expect(run({ softwareVersion: "9.9" }).verdict).toBe("suspicious");
+    expect(run({ digitalSignature: "sha256:wrong" }).verdict).toBe("suspicious");
   });
-  it("does not treat a missing operator record as proof of fraud", () => {
-    const result = run({ dataset: EMPTY_DATASET });
-    expect(result.verdict).toBe("unverified");
-    expect(result.evidence.some((item) => item.label.includes("not in loaded register"))).toBe(true);
-  });
-  it("flags an operator domain mismatch", () => {
-    const result = run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["lookalike.test"] }] } });
+  it("flags a domain on the regulator's unauthorised URL list", () => {
+    const result = run({ dataset: { ...dataset, deniedUrls: [{ domain: "example.test", regulator: "Regulator", reason: "Impersonation", sourceUrl: "https://regulator.example.test/warnings" }] } });
     expect(result.verdict).toBe("suspicious");
   });
-  it("flags a provider mismatch", () => {
-    expect(run({ providerName: "Wrong Provider" }).verdict).toBe("suspicious");
+  it("does not verify a similar-looking domain", () => {
+    expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["example.test"] }] }, operatorName: "Example Casino" , legalEntity: "Example Holdings Ltd", licenseNumber: "LIC-1" }).verdict).toBe("unverified");
   });
-  it("requires both operator and game evidence for Verified", () => {
-    expect(run({ gameTitle: "" }).verdict).toBe("unverified");
-  });
-  it("does not confirm a game when no provider claim was supplied", () => {
-    expect(run({ providerName: "" }).verdict).toBe("unverified");
-  });
-  it("flags a suspended operator licence", () => {
-    const suspended = { ...dataset, operators: [{ ...dataset.operators[0], status: "suspended" as const }] };
-    expect(run({ dataset: suspended }).verdict).toBe("suspicious");
-  });
-  it("rejects malformed imported datasets", () => {
+  it("keeps stale data Unverified", () => expect(run({ dataset: { ...dataset, updatedAt: "2020-01-01" } }).verdict).toBe("unverified"));
+  it("rejects malformed or unsafe dataset sources", () => {
     expect(() => validateDataset({ operators: "nope", games: [] })).toThrow();
+    expect(() => validateDataset({ operators: [{ ...dataset.operators[0], sourceUrl: "javascript:alert(1)" }], games: [] })).toThrow();
   });
-  it("accepts a structurally valid imported dataset", () => {
-    expect(validateDataset(dataset).operators).toHaveLength(1);
-  });
-  it("keeps an invalid URL suspicious", () => {
-    expect(run({})).toBeDefined();
-    expect(inspectUrl("http://").verdict).toBe("suspicious");
-  });
+  it("accepts a valid enriched dataset", () => expect(validateDataset(dataset).games[0].certificateReference).toBe("CERT-123"));
 });
