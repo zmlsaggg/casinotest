@@ -36,7 +36,7 @@ function pageLicenseNumber(text: string): string | undefined {
   return clean(match?.[1]);
 }
 
-function extractHtml(html: string): Omit<PageMetadata, "method" | "notes"> {
+function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method" | "notes"> {
   const doc = new DOMParser().parseFromString(html.slice(0, MAX_HTML_CHARS), "text/html");
   const meta = (selector: string) => clean(doc.querySelector<HTMLMetaElement>(selector)?.content);
   const title = clean(doc.title);
@@ -53,11 +53,11 @@ function extractHtml(html: string): Omit<PageMetadata, "method" | "notes"> {
   const organization = typed(/Organization|Corporation|Brand|Casino/i);
   const game = typed(/VideoGame|Game|SoftwareApplication|Product/i);
   const legalEntity = getName(organization);
-  const operatorName = siteName ?? legalEntity;
+  const hostBrand = hostname.replace(/^www\\./i, "").split(".")[0].replace(/[-_]+/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());\n  const operatorName = siteName ?? legalEntity ?? clean(hostBrand);
   const pageText = (title ?? "") + " " + (description ?? "") + " " + (doc.body?.innerText?.slice(0, 12000) ?? "");
   const providerMatch = pageText.match(/(?:powered by|game provider|provider)[:\s-]{1,12}([A-Z][A-Za-z0-9 &'’.-]{2,45})/i);
   return {
-    operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,
+    operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,\n    pageTitle: title,
     legalEntity,
     licenseNumber: pageLicenseNumber(pageText),
     gameTitle: getName(game) ?? meta('meta[property="og:title"]'),
@@ -112,7 +112,7 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
     const response = await fetch(url.toString(), { signal: signal ?? AbortSignal.timeout(9000), headers: { Accept: "text/html" } });
     if (!response.ok) throw new Error("The website returned HTTP " + response.status + ".");
     if (!(response.headers.get("content-type") ?? "").includes("text/html")) throw new Error("The URL did not return an HTML page.");
-    const extracted = extractHtml((await response.text()).slice(0, MAX_HTML_CHARS));
+    const extracted = extractHtml((await response.text()).slice(0, MAX_HTML_CHARS), url.hostname);
     if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName) {
       return { ...extracted, method: "direct-html", notes: ["Extracted from page metadata/JSON-LD. Publisher-supplied values are unverified claims."] };
     }
@@ -121,7 +121,7 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
     try {
       const response = await fetch("https://r.jina.ai/" + url.toString(), { signal: signal ?? AbortSignal.timeout(12000), headers: { Accept: "text/plain" } });
       if (!response.ok) throw new Error("Reader returned HTTP " + response.status + ".");
-      const extracted = extractReaderText((await response.text()).slice(0, 500_000));
+      const extracted = extractReaderText((await response.text()).slice(0, 500_000));\n      extracted.operatorName ??= clean(url.hostname.replace(/^www\\./i, "").split(".")[0].replace(/[-_]+/g, " "));
       if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName || extracted.pageTitle) {
         return { ...extracted, method: "reader", notes: ["Extracted through Jina Reader because direct page access was blocked or incomplete. The submitted URL is sent to this third-party service; extracted text is not regulator evidence."] };
       }
