@@ -78,6 +78,13 @@ for (const row of domainRows) {
   const values = domains.get(id) ?? [];
   values.push(host); domains.set(id, values);
 }
+console.log("UKGC CSV schema", JSON.stringify({
+  businessHeaders: Object.keys(businessRows[0] ?? {}),
+  licenceHeaders: Object.keys(licenceRows[0] ?? {}),
+  tradingHeaders: Object.keys(tradingRows[0] ?? {}),
+  domainHeaders: Object.keys(domainRows[0] ?? {}),
+  rowCounts: { businesses: businessRows.length, licences: licenceRows.length, trading: tradingRows.length, domains: domainRows.length }
+}));
 const operators = licenceRows.flatMap(row => {
   const id = account(row), name = businesses.get(id) ?? get(row, "Account Name", "Business Name");
   const licenseNumber = get(row, "Licence Number", "License Number", "Licence No");
