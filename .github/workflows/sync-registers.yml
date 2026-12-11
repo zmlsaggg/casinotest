@@ -1,0 +1,37 @@
+name: Sync official public registers
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-public-registers
+  cancel-in-progress: false
+
+jobs:
+  sync-ukgc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and normalize official UKGC data
+        run: node scripts/sync-ukgc.mjs
+      - name: Commit changed snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/ukgc-register.json
+          if git diff --cached --quiet; then
+            echo "Official register snapshot has no changes."
+          else
+            git commit -m "chore(data): sync official UKGC register"
+            git push
+          fi
