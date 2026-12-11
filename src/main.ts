@@ -19,6 +19,10 @@ app.innerHTML = `
           <label>Casino / operator<input id="operator-name" placeholder="e.g. Example Casino" /></label>
           <label>Slot title<input id="game-title" placeholder="e.g. Book of…" /></label>
           <label>Claimed provider<input id="provider-name" placeholder="e.g. Pragmatic Play" /></label>
+          <label>Legal licensee<input id="legal-entity" placeholder="Company from casino terms" /></label>
+          <label>Licence number<input id="license-number" placeholder="Licence reference" /></label>
+          <label>Game software version<input id="software-version" placeholder="Optional version" /></label>
+          <label>Game build signature<input id="digital-signature" placeholder="Optional SHA/signature" /></label>
         </div>
       </form>
       <div class="dataset-row"><label class="import-button" for="dataset-file">Import regulator + provider JSON</label><input id="dataset-file" type="file" accept=".json,application/json" hidden /><span id="dataset-status">No datasets loaded · checks will remain Unverified unless evidence is imported</span></div>
@@ -59,6 +63,10 @@ form.addEventListener("submit", async (event) => {
     operatorName: document.querySelector<HTMLInputElement>("#operator-name")!.value,
     gameTitle: document.querySelector<HTMLInputElement>("#game-title")!.value,
     providerName: document.querySelector<HTMLInputElement>("#provider-name")!.value,
+    legalEntity: document.querySelector<HTMLInputElement>("#legal-entity")!.value,
+    licenseNumber: document.querySelector<HTMLInputElement>("#license-number")!.value,
+    softwareVersion: document.querySelector<HTMLInputElement>("#software-version")!.value,
+    digitalSignature: document.querySelector<HTMLInputElement>("#digital-signature")!.value,
     dataset
   });
   result.classList.remove("hidden");

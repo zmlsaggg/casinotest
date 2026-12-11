@@ -1,0 +1,36 @@
+{
+  "updatedAt": "YYYY-MM-DD",
+  "operators": [
+    {
+      "name": "Full legal licensee name",
+      "tradingNames": ["Casino brand"],
+      "domains": ["casino.example"],
+      "licenseNumber": "Official licence reference",
+      "regulator": "Regulator name",
+      "status": "active",
+      "jurisdiction": "Jurisdiction",
+      "permittedActivities": ["Remote casino"],
+      "sourceUrl": "https://official-regulator.example/register-entry"
+    }
+  ],
+  "games": [
+    {
+      "title": "Exact official game title",
+      "provider": "Official provider name",
+      "softwareVersion": "1.0.0",
+      "certificateReference": "Independent test report reference",
+      "testHouse": "Approved testing laboratory",
+      "digitalSignature": "Published game build signature, if available",
+      "rtp": 96.2,
+      "sourceUrl": "https://official-provider.example/game-catalogue-entry"
+    }
+  ],
+  "deniedUrls": [
+    {
+      "domain": "unauthorised.example",
+      "regulator": "Regulator name",
+      "reason": "Reason stated in the regulator warning",
+      "sourceUrl": "https://official-regulator.example/unauthorised-url-notice"
+    }
+  ]
+}
