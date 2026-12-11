@@ -8,7 +8,14 @@ const saveDebug = async (name, content) => {
 };
 
 const SOURCE = "https://openovergokken.nl/kansspelwijzer";
-const MAX_PROVIDERS = 700;
+const DETAIL = "https://openovergokken.nl/kansspelwijzer";
+/**
+ * The public register renders provider pages server-side but lazy-loads its
+ * index through AJAX, so provider pages are enumerated by their numeric id.
+ * Ids are contiguous per language and the scan stops after a run of misses.
+ */
+const MAX_ID = Number(process.env.KSA_MAX_ID ?? 700);
+const MISS_LIMIT = 60;
 
 const DOMAIN_PATTERN = /\b(?:[a-z0-9][a-z0-9-]*\.)+(?:nl|com|eu|de|be|io|co|net|org)\b/gi;
 
@@ -50,115 +57,96 @@ function parseProvider(html) {
 }
 
 export async function syncKansspelautoriteit() {
-  const debug = {};
-  let index = "";
-  for (const candidate of [SOURCE + "/", SOURCE, "https://www.kansspelautoriteit.nl/kansspelwijzer/", "https://kansspelautoriteit.nl/kansspelwijzer/"]) {
-    try {
-      index = await fetchText(candidate, { timeout: 30_000, retries: 0, browser: true });
-      debug[candidate] = { bytes: index.length, links: (index.match(/kansspelwijzer\/\d+/g) ?? []).length };
-      if (index.length > 1000) break;
-    } catch (error) {
-      debug[candidate] = `error: ${error.message}`;
-    }
-  }
-  if (!index) throw new Error(`Kansspelwijzer unreachable: ${JSON.stringify(debug)}`);
-  saveDebug("kansspelwijzer-index.html", index);
-  const dom = parseHtml(index);
-  const apiHost = dom.select("script", (attrs) => Boolean(attrs.src)).map((element) => element.attrs.src).find((src) => /^https?:\/\//.test(src));
-  let providers;
-  if (apiHost) {
-    // The Kansspelwijzer front end hydrates from a public JSON endpoint.
-    const origin = new URL(apiHost).origin;
-    providers = [];
-    for (const path of ["/api/operators", "/api/providers", "/api/kansspelwijzer", "/wp-json/wp/v2/kansspelwijzer?per_page=100"]) {
-      try {
-        const response = await fetchText(origin + path, { timeout: 25_000, retries: 0, accept: "application/json" });
-        saveDebug(`kansspelwijzer-api${path.replace(/[^a-z0-9]/gi, "_")}.json`, response.slice(0, 200_000));
-        const parsed = JSON.parse(response);
-        const list = Array.isArray(parsed) ? parsed : parsed.items ?? parsed.results ?? parsed.data;
-        if (!Array.isArray(list) || !list.length) continue;
-        for (const entry of list) {
-          const sites = [entry.websites, entry.website, entry.url, entry.domains].flat().filter(Boolean);
-          const domains = [...new Set(sites.map((site) => String(site).toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "")).filter((site) => site.includes(".")))];
-          if (!domains.length) continue;
-          providers.push({
-            name: entry.name ?? entry.title ?? entry.provider,
-            licenceNumbers: [entry.licence_number ?? entry.licenceNumber ?? entry.number].filter(Boolean),
-            brands: entry.brands ?? [],
-            domains,
-            status: /ingetrokken|geschorst|vervallen/i.test(String(entry.status ?? "")) ? "adverse" : "active",
-            url: entry.link ?? SOURCE
-          });
-        }
-        if (providers.length) break;
-      } catch { /* endpoint discovery is best effort */ }
-    }
-  }
-  if (!providers?.length) {
-    // Provider detail pages are server-rendered; discover their IDs via navigation and sitemap.
-    let links = [...new Set([
-      ...anchors(index, SOURCE).map((anchor) => anchor.url).filter((url) => /\/kansspelwijzer\/\d+$/.test(url)),
-      ...parseHtml(index).elements.filter((element) => /\/kansspelwijzer\/\d+/.test(element.attrs["data-href"] ?? element.attrs.href ?? "")).map((element) => element.attrs["data-href"] ?? element.attrs.href)
-    ])];
-    if (!links.length) {
-      try {
-        const sitemap = await fetchText("https://openovergokken.nl/sitemap.xml", { timeout: 30_000, retries: 0 });
-        links = [...new Set([...sitemap.matchAll(/https:\/\/openovergokken\.nl\/kansspelwijzer\/\d+/g)].map((match) => match[0]))];
-        debug.sitemapProviders = links.length;
-      } catch (error) { debug.sitemap = String(error).slice(0, 160); }
-    }
-    const limited = links.slice(0, MAX_PROVIDERS);
-    providers = (await mapSeries(limited, async (url) => {
-      try {
-        const html = await fetchText(url, { timeout: 25_000, retries: 0, browser: true });
-        const parsed = parseProvider(html);
-        if (!parsed.domains.length) parsed.domains = [...new Set([...html.matchAll(/\b[a-z0-9][a-z0-9-]*\.(?:nl|com|eu|be|de)\b/gi)].map((match) => match[0].toLowerCase()).filter((domain) => !/openovergokken|kansspelautoriteit|google|apple|play\.google|schema|w3\.org/.test(domain)))];
-        return parsed.name && parsed.domains.length ? { url, ...parsed } : undefined;
-      } catch { return undefined; }
-    }, 40)).filter(Boolean);
-  }
+  const debug = { scanned: 0, hits: 0 };
   const records = [];
-  for (const provider of providers) {
-    for (const domain of provider.domains) {
+  const seenLicences = new Set();
+  let misses = 0;
+  let id = 1;
+  const missed = [];
+  while (id <= MAX_ID && misses < MISS_LIMIT) {
+    const url = `${DETAIL}/${id}`;
+    let html = "";
+    try {
+      html = await fetchText(url, { timeout: 20_000, retries: 0, browser: true });
+    } catch {
+      misses++;
+      id++;
+      continue;
+    }
+    const parsed = parseProvider(html);
+    const looksReal = parsed.name && (parsed.licenceNumbers.length || parsed.domains.length);
+    if (!looksReal) {
+      misses++;
+      if (missed.length < 8) missed.push({ id, name: parsed.name ?? null, bytes: html.length });
+      id++;
+      continue;
+    }
+    misses = 0;
+    debug.hits++;
+    const licenceKey = parsed.licenceNumbers[0] ?? `id-${id}`;
+    if (seenLicences.has(licenceKey)) { id++; debug.scanned++; continue; }
+    seenLicences.add(licenceKey);
+    for (const domain of parsed.domains) {
       records.push({
-        id: `KSA:${provider.name}:${domain}`,
+        id: `KSA:${licenceKey}:${domain}`,
         regulator: "KSA",
-        regulatorName: "Kansspelautoriteit",
+        regulatorName: "Kansspelautoriteit (Netherlands Gambling Authority)",
         jurisdiction: "NL",
-        licensee: provider.name,
-        tradingNames: provider.brands,
-        licenceNumber: provider.licenceNumbers[0] ?? "",
-        licenceType: "Dutch remote gambling licence",
-        activities: ["Online casino / sports betting"],
-        status: provider.status,
-        issued: provider.issued,
-        expires: provider.expires,
+        licensee: parsed.name,
+        tradingNames: parsed.brands,
+        licenceNumber: licenceKey,
+        licenceType: "Remote gambling (online)",
+        activities: [],
+        status: parsed.status,
+        statusDetail: `Kansspelwijzer entry ${id}`,
+        issued: parsed.issued,
+        expires: parsed.expires,
         domains: [domain],
-        sourceUrl: provider.url,
+        sourceUrl: url,
         checkedAt: new Date().toISOString().slice(0, 10)
       });
     }
+    if (!parsed.domains.length && parsed.licenceNumbers.length) {
+      records.push({
+        id: `KSA:${licenceKey}`,
+        regulator: "KSA",
+        regulatorName: "Kansspelautoriteit (Netherlands Gambling Authority)",
+        jurisdiction: "NL",
+        licensee: parsed.name,
+        tradingNames: parsed.brands,
+        licenceNumber: licenceKey,
+        licenceType: "Remote gambling (online)",
+        activities: [],
+        status: parsed.status,
+        statusDetail: `Kansspelwijzer entry ${id}`,
+        issued: parsed.issued,
+        expires: parsed.expires,
+        domains: [],
+        sourceUrl: url,
+        checkedAt: new Date().toISOString().slice(0, 10)
+      });
+    }
+    debug.scanned++;
+    id++;
   }
+  debug.idsScanned = id;
+  debug.missed = missed;
   if (!records.length) {
-    debug.indexSample = index.replace(/\s+/g, " ").slice(0, 1200);
-    const error = new Error(`Kansspelwijzer produced zero records (${JSON.stringify(debug).slice(0, 400)})`);
+    const error = new Error(`Kansspelwijzer produced zero records (${JSON.stringify(debug).slice(0, 300)})`);
     error.debug = debug;
     throw error;
   }
-  saveDebug("kansspelwijzer-providers.json", JSON.stringify(providers.slice(0, 5), null, 2));
-  debug.indexSample = index.replace(/\s+/g, " ").slice(0, 1500);
-  debug.providerSample = JSON.stringify(providers.slice(0, 2));
   return {
     records,
-    debug,
     info: {
       code: "KSA",
       name: "Kansspelautoriteit",
       jurisdiction: "NL",
-      coverage: "Kansspelwijzer register of providers permitted to offer gambling in the Netherlands, including their websites and licence numbers.",
+      coverage: "Official Dutch licence register (Kansspelwijzer). Each online-casino licensee is listed with its licence numbers, brands and approved websites.",
       sourceUrl: SOURCE,
       licenceCount: records.length,
       status: "synced"
-    }
+    },
+    debug
   };
 }
