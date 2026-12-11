@@ -171,6 +171,32 @@ try {
   results["ksa-hydration"] = { error: String(error).slice(0, 200) };
 }
 
+// Kansspelwijzer sitemap shape
+try {
+  const response = await fetch("https://openovergokken.nl/sitemap.xml", { headers: { "User-Agent": BROWSER_UA, Accept: "application/xml" } });
+  const xml = await response.text();
+  const locs = [...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map((match) => match[1].trim());
+  const kans = locs.filter((loc) => /kansspelwijzer/.test(loc));
+  results["ksa-sitemap"] = {
+    status: response.status,
+    bytes: xml.length,
+    locCount: locs.length,
+    kansCount: kans.length,
+    kansSample: kans.slice(0, 12),
+    otherSample: locs.slice(0, 8),
+    childSitemaps: locs.filter((loc) => /\.xml$/.test(loc)).slice(0, 10)
+  };
+  if (kans.length) {
+    const detail = await fetch(kans[0], { headers: { "User-Agent": BROWSER_UA, Accept: "text/html" } });
+    const html = await detail.text();
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+    const marker = text.search(/Nummer vergunning|Vergunninghouder|Handelsnaam/i);
+    results["ksa-detail"] = { url: kans[0], status: detail.status, bytes: html.length, sample: text.slice(Math.max(0, marker - 200), marker + 1200) };
+  }
+} catch (error) {
+  results["ksa-sitemap"] = { error: String(error).slice(0, 200) };
+}
+
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));
