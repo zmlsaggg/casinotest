@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 823 >>
+stream
+BT /F1 8 Tf
+1 0 0 1 40 760 Tm (#) Tj
+1 0 0 1 60 760 Tm (License number) Tj
+1 0 0 1 190 760 Tm (Licensee) Tj
+1 0 0 1 330 760 Tm (Company type) Tj
+1 0 0 1 430 760 Tm (Registration number) Tj
+1 0 0 1 500 760 Tm (Issued) Tj
+1 0 0 1 545 760 Tm (Expires) Tj
+1 0 0 1 585 760 Tm (Status license) Tj
+1 0 0 1 40 740 Tm (35) Tj
+1 0 0 1 60 740 Tm (CGA/2025/2532/1273) Tj
+1 0 0 1 190 740 Tm (Sportsline Technologies N.V.) Tj
+1 0 0 1 330 740 Tm (B2C) Tj
+1 0 0 1 430 740 Tm (170044) Tj
+1 0 0 1 500 740 Tm (12-Aug-26) Tj
+1 0 0 1 545 740 Tm (12-Feb-27) Tj
+1 0 0 1 40 726 Tm (193) Tj
+1 0 0 1 60 726 Tm (OGL/2024/1451/0918) Tj
+1 0 0 1 190 726 Tm (Medium Rare N.V.) Tj
+1 0 0 1 330 726 Tm (B2C) Tj
+1 0 0 1 430 726 Tm (145353) Tj
+1 0 0 1 500 726 Tm (9-Dec-25) Tj
+1 0 0 1 545 726 Tm (9-Jun-26) Tj
+1 0 0 1 585 726 Tm (Assessment in progress) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001115 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1185
+%%EOF

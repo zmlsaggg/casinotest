@@ -1,0 +1,100 @@
+import { fetchText, mapSeries } from "../lib/http.mjs";
+import { anchors } from "../lib/html.mjs";
+
+const BASE = "https://www.spelinspektionen.se";
+const REGISTER = `${BASE}/licens-o-tillstand/licensregister/`;
+const MAX_HOLDERS = 700;
+
+const ONLINE_LICENCE = /kommersiellt\s+online/i;
+
+function parseHolderPage(html) {
+  const address = html.match(/Adress\s*<\/[^>]+>\s*([\s\S]{2,300}?)<\/div>/i)?.[1]
+    ?.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  const licenceBlocks = [...html.matchAll(/(?:Kommersiellt online|Kommersiellt vadhållning|Allmännytta[^<]*|Statligt[^<]*|Spelprogramvara)\s*((?:19|20)\d{2}-\d{2}-\d{2})\s*t\.o\.m\.\s*((?:19|20)\d{2}-\d{2}-\d{2}|anges inte)/gi)]
+    .map((match) => ({ type: match[0].replace(/(?:19|20)\d{2}.*$/s, "").trim(), from: match[1], to: /anges inte/i.test(match[2]) ? undefined : match[2] }));
+  const urls = [...new Set(anchors(html, REGISTER)
+    .filter((anchor) => /\/licensurl\/\?url=/.test(anchor.url))
+    .map((anchor) => {
+      try { return decodeURIComponent(new URL(anchor.url).searchParams.get("url") ?? "").toLowerCase(); } catch { return ""; }
+    })
+    .filter((value) => value && value.includes(".")))];
+  const adverse = [...html.matchAll(/(Varning|Anmärkning|Föreläggande|Återkallelse|Återkallad|Sanktionsavgift)[\s\S]{0,220}?Beslut:\s*((?:19|20)\d{2}-\d{2}-\d{2})/g)]
+    .map((match) => ({ type: match[1], date: match[2] }));
+  return { address, licenceBlocks, urls, adverse };
+}
+
+export async function syncSpelinspektionen() {
+  const listHtml = await fetchText(`${REGISTER}?page=1&tab=1`, { timeout: 45_000 });
+  const holderLinks = [...new Set(anchors(listHtml, REGISTER)
+    .filter((anchor) => /licenshallare\/\?id=/.test(anchor.url))
+    .map((anchor) => anchor.url))];
+  const total = Number(listHtml.match(/Visar\s*<[^>]*>1-40<\/[^>]*>\s*av\s*(\d+)/i)?.[1] ?? holderLinks.length);
+  const pagesNeeded = Math.min(Math.ceil(total / 40), 30);
+
+  const allLinks = new Set(holderLinks);
+  for (let page = 2; page <= pagesNeeded; page++) {
+    const html = await fetchText(`${REGISTER}?page=${page}&tab=1`, { timeout: 45_000 });
+    for (const anchor of anchors(html, REGISTER)) {
+      if (/licenshallare\/\?id=/.test(anchor.url)) allLinks.add(anchor.url);
+    }
+  }
+
+  const holders = [];
+  const adverseDecisions = [];
+  const limited = [...allLinks].slice(0, MAX_HOLDERS);
+  const pages = await mapSeries(limited, async (url) => {
+    try {
+      const html = await fetchText(url, { timeout: 30_000, retries: 0 });
+      if (!/Kommersiellt online|licenshallare/i.test(html)) return undefined;
+      const name = html.match(/<h1[^>]*>([\s\S]{2,160}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (!name) return undefined;
+      return { url, name, ...parseHolderPage(html) };
+    } catch { return undefined; }
+  }, 40);
+
+  const records = [];
+  for (const holder of pages.filter(Boolean)) {
+    const online = holder.licenceBlocks.filter((block) => ONLINE_LICENCE.test(block.type));
+    if (!online.length) continue;
+    const domains = holder.urls;
+    for (const block of online) {
+      records.push({
+        id: `SE:${holder.name}:${block.from}`,
+        regulator: "SPELINSPEKTIONEN",
+        regulatorName: "Spelinspektionen (Swedish Gambling Authority)",
+        jurisdiction: "SE",
+        licensee: holder.name,
+        licenceNumber: "",
+        licenceType: block.type,
+        activities: [block.type],
+        status: "active",
+        statusDetail: holder.address ? `Registered address: ${holder.address}` : undefined,
+        issued: block.from,
+        expires: block.to,
+        domains,
+        sourceUrl: holder.url,
+        checkedAt: new Date().toISOString().slice(0, 10)
+      });
+    }
+    for (const decision of holder.adverse) {
+      if (decision.type === "Varning" || decision.type === "Anmärkning") {
+        adverseDecisions.push({ licensee: holder.name, date: decision.date, type: decision.type, sourceUrl: holder.url });
+      }
+    }
+  }
+  if (!records.length) throw new Error("Spelinspektionen produced zero online-casino records");
+  return {
+    records,
+    adverse: adverseDecisions,
+    info: {
+      code: "SPELINSPEKTIONEN",
+      name: "Spelinspektionen",
+      jurisdiction: "SE",
+      coverage: "Licence register of actors holding a valid Swedish licence, including registered gaming-site URLs. Only actors with a current licence appear.",
+      sourceUrl: REGISTER,
+      licenceCount: records.length,
+      status: records.length ? "synced" : "partial",
+      note: `Register reports ${total} actors in total across all licence types.`
+    }
+  };
+}

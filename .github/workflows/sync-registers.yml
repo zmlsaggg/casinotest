@@ -1,4 +1,4 @@
-name: Sync official public registers
+name: Sync public registers
 
 on:
   schedule:
@@ -13,8 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync-ukgc:
+  sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,16 +23,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download and normalize official UKGC data
-        run: node scripts/sync-ukgc.mjs
+      - name: Install dependencies
+        run: npm install
+      - name: Refresh regulator registry snapshot
+        run: node scripts/sync-registers.mjs
+      - name: Validate snapshot
+        run: node scripts/validate-registry.mjs
+      - name: Show sync report
+        if: always()
+        run: cat public/data/sync-report.json || true
       - name: Commit changed snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/ukgc-register.json
+          git add public/data/registry.json public/data/sync-report.json
           if git diff --cached --quiet; then
-            echo "Official register snapshot has no changes."
+            echo "Registry snapshot has no changes."
           else
-            git commit -m "chore(data): sync official UKGC register"
+            git commit -m "chore(data): sync public gambling registers"
             git push
           fi

@@ -1,0 +1,167 @@
+/**
+ * Reads the submitted page from the browser (CORS-permitting) and falls back to
+ * the public Jina Reader. Publisher text is never treated as proof — it is only
+ * used to find claims (licence number, regulator, legal entity) that are then
+ * checked against registers.
+ */
+import { normalizeHost } from "./registry";
+import type { PagePublisherData } from "./checks";
+
+export interface PageRead {
+  data: PagePublisherData;
+  title?: string;
+  text?: string;
+  licenceNumber?: string;
+  legalEntity?: string;
+  operatorName?: string;
+  gameTitle?: string;
+  providerName?: string;
+}
+
+const MAX_BYTES = 700_000;
+
+const REGULATOR_PATTERNS: Array<{ pattern: RegExp; regulator: string; code: string }> = [
+  { pattern: /curaçao gaming authority|curaçao gaming control board|antillephone|gaming curacao|cga/i, regulator: "Curaçao Gaming Authority", code: "CGA" },
+  { pattern: /malta gaming authority|\bmga\b|mga\/b2c/i, regulator: "Malta Gaming Authority", code: "MGA" },
+  { pattern: /uk gambling commission|gambling commission|\bukgc\b/i, regulator: "UK Gambling Commission", code: "UKGC" },
+  { pattern: /spelinspektionen|spelinspektion/i, regulator: "Spelinspektionen", code: "SE" },
+  { pattern: /kansspelautoriteit|\bksa\b/i, regulator: "Kansspelautoriteit", code: "KSA" },
+  { pattern: /gemeinsame glücksspielbehörde|\bggl\b|glüstv/i, regulator: "GGL", code: "GGL" },
+  { pattern: /gibraltar licensing authority|gibraltar/i, regulator: "Gibraltar Licensing Authority", code: "GI" },
+  { pattern: /isle of man|gambling supervision commission/i, regulator: "Isle of Man GSC", code: "IOM" },
+  { pattern: /anjouan|comoros/i, regulator: "Anjouan", code: "ANJ" },
+  { pattern: /kahnawà:ke|kahnawake/i, regulator: "Kahnawà:ke Gaming Commission", code: "KGC" },
+  { pattern: /gambling regulatory authority of ireland|\bgrai\b/i, regulator: "GRAI", code: "GRAI" },
+  { pattern: /spillemyndigheden/i, regulator: "Spillemyndigheden", code: "DK" },
+  { pattern: /dirección general de ordenación del juego|\bdgoj\b/i, regulator: "DGOJ", code: "ES" },
+  { pattern: /autorità|adm\b|amministrazione autonoma/i, regulator: "ADM", code: "IT" }
+];
+
+const TRUST_BADGE_HINTS = [
+  "ecogra", "gli", "bmm testlabs", "itech labs", "quinel", "gaming laboratories",
+  "18+", "begambleaware", "gamcare", "gamstop", "spelpaus", "spelinspektionen",
+  "responsible gambling", "ibas", "trustpilot", "dmca", "pci dss", "iso 27001"
+];
+
+const ENTITY_PATTERN = /([A-Z][A-Za-z0-9&.'’\-]+(?:\s+[A-Z0-9][A-Za-z0-9&.'’\-]+){0,5}\s+(?:N\.?V\.?|B\.?V\.?|Ltd\.?|Limited|PLC|p\.l\.c\.?|GmbH|S\.?A\.?|S\.?R\.?L\.?|AB|Oy|A\/S|OÜ|LLC|Inc\.?|Corp\.?|S\.L\.?|Kft\.?))/g;
+const LICENCE_NUMBER_PATTERN = /(?:licen[cs]e|licence|vergunning|tillstånd|authori[sz]ation)\s*(?:number|no\.?|#|nr\.?)?\s*[:#]?\s*([A-Z0-9][A-Z0-9/.\-]{4,34})/i;
+
+function collectLicenceMentions(text: string) {
+  const mentions: PagePublisherData["licenceMentions"] = [];
+  for (const entry of REGULATOR_PATTERNS) {
+    if (!entry.pattern.test(text)) continue;
+    const context = text.replace(/\s+/g, " ");
+    const year = Number((context.match(/\b(20\d{2})\b/) ?? [])[1] ?? new Date().getFullYear());
+    mentions.push({ regulator: entry.regulator, code: entry.code, year });
+  }
+  return mentions;
+}
+
+function extractTitle(html: string): string | undefined {
+  const match = html.match(/<title[^>]*>([\s\S]{1,300}?)<\/title>/i);
+  return match ? decode(match[1]).replace(/\s+/g, " ").trim() : undefined;
+}
+
+function decode(value: string) {
+  return value
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, " ")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)));
+}
+
+function visibleText(html: string): string {
+  return decode(
+    html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+  ).replace(/\s+/g, " ").trim();
+}
+
+function analyse(text: string, html: string | undefined, method: "direct" | "reader", detail?: string, bytes?: number): PageRead {
+  const title = html ? extractTitle(html) : text.split("\n").find((line) => line.trim())?.slice(0, 200);
+  const copyrightYears = [...text.matchAll(/(?:©|&copy;|copyright)\s*(?:[^\d]{0,20})((?:19|20)\d{2})/gi)].map((match) => Number(match[1]));
+  const licenceMentions = collectLicenceMentions(text);
+  const legalEntity = [...text.matchAll(ENTITY_PATTERN)].map((match) => match[1].trim())[0];
+  const licenceMatch = text.match(LICENCE_NUMBER_PATTERN);
+  const licenceNumber = licenceMatch?.[1]?.replace(/[.,;:]+$/, "");
+  const brandHints = TRUST_BADGE_HINTS.filter((hint) => text.toLowerCase().includes(hint));
+  const advertisedBonus = /\b(?:100%|200%|500%|no[- ]deposit|free spins|welcome bonus)\b/i.test(text);
+  const operatorName = title?.split(/[|–—·:]/)[0]?.trim().slice(0, 120);
+  const providerMatch = text.match(/(?:powered by|provider|software by)[:\s-]{1,10}([A-Z][A-Za-z0-9 &.'’\-]{2,40})/i);
+  const gameMatch = text.match(/<h1[^>]*>([\s\S]{2,120}?)<\/h1>/i);
+  return {
+    data: { copyrightYears, licenceMentions, brandHints, advertisedBonus, blocked: false, method, detail, bytes },
+    title,
+    text: text.slice(0, 40_000),
+    licenceNumber,
+    legalEntity,
+    operatorName,
+    providerName: providerMatch?.[1]?.trim(),
+    gameTitle: html ? decode(gameMatch?.[1] ?? "").replace(/\s+/g, " ").trim() || undefined : undefined
+  };
+}
+
+async function readLimited(response: Response): Promise<string> {
+  const reader = response.body?.getReader();
+  if (!reader) return (await response.text()).slice(0, MAX_BYTES);
+  const decoder = new TextDecoder();
+  let output = "";
+  let total = 0;
+  try {
+    while (total < MAX_BYTES) {
+      const part = await reader.read();
+      if (part.done) break;
+      const chunk = part.value.subarray(0, MAX_BYTES - total);
+      total += chunk.byteLength;
+      output += decoder.decode(chunk, { stream: true });
+      if (total >= MAX_BYTES) { await reader.cancel(); break; }
+    }
+  } finally { reader.releaseLock(); }
+  return output + decoder.decode();
+}
+
+/** Only well-formed public hosts; blocks private ranges and credentialed URLs. */
+export function isPublicHost(hostname: string): boolean {
+  const host = normalizeHost(hostname);
+  if (!host.includes(".") || host === "localhost" || /\.(?:local|internal|localhost)$/.test(host)) return false;
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
+    const [a, b] = host.split(".").map(Number);
+    if (a === 0 || a === 10 || a === 127 || a >= 224 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127)) return false;
+  }
+  return true;
+}
+
+export async function readPage(url: string, options: { fetcher?: typeof fetch; signal?: AbortSignal } = {}): Promise<PageRead> {
+  const fetcher = options.fetcher ?? fetch.bind(globalThis);
+  let target: URL;
+  try { target = new URL(url); } catch { return { data: { copyrightYears: [], licenceMentions: [], brandHints: [], advertisedBonus: false, blocked: false, method: "none", detail: "The URL could not be parsed." } }; }
+  if (!["http:", "https:"].includes(target.protocol) || target.username || target.password || !isPublicHost(target.hostname)) {
+    return { data: { copyrightYears: [], licenceMentions: [], brandHints: [], advertisedBonus: false, blocked: false, method: "none", detail: "Private, local or credentialed hosts are not read." } };
+  }
+  let directError = "";
+  try {
+    const response = await fetcher(target.toString(), { headers: { Accept: "text/html,application/xhtml+xml" }, signal: options.signal, redirect: "follow" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const type = response.headers.get("content-type") ?? "";
+    if (!/text\/html|application\/xhtml/i.test(type)) throw new Error(`not HTML (${type || "unknown type"})`);
+    const html = await readLimited(response);
+    const result = analyse(visibleText(html), html, "direct", undefined, html.length);
+    if (!result.data.licenceMentions.length && !result.legalEntity && !result.title) throw new Error("no usable page text");
+    return result;
+  } catch (error) {
+    directError = error instanceof Error ? error.message : String(error);
+  }
+  try {
+    const readerResponse = await fetcher(`https://r.jina.ai/${target.toString()}`, { headers: { Accept: "text/plain" }, signal: options.signal });
+    if (!readerResponse.ok) throw new Error(`Reader HTTP ${readerResponse.status}`);
+    const text = (await readerResponse.text()).slice(0, 600_000);
+    return analyse(text, undefined, "reader", `Direct fetch failed (${directError}); text came from Jina Reader.`, text.length);
+  } catch (error) {
+    const readerError = error instanceof Error ? error.message : String(error);
+    return {
+      data: { copyrightYears: [], licenceMentions: [], brandHints: [], advertisedBonus: false, blocked: true, method: "none", detail: `Direct: ${directError}. Reader: ${readerError}` }
+    };
+  }
+}
