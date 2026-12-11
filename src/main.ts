@@ -123,6 +123,25 @@ const input = document.querySelector<HTMLInputElement>("#slot-url")!;
 const result = document.querySelector<HTMLElement>("#result")!;
 const status = document.querySelector<HTMLElement>("#dataset-status")!;
 
+async function loadOfficialRegister(): Promise<void> {
+  status.textContent = "Loading latest cached UKGC public register…";
+  try {
+    const url = new URL("data/ukgc-register.json", document.baseURI);
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const publicData = validateDataset(await response.json());
+    if (!publicData.operators.length) throw new Error("The published register snapshot is empty.");
+    dataset = publicData;
+    status.textContent = `Auto-loaded ${dataset.operators.length} official UKGC licence records · source date ${dataset.updatedAt ?? "unknown"}`;
+    status.classList.add("loaded");
+  } catch (error) {
+    status.textContent = "UKGC snapshot unavailable; automatic RDAP and public regulator lookups will still run.";
+    status.classList.remove("loaded");
+    console.warn("Official UKGC register could not be loaded:", error);
+  }
+}
+const datasetReady = loadOfficialRegister();
+
 document.querySelector<HTMLInputElement>("#dataset-file")!.addEventListener("change", async (event) => {
   const file = (event.currentTarget as HTMLInputElement).files?.[0];
   if (!file) return;
@@ -158,6 +177,7 @@ document.querySelector<HTMLInputElement>("#ukgc-files")!.addEventListener("chang
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  await datasetReady;
   const metadataStatus = document.querySelector<HTMLElement>("#metadata-status")!;
   const operatorInput = document.querySelector<HTMLInputElement>("#operator-name")!;
   const gameInput = document.querySelector<HTMLInputElement>("#game-title")!;
@@ -173,10 +193,10 @@ form.addEventListener("submit", async (event) => {
   if (!legalEntityInput.value.trim() && metadata.legalEntity) { legalEntityInput.value = metadata.legalEntity; detected.push("legal entity"); }
   if (!licenseInput.value.trim() && metadata.licenseNumber) { licenseInput.value = metadata.licenseNumber; detected.push("licence number"); }
   metadataStatus.textContent = detected.length
-    ? "Auto-detected " + detected.join(", ") + " via " + metadata.method + ". Review the values before relying on them."
+    ? "Auto-detected " + detected.join(", ") + " via " + metadata.method + ". Checking official domain and licence data independently."
     : metadata.method === "unavailable"
-      ? "The page blocked automatic inspection or exposed no readable metadata. You can still enter details manually."
-      : "Page inspected, but no reliable operator/game/provider fields were identified.";
+      ? "The casino blocked page reading. That does not stop domain registration or regulator-register checks; those run separately."
+      : "Page metadata contained no reliable operator/game fields. Checking the exact domain against public registers.";
   const verification = verifySubmission({
     inspection: inspectUrl(input.value),
     operatorName: operatorInput.value,
