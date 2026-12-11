@@ -48,7 +48,7 @@ GitHub Pages is deployed from the Vite production build, not from the uncompiled
 
 ## Automatic page metadata extraction
 
-When a casino or game URL is submitted, the scanner now attempts to prefill the operator, slot title and provider fields from the page's Open Graph metadata, HTML title/description and Schema.org JSON-LD. If direct browser access is blocked by the site's CORS policy, it can fall back to the public Jina Reader endpoint. In that fallback, the submitted URL is sent to Jina Reader; users should avoid submitting private or authenticated URLs. The UI identifies the extraction method and asks users to review detected values.
+When a casino or game URL is submitted, the scanner now attempts to prefill the casino/operator, legal entity, disclosed licence number, slot title and provider fields from the page's Open Graph metadata, HTML title/description, Schema.org JSON-LD and visible licence disclosures. If direct browser access is blocked by the site's CORS policy, it can fall back to the public Jina Reader endpoint. In that fallback, the submitted URL is sent to Jina Reader; users should avoid submitting private or authenticated URLs. The UI identifies the extraction method and asks users to review detected values.
 
 This is convenience-only extraction. Casino pages control their own metadata and can publish false brand/provider claims. Extracted values are never treated as regulator evidence and never upgrade a verdict by themselves. Many casino pages render game details only after login or inside cross-origin iframes, so automatic extraction may return partial results. The manual fields remain available for correction.
 
