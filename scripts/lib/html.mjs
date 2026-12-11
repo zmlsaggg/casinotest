@@ -52,3 +52,27 @@ export function uniqueBy(items, key) {
 export function cleanText(value) {
   return String(value ?? "").replace(/\s+/g, " ").trim();
 }
+
+/** Tiny regex DOM walker for server-side sync scripts (no browser needed). */
+export function parseHtml(html) {
+  const elements = [];
+  const pattern = /<([a-z][a-z0-9-]*)\b([^>]*)>/gi;
+  let match;
+  while ((match = pattern.exec(html))) {
+    const attributes = {};
+    const attrPattern = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+    let attr;
+    while ((attr = attrPattern.exec(match[2] ?? ""))) {
+      attributes[attr[1].toLowerCase()] = decodeEntities(attr[3] ?? attr[4] ?? attr[5] ?? "");
+    }
+    elements.push({ tag: match[1].toLowerCase(), attrs: attributes, index: match.index });
+  }
+  const select = (tag, predicate) => elements.filter((element) => element.tag === tag && (!predicate || predicate(element.attrs, html, element.index)));
+  return {
+    elements,
+    select,
+    count: (tag, predicate) => select(tag, predicate).length,
+    visibleText: () => stripTags(html),
+    has: (pattern) => pattern.test(stripTags(html))
+  };
+}

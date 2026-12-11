@@ -1,5 +1,5 @@
 import { fetchText, mapSeries } from "../lib/http.mjs";
-import { anchors } from "../lib/html.mjs";
+import { anchors, parseHtml } from "../lib/html.mjs";
 
 const SOURCE = "https://openovergokken.nl/kansspelwijzer";
 const MAX_PROVIDERS = 700;
@@ -24,17 +24,51 @@ function parseProvider(html) {
 
 export async function syncKansspelautoriteit() {
   const index = await fetchText(SOURCE, { timeout: 45_000 });
-  const links = [...new Set(anchors(index, SOURCE)
-    .filter((anchor) => /\/kansspelwijzer\/\d+$/.test(anchor.url))
-    .map((anchor) => anchor.url))];
-  const limited = links.slice(0, MAX_PROVIDERS);
-  const providers = (await mapSeries(limited, async (url) => {
-    try {
-      const html = await fetchText(url, { timeout: 25_000, retries: 0 });
-      const parsed = parseProvider(html);
-      return parsed.name && parsed.domains.length ? { url, ...parsed } : undefined;
-    } catch { return undefined; }
-  }, 40)).filter(Boolean);
+  const dom = parseHtml(index);
+  const apiHost = dom.select("script", (attrs) => Boolean(attrs.src)).map((element) => element.attrs.src).find((src) => /^https?:\/\//.test(src));
+  let providers;
+  if (apiHost) {
+    // The Kansspelwijzer front end hydrates from a public JSON endpoint.
+    const origin = new URL(apiHost).origin;
+    providers = [];
+    for (const path of ["/api/operators", "/api/providers", "/api/kansspelwijzer", "/wp-json/wp/v2/kansspelwijzer?per_page=100"]) {
+      try {
+        const response = await fetchText(origin + path, { timeout: 25_000, retries: 0, accept: "application/json" });
+        const parsed = JSON.parse(response);
+        const list = Array.isArray(parsed) ? parsed : parsed.items ?? parsed.results ?? parsed.data;
+        if (!Array.isArray(list) || !list.length) continue;
+        for (const entry of list) {
+          const sites = [entry.websites, entry.website, entry.url, entry.domains].flat().filter(Boolean);
+          const domains = [...new Set(sites.map((site) => String(site).toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "")).filter((site) => site.includes(".")))];
+          if (!domains.length) continue;
+          providers.push({
+            name: entry.name ?? entry.title ?? entry.provider,
+            licenceNumbers: [entry.licence_number ?? entry.licenceNumber ?? entry.number].filter(Boolean),
+            brands: entry.brands ?? [],
+            domains,
+            status: /ingetrokken|geschorst|vervallen/i.test(String(entry.status ?? "")) ? "adverse" : "active",
+            url: entry.link ?? SOURCE
+          });
+        }
+        if (providers.length) break;
+      } catch { /* endpoint discovery is best effort */ }
+    }
+  }
+  if (!providers?.length) {
+    const dom = parseHtml(index);
+    const links = [...new Set([
+      ...anchors(index, SOURCE).map((anchor) => anchor.url).filter((url) => /\/kansspelwijzer\/\d+$/.test(url)),
+      ...dom.elements.filter((element) => /\/kansspelwijzer\/\d+/.test(element.attrs["data-href"] ?? element.attrs.href ?? "")).map((element) => element.attrs["data-href"] ?? element.attrs.href)
+    ])];
+    const limited = links.slice(0, MAX_PROVIDERS);
+    providers = (await mapSeries(limited, async (url) => {
+      try {
+        const html = await fetchText(url, { timeout: 25_000, retries: 0 });
+        const parsed = parseProvider(html);
+        return parsed.name && parsed.domains.length ? { url, ...parsed } : undefined;
+      } catch { return undefined; }
+    }, 40)).filter(Boolean);
+  }
   const records = [];
   for (const provider of providers) {
     for (const domain of provider.domains) {
