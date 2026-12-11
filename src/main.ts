@@ -24,7 +24,7 @@ app.innerHTML = `
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT CASINO INTELLIGENCE</div>
         <h1>Know what’s<br />behind the <em>spin.</em></h1>
-        <p class="intro">A deeper look at casino domains, licence claims and slot-game identity. We compare claims with primary-source evidence — not casino badges or marketing copy.</p>
+        
         <div class="hero-proof">
           <span><b class="proof-icon">✓</b> No account required</span>
           <span><b class="proof-icon">⌁</b> Runs in your browser</span>
@@ -54,7 +54,7 @@ app.innerHTML = `
               <label>Game build signature<input id="digital-signature" placeholder="SHA / signature" /></label>
             </div>
           </details>
-          <button class="scan-button" type="submit"><span>Run verification</span><b>↗</b></button>
+          <button class="scan-button" type="submit"><span>Run verification</span><b>↗</b></button><p id="metadata-status" class="metadata-status" aria-live="polite"></p>
         </form>
         <div class="dataset-panel">
           <div class="dataset-icon">⇧</div>
@@ -71,7 +71,7 @@ app.innerHTML = `
             <a href="https://www.gamblingcommission.gov.uk/public-register/businesses/download" target="_blank" rel="noopener noreferrer">Get official CSV files ↗</a>
             <a href="https://www.gamblingcommission.gov.uk/terms-of-use" target="_blank" rel="noopener noreferrer">Reuse terms ↗</a>
           </div>
-          <p>Download businesses, licences, domain names and trading names CSVs. The four files are joined locally by account number. Enter the date shown on the register page, not today’s date.</p>
+          <details class="source-help"><summary>Import notes</summary><p>Download businesses, licences, domain names and trading names CSVs. The four files are joined locally by account number. Enter the date shown on the register page, not today’s date.</p></details>
         </div>
         <div class="regulator-panel">
           <div class="dataset-source-heading"><strong>Official regulator lookups</strong><span>Live primary-source portals · manual confirmation</span></div>
@@ -89,7 +89,7 @@ app.innerHTML = `
               </div>
             </article>
           </div>
-          <p>These are direct links to regulator-operated services. Their interactive registers are not scraped or mirrored by this browser-only app; open the relevant source and compare the exact legal entity, licence status, activity and domain. A manual lookup alone does not change the app's verdict to Verified.</p>
+          <details class="source-help"><summary>How to use regulator registers</summary><p>These are direct links to regulator-operated services. Their interactive registers are not scraped or mirrored by this browser-only app; open the relevant source and compare the exact legal entity, licence status, activity and domain. A manual lookup alone does not change the app&#39;s verdict to Verified.</p></details>
         </div>
         <p class="privacy-note"><span>◈</span> Your input and imported files stay in this browser session. No CSV data is uploaded.</p>
       </section>
@@ -98,22 +98,22 @@ app.innerHTML = `
     <section id="result" class="result glass hidden" aria-live="polite"></section>
 
     <section class="trust-strip glass reveal" id="method">
-      <div class="trust-heading"><span class="card-kicker">THE VERIFICATION MODEL</span><h2>Evidence over appearance.</h2><p>One green badge on a casino site means nothing by itself. Independent records matter.</p></div>
+      <div class="trust-heading"><span class="card-kicker">THE VERIFICATION MODEL</span><h2>Evidence over appearance.</h2></div>
       <div class="trust-step"><span>01</span><div><strong>Identity</strong><p>Legal entity, licence and exact domain.</p></div></div>
       <div class="trust-step"><span>02</span><div><strong>Warnings</strong><p>Regulator notices and lookalike domains.</p></div></div>
       <div class="trust-step"><span>03</span><div><strong>Game build</strong><p>Provider, version and published test data.</p></div></div>
     </section>
 
     <section class="signals-section" id="signals">
-      <div class="section-heading"><div><span class="card-kicker">WHAT WE LOOK FOR</span><h2>Small details. Big difference.</h2></div><p>Checks are weighted by evidence quality. Weak signals never become proof on their own.</p></div>
+      <div class="section-heading"><div><span class="card-kicker">WHAT WE LOOK FOR</span><h2>Small details. Big difference.</h2></div></div>
       <div class="feature-grid">
-        <article class="feature-card glass reveal"><span class="feature-number">01 / DOMAIN</span><div class="feature-symbol">⌘</div><h3>Copycat addresses</h3><p>Compare the exact hostname with registered domains and flag suspiciously similar spellings.</p></article>
-        <article class="feature-card glass reveal"><span class="feature-number">02 / LICENCE</span><div class="feature-symbol">◇</div><h3>Real licence details</h3><p>Check legal licensee, number, status, permitted activity and the website URL in regulator records.</p></article>
-        <article class="feature-card glass reveal"><span class="feature-number">03 / GAME</span><div class="feature-symbol">✳</div><h3>Game provenance</h3><p>Compare title and provider, then version, signature and independent test references when published.</p></article>
+        <article class="feature-card glass reveal"><span class="feature-number">01 / DOMAIN</span><div class="feature-symbol">⌘</div><h3>Copycat addresses</h3></article>
+        <article class="feature-card glass reveal"><span class="feature-number">02 / LICENCE</span><div class="feature-symbol">◇</div><h3>Real licence details</h3></article>
+        <article class="feature-card glass reveal"><span class="feature-number">03 / GAME</span><div class="feature-symbol">✳</div><h3>Game provenance</h3></article>
       </div>
     </section>
 
-    <footer><a class="brand footer-brand" href="./"><span class="brand-mark"><span>SV</span></span><span class="brand-name">slot<span>verifier</span></span></a><span>Evidence-led · Missing data is not proof of fraud</span><span>© <span id="year"></span></span></footer>
+    <footer class="site-footer"><div class="footer-main"><a class="brand footer-brand" href="./"><span class="brand-mark"><span>SV</span></span><span class="brand-name">slot<span>verifier</span></span></a><div class="footer-links"><a href="#method">Method</a><a href="#signals">Checks</a><a href="https://github.com/zmlsaggg" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/zmlsaggg/casinotest" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div><div class="footer-info"><details><summary>About this project</summary><p>Slot Verifier is an independent, browser-based tool for reviewing casino domains, operator licence claims and slot-game identity. It compares submitted claims with available primary-source records and public domain-registration signals.</p></details><details><summary>Evidence &amp; limitations</summary><p>Checks are weighted by evidence quality. Weak signals, missing records, young domains or HTTPS alone do not prove that a site is fraudulent. RDAP confirms domain-registration metadata, not casino licensing. A positive match does not certify a live game binary or guarantee an operator’s honesty.</p></details><details><summary>Privacy</summary><p>Your input and imported files stay in this browser session. Imported CSV and JSON data are processed locally and are not uploaded by this app.</p></details></div><div class="footer-bottom"><span>Evidence-led. Never trust a badge alone.</span><span>© <span id="year"></span> Slot Verifier</span></div></footer>
   </main>`;
 document.querySelector("#year")!.textContent = String(new Date().getFullYear());
 
