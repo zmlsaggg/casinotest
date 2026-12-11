@@ -197,6 +197,22 @@ try {
   results["ksa-sitemap"] = { error: String(error).slice(0, 200) };
 }
 
+// Kansspelwijzer provider page text structure
+try {
+  const response = await fetch("https://openovergokken.nl/kansspelwijzer/21", { headers: { "User-Agent": BROWSER_UA, Accept: "text/html" } });
+  const html = await response.text();
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<\/(?:p|div|li|h[1-6]|tr|td|th)>/g, "\n").replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").split("\n").map((line) => line.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+  results["ksa-page-text"] = {
+    status: response.status,
+    bytes: html.length,
+    textSample: text.slice(0, 3000)
+  };
+} catch (error) {
+  results["ksa-page-text"] = { error: String(error).slice(0, 200) };
+}
+
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));
