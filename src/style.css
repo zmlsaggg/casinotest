@@ -111,3 +111,16 @@ footer>span{font-size:9px;letter-spacing:.03em}
 .dataset-source-actions a:hover{text-decoration:underline}
 .dataset-source>p{margin:10px 0 0;color:#8794ad;font-size:9px;line-height:1.65}
 @media(max-width:430px){.dataset-source-heading{align-items:flex-start;flex-direction:column;gap:5px}.snapshot-date{align-items:flex-start;flex-direction:column}.snapshot-date input{width:100%}}
+
+
+.regulator-panel{margin-top:12px;padding:15px;border:1px solid rgba(142,184,255,.16);border-radius:12px;background:rgba(142,184,255,.035)}
+.regulator-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.regulator-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:13px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(5,9,18,.28)}
+.regulator-card>div:first-child{display:grid;gap:6px}
+.regulator-card strong{font-size:10px;color:#e8efff}
+.regulator-card span{font-size:9px;line-height:1.55;color:#8794ad}
+.regulator-card a{width:fit-content;color:#9fc2ff;font:9px "DM Mono",monospace;text-decoration:none}
+.regulator-card a:hover{text-decoration:underline}
+.regulator-links{display:flex;flex-wrap:wrap;gap:8px 12px}
+.regulator-panel>p{margin:12px 0 0;color:#8794ad;font-size:9px;line-height:1.65}
+@media(max-width:520px){.regulator-grid{grid-template-columns:1fr}}
