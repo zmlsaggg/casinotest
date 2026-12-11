@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inspectUrl } from "./domain";
+import { inspectUrl, isSpecificGameUrl } from "./domain";
 import { EMPTY_DATASET, validateDataset, verifySubmission, type VerificationDataset } from "./verification";
 
 const dataset: VerificationDataset = {
@@ -26,7 +26,7 @@ function run(overrides: Partial<{ operatorName: string; legalEntity: string; lic
   });
 }
 
-describe("research-based casino and game evidence", () => {
+describe("research-based casino and game evidence", () => {\n  it("classifies bare domains and generic pages as domain scans, not game scans", () => {\n    expect(isSpecificGameUrl("stake.com")).toBe(false);\n    expect(isSpecificGameUrl("https://stake.com/")).toBe(false);\n    expect(isSpecificGameUrl("https://stake.com/?ref=home")).toBe(false);\n    expect(isSpecificGameUrl("https://stake.com/sports")).toBe(false);\n  });\n  it("only enables provider checks for explicit game routes", () => {\n    expect(isSpecificGameUrl("https://casino.example/slots/sweet-bonanza")).toBe(true);\n    expect(isSpecificGameUrl("https://casino.example/game?id=123")).toBe(true);\n  });
   it("verifies only exact current operator/domain and game/provider matches", () => expect(run().verdict).toBe("real"));
   it("does not penalize a casino homepage for having no slot or provider metadata", () => {
     const result = run({ url: "https://example.test/", gameTitle: "", providerName: "" });
