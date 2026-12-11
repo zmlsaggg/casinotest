@@ -162,12 +162,16 @@ form.addEventListener("submit", async (event) => {
   const operatorInput = document.querySelector<HTMLInputElement>("#operator-name")!;
   const gameInput = document.querySelector<HTMLInputElement>("#game-title")!;
   const providerInput = document.querySelector<HTMLInputElement>("#provider-name")!;
+  const legalEntityInput = document.querySelector<HTMLInputElement>("#legal-entity")!;
+  const licenseInput = document.querySelector<HTMLInputElement>("#license-number")!;
   metadataStatus.textContent = "Inspecting the page for casino and game metadata…";
   const metadata = await inspectPageMetadata(input.value);
   const detected: string[] = [];
   if (!operatorInput.value.trim() && metadata.operatorName) { operatorInput.value = metadata.operatorName; detected.push("operator"); }
   if (!gameInput.value.trim() && metadata.gameTitle) { gameInput.value = metadata.gameTitle; detected.push("game"); }
   if (!providerInput.value.trim() && metadata.providerName) { providerInput.value = metadata.providerName; detected.push("provider"); }
+  if (!legalEntityInput.value.trim() && metadata.legalEntity) { legalEntityInput.value = metadata.legalEntity; detected.push("legal entity"); }
+  if (!licenseInput.value.trim() && metadata.licenseNumber) { licenseInput.value = metadata.licenseNumber; detected.push("licence number"); }
   metadataStatus.textContent = detected.length
     ? "Auto-detected " + detected.join(", ") + " via " + metadata.method + ". Review the values before relying on them."
     : metadata.method === "unavailable"
@@ -178,8 +182,8 @@ form.addEventListener("submit", async (event) => {
     operatorName: operatorInput.value,
     gameTitle: gameInput.value,
     providerName: providerInput.value,
-    legalEntity: document.querySelector<HTMLInputElement>("#legal-entity")!.value,
-    licenseNumber: document.querySelector<HTMLInputElement>("#license-number")!.value,
+    legalEntity: legalEntityInput.value,
+    licenseNumber: licenseInput.value,
     softwareVersion: document.querySelector<HTMLInputElement>("#software-version")!.value,
     digitalSignature: document.querySelector<HTMLInputElement>("#digital-signature")!.value,
     dataset
