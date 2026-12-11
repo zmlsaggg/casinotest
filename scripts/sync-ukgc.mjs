@@ -57,7 +57,7 @@ const [businessRows, tradingRows, domainRows, licenceRows] = await Promise.all(
 );
 const businesses = new Map();
 for (const row of businessRows) {
-  const id = account(row), name = get(row, "Account Name", "Business Name", "Name");
+  const id = account(row), name = get(row, "Licence Account Name", "Account Name", "Business Name", "Name");
   if (id && name) businesses.set(id, name);
 }
 const trading = new Map(), domains = new Map();
