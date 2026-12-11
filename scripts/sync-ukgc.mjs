@@ -95,6 +95,37 @@ const operators = licenceRows.flatMap(row => {
 });
 if (!operators.length) throw new Error("UKGC download completed but produced zero usable licence records.");
 
+// The Swedish regulator publishes an official archive of enforcement decisions.
+// Extract only domains explicitly named in prohibition / no-licence decision titles.
+const swedishArchiveUrl = "https://www.spelinspektionen.se/lagar-regler/olagligt-spel/nyhetsarkiv-olagligt-spel/";
+const deniedUrls = [];
+try {
+  const response = await fetch(swedishArchiveUrl, { headers: { "User-Agent": "SlotVerifier-OpenDataSync/1.0" } });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const html = await response.text();
+  const anchors = html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi);
+  for (const match of anchors) {
+    const title = match[2].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/\\s+/g, " ").trim();
+    if (!/förbud|utan licens|saknar licens/i.test(title)) continue;
+    const domainsInTitle = title.match(/\\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}\\b/gi) ?? [];
+    let sourceUrl;
+    try { sourceUrl = new URL(match[1], swedishArchiveUrl).toString(); } catch { continue; }
+    for (const domain of domainsInTitle) {
+      const normalized = domain.toLowerCase().replace(/^www\\./, "");
+      if (normalized.endsWith("spelinspektionen.se")) continue;
+      deniedUrls.push({
+        domain: normalized,
+        regulator: "Swedish Gambling Authority (Spelinspektionen)",
+        reason: "The domain is named in an official Swedish prohibition / no-licence decision title. The decision's jurisdiction and scope must be read in the linked source.",
+        sourceUrl
+      });
+    }
+  }
+} catch (error) {
+  console.warn("Swedish enforcement archive could not be refreshed:", error);
+}
+const uniqueDeniedUrls = [...new Map(deniedUrls.map((entry) => [entry.domain, entry])).values()];
+
 let updatedAt = new Date().toISOString().slice(0, 10);
 try {
   const page = await fetch(sourcePage, { headers: { "User-Agent": "SlotVerifier-OpenDataSync/1.0" } });
@@ -117,8 +148,8 @@ const output = {
   },
   operators,
   games: [],
-  deniedUrls: []
+  deniedUrls: uniqueDeniedUrls
 };
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/ukgc-register.json", JSON.stringify(output));
-console.log(`Synced ${operators.length} UKGC licence records (source date ${updatedAt}).`);
+console.log(`Synced ${operators.length} UKGC licence records and ${uniqueDeniedUrls.length} Swedish regulator warning domains (source date ${updatedAt}).`);
