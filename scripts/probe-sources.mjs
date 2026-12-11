@@ -52,6 +52,6 @@ for (const url of targets) {
     results[url] = { error: String(error).slice(0, 300), ms: Date.now() - started };
   }
 }
-await mkdir(".sync-debug", { recursive: true });
-await writeFile(".sync-debug/probe.json", JSON.stringify(results, null, 2));
+await mkdir("public/data", { recursive: true });
+await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));

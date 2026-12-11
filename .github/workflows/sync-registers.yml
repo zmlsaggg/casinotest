@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/registry.json public/data/sync-report.json
+          git add public/data/registry.json public/data/sync-report.json public/data/regulator-probe.json
           if git diff --cached --quiet; then
             echo "Registry snapshot has no changes."
           else
