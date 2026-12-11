@@ -46,6 +46,12 @@ These regulator sites are dynamic interactive applications. The app opens them d
 
 GitHub Pages is deployed from the Vite production build, not from the uncompiled TypeScript source. The Pages workflow runs `npm install`, `npm run build`, then publishes `dist/`. Vite uses a relative asset base so the app works under the project URL path (`/<repository>/`).
 
+## Automatic page metadata extraction
+
+When a casino or game URL is submitted, the scanner now attempts to prefill the casino/operator, legal entity, disclosed licence number, slot title and provider fields from the page's Open Graph metadata, HTML title/description, Schema.org JSON-LD and visible licence disclosures. If direct browser access is blocked by the site's CORS policy, it can fall back to the public Jina Reader endpoint. In that fallback, the submitted URL is sent to Jina Reader; users should avoid submitting private or authenticated URLs. The UI identifies the extraction method and asks users to review detected values.
+
+This is convenience-only extraction. Casino pages control their own metadata and can publish false brand/provider claims. Extracted values are never treated as regulator evidence and never upgrade a verdict by themselves. Many casino pages render game details only after login or inside cross-origin iframes, so automatic extraction may return partial results. The manual fields remain available for correction.
+
 ## Dataset format
 
 See [src/verification-schema.example.json](src/verification-schema.example.json). Operator records support legal name, trading names, exact domains, licence status, jurisdiction and permitted activities. Game records can include software version, certificate reference, test house, digital signature and RTP. `deniedUrls` stores official regulator warnings with a source URL.

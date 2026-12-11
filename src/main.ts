@@ -2,6 +2,7 @@ import "./style.css";
 import { inspectUrl } from "./domain";
 import { EMPTY_DATASET, lookupDomainRdap, validateDataset, verifySubmission, type Evidence, type VerificationDataset } from "./verification";
 import { importUkgcBusinessRegister } from "./ukgc-csv";
+import { inspectPageMetadata } from "./page-metadata";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root element #app was not found.");
@@ -157,21 +158,49 @@ document.querySelector<HTMLInputElement>("#ukgc-files")!.addEventListener("chang
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const metadataStatus = document.querySelector<HTMLElement>("#metadata-status")!;
+  const operatorInput = document.querySelector<HTMLInputElement>("#operator-name")!;
+  const gameInput = document.querySelector<HTMLInputElement>("#game-title")!;
+  const providerInput = document.querySelector<HTMLInputElement>("#provider-name")!;
+  const legalEntityInput = document.querySelector<HTMLInputElement>("#legal-entity")!;
+  const licenseInput = document.querySelector<HTMLInputElement>("#license-number")!;
+  metadataStatus.textContent = "Inspecting the page for casino and game metadata…";
+  const metadata = await inspectPageMetadata(input.value);
+  const detected: string[] = [];
+  if (!operatorInput.value.trim() && metadata.operatorName) { operatorInput.value = metadata.operatorName; detected.push("operator"); }
+  if (!gameInput.value.trim() && metadata.gameTitle) { gameInput.value = metadata.gameTitle; detected.push("game"); }
+  if (!providerInput.value.trim() && metadata.providerName) { providerInput.value = metadata.providerName; detected.push("provider"); }
+  if (!legalEntityInput.value.trim() && metadata.legalEntity) { legalEntityInput.value = metadata.legalEntity; detected.push("legal entity"); }
+  if (!licenseInput.value.trim() && metadata.licenseNumber) { licenseInput.value = metadata.licenseNumber; detected.push("licence number"); }
+  metadataStatus.textContent = detected.length
+    ? "Auto-detected " + detected.join(", ") + " via " + metadata.method + ". Review the values before relying on them."
+    : metadata.method === "unavailable"
+      ? "The page blocked automatic inspection or exposed no readable metadata. You can still enter details manually."
+      : "Page inspected, but no reliable operator/game/provider fields were identified.";
   const verification = verifySubmission({
     inspection: inspectUrl(input.value),
-    operatorName: document.querySelector<HTMLInputElement>("#operator-name")!.value,
-    gameTitle: document.querySelector<HTMLInputElement>("#game-title")!.value,
-    providerName: document.querySelector<HTMLInputElement>("#provider-name")!.value,
-    legalEntity: document.querySelector<HTMLInputElement>("#legal-entity")!.value,
-    licenseNumber: document.querySelector<HTMLInputElement>("#license-number")!.value,
+    operatorName: operatorInput.value,
+    gameTitle: gameInput.value,
+    providerName: providerInput.value,
+    legalEntity: legalEntityInput.value,
+    licenseNumber: licenseInput.value,
     softwareVersion: document.querySelector<HTMLInputElement>("#software-version")!.value,
     digitalSignature: document.querySelector<HTMLInputElement>("#digital-signature")!.value,
     dataset
   });
   result.classList.remove("hidden");
   result.innerHTML = '<p class="result-summary">Comparing evidence and querying public RDAP…</p>';
+  const metadataEvidence: Evidence[] = metadata.notes.map((note) => ({
+    level: "warning" as const,
+    label: metadata.method === "unavailable" ? "Automatic page inspection unavailable" : "Publisher metadata extracted",
+    detail: note,
+    sourceUrl: metadata.method === "reader" ? "https://r.jina.ai/" : undefined
+  }));
+  if (metadata.pageTitle) metadataEvidence.push({
+    level: "info" as const, label: "Page title", detail: metadata.pageTitle
+  });
   const rdap = await lookupDomainRdap(verification.domain);
-  renderResult(verification.verdict, verification.title, verification.summary, verification.domain, [...verification.evidence, ...rdap], verification.datasetUpdatedAt);
+  renderResult(verification.verdict, verification.title, verification.summary, verification.domain, [...verification.evidence, ...metadataEvidence, ...rdap], verification.datasetUpdatedAt);
 });
 
 function renderResult(verdict: string, title: string, summary: string, domain: string, evidence: Evidence[], updatedAt?: string) {
