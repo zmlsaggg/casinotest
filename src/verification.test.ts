@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { inspectUrl } from "./domain";
-import { EMPTY_DATASET, validateDataset, verifySubmission } from "./verification";
+import { EMPTY_DATASET, validateDataset, verifySubmission, type VerificationDataset } from "./verification";
 
-const dataset = {
+const dataset: VerificationDataset = {
   updatedAt: "2026-12-01",
   operators: [{ name: "Example Casino", domains: ["example.test"], licenseNumber: "LIC-1", regulator: "Example regulator", status: "active", sourceUrl: "https://regulator.example.test/register" }],
   games: [{ title: "Example Megaways", provider: "Example Games", sourceUrl: "https://provider.example.test/games" }]
