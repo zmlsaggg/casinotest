@@ -20,7 +20,7 @@
 
 ## What is Slot Verifier?
 
-Slot Verifier is a browser-based due-diligence tool for investigating online casino websites and slot-game identity. Submit a casino or game URL, inspect its domain signals, compare operator and game claims against imported primary-source records, and follow direct links to regulator registers.
+Slot Verifier is a browser-based due-diligence tool for investigating online casino websites and slot-game identity. Paste a casino or slot URL into the single scan field. The app normalises it to the registrable root domain, reads available page metadata, checks the official UKGC snapshot, queries RDAP and searches the public first-page index for independent review-platform coverage.
 
 It is designed to separate **evidence** from **marketing claims**. A padlock, a familiar logo, a casino's own licence badge or a newly registered domain cannot establish whether an operator is authorised.
 
@@ -37,13 +37,13 @@ It is designed to separate **evidence** from **marketing claims**. A padlock, a 
 | Capability | What it does |
 |---|---|
 | Casino URL inspection | Parses hostnames, HTTPS, credentials, IDNs and suspicious URL patterns |
-| Automatic page metadata | Attempts to extract operator, legal entity, disclosed licence number, game title and provider from HTML metadata and Schema.org |
-| Domain intelligence | Looks up public RDAP registration dates and nameservers |
-| Regulator evidence | Compares imported licensees, exact domains, trading names, status, jurisdiction and permitted activities |
+| Automatic page metadata | Extracts operator clues, legal entity, licence text, slot title and provider hints from HTML, Open Graph, Schema.org, script and iframe resource URLs |
+| Domain intelligence | Looks up public RDAP registration dates and nameservers for the root domain |
+| Regulator evidence | Automatically matches exact root domains against the daily refreshed UKGC register snapshot; optional local JSON/CSV imports remain available |
 | Warning-list checks | Flags exact-domain matches in imported regulator warning records |
 | Slot provenance | Compares title, provider, software version, certificate reference, digital signature and RTP when source data exists |
 | UKGC register import | Joins the four official business-register CSV exports locally in the browser |
-| Sweden and Malta | Links directly to Spelinspektionen and MGA primary-source lookup portals |
+| Reputation discovery | Searches Google results through Jina Reader for established independent review/community platforms, scoped to the root domain |\n| Sweden and Malta | Links directly to Spelinspektionen and MGA primary-source lookup portals for manual confirmation |
 
 ## Evidence sources
 
@@ -76,40 +76,45 @@ Use the register to look up licensees, authorisation status, URLs and gaming ser
 
 **Sweden and Malta portals are opened as official external sources for manual confirmation.** They are interactive services; this project does not scrape, mirror or claim automatic ingestion from them. Opening a regulator page does not itself change a scan result to Verified.
 
-## Automatic website inspection
+## Automatic URL-first scan
 
-When a URL is submitted, the app attempts to prefill:
+The main interface has one field: paste a casino homepage URL or a direct slot URL. The app automatically:
 
-- Casino/operator brand
-- Legal entity, when published in structured data
-- Licence number, when visibly disclosed
-- Slot title
-- Game provider
+1. Normalises the submitted URL to its registrable root domain. A path such as `/slots/game-name` does not cause the review search to target the slot path.
+2. Reads the page title, Open Graph and standard HTML metadata, Schema.org JSON-LD, visible licence text, and provider clues in script/iframe resource URLs.
+3. Matches the root domain against the automatically refreshed UKGC public-register snapshot.
+4. Queries RDAP for domain registration and nameserver signals.
+5. Searches first-page Google results through the public Jina Reader service for established review/community sources such as Trustpilot, AskGamblers, Casino Guru, LCB, CasinoMeister, Casino.org and Reddit.
+6. Displays each stage as it runs and attaches source links to the resulting evidence.
 
-It checks Open Graph and standard HTML metadata, page title/description, Schema.org JSON-LD and readable page text. If direct access is blocked or incomplete, it can fall back to the public [Jina Reader](https://r.jina.ai/) service.
+**Privacy note:** when page reading or search uses Jina Reader, the relevant URL/search request is sent to that third-party service. Do not submit private, authenticated or sensitive URLs.
 
-**Privacy note:** when the fallback is used, the submitted URL is sent to Jina Reader. Do not submit private, authenticated or sensitive URLs.
+**Trust boundary:** page metadata and provider script hostnames are publisher-side clues. They are not authenticated provider APIs, signed game binaries or proof of licensing. Some games only appear after login or inside protected cross-origin frames, so automatic game detection can be incomplete.
 
-**Trust boundary:** website metadata is controlled by the website owner. It can be false, misleading or copied from another operator. Extracted values are convenience-only claims; they are not regulator evidence and cannot independently make a result Verified. Some games only appear after login or inside cross-origin iframes, so automatic detection may be partial. You can still edit the detected fields.
+## Weighted trust score
 
-## How verdicts work
+Every scan shows a 0–100 evidence score. Weights are intentionally asymmetric:
+
+| Signal | Weighting principle |
+|---|---|
+| Active regulator record matching the exact root domain | Very high positive weight |
+| Legal licensee, licence number and permitted casino activity match | Very high positive weight |
+| Published game/provider catalogue match or independent test certificate | High positive weight |
+| Presence across established review/community platforms | Limited supporting weight, capped |
+| RDAP record and long-standing domain | Small supporting weight |
+| HTTPS | Tiny supporting weight; encryption is not legitimacy |
+| New domain, lookalike or hard identity conflicts | Negative weight according to severity |
+| Missing data or a blocked page | Neutral; it does not prove fraud |
+
+### Verdicts
 
 | Verdict | Meaning |
 |---|---|
-| **Verified** | Available, current imported primary records match the submitted claims. This is not a guarantee of honesty or live game integrity. |
+| **Real** | A current official regulator record matches the exact root domain and licence conditions, with a high evidence score. This is not a guarantee of fair play or operator honesty. |
 | **Suspicious** | A strong conflict or an exact official regulator warning was found. |
-| **Unverified** | Evidence is missing, stale or inconclusive. Missing data is not proof of fraud. |
+| **Unverified** | Evidence is missing, stale or inconclusive. This does not mean Fake. |
 
-A positive evidence match requires a dated imported snapshot no older than 180 days. The app does not silently treat today's scan date as the source dataset's update date.
-
-### Signals are not proof
-
-- HTTPS protects the connection; it does not prove licensing or honesty.
-- A young domain is a weak risk signal. Legitimate sites can also be new.
-- RDAP confirms registration metadata, not casino ownership or licensing.
-- A casino brand may differ from the legal entity operating the site.
-- A provider catalogue match does not authenticate the game currently running in an iframe.
-- A test certificate or published RTP is only as useful as the trusted source and exact build match behind it.
+The score is not a probability that a casino is honest. Review-site presence can be manipulated, and search results are not a regulator record. A positive match does not certify the live game binary. The app will not label a casino Fake merely because a registry, review source or page reader returned no data.
 
 ## Data format
 
