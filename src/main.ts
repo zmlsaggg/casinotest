@@ -186,7 +186,7 @@ form.addEventListener("submit", async (event) => {
   });
   result.classList.remove("hidden");
   result.innerHTML = '<p class="result-summary">Comparing evidence and querying public RDAP…</p>';
-  const metadataEvidence = metadata.notes.map((note) => ({
+  const metadataEvidence: Evidence[] = metadata.notes.map((note) => ({
     level: "warning" as const,
     label: metadata.method === "unavailable" ? "Automatic page inspection unavailable" : "Publisher metadata extracted",
     detail: note,
