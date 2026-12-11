@@ -91,7 +91,7 @@ export function importUkgcBusinessRegister(files: UkgcCsvFile[], snapshotDate: s
   const businesses = new Map<string, string>();
   for (const row of grouped.get("businesses")!) {
     const id = account(row);
-    const name = value(row, "Account Name", "Business Name", "Name");
+    const name = value(row, "Licence Account Name", "Account Name", "Business Name", "Name");
     if (id && name) businesses.set(id, name);
   }
   const domains = new Map<string, string[]>();
@@ -119,7 +119,7 @@ export function importUkgcBusinessRegister(files: UkgcCsvFile[], snapshotDate: s
 
   const operators = grouped.get("licences")!.flatMap((row) => {
     const id = account(row);
-    const name = businesses.get(id) ?? value(row, "Account Name", "Business Name");
+    const name = businesses.get(id) ?? value(row, "Licence Account Name", "Account Name", "Business Name");
     const licenseNumber = value(row, "Licence Number", "License Number", "Licence No");
     if (!id || !name || !licenseNumber) return [];
     const activity = value(row, "Activity", "Product", "Licensed Activity");
