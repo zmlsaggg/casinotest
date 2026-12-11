@@ -33,7 +33,7 @@ export async function syncKansspelautoriteit() {
   let index = "";
   for (const candidate of [SOURCE + "/", SOURCE, "https://www.kansspelautoriteit.nl/kansspelwijzer/", "https://kansspelautoriteit.nl/kansspelwijzer/"]) {
     try {
-      index = await fetchText(candidate, { timeout: 30_000, retries: 0 });
+      index = await fetchText(candidate, { timeout: 30_000, retries: 0, browser: true });
       debug[candidate] = { bytes: index.length, links: (index.match(/kansspelwijzer\/\d+/g) ?? []).length };
       if (index.length > 1000) break;
     } catch (error) {
@@ -82,7 +82,7 @@ export async function syncKansspelautoriteit() {
     const limited = links.slice(0, MAX_PROVIDERS);
     providers = (await mapSeries(limited, async (url) => {
       try {
-        const html = await fetchText(url, { timeout: 25_000, retries: 0 });
+        const html = await fetchText(url, { timeout: 25_000, retries: 0, browser: true });
         const parsed = parseProvider(html);
         return parsed.name && parsed.domains.length ? { url, ...parsed } : undefined;
       } catch { return undefined; }

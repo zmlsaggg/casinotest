@@ -6,17 +6,28 @@ const DEFAULT_UA =
  * header. Register endpoints are official public pages; we keep requests
  * conservative and never send credentials.
  */
-export async function fetchText(url, { timeout = 30_000, retries = 1, accept = "text/html,application/xhtml+xml,application/json,text/plain,*/*" } = {}) {
+const BROWSER_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+export async function fetchText(url, { timeout = 30_000, retries = 1, accept = "text/html,application/xhtml+xml,application/json,text/plain,*/*", browser = false } = {}) {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt++) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
-      const response = await fetch(url, {
-        headers: { "User-Agent": DEFAULT_UA, Accept: accept, "Accept-Language": "en,sv,de;q=0.8" },
-        redirect: "follow",
-        signal: controller.signal
-      });
+      const headers = browser
+        ? {
+          "User-Agent": BROWSER_UA,
+          Accept: accept,
+          "Accept-Language": "sv-SE,sv;q=0.9,en;q=0.8,de;q=0.7",
+          "Accept-Encoding": "gzip, deflate, br",
+          "Upgrade-Insecure-Requests": "1",
+          "Sec-Fetch-Dest": "document",
+          "Sec-Fetch-Mode": "navigate",
+          "Sec-Fetch-Site": "none"
+        }
+        : { "User-Agent": DEFAULT_UA, Accept: accept, "Accept-Language": "en,sv,de;q=0.8" };
+      const response = await fetch(url, { headers, redirect: "follow", signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
       return await response.text();
     } catch (error) {

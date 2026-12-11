@@ -46,13 +46,37 @@ function rowsToRegistryObjects(rows) {
   return objects;
 }
 
+const KNOWN_CGA_PDFS = {
+  ogl: "https://gamingcontrol.spin-cdn.com/media/license_registry/20261211_20261211_ogl_registry.pdf",
+  enforcement: "https://gamingcontrol.spin-cdn.com/media/license_registry/20261112_20261112_enforcement_register.pdf",
+  certificates: "https://gamingcontrol.spin-cdn.com/media/license_registry/20260831_20260831_list_of_certificates_holder_acc_art_517_lok.pdf"
+};
+
 export async function syncCga() {
-  const landing = await fetchText(LANDING);
-  const links = anchors(landing, LANDING).map((anchor) => anchor.url);
-  const oglLink = links.filter((url) => /ogl_registry\.pdf$/i.test(url)).sort().pop();
-  const enforcementLink = links.filter((url) => /enforcement_register\.pdf$/i.test(url)).sort().pop();
-  const certificatesLink = links.filter((url) => /certificates.*\.pdf$/i.test(url)).sort().pop();
-  if (!oglLink) throw new Error("CGA OGL registry PDF link not found on landing page");
+  let oglLink, enforcementLink, certificatesLink;
+  try {
+    const landing = await fetchText(LANDING, { browser: true });
+    const links = anchors(landing, LANDING).map((anchor) => anchor.url);
+    oglLink = links.filter((url) => /ogl_registry\.pdf$/i.test(url)).sort().pop();
+    enforcementLink = links.filter((url) => /enforcement_register\.pdf$/i.test(url)).sort().pop();
+    certificatesLink = links.filter((url) => /certificates.*\.pdf$/i.test(url)).sort().pop();
+  } catch (error) {
+    console.warn("CGA landing page unavailable, using last published registry URL:", String(error).slice(0, 200));
+  }
+  // Fallback: the CGA publishes dated files; probe the most recent dates.
+  if (!oglLink) {
+    const today = new Date();
+    for (let offset = 0; offset < 12 && !oglLink; offset++) {
+      const date = new Date(today.getTime() - offset * 86_400_000);
+      const stamp = date.toISOString().slice(0, 10).replace(/-/g, "");
+      const candidate = `https://gamingcontrol.spin-cdn.com/media/license_registry/${stamp}_${stamp}_ogl_registry.pdf`;
+      const head = await fetch(candidate, { method: "GET", headers: { "User-Agent": "Mozilla/5.0", Range: "bytes=0-64" } }).catch(() => undefined);
+      if (head?.ok || head?.status === 206) oglLink = candidate;
+    }
+  }
+  oglLink ??= KNOWN_CGA_PDFS.ogl;
+  enforcementLink ??= KNOWN_CGA_PDFS.enforcement;
+  certificatesLink ??= KNOWN_CGA_PDFS.certificates;
 
   const registryObjects = [];
   const buffer = await fetchBuffer(oglLink, { timeout: 120_000 });

@@ -38,7 +38,7 @@ export async function syncSpelinspektionen() {
     `${REGISTER}?page=1&tab=1`
   ]) {
     try {
-      listHtml = await fetchText(candidate, { timeout: 45_000 });
+      listHtml = await fetchText(candidate, { timeout: 45_000, browser: true });
     } catch (error) {
       debug[candidate] = `error: ${error.message}`;
       continue;
@@ -47,15 +47,27 @@ export async function syncSpelinspektionen() {
     debug[candidate] = { bytes: listHtml.length, holderLinks: found };
     if (found > 0) break;
   }
-  const holderLinks = [...new Set(anchors(listHtml, REGISTER)
+  let holderLinks = [...new Set(anchors(listHtml, REGISTER)
     .filter((anchor) => /licenshallare\/\?id=/.test(anchor.url))
     .map((anchor) => anchor.url))];
+  if (!holderLinks.length && listHtml.length > 10_000) {
+    // Server-rendered fallback: full licensee links may arrive in a JSON payload.
+    holderLinks = [...new Set([...listHtml.matchAll(/licenshallare\/?\?id=([A-F0-9]{60,64})/gi)].map((match) => `${REGISTER}licenshallare/?id=${match[1]}`))];
+  }
+  if (!holderLinks.length) {
+    try {
+      const api = await fetchText(`https://www.spelinspektionen.se/api/licenseRegistry?licenseTypes=21&licenseTypes=20&tab=2&page=1`, { timeout: 30_000, retries: 0, accept: "application/json", browser: true });
+      const ids = [...new Set([...api.matchAll(/"([A-F0-9]{60,64})"/g)].map((match) => match[1]))];
+      holderLinks = ids.map((id) => `${REGISTER}licenshallare/?id=${id}`);
+      debug.apiIds = ids.length;
+    } catch (error) { debug.api = String(error).slice(0, 200); }
+  }
   const total = Number(listHtml.match(/Visar\s*<[^>]*>1-40<\/[^>]*>\s*av\s*(\d+)/i)?.[1] ?? holderLinks.length);
   const pagesNeeded = Math.min(Math.ceil(total / 40), 30);
 
   const allLinks = new Set(holderLinks);
   for (let page = 2; page <= pagesNeeded; page++) {
-    const html = await fetchText(`${REGISTER}?page=${page}&tab=1`, { timeout: 45_000 });
+    const html = await fetchText(`${REGISTER}?page=${page}&tab=1`, { timeout: 45_000, browser: true });
     for (const anchor of anchors(html, REGISTER)) {
       if (/licenshallare\/\?id=/.test(anchor.url)) allLinks.add(anchor.url);
     }
@@ -72,7 +84,7 @@ export async function syncSpelinspektionen() {
   saveDebug("spelinspektionen-info.txt", JSON.stringify({ pagesNeeded, allLinks: allLinks.size, total }, null, 2));
   const pages = await mapSeries(limited, async (url) => {
     try {
-      const html = await fetchText(url, { timeout: 30_000, retries: 0 });
+      const html = await fetchText(url, { timeout: 30_000, retries: 0, browser: true });
       if (!/Kommersiellt online|licenshallare/i.test(html)) return undefined;
       const name = html.match(/<h1[^>]*>([\s\S]{2,160}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
       if (!name) return undefined;
