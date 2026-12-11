@@ -100,7 +100,9 @@ export function verifySubmission(input: {
   if (input.gameTitle.trim() || input.providerName.trim()) {
     if (!game) {
       evidence.push({ level: "warning", label: "Game not in loaded catalogue", detail: "No exact game title was found in the imported provider catalogue. Catalogue coverage may be incomplete." });
-    } else if (input.providerName.trim() && !same(game.provider, input.providerName)) {
+    } else if (!input.providerName.trim()) {
+      evidence.push({ level: "warning", label: "Provider claim not supplied", detail: `The catalogue lists ${game.title} under ${game.provider}, but no claimed provider was entered for comparison.`, sourceUrl: game.sourceUrl });
+    } else if (!same(game.provider, input.providerName)) {
       evidence.push({ level: "danger", label: "Provider mismatch", detail: `The imported catalogue associates ${game.title} with ${game.provider}, not ${input.providerName}.`, sourceUrl: game.sourceUrl });
     } else {
       gameConfirmed = true;
