@@ -1,5 +1,11 @@
 import { fetchText, mapSeries } from "../lib/http.mjs";
 import { anchors, parseHtml } from "../lib/html.mjs";
+import { mkdir, writeFile } from "node:fs/promises";
+
+const saveDebug = async (name, content) => {
+  await mkdir(".sync-debug", { recursive: true });
+  await writeFile(`.sync-debug/${name}`, content).catch(() => {});
+};
 
 const SOURCE = "https://openovergokken.nl/kansspelwijzer";
 const MAX_PROVIDERS = 700;
@@ -35,6 +41,7 @@ export async function syncKansspelautoriteit() {
     }
   }
   if (!index) throw new Error(`Kansspelwijzer unreachable: ${JSON.stringify(debug)}`);
+  saveDebug("kansspelwijzer-index.html", index);
   const dom = parseHtml(index);
   const apiHost = dom.select("script", (attrs) => Boolean(attrs.src)).map((element) => element.attrs.src).find((src) => /^https?:\/\//.test(src));
   let providers;
@@ -45,6 +52,7 @@ export async function syncKansspelautoriteit() {
     for (const path of ["/api/operators", "/api/providers", "/api/kansspelwijzer", "/wp-json/wp/v2/kansspelwijzer?per_page=100"]) {
       try {
         const response = await fetchText(origin + path, { timeout: 25_000, retries: 0, accept: "application/json" });
+        saveDebug(`kansspelwijzer-api${path.replace(/[^a-z0-9]/gi, "_")}.json`, response.slice(0, 200_000));
         const parsed = JSON.parse(response);
         const list = Array.isArray(parsed) ? parsed : parsed.items ?? parsed.results ?? parsed.data;
         if (!Array.isArray(list) || !list.length) continue;
@@ -101,6 +109,7 @@ export async function syncKansspelautoriteit() {
     }
   }
   if (!records.length) throw new Error("Kansspelwijzer produced zero records");
+  saveDebug("kansspelwijzer-providers.json", JSON.stringify(providers.slice(0, 5), null, 2));
   return {
     records,
     debug,

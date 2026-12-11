@@ -1,5 +1,11 @@
 import { fetchText, mapSeries } from "../lib/http.mjs";
 import { anchors } from "../lib/html.mjs";
+import { mkdir, writeFile } from "node:fs/promises";
+
+const saveDebug = async (name, content) => {
+  await mkdir(".sync-debug", { recursive: true });
+  await writeFile(`.sync-debug/${name}`, content).catch(() => {});
+};
 
 const BASE = "https://www.spelinspektionen.se";
 const REGISTER = `${BASE}/licens-o-tillstand/licensregister/`;
@@ -57,7 +63,13 @@ export async function syncSpelinspektionen() {
 
   const holders = [];
   const adverseDecisions = [];
+  saveDebug("spelinspektionen-list.html", listHtml);
   const limited = [...allLinks].slice(0, MAX_HOLDERS);
+  if (limited[0]) {
+    try { saveDebug("spelinspektionen-holder.html", await fetchText(limited[0], { timeout: 30_000, retries: 0 })); } catch (error) { saveDebug("spelinspektionen-holder-error.txt", String(error)); }
+  }
+  const emptyPages = [];
+  saveDebug("spelinspektionen-info.txt", JSON.stringify({ pagesNeeded, allLinks: allLinks.size, total }, null, 2));
   const pages = await mapSeries(limited, async (url) => {
     try {
       const html = await fetchText(url, { timeout: 30_000, retries: 0 });
@@ -65,8 +77,9 @@ export async function syncSpelinspektionen() {
       const name = html.match(/<h1[^>]*>([\s\S]{2,160}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
       if (!name) return undefined;
       return { url, name, ...parseHolderPage(html) };
-    } catch { return undefined; }
+    } catch (error) { emptyPages.push({ url, error: String(error) }); return undefined; }
   }, 40);
+  saveDebug("spelinspektionen-fetch-errors.json", JSON.stringify(emptyPages.slice(0, 40), null, 2));
 
   const records = [];
   for (const holder of pages.filter(Boolean)) {

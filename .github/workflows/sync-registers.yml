@@ -33,6 +33,13 @@ jobs:
       - name: Show sync report
         if: always()
         run: cat public/data/sync-report.json || true
+      - name: Upload response diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-debug
+          path: .sync-debug
+          if-no-files-found: ignore
       - name: Commit changed snapshot
         if: always()
         run: |
