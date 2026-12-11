@@ -2,23 +2,49 @@
 
 A browser-only evidence checker for online casino domains and slot-game provenance. There is **no backend, database, proxy, or account system**. User input and imported datasets remain in the browser.
 
-## Checks implemented
+## Evidence model
+
+The verifier prioritises evidence that can be independently checked, not visual polish or a casino's own claims:
+
+1. **Regulator-owned records:** compare the exact hostname, legal licensee, trading name, licence number, active status, jurisdiction and permitted activity. A licence for a company or brand does not automatically cover every domain or product.
+2. **Regulator warning lists:** check whether the exact domain appears in an official unauthorised-URL or impersonation notice. A positive hit is a strong adverse signal; absence from a warning list is not proof of legitimacy.
+3. **Lookalike domains:** compare the submitted hostname with known official domains in the imported register. Similarity is a warning requiring manual review, not a standalone fraud verdict.
+4. **Game identity:** compare the exact title and provider. Where primary evidence is available, also compare software version, digital signature, test certificate reference and theoretical RTP.
+5. **Domain registration:** RDAP may provide registration date and nameservers. A very new domain is only a weak signal; RDAP is not a licence or ownership check.
+6. **Freshness:** a positive result requires a dated imported snapshot no older than 180 days. Refresh the data from the regulator/provider before relying on it.
+
+The verdict is deliberately conservative:
+- **Verified** means the available current imported primary records match the entered claims. It is not a guarantee of operator honesty or a live binary attestation.
+- **Suspicious** means a strong conflict or an official regulator warning was found.
+- **Unverified** means evidence is missing, stale or inconclusive. Missing data does not prove fraud.
+
+## Implemented checks
+
 - URL parsing, HTTPS, embedded credentials, IDN/Punycode and hostname warnings.
-- Public RDAP domain lookup through `https://rdap.org` for registration events and nameservers. Availability depends on network/CORS and registry responses.
-- Importable JSON snapshots for regulator operator records and official provider game catalogues.
-- Exact operator/domain and game/provider matching with explainable Verified, Suspicious and Unverified outcomes.
-- Evidence links, dataset snapshot date, and explicit handling of missing/inconclusive records.
-- Unit tests for matching, mismatches, missing data and malformed imports.
+- Public RDAP lookup through `https://rdap.org` for registration events and nameservers (network/CORS permitting).
+- Importable JSON snapshots for operator licences, exact domains, trading names, permitted activities, provider catalogues, game build metadata and regulator warning lists.
+- Exact domain/legal entity/licence/scope checks, provider/version/signature comparisons and fuzzy lookalike-domain warnings.
+- HTTPS-only source URL validation, source links, dataset snapshot date and unit tests.
 
 ## Important limits
-The app does not scrape or execute casino pages. Browser same-origin/CORS rules prevent reliable inspection of arbitrary third-party page contents. RDAP is domain-registration data, **not a casino licence check**. No regulator or provider dataset is bundled as authoritative in this version: import a dataset assembled from primary sources and preserve each record's source URL and snapshot date.
 
-A missing operator/game in an imported dataset is not proof of fraud. A `Verified` result means the imported records match the entered claims; it does not certify the casino or guarantee that the live game binary is authentic. Always open primary source links and check freshness. Never import untrusted datasets as authoritative.
+The app does not scrape or execute casino pages. Browser same-origin/CORS rules prevent reliable inspection of arbitrary third-party page contents. No official registry is bundled as authoritative yet: import a dataset assembled from primary sources and preserve each record's source URL and snapshot date.
+
+A provider catalogue match does not cryptographically authenticate the game currently running in a casino iframe. A digital-signature check is only meaningful when the regulator/provider publishes a trusted reference signature for the exact build. A test certificate reference is evidence of a reported test, not a live check that the current casino is serving that binary.
 
 ## Dataset format
-See [src/verification-schema.example.json](src/verification-schema.example.json). The JSON object must contain `operators` and `games` arrays. Operator records require name, domains, licence number, regulator, status (`active`, `suspended`, `revoked`, `unknown`) and source URL. Game records require exact title, provider and official source URL.
+
+See [src/verification-schema.example.json](src/verification-schema.example.json). Operator records support legal name, trading names, exact domains, licence status, jurisdiction and permitted activities. Game records can include software version, certificate reference, test house, digital signature and RTP. `deniedUrls` stores official regulator warnings with a source URL.
+
+## Research references
+
+- UK Gambling Commission player guidance: https://www.gamblingcommission.gov.uk/public-and-players/guide/what-to-look-at-before-you-gamble
+- MGA notices on impersonating licensed operators and unauthorised URLs: https://www.mga.org.mt/the-mga-publishes-notice-on-websites-impersonating-licensed-operators/
+- UKGC testing strategy (game details, RTP, software number, digital signature and test-house report): https://www.gamblingcommission.gov.uk/strategy/testing-strategy-for-compliance-with-remote-gambling-and-software-technical/3-procedure-for-testing
+- UKGC RNG and game outcome standards: https://www.gamblingcommission.gov.uk/strategy/remote-gambling-and-software-technical-standards/rts-7-generation-of-random-outcomes
 
 ## Development
+
 Requires Node.js 20+.
 ```bash
 npm install
@@ -27,4 +53,3 @@ npm run typecheck
 npm test
 npm run build
 ```
-CI runs all four quality gates. npm caching is disabled until a lockfile is committed, preventing the previous setup-node missing-lockfile failure.
