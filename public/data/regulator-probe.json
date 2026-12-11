@@ -1,0 +1,132 @@
+{
+  "https://www.spelinspektionen.se/api/export/licenseRegistryExcel": {
+    "status": 200,
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "bytes": 187847,
+    "ms": 1646,
+    "sample": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000$\u0001�]����\u0000\u0000\u0000�\u0001\u0000\u0000\u000f\u0000\u0000\u0000xl/workbook.xml�PMo�0 �+Q�#�\u0012�TQ�pA��IC�9$\u000e�h��\u000eП?�P�v���\u001f�����\u0010:q\u0006$�b#�gs) �d}<4��ӛ\\��C}Ixܧt\u0014<\u001f��F�9��RdZ\b�f���=�0��)\u001eTr�\u001b�$s \u0010����\u0017���̻��=ɛ��\u001f5�\u0011��\u0016 ��*\u0016�����' �\u000e\u001f:@#w���[C U� ��p�GR)\b��W\u0011o$�@��ϰ��1c��C\u001e}ܑ���w�7\u0012�acuk��R`�\u0019��V�ԝm��\b�8��G�;S��0��k������/PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000$\u0001�]j\u0000�?Y\u0001\u0000\u0000=\u0003\u0000\u0000\u0010\u0000\u0000\u0000docProps/app.xml���N�0 �_��~k7&��6�\u0004H\\p�\u0018�K\u0014Rw�h�(����'��Vv@�;��\u0017�w\u000e�xY�A \u000e��)\u001b�#\u0016��&Wz��\u0005\u0015�K6扰q�\u0005G 0�K4�5�lNd�0D9�J`�\u0013�\u0017 �*A>u��\u0014��pm�\u0002M�0�.��Ȧ\u001b�<�, ��\u0013���`I�s�{v둵�'֖J ��{%�ASPp��P&�^��\u0015���E&\u001c!Oj�k�d\\�.\u0010\u001a�)+-�c\u0001�O���\u0016j5~�}i\u0004L­tX<˜��6q �­ u�pk�Ǉ��r ���L(wb�Z8%4}O1ZO�Q;f^���9\u0000\u001d:��X���\u0005|",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": false,
+      "json": false
+    }
+  },
+  "https://www.spelinspektionen.se/api/licenseRegistry?licenseTypes=21&tab=2&page=1": {
+    "status": 404,
+    "type": "text/html; charset=utf-8",
+    "bytes": 84941,
+    "ms": 726,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-3PnQ5Q8ph41VAwnURPgTIj+I7OD0pEBujZhWGM7XJCI=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  },
+  "https://www.spelinspektionen.se/api/licenseRegistry/typeahead?query=leovegas": {
+    "status": 404,
+    "type": "text/html; charset=utf-8",
+    "bytes": 84956,
+    "ms": 177,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-sHPnSuTaixT7PQgQQaoMhRkG70IJTr1Y+U6+lJ2olsc=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  },
+  "https://www.spelinspektionen.se/sok-licens/": {
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 100317,
+    "ms": 257,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-FH5eBmInp+3xDVV/JoRxBBb+ACc561Q4AeAfpM9SGB4=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  },
+  "https://www.spelinspektionen.se/licens-o-tillstand/licensregister/?licenseTypes=21&tab=2&page=1": {
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 100292,
+    "ms": 286,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-k6FpRZ59AdMJ+VTlwI7UYQlXuwekMpYWTN3U4czwIRo=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  },
+  "https://openovergokken.nl/kansspelwijzer/21": {
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 60552,
+    "ms": 604,
+    "sample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <link rel=\"canonical\" href=\"https://openovergokken.nl/kansspelwijzer/21\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <title>21 Heads Up Limited | Openovergokken</title> <link rel=\"stylesheet\" media=\"all\" href=\"/sites/default/files/css/css_FUstnDQyPbh5DipT",
+    "markers": {
+      "hasProviders": true,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  },
+  "https://openovergokken.nl/jsonapi": {
+    "status": 404,
+    "type": "text/html; charset=utf-8",
+    "bytes": 59672,
+    "ms": 665,
+    "sample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"404-pagina niet gevonden\" /> <link rel=\"canonical\" href=\"https://kansspelautoriteit.nl/pagina-niet-gevonden\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <link rel=\"alternate\" hreflang=\"nl\" href=\"https://kansspelautoriteit",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  },
+  "https://openovergokken.nl/jsonapi/node/kansspelaanbieder?page[limit]=3": {
+    "status": 400,
+    "type": "text/plain; charset=utf-8",
+    "bytes": 47,
+    "ms": 184,
+    "sample": "Input value \"page\" contains a non-scalar value.",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": false,
+      "json": false
+    }
+  },
+  "https://openovergokken.nl/api/kansspelwijzer": {
+    "status": 404,
+    "type": "text/html; charset=utf-8",
+    "bytes": 59668,
+    "ms": 494,
+    "sample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"404-pagina niet gevonden\" /> <link rel=\"canonical\" href=\"https://kansspelautoriteit.nl/pagina-niet-gevonden\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <link rel=\"alternate\" hreflang=\"nl\" href=\"https://kansspelautoriteit",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  },
+  "https://openovergokken.nl/sitemap.xml": {
+    "status": 200,
+    "type": "application/xml; charset=utf-8",
+    "bytes": 335865,
+    "ms": 629,
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <?xml-stylesheet type=\"text/xsl\" href=\"/sitemap_generator/default/sitemap.xsl\"?> <!--Generated by the Simple XML Sitemap Drupal module: https://drupal.org/project/simple_sitemap.--> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\" xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\"> <url> <loc>https://kansspelautoriteit.nl/boete-van-6-ton-voor-illegaal-aanbieden-online-kansspelen</loc> <xhtml:link rel=\"alternate\" hreflang=\"nl\" href=\"https://kansspelautoriteit.nl/boete-van-6-ton-voor-illegaal-",
+    "markers": {
+      "hasProviders": true,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
+  }
+}
