@@ -206,8 +206,8 @@ form.addEventListener("submit", async (event) => {
     const detectedName = metadata.operatorName || inspection.hostname.split(".")[0].replace(/[-_]+/g, " ");
     const verification = verifySubmission({
       inspection, operatorName: detectedName, legalEntity: metadata.legalEntity ?? "",
-      licenseNumber: metadata.licenseNumber ?? "", gameTitle: metadata.gameTitle ?? "",
-      providerName: metadata.providerName ?? "", softwareVersion: "", digitalSignature: "", dataset
+      licenseNumber: metadata.licenseNumber ?? "", gameTitle: domainOnlyScan ? "" : metadata.gameTitle ?? "",
+      providerName: domainOnlyScan ? "" : metadata.providerName ?? "", softwareVersion: "", digitalSignature: "", dataset
     });
     const metadataEvidence: Evidence[] = metadata.notes.map((note) => ({
       level: "warning", label: metadata.method === "unavailable" ? "Automatic page inspection unavailable" : "Publisher metadata extracted",
