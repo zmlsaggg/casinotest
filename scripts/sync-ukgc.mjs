@@ -103,7 +103,7 @@ try {
   const response = await fetch(swedishArchiveUrl, { headers: { "User-Agent": "SlotVerifier-OpenDataSync/1.0" } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const html = await response.text();
-  const anchors = html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi);
+  const anchors = html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi);
   for (const match of anchors) {
     const title = match[2].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/\\s+/g, " ").trim();
     if (!/förbud|utan licens|saknar licens/i.test(title)) continue;
