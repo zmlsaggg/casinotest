@@ -1,0 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root{font-family:Manrope,system-ui,sans-serif;color:#f4f3f7;background:#101116;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#242033 0%,#101116 53%);color:#f4f3f7}
+button,input{font:inherit}
+.shell{width:min(1080px,calc(100% - 48px));margin:0 auto}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:-.7px;font-size:17px}
+.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#b9f36b;color:#171a13;font:500 12px "DM Mono",monospace;letter-spacing:-1px}
+.brand-light{color:#b9f36b}
+.top-note,.privacy-note,footer,.result-kicker,.host span,.step{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;color:#898794}
+.hero{max-width:760px;margin:105px auto 0;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b9f36b;font:500 11px "DM Mono",monospace;letter-spacing:.16em}
+.pulse{width:7px;height:7px;border-radius:50%;background:#b9f36b;box-shadow:0 0 14px #b9f36b}
+h1{font-size:clamp(48px,8vw,82px);line-height:.99;letter-spacing:-.075em;margin:24px 0 20px;font-weight:800}
+h1 span{color:#b9f36b}
+.intro{max-width:570px;margin:0 auto;color:#aaa8b5;line-height:1.75;font-size:15px}
+.check-form{display:flex;gap:9px;padding:8px;margin:36px auto 0;max-width:690px;border:1px solid #ffffff20;background:#191a22;border-radius:15px;box-shadow:0 20px 70px #0005}
+.check-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;padding:0 15px;font-size:14px}
+.check-form input::placeholder{color:#777582}
+.check-form button{border:0;border-radius:10px;background:#b9f36b;color:#171a13;font-weight:800;padding:15px 20px;cursor:pointer;transition:transform .15s,background .15s}
+.check-form button:hover{background:#c9ff80;transform:translateY(-1px)}
+.privacy-note{margin-top:15px;font-size:10px}
+.result{max-width:690px;margin:36px auto 0;padding:25px;border:1px solid #ffffff20;background:#191a22;border-radius:16px}
+.hidden{display:none}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.result-kicker{color:#b9f36b;font-size:10px}
+.result h2{margin:8px 0 0;font-size:23px;letter-spacing:-.04em}
+.verdict{font:500 10px "DM Mono",monospace;padding:8px 10px;border-radius:6px;color:#f0c66b;background:#f0c66b18;border:1px solid #f0c66b44;white-space:nowrap}
+.result-summary{color:#aaa8b5;font-size:13px;line-height:1.7}
+.host{display:flex;flex-direction:column;gap:7px;padding:13px 0;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.host strong{font:13px "DM Mono",monospace;overflow-wrap:anywhere}
+.signals{list-style:none;padding:0;margin:8px 0}
+.signal{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff0c}
+.signal-dot{width:7px;height:7px;flex:none;margin-top:6px;border-radius:50%;background:#8c8a96}
+.signal.warning .signal-dot{background:#f0c66b}.signal.danger .signal-dot{background:#ff7777}.signal.info .signal-dot{background:#83b9ff}
+.signal strong{font-size:12px}.signal p{margin:4px 0 0;color:#92909d;font-size:12px;line-height:1.5}
+.empty-signal{color:#92909d;font-size:12px;padding:14px 0}
+.disclaimer{margin:16px 0 0;padding:12px;background:#f0c66b0d;border-left:2px solid #f0c66b;color:#b9b3a4;font-size:11px;line-height:1.6}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:112px 0 90px;padding-top:28px;border-top:1px solid #ffffff15}
+.step{color:#b9f36b}
+.how h2{font-size:15px;margin:17px 0 9px;letter-spacing:-.03em}
+.how p{font-size:12px;color:#92909d;line-height:1.7;margin:0;max-width:260px}
+footer{display:flex;justify-content:space-between;gap:20px;padding:22px 0 30px;border-top:1px solid #ffffff15;font-size:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.shell{width:min(100% - 32px,1080px)}.topbar{height:68px}.top-note{font-size:9px}.hero{margin-top:75px}h1{font-size:54px}.intro{font-size:13px}.check-form{flex-direction:column}.check-form input{padding:14px 10px}.check-form button{padding:14px}.how{grid-template-columns:1fr;gap:24px;margin:75px 0 55px}.how p{max-width:100%}footer{flex-direction:column;gap:8px}.result{padding:18px}}
