@@ -41,7 +41,7 @@ export interface Evidence {
   sourceUrl?: string;
 }
 export interface VerificationResult {
-  verdict: "verified" | "suspicious" | "unverified";
+  verdict: "real" | "fake" | "no-enough-info";
   title: string;
   summary: string;
   evidence: Evidence[];
@@ -257,7 +257,7 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
       if (game.certificateReference) evidence.push({ level: "info", label: "Testing certificate reference available", detail: `${game.testHouse ?? "Independent test house"} certificate: ${game.certificateReference}.`, sourceUrl: game.sourceUrl });
       if (game.rtp !== undefined) evidence.push({ level: "info", label: "Published theoretical RTP", detail: `${game.rtp.toFixed(2)}% theoretical RTP is recorded. RTP is not a prediction of an individual session.`, sourceUrl: game.sourceUrl });
     }
-  } else evidence.push({ level: "warning", label: "Game details not supplied", detail: "Enter a slot title and provider to compare the game catalogue." });
+  }
 
   let datasetFresh = false;
   if (dataset.updatedAt) {
@@ -269,10 +269,10 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
 
   const hasDanger = evidence.some((item) => item.level === "danger");
   const trustScore = calculateTrustScore(evidence);
-  const verdict = hasDanger ? "suspicious" : operatorConfirmed && datasetFresh && !lookalike && trustScore >= 75 ? "verified" : "unverified";
+  const verdict = hasDanger ? "fake" : operatorConfirmed && datasetFresh && !lookalike && trustScore >= 75 ? "real" : "no-enough-info";
   return {
     verdict,
-    title: verdict === "verified" ? "Primary records match" : verdict === "suspicious" ? "Conflicting or adverse evidence" : "Not enough current evidence",
+    title: verdict === "real" ? "Primary records match" : verdict === "fake" ? "Strong conflicting or adverse evidence" : "Not enough current evidence",
     summary: verdict === "verified"
       ? "The imported current records match the operator, exact domain, licence scope and game/provider claims. This is not a live audit of the casino or game binary."
       : verdict === "suspicious"
