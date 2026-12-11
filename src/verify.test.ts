@@ -106,3 +106,15 @@ describe("licence checks", () => {
     expect(result.evidence.some((item) => item.id === "structure.betbr")).toBe(true);
   });
 });
+
+describe("diacritic-insensitive matching", () => {
+  it("matches register names written with diacritics", async () => {
+    const { buildIndex, findLicencesForEntity } = await import("./registry");
+    const index = buildIndex({
+      ...dataset,
+      licences: [{ ...CGA_ACTIVE, id: "SE:1", regulator: "SPELINSPEKTIONEN", licensee: "Aktör Gaming AB" }]
+    });
+    expect(findLicencesForEntity(index, "Aktor Gaming AB").length).toBe(1);
+    expect(findLicencesForEntity(index, "AKTÖR GAMING AB").length).toBe(1);
+  });
+});

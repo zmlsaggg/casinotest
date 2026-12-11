@@ -52,24 +52,24 @@ const columnIndex = (ref) => {
 export function readXlsxRows(buffer) {
   const zip = readZip(new Uint8Array(buffer));
   const sharedXml = zip.read("xl/sharedStrings.xml") ?? "";
-  const shared = [...sharedXml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((match) =>
-    [...match[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((text) => decodeXml(text[1])).join("")
+  const shared = [...sharedXml.matchAll(/<(?:\w+:)?si\b[^>]*>([\s\S]*?)<\/(?:\w+:)?si>/g)].map((match) =>
+    [...match[1].matchAll(/<(?:\w+:)?t\b[^>]*>([\s\S]*?)<\/(?:\w+:)?t>/g)].map((text) => decodeXml(text[1])).join("")
   );
   const sheetName = zip.names.find((name) => /^xl\/worksheets\/sheet1\.xml$/.test(name)) ?? zip.names.find((name) => /^xl\/worksheets\/.*\.xml$/.test(name));
   if (!sheetName) throw new Error("XLSX contains no worksheet");
   const sheet = zip.read(sheetName) ?? "";
   const rows = [];
-  for (const rowMatch of sheet.matchAll(/<row[^>]*r="(\d+)"[^>]*>([\s\S]*?)<\/row>/g)) {
+  for (const rowMatch of sheet.matchAll(/<(?:\w+:)?row\b[^>]*\br="(\d+)"[^>]*>([\s\S]*?)<\/(?:\w+:)?row>/g)) {
     const cells = [];
-    for (const cellMatch of rowMatch[2].matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
+    for (const cellMatch of rowMatch[2].matchAll(/<(?:\w+:)?c\b([^>]*)>([\s\S]*?)<\/(?:\w+:)?c>/g)) {
       const attrs = cellMatch[1];
       const body = cellMatch[2];
       const reference = /r="([A-Z]+\d+)"/.exec(attrs)?.[1] ?? "A1";
       const type = /t="([^"]+)"/.exec(attrs)?.[1];
       let value = "";
-      if (type === "inlineStr") value = [...body.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((match) => decodeXml(match[1])).join("");
+      if (type === "inlineStr") value = [...body.matchAll(/<(?:\w+:)?t\b[^>]*>([\s\S]*?)<\/(?:\w+:)?t>/g)].map((match) => decodeXml(match[1])).join("");
       else {
-        const raw = /<v[^>]*>([\s\S]*?)<\/v>/.exec(body)?.[1] ?? "";
+        const raw = /<(?:\w+:)?v\b[^>]*>([\s\S]*?)<\/(?:\w+:)?v>/.exec(body)?.[1] ?? "";
         value = type === "s" ? (shared[Number(raw)] ?? "") : decodeXml(raw);
       }
       cells[columnIndex(reference)] = value.trim();

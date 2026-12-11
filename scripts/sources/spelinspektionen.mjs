@@ -60,8 +60,8 @@ export async function syncSpelinspektionen() {
     const licenceType = pickAlias(row, "Licenstyp", "LicensTyp", "Licens", "Spelform", "Typ");
     if (!licensee || !licenceType || !ONLINE.test(licenceType)) continue;
     const domains = normalizeDomains(pickAlias(row, "Webbadress", "Webbadresser", "Webbplats", "Spelsajt", "URL", "Domän", "Doman"));
-    const from = normalizeDate(pickAlias(row, "Licens från och med", "Licens från", "Från och med", "Giltig från", "Startdatum", "From"));
-    const to = normalizeDate(pickAlias(row, "Licens till och med", "Licens till", "Till och med", "Giltig till", "Slutdatum", "To"));
+    const from = normalizeDate(pickAlias(row, "Licens från och med", "Licens från", "Licens fr.o.m", "Licens fr o m", "Från och med", "Giltig från", "Startdatum", "From"));
+    const to = normalizeDate(pickAlias(row, "Licens till och med", "Licens till", "Licens t.o.m", "Licens t o m", "Till och med", "Giltig till", "Slutdatum", "To"));
     const status = pickAlias(row, "Status", "Licensstatus");
     records.push({
       id: `SE:${licensee}:${licenceType}:${from ?? "na"}`,

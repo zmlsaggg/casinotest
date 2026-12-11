@@ -97,7 +97,15 @@ export function registrableDomain(hostname: string): string {
   return COUNTRY_SUFFIXES.has(suffix) ? labels.slice(-3).join(".") : labels.slice(-2).join(".");
 }
 
-const cleanName = (value: string) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+/**
+ * Compares names independently of case, spacing, punctuation and diacritics so
+ * "Aktör" matches "aktor" and "Curaçao" matches "curacao".
+ */
+const cleanName = (value: string) => String(value ?? "")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]/g, "");
 
 export function buildIndex(dataset: RegistryDataset): RegistryIndex {
   const byDomain = new Map<string, LicenceRecord[]>();

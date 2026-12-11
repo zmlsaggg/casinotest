@@ -25,7 +25,8 @@ function parseProvider(html) {
   ])];
   const validity = text.match(/Geldig\s*\n?\s*(\d{1,2} [a-z]+ \d{4})\s*[–-]\s*(\d{1,2} [a-z]+ \d{4})/i);
   const brands = [...new Set([...text.matchAll(/Merken?\s*\n([^\n]{1,80})/g)].flatMap((match) => match[1].split(/[,;]/).map((brand) => brand.trim()).filter(Boolean)))];
-  const sitesBlock = (text.match(/^Website[s]?\s*$/im) ? text.split(/^Website[s]?\s*$/im)[1]?.split(/^#{0,2}\s*(?:Gegevens|Vergunning|Producten|Contact)/im)[0] : "") ?? "";
+  const sections = text.split(/\n(?=Website[s]?\s*\n)/i);
+  const sitesBlock = sections.find((section) => /^Website[s]?\s*\n/i.test(section))?.split(/\n(?=Gegevens|Vergunning|Producten|Contact)/i)[0] ?? "";
   const domains = [...new Set([...sitesBlock.matchAll(DOMAIN_PATTERN)].map((match) => match[0].toLowerCase()))];
   const name = html.match(/<h1[^>]*>([\s\S]{2,140}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const status = /Ingetrokken|Geschorst|Vervallen/i.test(text) ? "adverse" : "active";
@@ -111,6 +112,7 @@ export async function syncKansspelautoriteit() {
       try {
         const html = await fetchText(url, { timeout: 25_000, retries: 0, browser: true });
         const parsed = parseProvider(html);
+        if (!parsed.domains.length) parsed.domains = [...new Set([...html.matchAll(/\b[a-z0-9][a-z0-9-]*\.(?:nl|com|eu|be|de)\b/gi)].map((match) => match[0].toLowerCase()).filter((domain) => !/openovergokken|kansspelautoriteit|google|apple|play\.google|schema|w3\.org/.test(domain)))];
         return parsed.name && parsed.domains.length ? { url, ...parsed } : undefined;
       } catch { return undefined; }
     }, 40)).filter(Boolean);
