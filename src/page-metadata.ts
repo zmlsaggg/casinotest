@@ -53,11 +53,13 @@ function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method
   const organization = typed(/Organization|Corporation|Brand|Casino/i);
   const game = typed(/VideoGame|Game|SoftwareApplication|Product/i);
   const legalEntity = getName(organization);
-  const hostBrand = hostname.replace(/^www\\./i, "").split(".")[0].replace(/[-_]+/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());\n  const operatorName = siteName ?? legalEntity ?? clean(hostBrand);
+  const hostBrand = hostname.replace(/^www\./i, "").split(".")[0].replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  const operatorName = siteName ?? legalEntity ?? clean(hostBrand);
   const pageText = (title ?? "") + " " + (description ?? "") + " " + (doc.body?.innerText?.slice(0, 12000) ?? "");
   const providerMatch = pageText.match(/(?:powered by|game provider|provider)[:\s-]{1,12}([A-Z][A-Za-z0-9 &'’.-]{2,45})/i);
   return {
-    operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,\n    pageTitle: title,
+    operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,
+    pageTitle: title,
     legalEntity,
     licenseNumber: pageLicenseNumber(pageText),
     gameTitle: getName(game) ?? meta('meta[property="og:title"]'),
@@ -66,7 +68,8 @@ function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method
 }
 
 function extractReaderText(text: string): Omit<PageMetadata, "method" | "notes"> {
-  const lines = text.split(/\r?\n/).map((line) => line.replace(/^#+\s*/, "").replace(/\*\*/g, "").trim()).filter(Boolean);
+  const lines = text.split(/\r?
+/).map((line) => line.replace(/^#+\s*/, "").replace(/\*\*/g, "").trim()).filter(Boolean);
   const pageTitle = clean(lines[0]);
   const operatorLine = lines.find((line) => /casino|gaming|entertainment|betting/i.test(line) && line.length <= 100);
   const gameLine = lines.find((line) => /slot|megaways|jackpot|roulette|blackjack/i.test(line) && line.length <= 100);
@@ -121,7 +124,8 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
     try {
       const response = await fetch("https://r.jina.ai/" + url.toString(), { signal: signal ?? AbortSignal.timeout(12000), headers: { Accept: "text/plain" } });
       if (!response.ok) throw new Error("Reader returned HTTP " + response.status + ".");
-      const extracted = extractReaderText((await response.text()).slice(0, 500_000));\n      extracted.operatorName ??= clean(url.hostname.replace(/^www\\./i, "").split(".")[0].replace(/[-_]+/g, " "));
+      const extracted = extractReaderText((await response.text()).slice(0, 500_000));
+      extracted.operatorName ??= clean(url.hostname.replace(/^www\./i, "").split(".")[0].replace(/[-_]+/g, " "));
       if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName || extracted.pageTitle) {
         return { ...extracted, method: "reader", notes: ["Extracted through Jina Reader because direct page access was blocked or incomplete. The submitted URL is sent to this third-party service; extracted text is not regulator evidence."] };
       }
