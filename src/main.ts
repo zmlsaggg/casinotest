@@ -11,7 +11,7 @@ app.innerHTML = `
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Slot Verifier home">
+      <a class="brand" href="./" aria-label="Slot Verifier home">
         <span class="brand-mark"><span>SV</span></span>
         <span class="brand-name">slot<span>verifier</span></span>
       </a>
@@ -72,6 +72,24 @@ app.innerHTML = `
           </div>
           <p>Download businesses, licences, domain names and trading names CSVs. The four files are joined locally by account number. Enter the date shown on the register page, not today’s date.</p>
         </div>
+        <div class="regulator-panel">
+          <div class="dataset-source-heading"><strong>Official regulator lookups</strong><span>Live primary-source portals · manual confirmation</span></div>
+          <div class="regulator-grid">
+            <article class="regulator-card">
+              <div><strong>Sweden · Spelinspektionen</strong><span>Valid licences, permit holders and registered gaming-site URLs.</span></div>
+              <a href="https://www2.spelinspektionen.se/licens-o-tillstand/licensregister/" target="_blank" rel="noopener noreferrer">Open Swedish licence register ↗</a>
+            </article>
+            <article class="regulator-card">
+              <div><strong>Malta · MGA</strong><span>Search licensees by name, status, URL or gaming service; check a submitted URL and review unauthorised-URL notices.</span></div>
+              <div class="regulator-links">
+                <a href="https://mgalicenseeregister.mga.org.mt/" target="_blank" rel="noopener noreferrer">Licensee register ↗</a>
+                <a href="https://mgaurlchecker.mga.org.mt/" target="_blank" rel="noopener noreferrer">URL checker ↗</a>
+                <a href="https://www.mga.org.mt/player-hub/unauthorised-urls/" target="_blank" rel="noopener noreferrer">Unauthorised URLs ↗</a>
+              </div>
+            </article>
+          </div>
+          <p>These are direct links to regulator-operated services. Their interactive registers are not scraped or mirrored by this browser-only app; open the relevant source and compare the exact legal entity, licence status, activity and domain. A manual lookup alone does not change the app's verdict to Verified.</p>
+        </div>
         <p class="privacy-note"><span>◈</span> Your input and imported files stay in this browser session. No CSV data is uploaded.</p>
       </section>
     </section>
@@ -94,7 +112,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <footer><a class="brand footer-brand" href="/"><span class="brand-mark"><span>SV</span></span><span class="brand-name">slot<span>verifier</span></span></a><span>Evidence-led · Missing data is not proof of fraud</span><span>© <span id="year"></span></span></footer>
+    <footer><a class="brand footer-brand" href="./"><span class="brand-mark"><span>SV</span></span><span class="brand-name">slot<span>verifier</span></span></a><span>Evidence-led · Missing data is not proof of fraud</span><span>© <span id="year"></span></span></footer>
   </main>`;
 document.querySelector("#year")!.textContent = String(new Date().getFullYear());
 
