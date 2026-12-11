@@ -84,28 +84,18 @@ function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method
   const resourceUrls = Array.from(doc.querySelectorAll<HTMLScriptElement | HTMLIFrameElement>("script[src], iframe[src]")).map((node) => node.src);
   const providerResource = resourceUrls.find((src) => providerHints.some(([key]) => src.toLowerCase().includes(key)));
   const providerFromResource = providerResource ? providerHints.find(([key]) => providerResource.toLowerCase().includes(key))?.[1] : undefined;
-  const providerHints: Array<[string, string]> = [
-    ["pragmaticplay", "Pragmatic Play"], ["evolution", "Evolution"], ["playngo", "Playngo"],
-    ["hacksawgaming", "Hacksaw Gaming"], ["relaxgaming", "Relax Gaming"], ["netent", "NetEnt"],
-    ["microgaming", "Microgaming"], ["nolimitcity", "Nolimit City"], ["yggdrasil", "Yggdrasil"],
-    ["quickspin", "Quickspin"], ["redtiger", "Red Tiger"], ["bgaming", "BGaming"], ["spribe", "Spribe"]
-  ];
-  const resourceUrls = Array.from(doc.querySelectorAll<HTMLScriptElement | HTMLIFrameElement>("script[src], iframe[src]")).map((node) => node.src);
-  const providerResource = resourceUrls.find((src) => providerHints.some(([key]) => src.toLowerCase().includes(key)));
-  const providerFromResource = providerResource ? providerHints.find(([key]) => providerResource.toLowerCase().includes(key))?.[1] : undefined;
   return {
     operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,
     pageTitle: title,
     legalEntity,
     licenseNumber: pageLicenseNumber(pageText),
     gameTitle: getName(game) ?? meta('meta[property="og:title"]'),
-    providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1]) ?? providerFromResource ?? providerFromResource
+    providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1]) ?? providerFromResource
   };
 }
 
 function extractReaderText(text: string): Omit<PageMetadata, "method" | "notes"> {
-  const lines = text.split(/\r?
-/).map((line) => line.replace(/^#+\s*/, "").replace(/\*\*/g, "").trim()).filter(Boolean);
+  const lines = text.split(/\r?\n/).map((line) => line.replace(/^#+\s*/, "").replace(/\*\*/g, "").trim()).filter(Boolean);
   const pageTitle = clean(lines[0]);
   const operatorLine = lines.find((line) => /casino|gaming|entertainment|betting/i.test(line) && line.length <= 100);
   const gameLine = lines.find((line) => /slot|megaways|jackpot|roulette|blackjack/i.test(line) && line.length <= 100);
