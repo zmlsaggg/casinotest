@@ -55,6 +55,24 @@ describe("research-based casino and game evidence", () => {
     expect(result.verdict).toBe("real");
     expect(result.evidence.some((item) => item.label === "Operator found by exact domain")).toBe(true);
   });
+  it("matches Stake to the Curaçao regulator's exact-domain record without falsely claiming active status", () => {
+    const stakeRecord: VerificationDataset = {
+      updatedAt: "2026-12-10",
+      operators: [{
+        name: "Medium Rare N.V.", tradingNames: ["Stake"], domains: ["stake.com"],
+        licenseNumber: "OGL/2024/1451/0918", regulator: "Curaçao Gaming Authority",
+        status: "unknown", statusDetail: "CGA register says Assessment in progress; certificate portal says Active.",
+        sourceUrl: "https://cga.cw/register/verify/OGL/2024/1451/0918",
+        jurisdiction: "Curaçao", permittedActivities: ["B2C online casino"]
+      }],
+      games: [], deniedUrls: []
+    };
+    const result = run({ url: "https://stake.com/", operatorName: "", legalEntity: "", licenseNumber: "", gameTitle: "", providerName: "", dataset: stakeRecord });
+    expect(result.verdict).toBe("no-enough-info");
+    expect(result.evidence.some((item) => item.label === "Operator found by exact domain")).toBe(true);
+    expect(result.evidence.some((item) => item.label === "Licence status: unknown" && item.detail.includes("Assessment in progress"))).toBe(true);
+    expect(result.evidence.some((item) => item.label === "Operator not in loaded register")).toBe(false);
+  });
   it("does not treat a missing operator record as proof of fraud", () => expect(run({ dataset: EMPTY_DATASET }).verdict).toBe("no-enough-info"));
   it("flags an exact domain mismatch", () => expect(run({ dataset: { ...dataset, operators: [{ ...dataset.operators[0], domains: ["lookalike.test"] }] } }).verdict).toBe("fake"));
   it("flags a licence number mismatch", () => expect(run({ licenseNumber: "FAKE-9" }).verdict).toBe("fake"));
