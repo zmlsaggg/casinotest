@@ -105,13 +105,13 @@ try {
   const html = await response.text();
   const anchors = html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi);
   for (const match of anchors) {
-    const title = match[2].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/\\s+/g, " ").trim();
+    const title = match[2].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
     if (!/förbud|utan licens|saknar licens/i.test(title)) continue;
-    const domainsInTitle = title.match(/\\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}\\b/gi) ?? [];
+    const domainsInTitle = title.match(/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}\b/gi) ?? [];
     let sourceUrl;
     try { sourceUrl = new URL(match[1], swedishArchiveUrl).toString(); } catch { continue; }
     for (const domain of domainsInTitle) {
-      const normalized = domain.toLowerCase().replace(/^www\\./, "");
+      const normalized = domain.toLowerCase().replace(/^www\./, "");
       if (normalized.endsWith("spelinspektionen.se")) continue;
       deniedUrls.push({
         domain: normalized,
