@@ -60,6 +60,8 @@ function parseProvider(html) {
   const validity = html.match(/Geldig[\s\S]{0,60}?(\d{1,2}\s+[a-z]+\s+\d{4})\s*[–\-]\s*(\d{1,2}\s+[a-z]+\s+\d{4})/i)
     ?? lines.find((line) => /^Geldig/i.test(line))?.match(/(\d{1,2}\s+[a-z]+\s+\d{4})\s*[–\-]\s*(\d{1,2}\s+[a-z]+\s+\d{4})/i);
   const name = licenceHolder ?? html.match(/<h1[^>]*>([\s\S]{2,140}?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const gameType = indexOf("Type kansspel") !== -1 ? after("Type kansspel", 1)[0] : undefined;
+  const licenceType = indexOf("Vergunningtype") !== -1 ? after("Vergunningtype", 1)[0] : undefined;
   const status = /Ingetrokken|Geschorst|Vervallen/i.test(lines.join(" ")) ? "adverse" : "active";
   const nlDate = (value) => {
     const months = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
@@ -75,6 +77,8 @@ function parseProvider(html) {
     brands: [...new Set(brands.filter((brand) => brand.length >= 2 && !/^(Merknaam|Merknamen)$/i.test(brand)))].slice(0, 8),
     domains,
     status,
+    gameType,
+    licenceTypeDetail: licenceType,
     issued: nlDate(validity?.[1]),
     expires: nlDate(validity?.[2])
   };
@@ -92,7 +96,10 @@ export async function syncKansspelautoriteit() {
     try {
       const html = await fetchText(url, { timeout: 15_000, retries: 0, browser: true });
       const parsed = parseProvider(html);
-      const looksReal = Boolean(parsed.name) && (parsed.licenceNumbers.length > 0 || parsed.domains.length > 0);
+      // The register also lists land-based arcades (speelautomaten). Only online
+      // licences carry brands, websites and a Remote gambling licence type.
+      const online = /online/i.test(parsed.gameType ?? "") || parsed.domains.length > 0;
+      const looksReal = Boolean(parsed.name) && online && (parsed.licenceNumbers.length > 0 || parsed.domains.length > 0);
       return { id, url, parsed, looksReal };
     } catch {
       return { id, failed: true };
@@ -120,7 +127,7 @@ export async function syncKansspelautoriteit() {
         licensee: parsed.name,
         tradingNames: parsed.brands,
         licenceNumber: licenceKey,
-        licenceType: "Remote gambling (online)",
+        licenceType: parsed.gameType ? `${parsed.gameType} (${parsed.licenceTypeDetail ?? "online"})` : "Remote gambling (online)",
         activities: [],
         status: parsed.status,
         statusDetail: `Kansspelwijzer entry ${id}`,
@@ -140,7 +147,7 @@ export async function syncKansspelautoriteit() {
         licensee: parsed.name,
         tradingNames: parsed.brands,
         licenceNumber: licenceKey,
-        licenceType: "Remote gambling (online)",
+        licenceType: parsed.gameType ? `${parsed.gameType} (${parsed.licenceTypeDetail ?? "online"})` : "Remote gambling (online)",
         activities: [],
         status: parsed.status,
         statusDetail: `Kansspelwijzer entry ${id}`,
