@@ -1,18 +1,18 @@
 {
-  "startedAt": "2026-12-11T23:04:34.287Z",
+  "startedAt": "2026-12-11T23:06:26.480Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4515,
-      "ms": 888,
+      "ms": 606,
       "extra": []
     },
     {
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 2133,
+      "ms": 2560,
       "extra": [
         "30 enforcement records"
       ],
@@ -24,30 +24,52 @@
     {
       "code": "SPELINSPEKTIONEN",
       "status": "error",
-      "error": "Spelinspektionen produced zero online-casino records",
-      "ms": 1924
+      "error": "Spelinspektionen produced zero online-casino records ({\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\":{\"bytes\":100230,\"holderLinks\":0},\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/?page=1\":{\"bytes\":100230,\"holderLinks\":0},\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/?page=1&tab=1\":{\"bytes\":100305,\"holderLinks\":0},\"api\":\"Error: HTTP 404 for https://www.spelinspektionen.se/api/licenseReg)",
+      "ms": 1792,
+      "debug": {
+        "https://www.spelinspektionen.se/licens-o-tillstand/licensregister/": {
+          "bytes": 100230,
+          "holderLinks": 0
+        },
+        "https://www.spelinspektionen.se/licens-o-tillstand/licensregister/?page=1": {
+          "bytes": 100230,
+          "holderLinks": 0
+        },
+        "https://www.spelinspektionen.se/licens-o-tillstand/licensregister/?page=1&tab=1": {
+          "bytes": 100305,
+          "holderLinks": 0
+        },
+        "api": "Error: HTTP 404 for https://www.spelinspektionen.se/api/licenseRegistry?licenseTypes=21&licenseTypes=20&tab=2&page=1"
+      }
     },
     {
       "code": "GGL",
       "status": "ok",
       "records": 98,
-      "ms": 29030,
+      "ms": 31102,
       "extra": []
     },
     {
       "code": "KSA",
       "status": "error",
-      "error": "Kansspelwijzer produced zero records",
-      "ms": 731
+      "error": "Kansspelwijzer produced zero records ({\"https://openovergokken.nl/kansspelwijzer/\":{\"bytes\":62699,\"links\":0},\"indexSample\":\"<!DOCTYPE html> <html lang=\\\"nl\\\" dir=\\\"ltr\\\"> <head> <meta charset=\\\"utf-8\\\" /> <meta name=\\\"description\\\" content=\\\"Kijk op deze pagina welke aanbieders een vergunning hebben van de Kansspelautoriteit om gokspelen aan te bieden\\\" /> <link rel=\\\"canonical\\\" href=\\\"https://openovergokken.nl/kansspelwijzer\\\" /> <m)",
+      "ms": 953,
+      "debug": {
+        "https://openovergokken.nl/kansspelwijzer/": {
+          "bytes": 62699,
+          "links": 0
+        },
+        "indexSample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"Kijk op deze pagina welke aanbieders een vergunning hebben van de Kansspelautoriteit om gokspelen aan te bieden\" /> <link rel=\"canonical\" href=\"https://openovergokken.nl/kansspelwijzer\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <link rel=\"alternate\" hreflang=\"nl\" href=\"https://openovergokken.nl/kansspelwijzer\" /> <title>Kansspelwijzer | Openovergokken</title> <link rel=\"stylesheet\" media=\"all\" href=\"/sites/default/files/css/css_FUstnDQyPbh5DipT7mbPPDtyD9k9qAZ8O7ZYT73MxRs.css?delta=0&amp;language=nl&amp;theme=toptasks_sub_theme_openovergokken&amp;include=eJyFjlGOhCAQRC8kMnsi0mipxBZIN7h6-3UczczHJPtZr15TeJQCcdhyUvRuCHxEtSMihLjpEifxabM9BqpcDhCHMFYhz3BrwK9eN85z6mb7T9-WCQuOVwS2l5qJ21CwGA5aGmyFQ5zv4opNJqFRKE96N2_S1pirP64n9I1Ac4oaVrhy7r-W7Zubkze66zFqPSmaknIhndU9kzu_ZxUk3TQkWUzKiF-dm5kJ1EOMlp1hfr66K3UUu90MlfkSH48PVat"
+      }
     },
     {
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 138
+      "ms": 73
     }
   ],
-  "finishedAt": "2026-12-11T23:05:09.153Z",
+  "finishedAt": "2026-12-11T23:07:03.596Z",
   "licenceCount": 5219,
-  "warningCount": 380
+  "warningCount": 410
 }
