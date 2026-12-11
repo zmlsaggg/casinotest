@@ -7,11 +7,14 @@ import {
   buildIndex,
   evaluateStatus,
   findLicenceByNumber,
+  GENERIC_DOMAIN_WORDS,
+  findLicencesForBrand,
   findLicencesForDomain,
   findLicencesForEntity,
   findLookalikes,
   licenceDomainCoverage,
   normalizeHost,
+  normalizeLicence,
   registrableDomain,
   regulatorTier,
   type LicenceRecord,
@@ -68,6 +71,8 @@ export interface CheckContext {
   fetcher: typeof fetch;
   cache: Map<string, unknown>;
   page?: PagePublisherData;
+  /** Legal entity read from the scanned page, when the reader found one. */
+  pageEntity?: string;
 }
 
 export const now = () => new Date().toISOString();
@@ -124,7 +129,18 @@ export function checkStructure(context: CheckContext): CheckResult {
 export function checkLicence(context: CheckContext): CheckResult {
   const evidence: EvidenceItem[] = [];
   const label = "Licence against regulator registries";
-  const matches = findLicencesForDomain(context.index, context.root).filter((licence) => licenceDomainCoverage(licence, context.root, context.hostname) !== "none");
+  const domainMatches = findLicencesForDomain(context.index, context.root);
+  const matches = domainMatches.filter((licence) => licenceDomainCoverage(licence, context.root, context.hostname) !== "none");
+  // Secondary association: the operator's legal entity (read from the page) or the brand in
+  // the domain itself appears in a register row. These records are strong supporting
+  // evidence but never produce the same weight as an exact approved-domain match.
+  const domainIds = new Set(matches.map((licence) => licence.id));
+  const brandToken = context.root.split(".")[0];
+  const brandEligible = brandToken.length >= 4 && !GENERIC_DOMAIN_WORDS.has(brandToken);
+  const secondary = [
+    ...(brandEligible ? findLicencesForBrand(context.index, brandToken) : []),
+    ...(context.pageEntity ? findLicencesForEntity(context.index, context.pageEntity) : [])
+  ].filter((licence, position, all) => !domainIds.has(licence.id) && all.findIndex((item) => item.id === licence.id) === position).slice(0, 4);
   const tiers = new Set<"tier1" | "tier2">();
   let positive = 0;
   let danger = false;
@@ -140,12 +156,23 @@ export function checkLicence(context: CheckContext): CheckResult {
       // Assessment-in-progress records: the regulator has the exact domain on file but has
       // not published a final status. Keep the association, drop the certainty.
       evidence.push({
-        id: `licence.${licence.id}`, checkId: "licence", state: "ok", source: "registry", weight: tier === 1 ? 30 : 22, sourceUrl: source, checkedAt: now(),
+        id: `licence.${licence.id}`, checkId: "licence", state: "ok", source: "registry", weight: tier === 1 ? 30 : 26, sourceUrl: source, checkedAt: now(),
         label: `Licence on file, assessment status: ${licence.regulator}`,
         detail: `${licence.licensee}${licenceRef} is listed by ${licence.regulatorName} for ${domainText}. The register shows “${licence.statusDetail ?? "assessment in progress"}”${licence.expires ? ` with a stated expiry of ${licence.expires}` : ""}, so the licence is on file but not published as a final unconditional grant.`
       });
-      positive += tier === 1 ? 30 : 22;
+      positive += tier === 1 ? 30 : 26;
       continue;
+    }
+    // Independent of the status: the regulator publicly names this legal entity as the
+    // licence holder for this exact domain. That is third-party evidence the operator
+    // exists and is known to a regulator, so it counts as supporting weight.
+    if (evaluated.kind !== "adverse") {
+      evidence.push({
+        id: `licence.${licence.id}.witness`, checkId: "licence", state: "info", source: "registry", weight: 22, sourceUrl: source, checkedAt: now(),
+        label: "Established operator record",
+        detail: `${licence.licensee} is publicly named by ${licence.regulatorName} as the licence holder for ${context.root}, independently of the operator's own marketing.`
+      });
+      positive += 22;
     }
     if (evaluated.kind === "adverse") {
       danger = true;
@@ -162,11 +189,11 @@ export function checkLicence(context: CheckContext): CheckResult {
       });
     } else if (evaluated.kind === "conditional") {
       evidence.push({
-        id: `licence.${licence.id}`, checkId: "licence", state: "ok", source: "registry", weight: tier === 1 ? 28 : 16, sourceUrl: source, checkedAt: now(),
+        id: `licence.${licence.id}`, checkId: "licence", state: "ok", source: "registry", weight: tier === 1 ? 34 : 30, sourceUrl: source, checkedAt: now(),
         label: `Licence on file, assessment status: ${licence.regulator}`,
         detail: `${licence.licensee}${licenceRef} is listed by ${licence.regulatorName} for ${domainText}. The register does not show a final unconditional grant${licence.statusDetail ? `: ${licence.statusDetail}` : ""}.`
       });
-      positive += tier === 1 ? 28 : 16;
+      positive += tier === 1 ? 34 : 30;
     } else if (evaluated.kind === "active") {
       evidence.push({
         id: `licence.${licence.id}`, checkId: "licence", state: "ok", source: "registry", weight: tier === 1 ? 52 : 40, sourceUrl: source, checkedAt: now(),
@@ -183,7 +210,23 @@ export function checkLicence(context: CheckContext): CheckResult {
       positive += 6;
     }
   }
-  if (matches.length > 1 && tiers.size > 1) {
+  for (const licence of secondary) {
+    const evaluated = evaluateStatus(licence, context.now);
+    if (evaluated.kind === "adverse") continue;
+    const tier = regulatorTier(licence.regulator);
+    const active = evaluated.kind === "active";
+    const viaEntity = Boolean(context.pageEntity) && findLicencesForEntity(context.index, context.pageEntity!).some((item) => item.id === licence.id);
+    const which = viaEntity ? "the legal entity named on the page" : `the “${brandToken}” brand in ${context.root}`;
+    evidence.push({
+      id: `licence.${licence.id}.brand`, checkId: "licence", state: "ok", source: "registry",
+      weight: active ? (tier === 1 ? 30 : 24) : 14, sourceUrl: licence.sourceUrl, checkedAt: now(),
+      label: `Operator licence found via ${viaEntity ? "legal entity" : "brand name"}: ${licence.regulator}`,
+      detail: `${licence.licensee}${licence.licenceNumber ? ` (licence ${licence.licenceNumber})` : ""} is licensed by ${licence.regulatorName} and matches ${which}. The register does not publish an approved-domain list for this record, so the association is name-level rather than domain-level.`
+    });
+    positive += Math.round((active ? (tier === 1 ? 30 : 24) : 14) * 0.6);
+    tiers.add(tier === 1 ? "tier1" : "tier2");
+  }
+  if ((matches.length + secondary.length) > 1 && tiers.size > 1) {
     evidence.push({
       id: "licence.multi", checkId: "licence", state: "info", source: "registry", weight: 6, checkedAt: now(),
       label: "Licensed in more than one jurisdiction",
@@ -204,7 +247,7 @@ export function checkLicence(context: CheckContext): CheckResult {
       });
     }
   }
-  if (!matches.length) {
+  if (!matches.length && !secondary.length) {
     const indexed = context.registry.regulators.filter((regulator) => regulator.status === "synced" || regulator.status === "partial");
     evidence.push({
       id: "licence.none", checkId: "licence", state: "info", source: "registry", weight: 0, checkedAt: now(),
@@ -214,7 +257,11 @@ export function checkLicence(context: CheckContext): CheckResult {
   }
   return {
     id: "licence", label, status: danger ? "fail" : positive > 0 ? "ok" : "info", evidence,
-    summary: matches.length ? `${matches.length} register record${matches.length === 1 ? "" : "s"} match the domain.` : "No exact-domain record in the loaded registers."
+    summary: matches.length
+      ? `${matches.length} register record${matches.length === 1 ? "" : "s"} match the domain${secondary.length ? `, plus ${secondary.length} name-level match${secondary.length === 1 ? "" : "es"}` : ""}.`
+      : secondary.length
+        ? `${secondary.length} name-level licence match${secondary.length === 1 ? "" : "es"}; no approved-domain record.`
+        : "No exact-domain record in the loaded registers."
   };
 }
 
@@ -270,8 +317,10 @@ export function checkClaimedEntity(context: CheckContext, entity?: string): Chec
 export function checkWarnings(context: CheckContext): CheckResult {
   const evidence: EvidenceItem[] = [];
   const matchedLicences = findLicencesForDomain(context.index, context.root);
+  // Licence identifiers are compared after stripping punctuation only. Host
+  // normalisation must never be applied here: it truncates at the first slash.
   const warningLicenceKeys = new Set(
-    matchedLicences.flatMap((licence) => [normalizeHost(licence.licenceNumber ?? "")]).filter(Boolean)
+    matchedLicences.map((licence) => normalizeLicence(licence.licenceNumber ?? "")).filter((key) => key.length >= 6)
   );
   const warnings = context.registry.warnings.filter((warning) => {
     if (warning.domain) {
@@ -279,8 +328,9 @@ export function checkWarnings(context: CheckContext): CheckResult {
       return domain === context.hostname || domain === context.root || context.hostname.endsWith(`.${domain}`);
     }
     if (warning.licenceNumber) {
-      const key = normalizeHost(warning.licenceNumber);
-      return warningLicenceKeys.has(key) || matchedLicences.some((licence) => licence.licenceNumber === warning.licenceNumber);
+      const key = normalizeLicence(warning.licenceNumber);
+      if (key.length < 6) return false;
+      return warningLicenceKeys.has(key);
     }
     return false;
   });

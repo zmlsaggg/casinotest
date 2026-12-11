@@ -58,7 +58,10 @@ describe("registry model", () => {
   it("evaluates status against the register expiry date", () => {
     expect(evaluateStatus({ status: "active", expires: "2030-01-01" }).kind).toBe("active");
     expect(evaluateStatus({ status: "active", expires: "2020-01-01" }).kind).toBe("expired");
-    expect(evaluateStatus({ status: "conditional", expires: "2020-01-01" }).kind).toBe("expired");
+    // A conditional/assessment licence stays conditional: regulators publish the outcome
+    // separately, so a passed provisional date must not be read as a lapse.
+    expect(evaluateStatus({ status: "conditional", expires: "2020-01-01" }).kind).toBe("conditional");
+    expect(evaluateStatus({ status: "expired", expires: "2020-01-01" }).kind).toBe("expired");
     expect(evaluateStatus({ status: "adverse", expires: "2030-01-01" }).kind).toBe("adverse");
   });
   it("detects homoglyph and brand-combination lookalikes", () => {
@@ -116,5 +119,82 @@ describe("diacritic-insensitive matching", () => {
     });
     expect(findLicencesForEntity(index, "Aktor Gaming AB").length).toBe(1);
     expect(findLicencesForEntity(index, "AKTÖR GAMING AB").length).toBe(1);
+  });
+});
+
+describe("runScan regression: stake.com", () => {
+  it("resolves an established operator to a licensed verdict and high score", async () => {
+    const { runScan } = await import("./verify");
+    const report = await runScan({
+      url: "https://stake.com/casino/games/sweet-bonanza",
+      registry: dataset,
+      readPage: false,
+      fetcher: (() => Promise.reject(new Error("network disabled in tests"))) as unknown as typeof fetch
+    });
+    expect(report.root).toBe("stake.com");
+    expect(report.verdict).toBe("licensed");
+    expect(report.score).toBeGreaterThanOrEqual(50);
+    expect(report.licenceMatches.length).toBeGreaterThan(0);
+  });
+});
+
+describe("warning matching precision", () => {
+  it("never matches a warning to an unrelated licence that shares a prefix", () => {
+    const warned = {
+      ...CGA_ACTIVE, id: "CGA:W", licensee: "Revoked Ltd", licenceNumber: "OGL/2024/1790/1174",
+      domains: ["revoked.example"], status: "adverse" as const
+    };
+    const withWarnings: RegistryDataset = {
+      ...dataset,
+      licences: [...dataset.licences, warned],
+      warnings: [{ licenceNumber: "OGL/2024/1790/1174", licensee: "Revoked Ltd", regulator: "CGA", regulatorName: "Curaçao Gaming Authority", reason: "Licence revoked.", sourceUrl: "https://cga.cw/enforcement" }]
+    };
+    const parsed = new URL("https://stake.com");
+    const ctx: CheckContext = {
+      url: parsed.toString(), hostname: normalizeHost(parsed.hostname), root: registrableDomain(parsed.hostname),
+      now: Date.now(), registry: withWarnings, index: buildIndex(withWarnings),
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch, cache: new Map()
+    };
+    const result = checkWarnings(ctx);
+    expect(result.status).not.toBe("fail");
+    expect(result.evidence.filter((item) => item.weight < 0)).toHaveLength(0);
+  });
+
+  it("still flags a warning that names the scanned licence", () => {
+    const withWarnings: RegistryDataset = {
+      ...dataset,
+      warnings: [{ licenceNumber: "OGL/2024/1451/0918", licensee: "Medium Rare N.V.", regulator: "CGA", regulatorName: "Curaçao Gaming Authority", reason: "Licence revoked.", sourceUrl: "https://cga.cw/enforcement" }]
+    };
+    const parsed = new URL("https://stake.com");
+    const ctx: CheckContext = {
+      url: parsed.toString(), hostname: normalizeHost(parsed.hostname), root: registrableDomain(parsed.hostname),
+      now: Date.now(), registry: withWarnings, index: buildIndex(withWarnings),
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch, cache: new Map()
+    };
+    const result = checkWarnings(ctx);
+    expect(result.status).toBe("fail");
+  });
+});
+
+describe("brand matching precision", () => {
+  const brandContext = (url: string, registry: RegistryDataset = dataset): CheckContext => {
+    const parsed = new URL(url);
+    return {
+      url: parsed.toString(), hostname: normalizeHost(parsed.hostname), root: registrableDomain(parsed.hostname),
+      now: Date.now(), registry, index: buildIndex(registry),
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch, cache: new Map()
+    };
+  };
+
+  it("does not brand-match a generic marketplace word", () => {
+    const result = checkLicence(brandContext("https://casino.com"));
+    expect(result.evidence.some((item) => item.label.includes("brand name"))).toBe(false);
+  });
+
+  it("does not treat the same brand on another country TLD as impersonation", () => {
+    const licensed = { ...UKGC_EXAMPLE, id: "UKGC:BM", licensee: "Heads Up Ltd", domains: ["betmgm.co.uk"] };
+    const registry: RegistryDataset = { ...dataset, licences: [...dataset.licences, licensed] };
+    const ctx = brandContext("https://betmgm.nl", registry);
+    expect(findLookalikes(ctx.hostname, ctx.index)).toHaveLength(0);
   });
 });

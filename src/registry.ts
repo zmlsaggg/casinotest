@@ -65,8 +65,18 @@ export interface RegistryIndex {
   byDomain: Map<string, LicenceRecord[]>;
   byLicenceNumber: Map<string, LicenceRecord[]>;
   byLicensee: Map<string, LicenceRecord[]>;
+  /** Single-token brand names (trading names and licensed domains) for search-engine style matching. */
+  byBrand: Map<string, LicenceRecord[]>;
   domains: string[];
 }
+
+/** Words that never identify an operator on their own. */
+export const GENERIC_DOMAIN_WORDS = new Set([
+  "casino", "bet", "bets", "betting", "slots", "slot", "poker", "games", "game", "play", "win",
+  "wins", "lucky", "spin", "spins", "vegas", "online", "royal", "club", "grand", "star", "stars",
+  "gold", "super", "mega", "best", "live", "777", "888", "world", "zone", "king", "queen", "luck",
+  "casinos", "gaming", "sport", "sports", "lottery", "lotto", "bingo", "mobile", "table", "jackpot"
+]);
 
 const COUNTRY_SUFFIXES = new Set([
   "co.uk", "org.uk", "me.uk", "ltd.uk", "plc.uk", "com.au", "net.au", "org.au", "co.nz",
@@ -77,6 +87,15 @@ const COUNTRY_SUFFIXES = new Set([
   "com.gh", "com.uy", "com.py", "com.ec", "com.bo", "com.do", "com.gt", "com.pa", "com.ve",
   "co.ao", "co.mz", "com.na", "com.bd", "com.np", "com.pk", "com.lk", "com.tw", "com.kh", "com.mm"
 ]);
+
+/**
+ * Licence numbers are identifiers, not hosts: `OGL/2024/1451/0918` must not be run
+ * through host normalisation (that truncates at the first slash and every CGA licence
+ * would collapse to "ogl").
+ */
+export function normalizeLicence(value: string): string {
+  return String(value ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
 
 export function normalizeHost(value: string): string {
   return String(value ?? "")
@@ -111,6 +130,7 @@ export function buildIndex(dataset: RegistryDataset): RegistryIndex {
   const byDomain = new Map<string, LicenceRecord[]>();
   const byLicenceNumber = new Map<string, LicenceRecord[]>();
   const byLicensee = new Map<string, LicenceRecord[]>();
+  const byBrand = new Map<string, LicenceRecord[]>();
   const domains = new Set<string>();
   const push = <K, V>(map: Map<K, V[]>, key: K, value: V) => {
     const list = map.get(key);
@@ -127,9 +147,19 @@ export function buildIndex(dataset: RegistryDataset): RegistryIndex {
     }
     if (licence.licenceNumber) push(byLicenceNumber, cleanName(licence.licenceNumber), licence);
     if (licence.licensee) push(byLicensee, cleanName(licence.licensee), licence);
-    for (const trading of licence.tradingNames ?? []) push(byLicensee, cleanName(trading), licence);
+    for (const trading of licence.tradingNames ?? []) {
+      push(byLicensee, cleanName(trading), licence);
+      for (const token of String(trading).split(/[^A-Za-z0-9]+/)) {
+        if (token.length >= 4) push(byBrand, token.toLowerCase(), licence);
+      }
+    }
+    // Licensed domains carry the operator's brand: stake.com => "stake".
+    for (const domain of licence.domains ?? []) {
+      const core = registrableDomain(domain).split(".")[0];
+      if (core && core.length >= 4 && !GENERIC_DOMAIN_WORDS.has(core)) push(byBrand, core, licence);
+    }
   }
-  return { byDomain, byLicenceNumber, byLicensee, domains: [...domains].sort() };
+  return { byDomain, byLicenceNumber, byLicensee, byBrand, domains: [...domains].sort() };
 }
 
 export function evaluateStatus(licence: Pick<LicenceRecord, "status" | "expires" | "statusDetail">, now = Date.now()): { kind: LicenceStatusKind; detail?: string } {
@@ -141,7 +171,10 @@ export function evaluateStatus(licence: Pick<LicenceRecord, "status" | "expires"
     case "expired":
       return { kind: "expired" };
     case "conditional":
-      return { kind: expiryPassed ? "expired" : "conditional", detail: licence.statusDetail };
+      // A conditional/assessment licence keeps its association with the domain even when
+      // the provisional date passes: the regulator has not published a lapse, only an
+      // unfinished assessment. Surface the date via `detail` instead of downgrading.
+      return { kind: "conditional", detail: licence.statusDetail };
     case "active":
       return expiryPassed
         ? { kind: "expired", detail: `The register date on file passed on ${licence.expires}.` }
@@ -194,6 +227,29 @@ export function findLicenceByNumber(index: RegistryIndex, number: string): Licen
   return partial.slice(0, 8);
 }
 
+/**
+ * Brand search: the domain itself ("stake.com" -> stake) or a brand name read from the
+ * page is matched against licensed trading names and licensed domain cores. This is how
+ * `stake.com` resolves to its Curaçao licence even though the register row publishes the
+ * legal entity only.
+ */
+export function findLicencesForBrand(index: RegistryIndex, brand: string, limit = 6): LicenceRecord[] {
+  const key = cleanName(brand);
+  if (key.length < 4 || GENERIC_DOMAIN_WORDS.has(brand.toLowerCase())) return [];
+  const results: LicenceRecord[] = [];
+  const seen = new Set<string>();
+  const collect = (records: LicenceRecord[] | undefined) => {
+    for (const record of records ?? []) {
+      if (seen.has(record.id) || results.length >= limit) continue;
+      seen.add(record.id);
+      results.push(record);
+    }
+  };
+  collect(index.byBrand.get(brand.toLowerCase()));
+  collect(index.byLicensee.get(key));
+  return results;
+}
+
 export function findLicencesForEntity(index: RegistryIndex, entity: string): LicenceRecord[] {
   const key = cleanName(entity);
   if (key.length < 5) return [];
@@ -241,6 +297,9 @@ export function findLookalikes(hostname: string, index: RegistryIndex, limit = 3
     if (licensedRoot === root) continue;
     const licensedCore = licensedRoot.split(".")[0];
     if (!licensedCore || licensedCore.length < 4) continue;
+    // Same brand on a different country TLD (betmgm.nl vs betmgm.co.uk) is not
+    // impersonation: the operator simply publishes market-specific domains.
+    if (licensedCore === hostCore) continue;
     if (root.includes(licensedCore) && licensedCore.length >= 4) {
       candidates.push({ candidate: root, licensedDomain: licensedRoot, reason: "brand-combination", score: 0.9 });
       continue;

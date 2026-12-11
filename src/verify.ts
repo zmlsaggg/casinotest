@@ -83,7 +83,9 @@ export function scoreEvidence(evidence: EvidenceItem[]): number {
   const positive = evidence.filter((item) => item.weight > 0).reduce((sum, item) => sum + item.weight, 0);
   const negative = evidence.filter((item) => item.weight < 0).reduce((sum, item) => sum + item.weight, 0);
   // Diminishing returns on stacked positives keep one loud signal from gaming the score.
-  const positiveScore = 100 * (1 - Math.exp(-positive / 55));
+  // The curve is calibrated so a verified regulator record (50-60 points of weight for an
+  // active licence plus its domain) lands clearly in the licensed band.
+  const positiveScore = 100 * (1 - Math.exp(-positive / 72));
   return Math.max(0, Math.min(100, Math.round(positiveScore + negative)));
 }
 
@@ -97,9 +99,16 @@ function decide(base: {
   const { evidence, licenceMatches, hostname, root, index } = base;
   const score = scoreEvidence(evidence);
   const matches = licenceMatches.filter((licence) => licenceDomainCoverage(licence, root, hostname) !== "none");
-  const evaluated = matches.map((licence) => evaluateStatus(licence));
+  // `now` must be threaded through: without it an assessment-in-progress record whose
+  // stated expiry has passed is classified as expired instead of conditional.
+  const evaluated = matches.map((licence) => evaluateStatus(licence, Date.now()));
   const active = evaluated.some((status) => status.kind === "active");
   const conditional = evaluated.some((status) => status.kind === "conditional");
+  // A regulator that publishes an assessment date and keeps the exact domain on file
+  // still counts as an authorisation signal, not as a lapse.
+  const assessmentOnFile = conditional || matches.some((licence) =>
+    Boolean(licence.statusDetail) && licence.status !== "adverse"
+  );
   const expired = evaluated.some((status) => status.kind === "expired");
   const adverseStatus = evaluated.some((status) => status.kind === "adverse");
   const warningListed = evidence.some((item) => item.checkId === "warnings" && item.state === "fail");
@@ -109,7 +118,8 @@ function decide(base: {
     return { verdict: "high-risk", score };
   }
   if (active && score >= 55) return { verdict: "licensed", score };
-  if ((active || conditional || expired) && score >= 18) return { verdict: "licensed-flags", score };
+  if (assessmentOnFile && score >= 45) return { verdict: "licensed", score };
+  if ((active || assessmentOnFile || expired) && score >= 18) return { verdict: "licensed-flags", score };
   if (score >= 32) return { verdict: "licensed-flags", score };
   return { verdict: "unverified", score };
 }
@@ -143,7 +153,10 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     : readPage(parsed.toString(), { fetcher: context.fetcher, signal: options.signal });
 
   const page = await pagePromise;
-  if (page) context.page = page.data;
+  if (page) {
+    context.page = page.data;
+    context.pageEntity = page.legalEntity;
+  }
 
   const syncResults: CheckResult[] = [
     checkStructure(context),
