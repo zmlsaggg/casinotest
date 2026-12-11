@@ -26,7 +26,19 @@ function run(overrides: Partial<{ operatorName: string; legalEntity: string; lic
   });
 }
 
-describe("research-based casino and game evidence", () => {\n  it("classifies bare domains and generic pages as domain scans, not game scans", () => {\n    expect(isSpecificGameUrl("stake.com")).toBe(false);\n    expect(isSpecificGameUrl("https://stake.com/")).toBe(false);\n    expect(isSpecificGameUrl("https://stake.com/?ref=home")).toBe(false);\n    expect(isSpecificGameUrl("https://stake.com/sports")).toBe(true);\n    expect(isSpecificGameUrl("https://stake.com/s")).toBe(true);\n  });\n  it("only enables provider checks for explicit game routes", () => {\n    expect(isSpecificGameUrl("https://casino.example/slots/sweet-bonanza")).toBe(true);\n    expect(isSpecificGameUrl("https://casino.example/s")).toBe(true);\n    expect(isSpecificGameUrl("https://casino.example/game?id=123")).toBe(true);\n  });
+describe("research-based casino and game evidence", () => {
+  it("classifies bare domains and generic pages as domain scans, not game scans", () => {
+    expect(isSpecificGameUrl("stake.com")).toBe(false);
+    expect(isSpecificGameUrl("https://stake.com/")).toBe(false);
+    expect(isSpecificGameUrl("https://stake.com/?ref=home")).toBe(false);
+    expect(isSpecificGameUrl("https://stake.com/sports")).toBe(true);
+    expect(isSpecificGameUrl("https://stake.com/s")).toBe(true);
+  });
+  it("enables provider checks for every non-root path", () => {
+    expect(isSpecificGameUrl("https://casino.example/slots/sweet-bonanza")).toBe(true);
+    expect(isSpecificGameUrl("https://casino.example/s")).toBe(true);
+    expect(isSpecificGameUrl("https://casino.example/game?id=123")).toBe(true);
+  });
   it("verifies only exact current operator/domain and game/provider matches", () => expect(run().verdict).toBe("real"));
   it("does not penalize a casino homepage for having no slot or provider metadata", () => {
     const result = run({ url: "https://example.test/", gameTitle: "", providerName: "" });
