@@ -179,7 +179,7 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
   const evidence: Evidence[] = inspection.signals.map((signal) => ({ ...signal }));
   const domain = inspection.hostname ? registrableDomain(inspection.hostname) : "";
   if (!domain || !inspection.normalizedUrl) {
-    return { verdict: "suspicious", title: "Invalid address", summary: inspection.summary, evidence, domain, trustScore: 0 };
+    return { verdict: "no-enough-info", title: "Invalid address", summary: inspection.summary, evidence, domain, trustScore: 0 };
   }
 
   const denied = (dataset.deniedUrls ?? []).find((record) => domainMatches(domain, record.domain));
@@ -273,10 +273,10 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
   return {
     verdict,
     title: verdict === "real" ? "Primary records match" : verdict === "fake" ? "Strong conflicting or adverse evidence" : "Not enough current evidence",
-    summary: verdict === "verified"
-      ? "The imported current records match the operator, exact domain, licence scope and game/provider claims. This is not a live audit of the casino or game binary."
-      : verdict === "suspicious"
-        ? "A strong mismatch or regulator warning was found. Open the linked primary source and verify the record before taking action."
+    summary: verdict === "real"
+      ? "Current official records match the operator, exact domain and licence scope. If a game URL was supplied, its available catalogue evidence is shown separately. This is not a live audit of the casino or game binary."
+      : verdict === "fake"
+        ? "A strong mismatch or official regulator warning was found. Open the linked primary source and verify the record before taking action."
         : "Some checks are missing, inconclusive or stale. Missing records, young domains and HTTPS alone do not prove a site is fake.",
     evidence,
     domain,
