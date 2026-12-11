@@ -65,6 +65,27 @@ function extractReaderText(text: string): Omit<PageMetadata, "method" | "notes">
   return { pageTitle, operatorName: operatorLine ? clean(operatorLine) : undefined, gameTitle: gameLine ? clean(gameLine) : undefined, providerName: clean(provider) };
 }
 
+function isPublicHostname(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/^\\[|\\]$/g, "");
+  if (!host.includes(".") || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return false;
+  if (host.includes(":")) {
+    return !(
+      host === "::" || host === "::1" || host.startsWith("fc") || host.startsWith("fd") ||
+      host.startsWith("fe8") || host.startsWith("fe9") || host.startsWith("fea") || host.startsWith("feb") ||
+      host.startsWith("::ffff:127.") || host.startsWith("::ffff:10.") || host.startsWith("::ffff:192.168.")
+    );
+  }
+  if (/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(host)) {
+    const octets = host.split(".").map(Number);
+    if (octets.some((part) => part > 255)) return false;
+    const [a, b] = octets;
+    if (a === 0 || a === 10 || a === 127 || a >= 224 || (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ||
+      (a === 100 && b >= 64 && b <= 127)) return false;
+  }
+  return true;
+}
+
 /** Publisher metadata is a claim, never proof of licensing. */
 export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal): Promise<PageMetadata> {
   let url: URL;
