@@ -1,8 +1,9 @@
 import "./style.css";
 import { inspectUrl } from "./domain";
-import { EMPTY_DATASET, lookupDomainRdap, validateDataset, verifySubmission, type Evidence, type VerificationDataset } from "./verification";
+import { EMPTY_DATASET, calculateTrustScore, lookupDomainRdap, validateDataset, verifySubmission, type Evidence, type VerificationDataset } from "./verification";
 import { importUkgcBusinessRegister } from "./ukgc-csv";
 import { inspectPageMetadata } from "./page-metadata";
+import { searchCasinoReputation, rootDomain } from "./reputation-search";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root element #app was not found.");
@@ -13,7 +14,7 @@ app.innerHTML = `
   <main class="shell">
     <header class="topbar">
       <a class="brand" href="./" aria-label="Slot Verifier home">
-        <span class="brand-mark"><span>SV</span></span>
+        <span class="brand-mark"><img src="./slot-verifier-icon.svg" alt="" width="39" height="39" /></span>
         <span class="brand-name">slot<span>verifier</span></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation"><a href="#method">How it works</a><a href="#signals">What we check</a></nav>
@@ -40,22 +41,9 @@ app.innerHTML = `
         <form id="check-form" class="check-form">
           <label class="field-label" for="slot-url">WEBSITE OR GAME URL</label>
           <div class="url-field"><span class="url-icon">↗</span><input id="slot-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://casino.example/slots/…" required /><span class="secure-mark">⌑</span></div>
-          <div class="field-grid">
-            <label>Casino / operator<input id="operator-name" placeholder="Brand name" /></label>
-            <label>Slot title<input id="game-title" placeholder="Exact game title" /></label>
-            <label>Claimed provider<input id="provider-name" placeholder="Game studio" /></label>
-          </div>
-          <details class="advanced">
-            <summary>Advanced identity & game details <span>OPTIONAL</span></summary>
-            <div class="field-grid advanced-grid">
-              <label>Legal licensee<input id="legal-entity" placeholder="Company from terms" /></label>
-              <label>Licence number<input id="license-number" placeholder="Licence reference" /></label>
-              <label>Game software version<input id="software-version" placeholder="Version" /></label>
-              <label>Game build signature<input id="digital-signature" placeholder="SHA / signature" /></label>
-            </div>
-          </details>
           <button class="scan-button" type="submit"><span>Run verification</span><b>↗</b></button><p id="metadata-status" class="metadata-status" aria-live="polite"></p>
         </form>
+        <details class="data-tools"><summary>Data sources &amp; manual imports <span>OPTIONAL</span></summary>
         <div class="dataset-panel">
           <div class="dataset-icon">⇧</div>
           <div class="dataset-copy"><strong>Bring your source data</strong><span id="dataset-status">No regulator or provider dataset loaded</span></div>
@@ -91,6 +79,7 @@ app.innerHTML = `
           </div>
           <details class="source-help"><summary>How to use regulator registers</summary><p>These are direct links to regulator-operated services. Their interactive registers are not scraped or mirrored by this browser-only app; open the relevant source and compare the exact legal entity, licence status, activity and domain. A manual lookup alone does not change the app&#39;s verdict to Verified.</p></details>
         </div>
+        </details>
         <p class="privacy-note"><span>◈</span> Your input and imported files stay in this browser session. No CSV data is uploaded.</p>
       </section>
     </section>
@@ -113,7 +102,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <footer class="site-footer"><div class="footer-main"><a class="brand footer-brand" href="./"><span class="brand-mark"><span>SV</span></span><span class="brand-name">slot<span>verifier</span></span></a><div class="footer-links"><a href="#method">Method</a><a href="#signals">Checks</a><a href="https://github.com/zmlsaggg" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/zmlsaggg/casinotest" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div><div class="footer-info"><details><summary>About this project</summary><p>Slot Verifier is an independent, browser-based tool for reviewing casino domains, operator licence claims and slot-game identity. It compares submitted claims with available primary-source records and public domain-registration signals.</p></details><details><summary>Evidence &amp; limitations</summary><p>Checks are weighted by evidence quality. Weak signals, missing records, young domains or HTTPS alone do not prove that a site is fraudulent. RDAP confirms domain-registration metadata, not casino licensing. A positive match does not certify a live game binary or guarantee an operator’s honesty.</p></details><details><summary>Privacy</summary><p>Your input and imported files stay in this browser session. Imported CSV and JSON data are processed locally and are not uploaded by this app.</p></details></div><div class="footer-bottom"><span>Evidence-led. Never trust a badge alone.</span><span>© <span id="year"></span> Slot Verifier</span></div></footer>
+    <footer class="site-footer"><div class="footer-main"><a class="brand footer-brand" href="./"><span class="brand-mark"><img src="./slot-verifier-icon.svg" alt="" width="39" height="39" /></span><span class="brand-name">slot<span>verifier</span></span></a><div class="footer-links"><a href="#method">Method</a><a href="#signals">Checks</a><a href="https://github.com/zmlsaggg" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/zmlsaggg/casinotest" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div><div class="footer-info"><details><summary>About this project</summary><p>Slot Verifier is an independent, browser-based tool for reviewing casino domains, operator licence claims and slot-game identity. It compares submitted claims with available primary-source records and public domain-registration signals.</p></details><details><summary>Evidence &amp; limitations</summary><p>Checks are weighted by evidence quality. Weak signals, missing records, young domains or HTTPS alone do not prove that a site is fraudulent. RDAP confirms domain-registration metadata, not casino licensing. A positive match does not certify a live game binary or guarantee an operator’s honesty.</p></details><details><summary>Privacy</summary><p>Your input and imported files stay in this browser session. Imported CSV and JSON data are processed locally and are not uploaded by this app.</p></details></div><div class="footer-bottom"><span>Evidence-led. Never trust a badge alone.</span><span>© <span id="year"></span> Slot Verifier</span></div></footer>
   </main>`;
 document.querySelector("#year")!.textContent = String(new Date().getFullYear());
 
@@ -178,61 +167,94 @@ document.querySelector<HTMLInputElement>("#ukgc-files")!.addEventListener("chang
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   await datasetReady;
+  const button = form.querySelector<HTMLButtonElement>(".scan-button")!;
   const metadataStatus = document.querySelector<HTMLElement>("#metadata-status")!;
-  const operatorInput = document.querySelector<HTMLInputElement>("#operator-name")!;
-  const gameInput = document.querySelector<HTMLInputElement>("#game-title")!;
-  const providerInput = document.querySelector<HTMLInputElement>("#provider-name")!;
-  const legalEntityInput = document.querySelector<HTMLInputElement>("#legal-entity")!;
-  const licenseInput = document.querySelector<HTMLInputElement>("#license-number")!;
-  metadataStatus.textContent = "Inspecting the page for casino and game metadata…";
-  const metadata = await inspectPageMetadata(input.value);
-  const detected: string[] = [];
-  if (!operatorInput.value.trim() && metadata.operatorName) { operatorInput.value = metadata.operatorName; detected.push("operator"); }
-  if (!gameInput.value.trim() && metadata.gameTitle) { gameInput.value = metadata.gameTitle; detected.push("game"); }
-  if (!providerInput.value.trim() && metadata.providerName) { providerInput.value = metadata.providerName; detected.push("provider"); }
-  if (!legalEntityInput.value.trim() && metadata.legalEntity) { legalEntityInput.value = metadata.legalEntity; detected.push("legal entity"); }
-  if (!licenseInput.value.trim() && metadata.licenseNumber) { licenseInput.value = metadata.licenseNumber; detected.push("licence number"); }
-  metadataStatus.textContent = detected.length
-    ? "Auto-detected " + detected.join(", ") + " via " + metadata.method + ". Checking official domain and licence data independently."
-    : metadata.method === "unavailable"
-      ? "The casino blocked page reading. That does not stop domain registration or regulator-register checks; those run separately."
-      : "Page metadata contained no reliable operator/game fields. Checking the exact domain against public registers.";
-  const verification = verifySubmission({
-    inspection: inspectUrl(input.value),
-    operatorName: operatorInput.value,
-    gameTitle: gameInput.value,
-    providerName: providerInput.value,
-    legalEntity: legalEntityInput.value,
-    licenseNumber: licenseInput.value,
-    softwareVersion: document.querySelector<HTMLInputElement>("#software-version")!.value,
-    digitalSignature: document.querySelector<HTMLInputElement>("#digital-signature")!.value,
-    dataset
-  });
+  const inspection = inspectUrl(input.value);
+  if (!inspection.hostname || !inspection.normalizedUrl) {
+    const invalid = verifySubmission({ inspection, operatorName: "", legalEntity: "", licenseNumber: "", gameTitle: "", providerName: "", softwareVersion: "", digitalSignature: "", dataset });
+    result.classList.remove("hidden");
+    renderResult(invalid.verdict, invalid.title, invalid.summary, invalid.domain, invalid.evidence, invalid.datasetUpdatedAt, invalid.trustScore);
+    return;
+  }
+  button.disabled = true;
+  button.querySelector("span")!.textContent = "Scanning…";
+  const domain = rootDomain(inspection.hostname);
   result.classList.remove("hidden");
-  result.innerHTML = '<p class="result-summary">Comparing evidence and querying public RDAP…</p>';
-  const metadataEvidence: Evidence[] = metadata.notes.map((note) => ({
-    level: "warning" as const,
-    label: metadata.method === "unavailable" ? "Automatic page inspection unavailable" : "Publisher metadata extracted",
-    detail: note,
-    sourceUrl: metadata.method === "reader" ? "https://r.jina.ai/" : undefined
-  }));
-  if (metadata.pageTitle) metadataEvidence.push({
-    level: "info" as const, label: "Page title", detail: metadata.pageTitle
-  });
-  const rdap = await lookupDomainRdap(verification.domain);
-  renderResult(verification.verdict, verification.title, verification.summary, verification.domain, [...verification.evidence, ...metadataEvidence, ...rdap], verification.datasetUpdatedAt);
+  result.innerHTML = `
+    <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Collecting evidence</h2></div><span class="verdict">SCANNING</span></div>
+    <p class="result-summary">Checks are running against the root domain <strong>${escapeHtml(domain)}</strong>, even if you pasted a slot URL.</p>
+    <ol class="scan-progress" id="scan-progress">
+      <li data-step="page" class="running"><i></i><span>Reading page title, publisher metadata and game clues</span><b>RUNNING</b></li>
+      <li data-step="licence" class="running"><i></i><span>Matching exact domain against official regulator records</span><b>WAITING</b></li>
+      <li data-step="rdap" class="running"><i></i><span>Checking domain registration and nameservers</span><b>WAITING</b></li>
+      <li data-step="reviews" class="running"><i></i><span>Searching independent review platforms for the root domain</span><b>WAITING</b></li>
+    </ol>`;
+  const step = (name: string, state: "running" | "done" | "unavailable", label?: string) => {
+    const row = result.querySelector<HTMLElement>(`[data-step="${name}"]`);
+    if (!row) return;
+    row.className = state;
+    const badge = row.querySelector("b");
+    if (badge) badge.textContent = label ?? (state === "done" ? "DONE" : state === "unavailable" ? "SKIPPED" : "RUNNING");
+  };
+  try {
+    metadataStatus.textContent = "Reading public page metadata; publisher claims are not treated as proof.";
+    const metadata = await inspectPageMetadata(inspection.normalizedUrl, AbortSignal.timeout(14000));
+    step("page", metadata.method === "unavailable" ? "unavailable" : "done");
+    step("licence", dataset.operators.length ? "done" : "unavailable", dataset.operators.length ? "DATA LOADED" : "NO DATA");
+    const detectedName = metadata.operatorName || inspection.hostname.split(".")[0].replace(/[-_]+/g, " ");
+    const verification = verifySubmission({
+      inspection, operatorName: detectedName, legalEntity: metadata.legalEntity ?? "",
+      licenseNumber: metadata.licenseNumber ?? "", gameTitle: metadata.gameTitle ?? "",
+      providerName: metadata.providerName ?? "", softwareVersion: "", digitalSignature: "", dataset
+    });
+    const metadataEvidence: Evidence[] = metadata.notes.map((note) => ({
+      level: "warning", label: metadata.method === "unavailable" ? "Automatic page inspection unavailable" : "Publisher metadata extracted",
+      detail: note, sourceUrl: metadata.method === "reader" ? "https://r.jina.ai/" : undefined
+    }));
+    if (metadata.pageTitle) metadataEvidence.push({ level: "info", label: "Page title", detail: metadata.pageTitle });
+    if (metadata.providerName) metadataEvidence.push({
+      level: "info", label: "Game provider clue from page metadata",
+      detail: `The page references ${metadata.providerName}. This is a publisher-side clue, not an authenticated game API.`
+    });
+    metadataStatus.textContent = "Page read complete. Checking RDAP and independent review sources in parallel…";
+    step("rdap", "running"); step("reviews", "running");
+    const [rdap, reputation] = await Promise.all([
+      lookupDomainRdap(domain, AbortSignal.timeout(12000)),
+      searchCasinoReputation(inspection.hostname, AbortSignal.timeout(15000))
+    ]);
+    step("rdap", rdap.some((item) => item.label === "RDAP unavailable") ? "unavailable" : "done");
+    step("reviews", reputation.some((item) => item.label === "Reputation search unavailable") ? "unavailable" : "done");
+    const allEvidence = [...verification.evidence, ...metadataEvidence, ...rdap, ...reputation];
+    const score = calculateTrustScore(allEvidence);
+    const verdict = verification.verdict === "suspicious" ? "suspicious" : verification.verdict === "verified" && score >= 75 ? "verified" : "unverified";
+    const title = verdict === "verified" ? "Strong primary evidence found" : verdict === "suspicious" ? "Conflicting or adverse evidence" : "More evidence needed";
+    const summary = verdict === "verified"
+      ? "An active regulator record matches the exact root domain. Supporting checks are shown below; this is not a guarantee of fair play."
+      : verdict === "suspicious"
+        ? "A strong mismatch or regulator warning was found. Review the linked primary source before using this site."
+        : "The available sources do not yet establish a reliable licence match. Missing records or blocked page access do not mean the casino is fake.";
+    metadataStatus.textContent = `Scan complete · ${metadata.method === "unavailable" ? "page reader blocked" : "page metadata read"} · ${allEvidence.length} evidence signals collected.`;
+    renderResult(verdict, title, summary, domain, allEvidence, verification.datasetUpdatedAt, score);
+  } catch (error) {
+    metadataStatus.textContent = error instanceof Error ? error.message : "The scan could not be completed.";
+    step("page", "unavailable");
+  } finally {
+    button.disabled = false;
+    button.querySelector("span")!.textContent = "Run verification";
+  }
 });
 
-function renderResult(verdict: string, title: string, summary: string, domain: string, evidence: Evidence[], updatedAt?: string) {
+function renderResult(verdict: string, title: string, summary: string, domain: string, evidence: Evidence[], updatedAt?: string, trustScore = calculateTrustScore(evidence)) {
   const rows = evidence.map((item) => `
     <li class="signal-row ${item.level}">
       <span class="signal-dot"></span><div class="signal-content"><strong>${escapeHtml(item.label)}</strong><p>${escapeHtml(item.detail)}</p>
       ${item.sourceUrl ? `<a href="${safeExternalUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>` : ""}</div>
     </li>`).join("");
   result.innerHTML = `
-    <div class="result-head"><div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict.toUpperCase()}</span></div>
+    <div class="result-head"><div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict === "verified" ? "REAL" : verdict === "suspicious" ? "SUSPICIOUS" : "UNVERIFIED"}</span></div>
+    <div class="score-panel"><div><span>TRUST SCORE</span><strong>${trustScore}<small>/100</small></strong></div><div class="score-track"><i style="width:${trustScore}%"></i></div><p>Weighted evidence score · primary records carry far more weight than HTTPS or search visibility.</p></div>
     <p class="result-summary">${escapeHtml(summary)}</p>
-    <div class="result-domain"><span>CHECKED DOMAIN</span><strong>${escapeHtml(domain)}</strong></div>
+    <div class="result-domain"><span>ROOT DOMAIN CHECKED</span><strong>${escapeHtml(domain)}</strong></div>
     <ul class="signals-list">${rows || '<li class="empty-signal">No evidence to display.</li>'}</ul>
     <p class="disclaimer">RDAP confirms domain registration metadata, not casino licensing. A positive result only means current imported primary records match the claims; it does not certify the live game binary or guarantee operator honesty.${updatedAt ? ` Dataset snapshot: ${escapeHtml(updatedAt)}.` : ""}</p>`;
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
