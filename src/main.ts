@@ -179,12 +179,14 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   button.querySelector("span")!.textContent = "Scanning…";
   const domain = rootDomain(inspection.hostname);
+  const submittedUrl = new URL(inspection.normalizedUrl);
+  const domainOnlyScan = submittedUrl.pathname === "/";
   result.classList.remove("hidden");
   result.innerHTML = `
     <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Collecting evidence</h2></div><span class="verdict">SCANNING</span></div>
-    <p class="result-summary">Checks are running against the root domain <strong>${escapeHtml(domain)}</strong>, even if you pasted a slot URL.</p>
+    <p class="result-summary">${domainOnlyScan ? "Casino-domain checks are running. Game/provider checks are intentionally skipped because you submitted only the root domain." : `Casino checks are running against <strong>${escapeHtml(domain)}</strong>; game clues are evaluated only if the page identifies a specific slot.`}</p>
     <ol class="scan-progress" id="scan-progress">
-      <li data-step="page" class="running"><i></i><span>Reading page title, publisher metadata and game clues</span><b>RUNNING</b></li>
+      <li data-step="page" class="running"><i></i><span>Reading casino identity and publisher metadata</span><b>RUNNING</b></li>
       <li data-step="licence" class="running"><i></i><span>Matching exact domain against official regulator records</span><b>WAITING</b></li>
       <li data-step="rdap" class="running"><i></i><span>Checking domain registration and nameservers</span><b>WAITING</b></li>
       <li data-step="reviews" class="running"><i></i><span>Searching independent review platforms for the root domain</span><b>WAITING</b></li>
@@ -204,15 +206,15 @@ form.addEventListener("submit", async (event) => {
     const detectedName = metadata.operatorName || inspection.hostname.split(".")[0].replace(/[-_]+/g, " ");
     const verification = verifySubmission({
       inspection, operatorName: detectedName, legalEntity: metadata.legalEntity ?? "",
-      licenseNumber: metadata.licenseNumber ?? "", gameTitle: metadata.gameTitle ?? "",
-      providerName: metadata.providerName ?? "", softwareVersion: "", digitalSignature: "", dataset
+      licenseNumber: metadata.licenseNumber ?? "", gameTitle: domainOnlyScan ? "" : metadata.gameTitle ?? "",
+      providerName: domainOnlyScan ? "" : metadata.providerName ?? "", softwareVersion: "", digitalSignature: "", dataset
     });
     const metadataEvidence: Evidence[] = metadata.notes.map((note) => ({
       level: "warning", label: metadata.method === "unavailable" ? "Automatic page inspection unavailable" : "Publisher metadata extracted",
       detail: note, sourceUrl: metadata.method === "reader" ? "https://r.jina.ai/" : undefined
     }));
     if (metadata.pageTitle) metadataEvidence.push({ level: "info", label: "Page title", detail: metadata.pageTitle });
-    if (metadata.providerName) metadataEvidence.push({
+    if (!domainOnlyScan && metadata.providerName) metadataEvidence.push({
       level: "info", label: "Game provider clue from page metadata",
       detail: `The page references ${metadata.providerName}. This is a publisher-side clue, not an authenticated game API.`
     });
@@ -226,11 +228,11 @@ form.addEventListener("submit", async (event) => {
     step("reviews", reputation.some((item) => item.label === "Reputation search unavailable") ? "unavailable" : "done");
     const allEvidence = [...verification.evidence, ...metadataEvidence, ...rdap, ...reputation];
     const score = calculateTrustScore(allEvidence);
-    const verdict = verification.verdict === "suspicious" ? "suspicious" : verification.verdict === "verified" && score >= 75 ? "verified" : "unverified";
-    const title = verdict === "verified" ? "Strong primary evidence found" : verdict === "suspicious" ? "Conflicting or adverse evidence" : "More evidence needed";
-    const summary = verdict === "verified"
+    const verdict = verification.verdict === "fake" ? "fake" : verification.verdict === "real" && score >= 75 ? "real" : "no-enough-info";
+    const title = verdict === "real" ? "Official operator evidence matched" : verdict === "fake" ? "Strong conflicting or adverse evidence" : "Not enough current evidence";
+    const summary = verdict === "real"
       ? "An active regulator record matches the exact root domain. Supporting checks are shown below; this is not a guarantee of fair play."
-      : verdict === "suspicious"
+      : verdict === "fake"
         ? "A strong mismatch or regulator warning was found. Review the linked primary source before using this site."
         : "The available sources do not yet establish a reliable licence match. Missing records or blocked page access do not mean the casino is fake.";
     metadataStatus.textContent = `Scan complete · ${metadata.method === "unavailable" ? "page reader blocked" : "page metadata read"} · ${allEvidence.length} evidence signals collected.`;
@@ -251,7 +253,7 @@ function renderResult(verdict: string, title: string, summary: string, domain: s
       ${item.sourceUrl ? `<a href="${safeExternalUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>` : ""}</div>
     </li>`).join("");
   result.innerHTML = `
-    <div class="result-head"><div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict === "verified" ? "REAL" : verdict === "suspicious" ? "SUSPICIOUS" : "UNVERIFIED"}</span></div>
+    <div class="result-head"><div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict === "real" ? "REAL" : verdict === "fake" ? "FAKE" : "NO ENOUGH INFO"}</span></div>
     <div class="score-panel"><div><span>TRUST SCORE</span><strong>${trustScore}<small>/100</small></strong></div><div class="score-track"><i style="width:${trustScore}%"></i></div><p>Weighted evidence score · primary records carry far more weight than HTTPS or search visibility.</p></div>
     <p class="result-summary">${escapeHtml(summary)}</p>
     <div class="result-domain"><span>ROOT DOMAIN CHECKED</span><strong>${escapeHtml(domain)}</strong></div>
