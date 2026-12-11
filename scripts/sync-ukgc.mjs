@@ -95,6 +95,24 @@ const operators = licenceRows.flatMap(row => {
 });
 if (!operators.length) throw new Error("UKGC download completed but produced zero usable licence records.");
 
+// Curated exact-domain record from the Curaçao Gaming Authority's own pages.
+// The domain verifier lists stake.com as approved for this licence, while the
+// register currently says "Assessment in progress" and the certificate portal
+// says "Active". Keep status unknown until the regulator resolves that conflict.
+operators.push({
+  name: "Medium Rare N.V.",
+  tradingNames: ["Stake"],
+  domains: ["stake.com"],
+  licenseNumber: "OGL/2024/1451/0918",
+  regulator: "Curaçao Gaming Authority",
+  status: "unknown",
+  statusDetail: "The CGA domain-verification page lists stake.com as an approved domain under this licence, but shows the register status as “Assessment in progress”. The CGA certificate portal separately displays “License status: Active”. Because the regulator's own pages conflict on status, this record confirms the exact domain and licensee association but does not automatically certify the licence as currently active.",
+  sourceUrl: "https://cga.cw/register/verify/OGL/2024/1451/0918",
+  jurisdiction: "Curaçao",
+  permittedActivities: ["B2C online casino"],
+  checkedAt: "2026-12-10"
+});
+
 // The Swedish regulator publishes an official archive of enforcement decisions.
 // Extract only domains explicitly named in prohibition / no-licence decision titles.
 const swedishArchiveUrl = "https://www.spelinspektionen.se/lagar-regler/olagligt-spel/nyhetsarkiv-olagligt-spel/";

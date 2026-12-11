@@ -11,6 +11,7 @@ export interface OperatorRecord {
   jurisdiction?: string;
   permittedActivities?: string[];
   checkedAt?: string;
+  statusDetail?: string;
 }
 export interface GameRecord {
   title: string;
@@ -162,6 +163,7 @@ export function calculateTrustScore(evidence: Evidence[]): number {
     else if (label === "publisher metadata extracted" || label === "page title") score += 1;
     else if (label === "domain appears on regulator warning list") score -= 100;
     else if (label.startsWith("licence status: suspended") || label.startsWith("licence status: revoked")) score -= 80;
+    else if (label.startsWith("licence status: unknown")) score -= 20;
     else if (label === "legal entity mismatch" || label === "licence number mismatch" || label === "exact website domain mismatch" || label.includes("licence scope")) score -= 55;
     else if (label === "provider mismatch") score -= 25;
     else if (label.includes("digital signature mismatch")) score -= 40;
@@ -211,7 +213,7 @@ export function verifySubmission(input: VerificationClaims): VerificationResult 
     const activityMatches = !operator.permittedActivities?.length || operator.permittedActivities.some((activity) => /remote.*casino|casino.*remote|online.*casino/i.test(activity));
     if (domainOperator) evidence.push({ level: "info", label: "Operator found by exact domain", detail: `${domain} is listed under ${operator.name} in the ${operator.regulator} register. No manual operator name was needed.`, sourceUrl: operator.sourceUrl });
     if (operator.status !== "active") {
-      evidence.push({ level: operator.status === "suspended" || operator.status === "revoked" ? "danger" : "warning", label: `Licence status: ${operator.status}`, detail: `${operator.regulator} lists licence ${operator.licenseNumber} as ${operator.status}.`, sourceUrl: operator.sourceUrl });
+      evidence.push({ level: operator.status === "suspended" || operator.status === "revoked" ? "danger" : "warning", label: `Licence status: ${operator.status}`, detail: operator.statusDetail ?? `${operator.regulator} lists licence ${operator.licenseNumber} as ${operator.status}.`, sourceUrl: operator.sourceUrl });
     }
     if (!legalEntityMatches) evidence.push({ level: "danger", label: "Legal entity mismatch", detail: `The register identifies the licensee as ${operator.name}, not ${input.legalEntity}.`, sourceUrl: operator.sourceUrl });
     if (!licenseMatches) evidence.push({ level: "danger", label: "Licence number mismatch", detail: `The official record lists ${operator.licenseNumber}, not the supplied number.`, sourceUrl: operator.sourceUrl });
