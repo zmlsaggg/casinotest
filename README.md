@@ -1,53 +1,30 @@
 # Slot Verifier
 
-A TypeScript web app for checking the provenance of online slot games and the trust signals of the casinos hosting them.
+A browser-only evidence checker for online casino domains and slot-game provenance. There is **no backend, database, proxy, or account system**. User input and imported datasets remain in the browser.
 
-## Current status
+## Checks implemented
+- URL parsing, HTTPS, embedded credentials, IDN/Punycode and hostname warnings.
+- Public RDAP domain lookup through `https://rdap.org` for registration events and nameservers. Availability depends on network/CORS and registry responses.
+- Importable JSON snapshots for regulator operator records and official provider game catalogues.
+- Exact operator/domain and game/provider matching with explainable Verified, Suspicious and Unverified outcomes.
+- Evidence links, dataset snapshot date, and explicit handling of missing/inconclusive records.
+- Unit tests for matching, mismatches, missing data and malformed imports.
 
-This is the initial MVP scaffold. The current checker performs **local URL hygiene checks only** (URL parsing, HTTPS presence, embedded credentials, and basic hostname warnings). It does not yet verify a casino licence, game-provider identity, or whether a game is an authentic provider build. The UI deliberately reports **Unverified** until evidence-backed checks exist.
+## Important limits
+The app does not scrape or execute casino pages. Browser same-origin/CORS rules prevent reliable inspection of arbitrary third-party page contents. RDAP is domain-registration data, **not a casino licence check**. No regulator or provider dataset is bundled as authoritative in this version: import a dataset assembled from primary sources and preserve each record's source URL and snapshot date.
 
-## Product goals
+A missing operator/game in an imported dataset is not proof of fraud. A `Verified` result means the imported records match the entered claims; it does not certify the casino or guarantee that the live game binary is authentic. Always open primary source links and check freshness. Never import untrusted datasets as authoritative.
 
-- Accept a casino page URL or a direct slot URL.
-- Identify the casino operator and the game/provider where possible.
-- Cross-check public regulator registers and official provider game catalogs.
-- Detect domain impersonation, copied game pages, and mismatched provider branding.
-- Return one of three evidence-based verdicts: `Verified`, `Suspicious`, or `Unverified`.
-- Show the sources and reasons behind every finding.
-
-## Trust model
-
-- **Verified**: sufficient authoritative evidence confirms the operator/domain and game/provider relationship.
-- **Suspicious**: reliable evidence indicates impersonation, a mismatch, or a known warning.
-- **Unverified**: evidence is missing, inconclusive, or unavailable.
-
-Missing public records are not proof of fraud. HTTPS is not proof of legitimacy. The product must never turn an absence of evidence into a positive or negative claim.
+## Dataset format
+See [src/verification-schema.example.json](src/verification-schema.example.json). The JSON object must contain `operators` and `games` arrays. Operator records require name, domains, licence number, regulator, status (`active`, `suspended`, `revoked`, `unknown`) and source URL. Game records require exact title, provider and official source URL.
 
 ## Development
-
-Requirements: Node.js 20+.
-
+Requires Node.js 20+.
 ```bash
 npm install
 npm run dev
 npm run typecheck
+npm test
 npm run build
 ```
-
-## Planned architecture
-
-1. URL normalization and safe input validation.
-2. Server-side URL inspection with SSRF protections (private/reserved IP blocking, redirect re-validation, response-size and timeout limits).
-3. Casino/operator identity resolution.
-4. Public regulator-source adapters, with source timestamps and evidence links.
-5. Official game-provider catalog adapters and game identity matching.
-6. Scoring and verdict engine with explainable evidence.
-7. Optional browser extension using the same verification API.
-
-## Data and API policy
-
-Prefer public sources that work without user API keys. Each integration must document its terms, coverage, rate limits, and freshness. Do not scrape private areas, bypass access controls, or claim that a source is comprehensive when it is not.
-
-## Security
-
-Never fetch a user-supplied URL directly from a privileged server without strict SSRF defenses. Do not execute page scripts or download arbitrary assets as part of the initial verification flow.
+CI runs all four quality gates. npm caching is disabled until a lockfile is committed, preventing the previous setup-node missing-lockfile failure.
