@@ -115,7 +115,14 @@ export async function syncSpelinspektionen() {
   return {
     records,
     adverse: adverseDecisions,
-    debug: { ...debug, holderLinks: holderLinks.size ?? holderLinks.length, fetchedHolders: limited.length, parsedHolders: pages.filter(Boolean).length },
+    debug: {
+      ...debug,
+      holderLinks: allLinks.size,
+      fetchedHolders: limited.length,
+      parsedHolders: pages.filter(Boolean).length,
+      listSample: listHtml.replace(/\s+/g, " ").slice(0, 2500),
+      holderSample: limited[0] ? (await fetchText(limited[0], { timeout: 20_000, retries: 0 }).catch((error) => String(error))).replace(/\s+/g, " ").slice(0, 4000) : undefined
+    },
     info: {
       code: "SPELINSPEKTIONEN",
       name: "Spelinspektionen",

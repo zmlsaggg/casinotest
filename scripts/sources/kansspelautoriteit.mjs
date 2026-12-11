@@ -110,6 +110,8 @@ export async function syncKansspelautoriteit() {
   }
   if (!records.length) throw new Error("Kansspelwijzer produced zero records");
   saveDebug("kansspelwijzer-providers.json", JSON.stringify(providers.slice(0, 5), null, 2));
+  debug.indexSample = index.replace(/\s+/g, " ").slice(0, 1500);
+  debug.providerSample = JSON.stringify(providers.slice(0, 2));
   return {
     records,
     debug,
