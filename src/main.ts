@@ -232,7 +232,7 @@ form.addEventListener("submit", async (event) => {
     const title = verdict === "real" ? "Official operator evidence matched" : verdict === "fake" ? "Strong conflicting or adverse evidence" : "Not enough current evidence";
     const summary = verdict === "real"
       ? "An active regulator record matches the exact root domain. Supporting checks are shown below; this is not a guarantee of fair play."
-      : verdict === "suspicious"
+      : verdict === "fake"
         ? "A strong mismatch or regulator warning was found. Review the linked primary source before using this site."
         : "The available sources do not yet establish a reliable licence match. Missing records or blocked page access do not mean the casino is fake.";
     metadataStatus.textContent = `Scan complete · ${metadata.method === "unavailable" ? "page reader blocked" : "page metadata read"} · ${allEvidence.length} evidence signals collected.`;
