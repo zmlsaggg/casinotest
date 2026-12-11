@@ -1,18 +1,18 @@
 {
-  "startedAt": "2026-12-11T23:16:32.567Z",
+  "startedAt": "2026-12-11T23:19:34.242Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4515,
-      "ms": 1420,
+      "ms": 993,
       "extra": []
     },
     {
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 2031,
+      "ms": 1460,
       "extra": [
         "30 enforcement records"
       ],
@@ -25,7 +25,7 @@
       "code": "SPELINSPEKTIONEN",
       "status": "ok",
       "records": 184,
-      "ms": 1549,
+      "ms": 1582,
       "extra": [],
       "debug": {
         "bytes": 187847,
@@ -60,14 +60,14 @@
       "code": "GGL",
       "status": "ok",
       "records": 98,
-      "ms": 30344,
+      "ms": 28337,
       "extra": []
     },
     {
       "code": "KSA",
       "status": "error",
       "error": "Kansspelwijzer produced zero records ({\"https://openovergokken.nl/kansspelwijzer/\":{\"bytes\":62699,\"links\":0},\"sitemapProviders\":0,\"indexSample\":\"<!DOCTYPE html> <html lang=\\\"nl\\\" dir=\\\"ltr\\\"> <head> <meta charset=\\\"utf-8\\\" /> <meta name=\\\"description\\\" content=\\\"Kijk op deze pagina welke aanbieders een vergunning hebben van de Kansspelautoriteit om gokspelen aan te bieden\\\" /> <link rel=\\\"canonical\\\" href=\\\"https://openovergokken.nl/k)",
-      "ms": 1478,
+      "ms": 1638,
       "debug": {
         "https://openovergokken.nl/kansspelwijzer/": {
           "bytes": 62699,
@@ -81,10 +81,10 @@
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 249
+      "ms": 153
     }
   ],
-  "finishedAt": "2026-12-11T23:17:09.656Z",
+  "finishedAt": "2026-12-11T23:20:08.428Z",
   "licenceCount": 4231,
-  "warningCount": 530
+  "warningCount": 560
 }
