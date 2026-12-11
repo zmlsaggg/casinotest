@@ -24,33 +24,23 @@ const statusOf = (value) => {
   return "unknown";
 };
 
+const ROW_PATTERN = /^(?:\d{1,3}\s+)?((?:OGL|CGA)\/\d{4}\/\d{1,5}\/\d{3,4})\s+(.+?)\s+(B2C|B2B)\s+(\d{3,8})\s+(\d{1,2}-[A-Za-z]{3}-\d{2,4})\s+(N\/A|\d{1,2}-[A-Za-z]{3}-\d{2,4})\s*(.*)$/i;
+
+/** The CGA registry PDF is a visual table: reconstruct full rows from text items. */
 function rowsToRegistryObjects(rows) {
-  const header = rows.find((row) => row.cells.some((cell) => /license\s*number/i.test(cell)));
-  if (!header) return [];
-  const columns = header.cells.map((cell) => cell.toLowerCase());
-  const findColumn = (pattern) => columns.findIndex((cell) => pattern.test(cell));
-  const index = {
-    number: findColumn(/license\s*number/),
-    licensee: findColumn(/^licensee$/),
-    type: findColumn(/company\s*type/),
-    registration: findColumn(/registration\s*number/),
-    issued: findColumn(/^issued$/),
-    expires: findColumn(/^expires$/),
-    status: findColumn(/status/)
-  };
   const objects = [];
   for (const row of rows) {
-    const cells = row.cells;
-    const number = cells[index.number] ?? "";
-    if (!/^(?:OGL|CGA)\/\d{4}\//i.test(number)) continue;
+    const joined = row.cells.join(" ").replace(/\s+/g, " ").trim();
+    const match = ROW_PATTERN.exec(joined);
+    if (!match) continue;
     objects.push({
-      licenceNumber: number.trim(),
-      licensee: (cells[index.licensee] ?? "").trim(),
-      companyType: (cells[index.type] ?? "").trim(),
-      registration: (cells[index.registration] ?? "").trim(),
-      issued: normalizeDate(cells[index.issued]),
-      expires: normalizeDate(cells[index.expires]),
-      status: (cells[index.status] ?? "").trim()
+      licenceNumber: match[1].trim(),
+      licensee: match[2].trim(),
+      companyType: match[3].trim(),
+      registration: match[4].trim(),
+      issued: normalizeDate(match[5]),
+      expires: normalizeDate(match[6]),
+      status: match[7].trim()
     });
   }
   return objects;
@@ -137,6 +127,7 @@ export async function syncCga() {
   return {
     records,
     enforcement,
+    debug: { pages: pages.length, rowsScanned: pages.reduce((sum, items) => sum + itemsToRows(items).length, 0) },
     info: {
       code: "CGA",
       name: "Curaçao Gaming Authority",

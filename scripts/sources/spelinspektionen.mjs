@@ -24,7 +24,23 @@ function parseHolderPage(html) {
 }
 
 export async function syncSpelinspektionen() {
-  const listHtml = await fetchText(`${REGISTER}?page=1&tab=1`, { timeout: 45_000 });
+  const debug = {};
+  let listHtml = "";
+  for (const candidate of [
+    `${REGISTER}`,
+    `${REGISTER}?page=1`,
+    `${REGISTER}?page=1&tab=1`
+  ]) {
+    try {
+      listHtml = await fetchText(candidate, { timeout: 45_000 });
+    } catch (error) {
+      debug[candidate] = `error: ${error.message}`;
+      continue;
+    }
+    const found = (listHtml.match(/licenshallare\/\?id=/g) ?? []).length;
+    debug[candidate] = { bytes: listHtml.length, holderLinks: found };
+    if (found > 0) break;
+  }
   const holderLinks = [...new Set(anchors(listHtml, REGISTER)
     .filter((anchor) => /licenshallare\/\?id=/.test(anchor.url))
     .map((anchor) => anchor.url))];
@@ -86,6 +102,7 @@ export async function syncSpelinspektionen() {
   return {
     records,
     adverse: adverseDecisions,
+    debug: { ...debug, holderLinks: holderLinks.size ?? holderLinks.length, fetchedHolders: limited.length, parsedHolders: pages.filter(Boolean).length },
     info: {
       code: "SPELINSPEKTIONEN",
       name: "Spelinspektionen",

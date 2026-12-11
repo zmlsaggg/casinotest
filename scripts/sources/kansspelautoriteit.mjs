@@ -23,7 +23,18 @@ function parseProvider(html) {
 }
 
 export async function syncKansspelautoriteit() {
-  const index = await fetchText(SOURCE, { timeout: 45_000 });
+  const debug = {};
+  let index = "";
+  for (const candidate of [SOURCE + "/", SOURCE, "https://www.kansspelautoriteit.nl/kansspelwijzer/", "https://kansspelautoriteit.nl/kansspelwijzer/"]) {
+    try {
+      index = await fetchText(candidate, { timeout: 30_000, retries: 0 });
+      debug[candidate] = { bytes: index.length, links: (index.match(/kansspelwijzer\/\d+/g) ?? []).length };
+      if (index.length > 1000) break;
+    } catch (error) {
+      debug[candidate] = `error: ${error.message}`;
+    }
+  }
+  if (!index) throw new Error(`Kansspelwijzer unreachable: ${JSON.stringify(debug)}`);
   const dom = parseHtml(index);
   const apiHost = dom.select("script", (attrs) => Boolean(attrs.src)).map((element) => element.attrs.src).find((src) => /^https?:\/\//.test(src));
   let providers;
@@ -92,6 +103,7 @@ export async function syncKansspelautoriteit() {
   if (!records.length) throw new Error("Kansspelwijzer produced zero records");
   return {
     records,
+    debug,
     info: {
       code: "KSA",
       name: "Kansspelautoriteit",

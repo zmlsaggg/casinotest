@@ -49,6 +49,7 @@ export async function syncUkgc() {
     domainNames.set(id, [...new Set([...(domainNames.get(id) ?? []), host])]);
   }
   const records = [];
+  const seen = new Map();
   for (const row of licences) {
     const id = pick(row, "Account Number");
     const licensee = names.get(id) ?? pick(row, "Licence Account Name", "Account Name");
@@ -56,8 +57,11 @@ export async function syncUkgc() {
     if (!id || !licensee || !licenceNumber) continue;
     const activity = pick(row, "Activity", "Product", "Licensed Activity");
     const type = pick(row, "Licence Type", "License Type", "Type");
+    const baseId = `UKGC:${licenceNumber}:${type}:${activity}`;
+    const occurrence = (seen.get(baseId) ?? 0) + 1;
+    seen.set(baseId, occurrence);
     records.push({
-      id: `UKGC:${licenceNumber}:${type}:${activity}`,
+      id: `${baseId}#${occurrence}`,
       regulator: "UKGC",
       regulatorName: "UK Gambling Commission",
       jurisdiction: "GB",

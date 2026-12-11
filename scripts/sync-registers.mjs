@@ -83,7 +83,7 @@ async function main() {
         const entries = (result.warnings ?? []).filter((entry) => entry.domain);
         warnings.push(...entries);
         regulators.push({ ...result.info, licenceCount: 0, syncedAt: new Date().toISOString() });
-        report.sources.push({ code: source.code, status: "ok", warnings: entries.length, ms: Date.now() - startedAt });
+        report.sources.push({ code: source.code, status: "ok", warnings: entries.length, ms: Date.now() - startedAt, debug: result.debug });
       } else {
         licences.push(...records);
         regulators.push({ ...result.info, licenceCount: records.length, syncedAt: new Date().toISOString() });
@@ -102,7 +102,7 @@ async function main() {
           }
           extra.push(`${result.enforcement.length} enforcement records`);
         }
-        report.sources.push({ code: source.code, status: "ok", records: records.length, ms: Date.now() - startedAt, extra });
+        report.sources.push({ code: source.code, status: "ok", records: records.length, ms: Date.now() - startedAt, extra, debug: result.debug });
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
