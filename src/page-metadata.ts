@@ -36,6 +36,24 @@ function pageLicenseNumber(text: string): string | undefined {
   return clean(match?.[1]);
 }
 
+async function readTextLimited(response: Response, maxBytes: number): Promise<string> {
+  const reader = response.body?.getReader();
+  if (!reader) return (await response.text()).slice(0, maxBytes);
+  const decoder = new TextDecoder();
+  let output = "";
+  let total = 0;
+  try {
+    while (total < maxBytes) {
+      const part = await reader.read();
+      if (part.done) break;
+      const chunk = part.value.subarray(0, maxBytes - total);
+      total += chunk.byteLength;
+      output += decoder.decode(chunk, { stream: true });
+      if (total >= maxBytes) { await reader.cancel(); break; }
+    }
+  } finally { reader.releaseLock(); }
+  return output + decoder.decode();
+}
 function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method" | "notes"> {
   const doc = new DOMParser().parseFromString(html.slice(0, MAX_HTML_CHARS), "text/html");
   const meta = (selector: string) => clean(doc.querySelector<HTMLMetaElement>(selector)?.content);
@@ -66,13 +84,22 @@ function extractHtml(html: string, hostname: string): Omit<PageMetadata, "method
   const resourceUrls = Array.from(doc.querySelectorAll<HTMLScriptElement | HTMLIFrameElement>("script[src], iframe[src]")).map((node) => node.src);
   const providerResource = resourceUrls.find((src) => providerHints.some(([key]) => src.toLowerCase().includes(key)));
   const providerFromResource = providerResource ? providerHints.find(([key]) => providerResource.toLowerCase().includes(key))?.[1] : undefined;
+  const providerHints: Array<[string, string]> = [
+    ["pragmaticplay", "Pragmatic Play"], ["evolution", "Evolution"], ["playngo", "Playngo"],
+    ["hacksawgaming", "Hacksaw Gaming"], ["relaxgaming", "Relax Gaming"], ["netent", "NetEnt"],
+    ["microgaming", "Microgaming"], ["nolimitcity", "Nolimit City"], ["yggdrasil", "Yggdrasil"],
+    ["quickspin", "Quickspin"], ["redtiger", "Red Tiger"], ["bgaming", "BGaming"], ["spribe", "Spribe"]
+  ];
+  const resourceUrls = Array.from(doc.querySelectorAll<HTMLScriptElement | HTMLIFrameElement>("script[src], iframe[src]")).map((node) => node.src);
+  const providerResource = resourceUrls.find((src) => providerHints.some(([key]) => src.toLowerCase().includes(key)));
+  const providerFromResource = providerResource ? providerHints.find(([key]) => providerResource.toLowerCase().includes(key))?.[1] : undefined;
   return {
     operatorName: operatorName && !/^(home|welcome|online casino|casino)$/i.test(operatorName) ? operatorName : undefined,
     pageTitle: title,
     legalEntity,
     licenseNumber: pageLicenseNumber(pageText),
     gameTitle: getName(game) ?? meta('meta[property="og:title"]'),
-    providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1]) ?? providerFromResource
+    providerName: getName(game?.provider) ?? getName(game?.manufacturer) ?? getName(game?.creator) ?? clean(providerMatch?.[1]) ?? providerFromResource ?? providerFromResource
   };
 }
 
@@ -124,7 +151,7 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
     const response = await fetch(url.toString(), { signal: signal ?? AbortSignal.timeout(9000), headers: { Accept: "text/html" } });
     if (!response.ok) throw new Error("The website returned HTTP " + response.status + ".");
     if (!(response.headers.get("content-type") ?? "").includes("text/html")) throw new Error("The URL did not return an HTML page.");
-    const extracted = extractHtml((await response.text()).slice(0, MAX_HTML_CHARS), url.hostname);
+    const extracted = extractHtml(await readTextLimited(response, MAX_HTML_CHARS), url.hostname);
     if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName) {
       return { ...extracted, method: "direct-html", notes: ["Extracted from page metadata/JSON-LD. Publisher-supplied values are unverified claims."] };
     }
@@ -133,7 +160,7 @@ export async function inspectPageMetadata(rawUrl: string, signal?: AbortSignal):
     try {
       const response = await fetch("https://r.jina.ai/" + url.toString(), { signal: signal ?? AbortSignal.timeout(12000), headers: { Accept: "text/plain" } });
       if (!response.ok) throw new Error("Reader returned HTTP " + response.status + ".");
-      const extracted = extractReaderText((await response.text()).slice(0, 500_000));
+      const extracted = extractReaderText(await readTextLimited(response, 500_000));
       extracted.operatorName ??= clean(url.hostname.replace(/^www\./i, "").split(".")[0].replace(/[-_]+/g, " "));
       if (extracted.operatorName || extracted.legalEntity || extracted.licenseNumber || extracted.gameTitle || extracted.providerName || extracted.pageTitle) {
         return { ...extracted, method: "reader", notes: ["Extracted through Jina Reader because direct page access was blocked or incomplete. The submitted URL is sent to this third-party service; extracted text is not regulator evidence."] };
