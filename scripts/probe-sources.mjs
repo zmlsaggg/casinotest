@@ -213,6 +213,24 @@ try {
   results["ksa-page-text"] = { error: String(error).slice(0, 200) };
 }
 
+// Which Kansspelwijzer entries lack brand/website blocks, and what they look like
+try {
+  const samples = [5, 8, 12, 21, 40];
+  const out = {};
+  for (const id of samples) {
+    const response = await fetch(`https://openovergokken.nl/kansspelwijzer/${id}`, { headers: { "User-Agent": BROWSER_UA, Accept: "text/html" } });
+    const html = await response.text();
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ")
+      .replace(/<\/(?:p|div|li|h[1-6]|tr|td|th|span)>/gi, "\n").replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ").split("\n").map((line) => line.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const start = text.indexOf("Kruimelpad");
+    out[id] = { status: response.status, slice: text.slice(start, start + 34).join(" | ") };
+  }
+  results["ksa-pages"] = out;
+} catch (error) {
+  results["ksa-pages"] = { error: String(error).slice(0, 200) };
+}
+
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));
