@@ -108,7 +108,12 @@ export async function syncKansspelautoriteit() {
       });
     }
   }
-  if (!records.length) throw new Error("Kansspelwijzer produced zero records");
+  if (!records.length) {
+    debug.indexSample = index.replace(/\s+/g, " ").slice(0, 1200);
+    const error = new Error(`Kansspelwijzer produced zero records (${JSON.stringify(debug).slice(0, 400)})`);
+    error.debug = debug;
+    throw error;
+  }
   saveDebug("kansspelwijzer-providers.json", JSON.stringify(providers.slice(0, 5), null, 2));
   debug.indexSample = index.replace(/\s+/g, " ").slice(0, 1500);
   debug.providerSample = JSON.stringify(providers.slice(0, 2));

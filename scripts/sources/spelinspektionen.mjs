@@ -123,7 +123,11 @@ export async function syncSpelinspektionen() {
       }
     }
   }
-  if (!records.length) throw new Error("Spelinspektionen produced zero online-casino records");
+  if (!records.length) {
+    const error = new Error(`Spelinspektionen produced zero online-casino records (${JSON.stringify(debug).slice(0, 400)})`);
+    error.debug = debug;
+    throw error;
+  }
   return {
     records,
     adverse: adverseDecisions,

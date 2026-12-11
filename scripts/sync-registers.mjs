@@ -107,7 +107,7 @@ async function main() {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.warn(`[sync] ${source.code} failed: ${message}`);
-      report.sources.push({ code: source.code, status: "error", error: message, ms: Date.now() - startedAt });
+      report.sources.push({ code: source.code, status: "error", error: message, ms: Date.now() - startedAt, debug: error?.debug });
       const cached = previousLicences.filter((record) => record.regulator === source.code);
       if (source.kind === "licences" && cached.length) {
         licences.push(...cached);
