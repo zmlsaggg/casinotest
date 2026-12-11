@@ -64,11 +64,14 @@ export interface VerificationClaims {
 export const EMPTY_DATASET: VerificationDataset = { operators: [], games: [], deniedUrls: [] };
 const clean = (value: string) => value.trim().toLocaleLowerCase().replace(/^www\./, "");
 const same = (a: string, b: string) => clean(a) === clean(b);
-const domainMatches = (host: string, registered: string) => {
-  const candidate = clean(host);
-  const official = clean(registered);
-  return candidate === official || candidate.endsWith(`.${official}`);
-};
+const domainMatches = (host: string, registered: string) => clean(host) === clean(registered);
+function registrableDomain(hostname: string): string {
+  const labels = clean(hostname).split(".").filter(Boolean);
+  if (labels.length <= 2) return labels.join(".");
+  const suffix = labels.slice(-2).join(".");
+  const twoLevelSuffixes = new Set(["co.uk", "org.uk", "com.au", "net.au", "co.nz", "com.br", "co.za", "com.mx", "com.sg", "com.hk", "co.jp"]);
+  return twoLevelSuffixes.has(suffix) ? labels.slice(-3).join(".") : labels.slice(-2).join(".");
+}
 const safeSource = (value: unknown): value is string => {
   if (typeof value !== "string") return false;
   try { return new URL(value).protocol === "https:"; } catch { return false; }
@@ -174,7 +177,7 @@ export function calculateTrustScore(evidence: Evidence[]): number {
 export function verifySubmission(input: VerificationClaims): VerificationResult {
   const { inspection, dataset } = input;
   const evidence: Evidence[] = inspection.signals.map((signal) => ({ ...signal }));
-  const domain = inspection.hostname ?? "";
+  const domain = inspection.hostname ? registrableDomain(inspection.hostname) : "";
   if (!domain || !inspection.normalizedUrl) {
     return { verdict: "suspicious", title: "Invalid address", summary: inspection.summary, evidence, domain, trustScore: 0 };
   }
