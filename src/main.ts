@@ -219,7 +219,7 @@ form.addEventListener("submit", async (event) => {
     metadataStatus.textContent = "Page read complete. Checking RDAP and independent review sources in parallel…";
     step("rdap", "running"); step("reviews", "running");
     const [rdap, reputation] = await Promise.all([
-      lookupDomainRdap(inspection.hostname, AbortSignal.timeout(12000)),
+      lookupDomainRdap(domain, AbortSignal.timeout(12000)),
       searchCasinoReputation(inspection.hostname, AbortSignal.timeout(15000))
     ]);
     step("rdap", rdap.some((item) => item.label === "RDAP unavailable") ? "unavailable" : "done");
