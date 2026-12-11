@@ -18,7 +18,7 @@ export interface UrlInspection {
 export function isSpecificGameUrl(rawUrl: string): boolean {
   try {
     const url = new URL(/^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`);
-    return url.pathname.replace(/\\/+$/, "") !== "";
+    return url.pathname.replace(/\/+$/, "") !== "";
   } catch {
     return false;
   }
