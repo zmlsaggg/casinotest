@@ -139,6 +139,38 @@ try {
   results["ggl-markup"] = { error: String(error).slice(0, 200) };
 }
 
+// Kansspelwijzer hydration discovery
+try {
+  const page = await fetch("https://openovergokken.nl/kansspelwijzer/", { headers: { "User-Agent": BROWSER_UA, Accept: "text/html" } });
+  const html = await page.text();
+  const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((match) => match[1]);
+  const inline = [...html.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]).join("\n");
+  const dataAttrs = [...html.matchAll(/data-[a-z-]+="([^"]{1,200})"/g)].map((match) => match[1]).slice(0, 40);
+  const candidates = ["https://openovergokken.nl/kansspelwijzer/2", "https://openovergokken.nl/kansspelwijzer?page=2", "https://openovergokken.nl/kansspelwijzer.json"];
+  const probeResults = {};
+  for (const url of candidates) {
+    try {
+      const response = await fetch(url, { headers: { "User-Agent": BROWSER_UA, Accept: "*/*" } });
+      const text = await response.text();
+      probeResults[url] = { status: response.status, type: response.headers.get("content-type"), bytes: text.length, firstProvider: text.match(/kansspelwijzer\/(\d+)/)?.[1], hasBetmgm: /BetMGM/i.test(text) };
+    } catch (error) { probeResults[url] = { error: String(error).slice(0, 120) }; }
+  }
+  results["ksa-hydration"] = {
+    status: page.status,
+    bytes: html.length,
+    scripts: scripts.slice(0, 12),
+    inlineMentions: {
+      kansspelwijzerApi: /kansspelwijzer[^"'\s]{0,40}api|api[^"'\s]{0,40}kansspelwijzer/i.test(inline),
+      fetchCalls: [...inline.matchAll(/fetch\(([^)]{0,140})\)/g)].map((match) => match[1]).slice(0, 8),
+      urlPatterns: [...new Set([...inline.matchAll(/["'](\/[a-z0-9/_.-]*(?:api|json|load|kansspel)[a-z0-9/_.-]*)["']/gi)].map((match) => match[1]))].slice(0, 12)
+    },
+    dataAttrs: dataAttrs.slice(0, 20),
+    probeResults
+  };
+} catch (error) {
+  results["ksa-hydration"] = { error: String(error).slice(0, 200) };
+}
+
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));
