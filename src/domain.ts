@@ -11,6 +11,24 @@ export interface UrlInspection {
 }
 
 /**
+ * Only treat a URL as a game scan when its path/query explicitly identifies
+ * a game route. Casino homepages, marketing pages and generic sections remain
+ * operator/domain scans and must never require a provider.
+ */
+export function isSpecificGameUrl(rawUrl: string): boolean {
+  try {
+    const url = new URL(/^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`);
+    const segments = decodeURIComponent(url.pathname).toLowerCase().split("/").filter(Boolean);
+    const gameRoute = /^(games?|slots?|play|launch|demo|game-launch)$/i;
+    if (segments.some((segment) => gameRoute.test(segment))) return true;
+    const gameQueryKeys = new Set(["game", "gameid", "game_id", "slot", "slotid", "slot_id", "launch", "provider"]);
+    return Array.from(url.searchParams.keys()).some((key) => gameQueryKeys.has(key.toLowerCase()));
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Performs local URL hygiene checks only. It does not establish licensing,
  * game authenticity, or casino legitimacy.
  */

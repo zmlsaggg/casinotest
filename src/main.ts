@@ -1,5 +1,5 @@
 import "./style.css";
-import { inspectUrl } from "./domain";
+import { inspectUrl, isSpecificGameUrl } from "./domain";
 import { EMPTY_DATASET, calculateTrustScore, lookupDomainRdap, validateDataset, verifySubmission, type Evidence, type VerificationDataset } from "./verification";
 import { importUkgcBusinessRegister } from "./ukgc-csv";
 import { inspectPageMetadata } from "./page-metadata";
@@ -180,7 +180,7 @@ form.addEventListener("submit", async (event) => {
   button.querySelector("span")!.textContent = "Scanning…";
   const domain = rootDomain(inspection.hostname);
   const submittedUrl = new URL(inspection.normalizedUrl);
-  const domainOnlyScan = submittedUrl.pathname === "/";
+  const domainOnlyScan = !isSpecificGameUrl(inspection.normalizedUrl);
   result.classList.remove("hidden");
   result.innerHTML = `
     <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Collecting evidence</h2></div><span class="verdict">SCANNING</span></div>
