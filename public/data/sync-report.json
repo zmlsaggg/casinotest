@@ -1,18 +1,18 @@
 {
-  "startedAt": "2026-12-11T23:13:35.216Z",
+  "startedAt": "2026-12-11T23:16:32.567Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4515,
-      "ms": 925,
+      "ms": 1420,
       "extra": []
     },
     {
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 1478,
+      "ms": 2031,
       "extra": [
         "30 enforcement records"
       ],
@@ -23,27 +23,51 @@
     },
     {
       "code": "SPELINSPEKTIONEN",
-      "status": "error",
-      "error": "Spelinspektionen produced zero online-casino records (rows=0, headers=[])",
-      "ms": 1176,
+      "status": "ok",
+      "records": 184,
+      "ms": 1549,
+      "extra": [],
       "debug": {
         "bytes": 187847,
-        "rows": 0,
-        "headers": []
+        "rows": 2170,
+        "headers": [
+          "adress1",
+          "adress2",
+          "aktr",
+          "butiksid",
+          "inlsarid",
+          "land",
+          "licensfrom",
+          "licenstom",
+          "licenstyp",
+          "notering",
+          "noteringstyp",
+          "noteringswebbadress",
+          "platsadress1",
+          "platsadress2",
+          "platsland",
+          "platsnamn",
+          "platspostnr",
+          "platsstad",
+          "postnr",
+          "stad",
+          "status",
+          "webbadress"
+        ]
       }
     },
     {
       "code": "GGL",
       "status": "ok",
       "records": 98,
-      "ms": 27895,
+      "ms": 30344,
       "extra": []
     },
     {
       "code": "KSA",
       "status": "error",
       "error": "Kansspelwijzer produced zero records ({\"https://openovergokken.nl/kansspelwijzer/\":{\"bytes\":62699,\"links\":0},\"sitemapProviders\":0,\"indexSample\":\"<!DOCTYPE html> <html lang=\\\"nl\\\" dir=\\\"ltr\\\"> <head> <meta charset=\\\"utf-8\\\" /> <meta name=\\\"description\\\" content=\\\"Kijk op deze pagina welke aanbieders een vergunning hebben van de Kansspelautoriteit om gokspelen aan te bieden\\\" /> <link rel=\\\"canonical\\\" href=\\\"https://openovergokken.nl/k)",
-      "ms": 1386,
+      "ms": 1478,
       "debug": {
         "https://openovergokken.nl/kansspelwijzer/": {
           "bytes": 62699,
@@ -57,10 +81,10 @@
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 193
+      "ms": 249
     }
   ],
-  "finishedAt": "2026-12-11T23:14:08.299Z",
-  "licenceCount": 4047,
-  "warningCount": 500
+  "finishedAt": "2026-12-11T23:17:09.656Z",
+  "licenceCount": 4231,
+  "warningCount": 530
 }
