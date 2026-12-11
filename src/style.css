@@ -124,3 +124,8 @@ footer>span{font-size:9px;letter-spacing:.03em}
 .regulator-links{display:flex;flex-wrap:wrap;gap:8px 12px}
 .regulator-panel>p{margin:12px 0 0;color:#8794ad;font-size:9px;line-height:1.65}
 @media(max-width:520px){.regulator-grid{grid-template-columns:1fr}}
+
+
+.metadata-status{margin:12px 0 0;color:#aab8ca;font-size:11px;line-height:1.6}
+.metadata-status:before{content:"✳";color:var(--mint);margin-right:7px}
+.field-grid label{min-width:0}
