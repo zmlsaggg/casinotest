@@ -68,7 +68,7 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
 .footer-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid rgba(255,255,255,.07);font-size:9px;letter-spacing:.04em}
 .result{margin:24px 0 0;padding:25px;border-radius:18px;animation:card-in .45s ease both}.hidden{display:none}.result-head h2{margin:8px 0 0;font-size:23px;letter-spacing:-.05em}
 .verdict{padding:8px 11px;border:1px solid rgba(255,213,122,.24);border-radius:99px;background:rgba(255,213,122,.08);color:#ffd57a;font:500 9px "DM Mono",monospace;letter-spacing:.08em}
-.verdict.verified{border-color:rgba(198,255,107,.3);background:rgba(198,255,107,.08);color:var(--mint)}.verdict.suspicious{border-color:rgba(255,126,143,.3);background:rgba(255,126,143,.08);color:#ff9baa}
+.verdict.real{border-color:rgba(198,255,107,.3);background:rgba(198,255,107,.08);color:var(--mint)}.verdict.fake{border-color:rgba(255,126,143,.3);background:rgba(255,126,143,.08);color:#ff9baa}
 .result-summary{max-width:760px;color:#d0cadd;font-size:12px;line-height:1.7}.result-domain{display:flex;flex-direction:column;gap:6px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.result-domain strong{font:12px "DM Mono",monospace;overflow-wrap:anywhere}
 .signals-list{list-style:none;padding:0;margin:7px 0}.signal-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}.signal-dot{width:7px;height:7px;flex:none;margin-top:5px;border-radius:50%;background:#a99aff}
 .signal-row.warning .signal-dot{background:#ffd57a}.signal-row.danger .signal-dot{background:#ff899b}.signal-row.info .signal-dot{background:#a99aff}
@@ -127,3 +127,5 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
   .scan-progress li b{grid-column:2;margin-top:-3px}
 }
 @media(prefers-reduced-motion:reduce){.score-track i{transition:none}}
+
+.verdict.no-enough-info{border-color:rgba(255,213,122,.3);background:rgba(255,213,122,.08);color:#ffd57a}
