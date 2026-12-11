@@ -230,7 +230,7 @@ form.addEventListener("submit", async (event) => {
     const score = calculateTrustScore(allEvidence);
     const verdict = verification.verdict === "fake" ? "fake" : verification.verdict === "real" && score >= 75 ? "real" : "no-enough-info";
     const title = verdict === "real" ? "Official operator evidence matched" : verdict === "fake" ? "Strong conflicting or adverse evidence" : "Not enough current evidence";
-    const summary = verdict === "verified"
+    const summary = verdict === "real"
       ? "An active regulator record matches the exact root domain. Supporting checks are shown below; this is not a guarantee of fair play."
       : verdict === "suspicious"
         ? "A strong mismatch or regulator warning was found. Review the linked primary source before using this site."
@@ -253,7 +253,7 @@ function renderResult(verdict: string, title: string, summary: string, domain: s
       ${item.sourceUrl ? `<a href="${safeExternalUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>` : ""}</div>
     </li>`).join("");
   result.innerHTML = `
-    <div class="result-head"><div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict === "verified" ? "REAL" : verdict === "suspicious" ? "SUSPICIOUS" : "UNVERIFIED"}</span></div>
+    <div class="result-head"><div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(title)}</h2></div><span class="verdict ${verdict}">${verdict === "real" ? "REAL" : verdict === "fake" ? "FAKE" : "NO ENOUGH INFO"}</span></div>
     <div class="score-panel"><div><span>TRUST SCORE</span><strong>${trustScore}<small>/100</small></strong></div><div class="score-track"><i style="width:${trustScore}%"></i></div><p>Weighted evidence score · primary records carry far more weight than HTTPS or search visibility.</p></div>
     <p class="result-summary">${escapeHtml(summary)}</p>
     <div class="result-domain"><span>ROOT DOMAIN CHECKED</span><strong>${escapeHtml(domain)}</strong></div>
