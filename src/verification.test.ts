@@ -38,6 +38,13 @@ describe("Slot Verifier evidence engine", () => {
   it("requires both operator and game evidence for Verified", () => {
     expect(run({ gameTitle: "" }).verdict).toBe("unverified");
   });
+  it("does not confirm a game when no provider claim was supplied", () => {
+    expect(run({ providerName: "" }).verdict).toBe("unverified");
+  });
+  it("flags a suspended operator licence", () => {
+    const suspended = { ...dataset, operators: [{ ...dataset.operators[0], status: "suspended" as const }] };
+    expect(run({ dataset: suspended }).verdict).toBe("suspicious");
+  });
   it("rejects malformed imported datasets", () => {
     expect(() => validateDataset({ operators: "nope", games: [] })).toThrow();
   });
