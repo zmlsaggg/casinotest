@@ -439,3 +439,49 @@ describe("catalogue brand lookup", () => {
     expect(findCatalogEntry(dataset, "casino.com")).toBeUndefined();
   });
 });
+
+/**
+ * How much does the optional relay actually add?
+ *
+ * This is the measurement behind the product decision: with no relay, a scan
+ * still resolves licensing from the shipped snapshot (registry checks are local),
+ * so the verdict does not change — only the network-side evidence goes quiet.
+ * If that ever stops being true, this test fails and the relay stops being
+ * optional.
+ */
+describe("relay impact", () => {
+  const offline = (() => Promise.reject(new Error("network disabled in tests"))) as unknown as typeof fetch;
+
+  it("keeps the licensed verdict from local snapshots when no relay answers", async () => {
+    const { runScan } = await import("./verify");
+    const report = await runScan({ url: "https://stake.com", registry: dataset, readPage: false, fetcher: offline, useRelay: false });
+    expect(report.verdict === "real" || report.verdict === "caution").toBe(true);
+    expect(report.licenceMatches.length).toBeGreaterThan(0);
+    const dns = report.checks.find((check) => check.id === "dns");
+    // Without a relay the DNS check must say "unavailable", never "clean".
+    expect(dns?.evidence.some((item) => /unavailable/i.test(item.label))).toBe(true);
+  });
+
+  it("turns the same facts into collected evidence when the relay answers", async () => {
+    const { runScan } = await import("./verify");
+    const payload = {
+      host: "stake.com", root: "stake.com",
+      dns: { answered: true, via: "dns.google", soa: "clint.ns.cloudflare.com. dns.cloudflare.com. 1 2 3 4 5", nameservers: ["clint.ns.cloudflare.com", "meg.ns.cloudflare.com"], mail: ["mx1.example.net"], addresses: ["1.2.3.4"], txt: [] },
+      rdap: { ok: true, data: { events: [{ eventAction: "registration", eventDate: "2018-05-01T00:00:00Z" }, { eventAction: "expiration", eventDate: "2030-05-01T00:00:00Z" }], entities: [] } },
+      page: { ok: true, status: 200, url: "https://stake.com/", body: "<html><head><title>Stake</title></head><body><p>Licensed by the Curaçao Gaming Authority, licence OGL/2024/1451/0918.</p></body></html>" },
+      reviews: { guru: { ok: true, status: 200, body: "<script type=\"application/ld+json\">{\"aggregateRating\":{\"ratingValue\":9.1,\"reviewCount\":1400}}</script>", url: "https://casino.guru/en/online-casinos/stake/" } },
+      threats: { openphish: { ok: true, status: 200, body: "# feed\nhttps://unrelated.example/x\n" + "padding ".repeat(200) } }
+    };
+    const relayFetcher = (() => Promise.resolve(new Response(JSON.stringify(payload), { status: 200, headers: { "content-type": "application/json" } }))) as unknown as typeof fetch;
+    const report = await runScan({ url: "https://stake.com", registry: dataset, fetcher: offline, relayFetcher });
+    const dns = report.checks.find((check) => check.id === "dns");
+    const rdap = report.checks.find((check) => check.id === "rdap");
+    const threats = report.checks.find((check) => check.id === "threat");
+    expect(dns?.status).toBe("ok");
+    expect(dns?.evidence.some((item) => item.id === "dns.cloudflare")).toBe(true);
+    expect(rdap?.evidence.some((item) => item.id === "rdap.created")).toBe(true);
+    expect(threats?.status).toBe("ok");
+    // Same verdict, but now backed by collected evidence rather than gaps.
+    expect(report.verdict === "real" || report.verdict === "caution").toBe(true);
+  });
+});
