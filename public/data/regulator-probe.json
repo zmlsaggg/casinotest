@@ -3,8 +3,8 @@
     "status": 200,
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "bytes": 187847,
-    "ms": 1811,
-    "sample": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000f\u0007�]����\u0000\u0000\u0000�\u0001\u0000\u0000\u000f\u0000\u0000\u0000xl/workbook.xml�PMo�0 �+Q�#�\u0012�TQ�pA��IC�9$\u000e�h��\u000eП?�P�v���\u001f�����\u0010:q\u0006$�b#�gs) �d}<4��ӛ\\��C}Ixܧt\u0014<\u001f��F�9��RdZ\b�f���=�0��)\u001eTr�\u001b�$s \u0010����\u0017���̻��=ɛ��\u001f5�\u0011��\u0016 ��*\u0016�����' �\u000e\u001f:@#w���[C U� ��p�GR)\b��W\u0011o$�@��ϰ��1c��C\u001e}ܑ���w�7\u0012�acuk��R`�\u0019��V�ԝm��\b�8��G�;S��0��k������/PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000f\u0007�]j\u0000�?Y\u0001\u0000\u0000=\u0003\u0000\u0000\u0010\u0000\u0000\u0000docProps/app.xml���N�0 �_��~k7&��6�\u0004H\\p�\u0018�K\u0014Rw�h�(����'��Vv@�;��\u0017�w\u000e�xY�A \u000e��)\u001b�#\u0016��&Wz��\u0005\u0015�K6扰q�\u0005G 0�K4�5�lNd�0D9�J`�\u0013�\u0017 �*A>u��\u0014��pm�\u0002M�0�.��Ȧ\u001b�<�, ��\u0013���`I�s�{v둵�'֖J ��{%�ASPp��P&�^��\u0015���E&\u001c!Oj�k�d\\�.\u0010\u001a�)+-�c\u0001�O���\u0016j5~�}i\u0004L­tX<˜��6q �­ u�pk�Ǉ��r ���L(wb�Z8%4}O1ZO�Q;f^���9\u0000\u001d:��X���\u0005|",
+    "ms": 2010,
+    "sample": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000�\b�]����\u0000\u0000\u0000�\u0001\u0000\u0000\u000f\u0000\u0000\u0000xl/workbook.xml�PMo�0 �+Q�#�\u0012�TQ�pA��IC�9$\u000e�h��\u000eП?�P�v���\u001f�����\u0010:q\u0006$�b#�gs) �d}<4��ӛ\\��C}Ixܧt\u0014<\u001f��F�9��RdZ\b�f���=�0��)\u001eTr�\u001b�$s \u0010����\u0017���̻��=ɛ��\u001f5�\u0011��\u0016 ��*\u0016�����' �\u000e\u001f:@#w���[C U� ��p�GR)\b��W\u0011o$�@��ϰ��1c��C\u001e}ܑ���w�7\u0012�acuk��R`�\u0019��V�ԝm��\b�8��G�;S��0��k������/PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000�\b�]j\u0000�?Y\u0001\u0000\u0000=\u0003\u0000\u0000\u0010\u0000\u0000\u0000docProps/app.xml���N�0 �_��~k7&��6�\u0004H\\p�\u0018�K\u0014Rw�h�(����'��Vv@�;��\u0017�w\u000e�xY�A \u000e��)\u001b�#\u0016��&Wz��\u0005\u0015�K6扰q�\u0005G 0�K4�5�lNd�0D9�J`�\u0013�\u0017 �*A>u��\u0014��pm�\u0002M�0�.��Ȧ\u001b�<�, ��\u0013���`I�s�{v둵�'֖J ��{%�ASPp��P&�^��\u0015���E&\u001c!Oj�k�d\\�.\u0010\u001a�)+-�c\u0001�O���\u0016j5~�}i\u0004L­tX<˜��6q �­ u�pk�Ǉ��r ���L(wb�Z8%4}O1ZO�Q;f^���9\u0000\u001d:��X���\u0005|",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -15,9 +15,9 @@
   "https://www.spelinspektionen.se/api/licenseRegistry?licenseTypes=21&tab=2&page=1": {
     "status": 404,
     "type": "text/html; charset=utf-8",
-    "bytes": 84941,
-    "ms": 926,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-k2ZUgQzM3w9heefFV7HjycOXf8IaVP5Bdf+wPYOlgQY=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
+    "bytes": 84956,
+    "ms": 938,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-9sYg7G5M+r+wATOXEvSkdZ1I6A6HwtZylV0drmH9QYk=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -28,9 +28,9 @@
   "https://www.spelinspektionen.se/api/licenseRegistry/typeahead?query=leovegas": {
     "status": 404,
     "type": "text/html; charset=utf-8",
-    "bytes": 84941,
-    "ms": 211,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-+Ky98x/8vBbMKPbLqWKHB7Smef6yjGbIjqVXdqKEuVM=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
+    "bytes": 84926,
+    "ms": 257,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-Hf0aqmZR5Uv/oxrFoMcZAdZL5AEv5oHzVz46VXPqfUw=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -42,8 +42,8 @@
     "status": 200,
     "type": "text/html; charset=utf-8",
     "bytes": 100292,
-    "ms": 433,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-TXXnGFqOsBhNk09iQhtMv3K+M7KIDnjDEmVVlxwV/i0=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
+    "ms": 405,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-KpFao0y+wMLjfzBf/tGjCUzUNtdumpqX8aY5T8Ydllc=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -54,9 +54,9 @@
   "https://www.spelinspektionen.se/licens-o-tillstand/licensregister/?licenseTypes=21&tab=2&page=1": {
     "status": 200,
     "type": "text/html; charset=utf-8",
-    "bytes": 100292,
-    "ms": 411,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-u21Q4s+HkxV/mhTmpcyH5q4ZeYEF0W1jt2K8WUEj9Fg=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
+    "bytes": 100342,
+    "ms": 403,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-TB/gbZoAv+YhhW+5UixvH04+zVpONi3L4zdEpYcJqbs=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -65,24 +65,69 @@
     }
   },
   "https://openovergokken.nl/kansspelwijzer/21": {
-    "error": "TypeError: fetch failed",
-    "ms": 300
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 60552,
+    "ms": 1014,
+    "sample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <link rel=\"canonical\" href=\"https://openovergokken.nl/kansspelwijzer/21\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <title>21 Heads Up Limited | Openovergokken</title> <link rel=\"stylesheet\" media=\"all\" href=\"/sites/default/files/css/css_FUstnDQyPbh5DipT",
+    "markers": {
+      "hasProviders": true,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
   },
   "https://openovergokken.nl/jsonapi": {
-    "error": "TypeError: fetch failed",
-    "ms": 253
+    "status": 404,
+    "type": "text/html; charset=utf-8",
+    "bytes": 59672,
+    "ms": 964,
+    "sample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"404-pagina niet gevonden\" /> <link rel=\"canonical\" href=\"https://kansspelautoriteit.nl/pagina-niet-gevonden\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <link rel=\"alternate\" hreflang=\"nl\" href=\"https://kansspelautoriteit",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
   },
   "https://openovergokken.nl/jsonapi/node/kansspelaanbieder?page[limit]=3": {
-    "error": "TypeError: fetch failed",
-    "ms": 252
+    "status": 400,
+    "type": "text/plain; charset=utf-8",
+    "bytes": 47,
+    "ms": 260,
+    "sample": "Input value \"page\" contains a non-scalar value.",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": false,
+      "json": false
+    }
   },
   "https://openovergokken.nl/api/kansspelwijzer": {
-    "error": "TypeError: fetch failed",
-    "ms": 253
+    "status": 404,
+    "type": "text/html; charset=utf-8",
+    "bytes": 59668,
+    "ms": 489,
+    "sample": "<!DOCTYPE html> <html lang=\"nl\" dir=\"ltr\"> <head> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"404-pagina niet gevonden\" /> <link rel=\"canonical\" href=\"https://kansspelautoriteit.nl/pagina-niet-gevonden\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/sites/default/themes/custom/toptasks_sub_theme_openovergokken/favicon/favicon.ico\" type=\"image/vnd.microsoft.icon\" /> <link rel=\"alternate\" hreflang=\"nl\" href=\"https://kansspelautoriteit",
+    "markers": {
+      "hasProviders": false,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
   },
   "https://openovergokken.nl/sitemap.xml": {
-    "error": "TypeError: fetch failed",
-    "ms": 253
+    "status": 200,
+    "type": "application/xml; charset=utf-8",
+    "bytes": 335865,
+    "ms": 1317,
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <?xml-stylesheet type=\"text/xsl\" href=\"/sitemap_generator/default/sitemap.xsl\"?> <!--Generated by the Simple XML Sitemap Drupal module: https://drupal.org/project/simple_sitemap.--> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\" xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\"> <url> <loc>https://kansspelautoriteit.nl/boete-van-6-ton-voor-illegaal-aanbieden-online-kansspelen</loc> <xhtml:link rel=\"alternate\" hreflang=\"nl\" href=\"https://kansspelautoriteit.nl/boete-van-6-ton-voor-illegaal-",
+    "markers": {
+      "hasProviders": true,
+      "hasHolderLinks": false,
+      "hasDomains": true,
+      "json": false
+    }
   },
   "xlsx-inspection": {
     "status": 200,
@@ -94,7 +139,7 @@
       "xl/styles.xml",
       "xl/worksheets/sheet1.xml",
       "xl/theme/theme1.xml",
-      "package/services/metadata/core-properties/12b60fdc5eb24f9385987198e61433f9.psmdcp",
+      "package/services/metadata/core-properties/c58f62b90a6a4125818e0e525ced62c8.psmdcp",
       "_rels/.rels",
       "xl/_rels/workbook.xml.rels",
       "[Content_Types].xml"
@@ -115,15 +160,114 @@
     "sameAsPage1": false
   },
   "ksa-hydration": {
-    "error": "TypeError: fetch failed"
+    "status": 200,
+    "bytes": 62699,
+    "scripts": [
+      "/core/assets/vendor/jquery/jquery.min.js?v=4.0.0",
+      "/sites/default/files/js/js_nv8ESOFjGNa9q1AQOk_Pb5Y65pdJfMw2TdukMazF8jE.js?scope=footer&amp;delta=1&amp;language=nl&amp;theme=toptasks_sub_theme_openovergokken&amp;include=eJxtkGGKxDAIhS-UmRxJTGNTJ2kMiZmWPf06sHTLsj-E9-TTJwZSpQ50NhkUYeVidnicKjBm2Fld-B9JVKljcYsU6UFOH2nFWfRqANfClfwf7-I7QZVIoB3rKKgs1d80jIN12agbKZBwDzaWoHV5c_wkZ0NHo3Lw68soOtWA7GOfDcvzx7oVF2_1tLpraGUmrldrx55fwzU-OH8y_KVgVG6N1Kk0xZEHBBx29UY7-Y3QbnnsVOcjdmlRjvoL2uduMNjWVCRg-Qbgk5FF"
+    ],
+    "inlineMentions": {
+      "kansspelwijzerApi": false,
+      "fetchCalls": [],
+      "urlPatterns": []
+    },
+    "dataAttrs": [
+      "Group 59",
+      "Group 58",
+      "Path 117",
+      "Path 118",
+      "Path 119",
+      "Path 120",
+      "Path 121",
+      "Group 61",
+      "Group 60",
+      "Path 122",
+      "Path 123",
+      "Path 124",
+      "Path 125",
+      "Group 63",
+      "Group 62",
+      "Path 126",
+      "Path 127",
+      "Path 128",
+      "Group 65",
+      "Group 64"
+    ],
+    "probeResults": {
+      "https://openovergokken.nl/kansspelwijzer/2": {
+        "status": 404,
+        "type": "text/html; charset=utf-8",
+        "bytes": 59681,
+        "hasBetmgm": false
+      },
+      "https://openovergokken.nl/kansspelwijzer?page=2": {
+        "status": 200,
+        "type": "text/html; charset=utf-8",
+        "bytes": 62727,
+        "hasBetmgm": false
+      },
+      "https://openovergokken.nl/kansspelwijzer.json": {
+        "status": 404,
+        "type": "text/html; charset=utf-8",
+        "bytes": 59668,
+        "hasBetmgm": false
+      }
+    }
   },
   "ksa-sitemap": {
-    "error": "TypeError: fetch failed"
+    "status": 200,
+    "bytes": 335865,
+    "locCount": 1138,
+    "kansCount": 4,
+    "kansSample": [
+      "https://kansspelautoriteit.nl/kansspelwijzer",
+      "https://openovergokken.nl/kansspelwijzer",
+      "https://openovergokken.nl/en/kansspelwijzer-engels",
+      "https://openovergokken.nl/kansspelwijzer-nieuw"
+    ],
+    "otherSample": [
+      "https://kansspelautoriteit.nl/boete-van-6-ton-voor-illegaal-aanbieden-online-kansspelen",
+      "https://kansspelautoriteit.nl/virtual-coin-gaming-n-v",
+      "https://kansspelautoriteit.nl/wl-deal",
+      "https://kansspelautoriteit.nl/wet-koa-1-maand-later-van-kracht-1-april",
+      "https://kansspelautoriteit.nl/ksa-publiceert-marktvisie-kansspelen",
+      "https://kansspelautoriteit.nl/gefaseerd-indienen-keuringsinformatie-vergunningsaanvraag-koa",
+      "https://kansspelautoriteit.nl/lagere-regelgeving-wet-koa-vastgesteld",
+      "https://kansspelautoriteit.nl/kansspelautoriteit-past-leidraad-wwft-aan-verband-met-wet-koa"
+    ],
+    "childSitemaps": []
+  },
+  "ksa-detail": {
+    "url": "https://kansspelautoriteit.nl/kansspelwijzer",
+    "status": 200,
+    "bytes": 39638,
+    "sample": " Kansspelwijzer | Kansspelautoriteit Overslaan en naar de inhoud gaan Additioneel menu English Over ons Koa-portaal Kansspelautoriteit Logo dat naar de hoofdpagina leidt Menu Open menu and search Close menu and search Menu Voor zakelijke aanbieders Zelf kansspel organiseren Aanpak misstanden Voor spelers Additioneel menu English Over ons Koa-portaal Zoeken... Verplicht Open Zoeken Kruimelpad Home Kansspelwijzer Kansspelwijzer Kansspelwijzer Hier vindt u alle aanbieders die kansspelen mogen aanbieden in Nederland. Zoek op naam en/of verfijn de resultaten in de rechterkolom en kijk of wij een vergunning gaven. Kansspelwijzer Filters Zoeken Filter op type kansspel Filter op vergunningstype Filters wissen Kansspelaanbieders laden… Algemene informatie Kansspelautoriteit Snel naar Over ons Contact Voor gemeenten Social LinkedIn LinkedIn Kansspelautoriteit Instagram Instagram Kansspelautoriteit Facebook Facebook Kansspelautoriteit Contact met ons opnemen? Maak gebruik van ons contactformulier of bel de informatielijn op werkdagen tussen 9.00 - 13.00 uur via 070 302 13 00 , keuze 1. Footer-menu Toegankelijkheid Privacy Cookies Disclaimer Terug naar boven "
   },
   "ksa-page-text": {
-    "error": "TypeError: fetch failed"
+    "status": 200,
+    "bytes": 60535,
+    "textSample": "21 Heads Up Limited | Openovergokken\nOverslaan en naar de inhoud gaan\nOpen over gokken\nLogo dat naar de hoofdpagina leidt\nAdditioneel menu\nBel gratis: 0800 24 000 22\nHulplijnen\nMenu\nOpen menu and search\nClose menu and search\nMenu\nWat is gokken?\nWat doet gokken met je?\nWat valt er onder gokken?\nWat ziet mijn kind?\nHoe werken gok­be­drijven?\nTop 10 risico’s van gokken\nRisico’s van illegaal gokken\nSteffie\nGokpedia\nKansspelwijzer\nGokprobleem?\nHulpzoeker\nZelftest\nZelfhulpmodule\nGrip op je gokgedrag\nStappenplan voor schulden\nBehandelingen\nGokstop\nHulplijnen\nZorgen om een ander\nMijn partner heeft een gok­pro­bleem\nMijn ouder heeft een gokprobleem\nMijn kind gokt\nMijn kleinkind gokt\nEen vriend(in) heeft een gokprobleem\nBehandelingen\nGokstop\nHulplijnen\nErvaringen\nAdditioneel menu\nBel gratis: 0800 24 000 22\nHulplijnen\nZoeken...\nVerplicht\nOpen\nZoeken\nKruimelpad\nHome\nKansspelwijzer\n21 Heads Up Limited\nMerknaam\nBetMGM\nWebsite\nbetmgm.nl\nGegevens vergunninghouder\nStraat en huisnummer\nLevel 7, The Plaza Business Centre, Bisazza Street\nPostcode\nSLM1640\nPlaats\nSilema\nLand\nMalta\nNummer handelsregister\nC74428\nVergunning\nType kansspel\nOnline gokspel\nVergunningtype\nOnline casinospel tegen vergunninghouder, Online sportweddenschap\nNummer vergunning\n2080\nPublicatie\n21 Heads Up Limited\nGeldig\n19 juli 2023 – 19 juli 2028\nContact vertegenwoordiger verslavingspreventie\nmevrouw Maris Cantani\nvertegenwoordiger@betmgm.nl\nProducten\nMerknamen\nBetMGM\nWebsites\nbetmgm.nl\nApps\nBetMGM NL Sport &amp; Casino (Google Play Store id=nl.betmgm pli=1)\nBetMGM NL Sport &amp; Casino (Apple App Store id=id6477607142)\nAlgemene informatie\nStap voor stap: grip op gokken, meer rust en vrijheid\nGokproblemen?\nHulpzoeker\nZelftest\nZelfhulpmodule\nGrip op je gokgedrag\nStappenplan voor schulden\nBehandelingen\nGokstop\nHulplijnen\nHome\nZorgen om een ander\nMijn partner heeft een gok­pro­bleem\nMijn ouder heeft een gokprobleem\nEen vriend(in) van mij heeft een gokprobleem\nMijn kind gokt\nBehandelingen\nGokstop\nHulplijnen\nWat is gokken?\nWat doet gokken met je?\nWat valt onder gokken?\nWat ziet mijn kind?\nHoe werken gokbedrijven\nTop 10 risico’s van gokken\nRisico’s van illegaal gokken\nGokpedia\nKansspelwijzer\n© 2026 OpenOverGokken\nOpenOverGokken is een initiatief van de Kansspelautoriteit . Het Expertisecentrum Gokken (Trimbos-instituut) en Verslavingskunde Nederland hebben bijgedragen aan de content van deze website.\nFooter-menu\nContact\nDisclaimer en klachtenregeling\nPrivacy en cookiebeleid\nToolkit\nTerug naar boven"
   },
   "ksa-pages": {
-    "error": "TypeError: fetch failed"
+    "5": {
+      "status": 200,
+      "slice": "Kruimelpad | Home | Kansspelwijzer | Ludum B.V. | Gegevens vergunninghouder | Land | Nederland | Nummer handelsregister | 73934380 | Vergunning | Type kansspel | Speelautomaat of speelcasino | Vergunningtype | Exploitatie speelautomaat | Nummer vergunning | 14020 | Geldig | 4 juni 2019 – 4 juni 2029 | Algemene informatie | Stap voor stap: grip op gokken, meer rust en vrijheid | Gokproblemen? | Hulpzoeker | Zelftest | Zelfhulpmodule | Grip op je gokgedrag | Stappenplan voor schulden | Behandelingen | Gokstop | Hulplijnen | Home | Zorgen om een ander | Mijn partner heeft een gok­pro­bleem | Mijn ouder heeft een gokprobleem | Een vriend(in) van mij heeft een gokprobleem"
+    },
+    "8": {
+      "status": 404,
+      "slice": "Kruimelpad | Home | Pagina niet gevonden | Pagina niet gevonden | Pagina niet gevonden | De door u opgevraagde pagina kan niet worden gevonden. | Algemene informatie | Stap voor stap: grip op gokken, meer rust en vrijheid | Gokproblemen? | Hulpzoeker | Zelftest | Zelfhulpmodule | Grip op je gokgedrag | Stappenplan voor schulden | Behandelingen | Gokstop | Hulplijnen | Home | Zorgen om een ander | Mijn partner heeft een gok­pro­bleem | Mijn ouder heeft een gokprobleem | Een vriend(in) van mij heeft een gokprobleem | Mijn kind gokt | Behandelingen | Gokstop | Hulplijnen | Wat is gokken? | Wat doet gokken met je? | Wat valt onder gokken? | Wat ziet mijn kind? | Hoe werken gokbedrijven | Top 10 risico’s van gokken | Risico’s van illegaal gokken | Gokpedia"
+    },
+    "12": {
+      "status": 404,
+      "slice": "Kruimelpad | Home | Pagina niet gevonden | Pagina niet gevonden | Pagina niet gevonden | De door u opgevraagde pagina kan niet worden gevonden. | Algemene informatie | Stap voor stap: grip op gokken, meer rust en vrijheid | Gokproblemen? | Hulpzoeker | Zelftest | Zelfhulpmodule | Grip op je gokgedrag | Stappenplan voor schulden | Behandelingen | Gokstop | Hulplijnen | Home | Zorgen om een ander | Mijn partner heeft een gok­pro­bleem | Mijn ouder heeft een gokprobleem | Een vriend(in) van mij heeft een gokprobleem | Mijn kind gokt | Behandelingen | Gokstop | Hulplijnen | Wat is gokken? | Wat doet gokken met je? | Wat valt onder gokken? | Wat ziet mijn kind? | Hoe werken gokbedrijven | Top 10 risico’s van gokken | Risico’s van illegaal gokken | Gokpedia"
+    },
+    "21": {
+      "status": 200,
+      "slice": "Kruimelpad | Home | Kansspelwijzer | 21 Heads Up Limited | Merknaam | BetMGM | Website | betmgm.nl | Gegevens vergunninghouder | Straat en huisnummer | Level 7, The Plaza Business Centre, Bisazza Street | Postcode | SLM1640 | Plaats | Silema | Land | Malta | Nummer handelsregister | C74428 | Vergunning | Type kansspel | Online gokspel | Vergunningtype | Online casinospel tegen vergunninghouder, Online sportweddenschap | Nummer vergunning | 2080 | Publicatie | 21 Heads Up Limited | Geldig | 19 juli 2023 – 19 juli 2028 | Contact vertegenwoordiger verslavingspreventie | mevrouw Maris Cantani | vertegenwoordiger@betmgm.nl | Producten"
+    },
+    "40": {
+      "status": 200,
+      "slice": "Kruimelpad | Home | Kansspelwijzer | A. Noort | Gegevens vergunninghouder | Land | Nederland | Nummer handelsregister | 33031538 | Vergunning | Type kansspel | Speelautomaat of speelcasino | Vergunningtype | Exploitatie speelautomaat | Nummer vergunning | 16146 | Geldig | 1 juni 2021 – 1 juni 2031 | Algemene informatie | Stap voor stap: grip op gokken, meer rust en vrijheid | Gokproblemen? | Hulpzoeker | Zelftest | Zelfhulpmodule | Grip op je gokgedrag | Stappenplan voor schulden | Behandelingen | Gokstop | Hulplijnen | Home | Zorgen om een ander | Mijn partner heeft een gok­pro­bleem | Mijn ouder heeft een gokprobleem | Een vriend(in) van mij heeft een gokprobleem"
+    }
   }
 }

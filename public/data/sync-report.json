@@ -1,18 +1,18 @@
 {
-  "startedAt": "2026-12-11T23:59:42.050Z",
+  "startedAt": "2026-12-12T00:05:14.270Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4515,
-      "ms": 1021,
+      "ms": 1061,
       "extra": []
     },
     {
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 4662,
+      "ms": 3792,
       "extra": [
         "30 enforcement records"
       ],
@@ -25,7 +25,7 @@
       "code": "SPELINSPEKTIONEN",
       "status": "ok",
       "records": 184,
-      "ms": 2078,
+      "ms": 1937,
       "extra": [],
       "debug": {
         "bytes": 187847,
@@ -60,7 +60,7 @@
       "code": "GGL",
       "status": "ok",
       "records": 135,
-      "ms": 1476,
+      "ms": 1521,
       "extra": [],
       "debug": {
         "providers": 50,
@@ -70,27 +70,28 @@
     },
     {
       "code": "KSA",
-      "status": "error",
-      "error": "Kansspelwijzer produced zero records ({\"mode\":\"id-scan\",\"hits\":0,\"misses\":700,\"requests\":700,\"records\":0,\"elapsedMs\":22392})",
-      "ms": 22392,
+      "status": "ok",
+      "records": 109,
+      "ms": 43202,
+      "extra": [],
       "debug": {
         "mode": "id-scan",
-        "hits": 0,
-        "misses": 700,
+        "hits": 59,
+        "misses": 641,
         "requests": 700,
-        "records": 0,
-        "elapsedMs": 22392
+        "records": 109,
+        "elapsedMs": 43200
       }
     },
     {
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 87
+      "ms": 220
     }
   ],
   "cgaDomainsResolved": 8,
-  "finishedAt": "2026-12-12T00:01:50.268Z",
-  "licenceCount": 4900,
+  "finishedAt": "2026-12-12T00:07:42.871Z",
+  "licenceCount": 4438,
   "warningCount": 290
 }
