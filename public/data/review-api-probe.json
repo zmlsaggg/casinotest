@@ -1,85 +1,69 @@
 {
-  "generatedAt": "2026-12-12T13:00:23.851Z",
+  "generatedAt": "2026-12-12T13:06:18.428Z",
   "results": {
-    "trustpilot-www": {
-      "status": 403,
-      "ms": 70,
-      "bytes": 991,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>Verifying Connection</title><link rel=\"stylesheet\" href=\"/in"
-    },
     "trustpilot-uk": {
       "status": 403,
-      "ms": 45,
+      "ms": 52,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>Verifying Connection</title><link rel=\"stylesheet\" href=\"/in"
     },
-    "itchy-top100": {
-      "error": "TypeError: fetch failed",
-      "ms": 45
+    "trustpilot-www": {
+      "status": 403,
+      "ms": 92,
+      "bytes": 991,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>Verifying Connection</title><link rel=\"stylesheet\" href=\"/in"
     },
     "casino-guru-api": {
       "status": 403,
-      "ms": 50,
-      "bytes": 5364,
+      "ms": 73,
+      "bytes": 5371,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
     "askgamblers": {
       "status": 403,
-      "ms": 87,
-      "bytes": 5398,
+      "ms": 116,
+      "bytes": 5408,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
+    "itchy-top100": {
+      "error": "TypeError: fetch failed",
+      "ms": 243
+    },
     "casinoorg": {
       "status": 200,
-      "ms": 132,
-      "bytes": 598232,
+      "ms": 341,
+      "bytes": 597569,
       "cors": null,
       "hasRatingPattern": true,
       "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:none\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"view"
     },
-    "duckduckgo-html": {
-      "status": 202,
-      "ms": 254,
-      "bytes": 15133,
+    "searx": {
+      "status": 200,
+      "ms": 707,
+      "bytes": 11324,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!-- <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> --> <!DOCTYPE html> <html lang=\"en\"> <head> <link rel=\"canonical\" href=\"https://duckduckgo.c"
-    },
-    "duckduckgo-lite": {
-      "status": 202,
-      "ms": 270,
-      "bytes": 15127,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!-- <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> --> <!DOCTYPE html> <html lang=\"en\"> <head> <link rel=\"canonical\" href=\"https://duckduckgo.c"
+      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" content=\"noindex, nofollow\" /> <title>Verify"
     },
     "casinomeister": {
       "status": 403,
-      "ms": 282,
-      "bytes": 4551,
+      "ms": 738,
+      "bytes": 4552,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
     },
-    "brave-search-html": {
-      "status": 429,
-      "ms": 287,
-      "bytes": 82852,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
-    },
     "reddit-search": {
       "status": 403,
-      "ms": 287,
+      "ms": 738,
       "bytes": 190238,
       "cors": null,
       "hasRatingPattern": false,
@@ -87,7 +71,7 @@
     },
     "yandex-suggest": {
       "status": 200,
-      "ms": 294,
+      "ms": 750,
       "bytes": 311,
       "cors": null,
       "hasRatingPattern": false,
@@ -95,43 +79,59 @@
     },
     "startpage": {
       "status": 200,
-      "ms": 309,
-      "bytes": 22084,
+      "ms": 788,
+      "bytes": 22085,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"anubis_version\" type=\"application/json\">\"v1.26.4\" </script><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"fast\",\"diffi"
     },
+    "brave-search-html": {
+      "status": 429,
+      "ms": 815,
+      "bytes": 82851,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
+    },
+    "mojeek": {
+      "status": 403,
+      "ms": 865,
+      "bytes": 344,
+      "cors": "*",
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html><html><head><title>403 - Forbidden</title></head><body><h1>403 - Forbidden</h1><h2>Sorry your network appears to be sending automated queries so we can't process your search at this tim"
+    },
+    "duckduckgo-html": {
+      "status": 200,
+      "ms": 939,
+      "bytes": 40396,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
+    },
     "lcb": {
       "status": 404,
-      "ms": 339,
-      "bytes": 82426,
+      "ms": 953,
+      "bytes": 82432,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
     },
     "wildjackpots": {
       "status": 404,
-      "ms": 390,
-      "bytes": 159669,
+      "ms": 987,
+      "bytes": 159673,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
     },
-    "searx": {
+    "duckduckgo-lite": {
       "status": 200,
-      "ms": 620,
-      "bytes": 11324,
+      "ms": 1074,
+      "bytes": 26074,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" content=\"noindex, nofollow\" /> <title>Verify"
-    },
-    "mojeek": {
-      "status": 403,
-      "ms": 680,
-      "bytes": 344,
-      "cors": "*",
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html><html><head><title>403 - Forbidden</title></head><body><h1>403 - Forbidden</h1><h2>Sorry your network appears to be sending automated queries so we can't process your search at this tim"
+      "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta name=\"vie"
     }
   }
 }

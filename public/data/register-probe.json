@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-12T13:01:52.847Z",
+  "generatedAt": "2026-12-12T13:07:41.563Z",
   "out": {
     "kahnawake": {
       "url": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
       "status": 200,
-      "bytes": 151882,
+      "bytes": 151881,
       "tableCount": 2,
       "htmlClassHints": [
         "active menu-item menu-permit-holders",
@@ -79,7 +79,7 @@
     "alderney": {
       "url": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
       "status": 200,
-      "bytes": 619809,
+      "bytes": 619679,
       "tableCount": 0,
       "htmlClassHints": [],
       "headerRow": "",

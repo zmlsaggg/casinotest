@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:01:47.015Z",
+  "generatedAt": "2026-12-12T13:07:36.636Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 619809,
+      "bytes": 619679,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -28,7 +28,7 @@
     "kahnawake": {
       "status": 200,
       "finalUrl": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
-      "bytes": 151882,
+      "bytes": 151881,
       "title": "Permit Holders - Kahnawà:ke Gaming Commission",
       "kind": "table",
       "licenceMentions": 7,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5401,
+      "bytes": 5409,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -230,7 +230,7 @@
     "estonia": {
       "status": 404,
       "finalUrl": "https://www.emta.ee/en/business-client/licences/operating-licences-games-chance",
-      "bytes": 116155,
+      "bytes": 116153,
       "title": "Page not found | Estonian Tax and Customs Board",
       "kind": "links",
       "licenceMentions": 2,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77537,
+      "bytes": 77659,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,

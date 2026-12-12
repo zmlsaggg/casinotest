@@ -1,66 +1,62 @@
 {
-  "generatedAt": "2026-12-12T13:00:43.369Z",
+  "generatedAt": "2026-12-12T13:06:37.221Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "corsproxy": {
-      "status": 403,
-      "ms": 74,
-      "bytes": 322,
-      "cors": "*",
-      "usable": false,
-      "sample": "{\"success\":false,\"status\":403,\"error\":\"keyless_legacy_url\",\"message\":\"Anonymous legacy proxy URLs are no longer supported. Use the CORSPROXY"
-    },
-    "jina": {
-      "status": 401,
-      "ms": 140,
-      "bytes": 343,
-      "cors": null,
-      "usable": false,
-      "sample": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from performing anonymous queri"
-    },
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 152
-    },
     "codetabs": {
       "status": 521,
-      "ms": 230,
+      "ms": 183,
       "bytes": 6994,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "whateverorigin": {
-      "status": 200,
-      "ms": 235,
-      "bytes": 10815,
+    "corsproxy": {
+      "status": 403,
+      "ms": 187,
+      "bytes": 322,
       "cors": "*",
       "usable": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
+      "sample": "{\"success\":false,\"status\":403,\"error\":\"keyless_legacy_url\",\"message\":\"Anonymous legacy proxy URLs are no longer supported. Use the CORSPROXY"
+    },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 251
     },
     "cors-anywhere": {
       "status": 403,
-      "ms": 514,
+      "ms": 284,
       "bytes": 550,
       "cors": null,
       "usable": false,
       "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
     },
-    "allorigins-raw": {
-      "status": 522,
-      "ms": 19483,
-      "bytes": 7257,
+    "whateverorigin": {
+      "status": 200,
+      "ms": 432,
+      "bytes": 10815,
+      "cors": "*",
+      "usable": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
+    },
+    "jina": {
+      "status": 200,
+      "ms": 493,
+      "bytes": 326,
       "cors": null,
       "usable": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
+      "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
     "allorigins-get": {
-      "status": 522,
-      "ms": 19458,
-      "bytes": 7257,
-      "cors": null,
-      "usable": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
+      "error": "TypeError: terminated",
+      "ms": 14989
+    },
+    "allorigins-raw": {
+      "status": 200,
+      "ms": 18745,
+      "bytes": 599286,
+      "cors": "*",
+      "usable": true,
+      "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:n"
     }
   }
 }
