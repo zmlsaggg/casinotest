@@ -69,6 +69,9 @@ jobs:
       - name: Probe the browser relay
         continue-on-error: true
         run: node scripts/probe-relay.mjs stake.com
+      - name: Probe which sources a browser can read directly
+        continue-on-error: true
+        run: node scripts/probe-direct-cors.mjs
       - name: Show sync report
         if: always()
         run: cat public/data/sync-report.json || true
