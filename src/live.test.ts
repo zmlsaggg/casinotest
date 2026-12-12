@@ -70,6 +70,8 @@ describe.skipIf(!live)("live scan with no relay", () => {
     flush();
     // The reader path gives us title/text even though stake.com sends no CORS.
     expect(report.page?.title ?? report.page?.text ?? "").toBeTruthy();
+    // And the title is content, not the reader's own "Title:" metadata label.
+    expect(report.page?.title ?? "").not.toMatch(/^(?:Title|URL Source|Markdown Content):/i);
   }, 90_000);
 
   it("flags a clone domain end to end without any backend", async () => {
