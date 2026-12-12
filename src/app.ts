@@ -32,7 +32,7 @@ app.innerHTML = `
     <section class="hero">
       <div class="hero-copy">
         <h1>Know what’s behind the <em>spin.</em></h1>
-        <p class="hero-lede">Paste any casino or slot URL — we check it against <strong id="hero-records">thousands of</strong> official licence records, warning lists, reviews and network evidence.</p>
+        <p class="hero-lede">Paste any casino or slot URL — we check it against <strong id="hero-records">thousands</strong> official licence records, warning lists, reviews and network evidence.</p>
       </div>
 
       <section class="scanner-card glass reveal" aria-labelledby="scan-title">
@@ -166,7 +166,7 @@ function renderCoverage() {
   const withDomains = registry.licences.filter((licence) => licence.domains.length).length;
   const synced = registry.regulators.filter((regulator) => regulator.status === "synced" || regulator.status === "partial");
   const warnings = registry.warnings.length;
-  document.querySelector("#hero-records")!.textContent = `${total.toLocaleString("en")} official`;
+  document.querySelector("#hero-records")!.textContent = total.toLocaleString("en");
   regulatorCount.textContent = `${synced.length} registers · ${total.toLocaleString("en")} records`;
   coverageSummary.textContent = `${synced.length} REGISTERS · ${total.toLocaleString("en")} RECORDS`;
   const failed = registry.regulators.filter((regulator) => regulator.status === "unavailable");
