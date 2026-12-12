@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:40:18.954Z",
+  "generatedAt": "2026-12-12T12:48:17.105Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 619809,
+      "bytes": 619679,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5410,
+      "bytes": 5416,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -281,7 +281,7 @@
     "brazil": {
       "status": 200,
       "finalUrl": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas",
-      "bytes": 178122,
+      "bytes": 178128,
       "title": "Secretaria de Prêmios e Apostas — Ministério da Fazenda",
       "kind": "links",
       "licenceMentions": 0,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77659,
+      "bytes": 77538,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
@@ -390,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68041,
+      "bytes": 68042,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,
