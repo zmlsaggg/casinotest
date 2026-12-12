@@ -6,6 +6,31 @@ import type { CheckResult, CheckState } from "./checks";
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root element #app was not found.");
 
+ // Detect a newly deployed build and refresh the open tab without requiring users
+ // to clear browser storage or cache. The version endpoint is fetched uncached.
+declare const __APP_BUILD_ID__: string;
+const APP_BUILD_ID = __APP_BUILD_ID__;
+const VERSION_URL = new URL("./version.json", document.baseURI);
+let refreshInProgress = false;
+async function checkForNewBuild() {
+  if (refreshInProgress || document.visibilityState !== "visible") return;
+  try {
+    const url = new URL(VERSION_URL);
+    url.searchParams.set("_", String(Date.now()));
+    const response = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
+    if (!response.ok) return;
+    const version = await response.json() as { build?: string };
+    if (version.build && version.build !== APP_BUILD_ID) {
+      refreshInProgress = true;
+      location.reload();
+    }
+  } catch {
+    // Offline or a transient Pages/CDN error: retry on the next interval.
+  }
+}
+window.setInterval(checkForNewBuild, 45_000);
+document.addEventListener("visibilitychange", checkForNewBuild);
+
 const REGISTRY_URL = new URL("data/registry.json", document.baseURI).toString();
 const REVIEWS_URL = new URL("data/reviews.json", document.baseURI).toString();
 
