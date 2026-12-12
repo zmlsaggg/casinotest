@@ -311,3 +311,49 @@ describe("reputation sentiment model", () => {
     expect(summary.sentiment).toBe(0);
   });
 });
+
+describe("published review snapshot", () => {
+  it("uses a collected rating and complaint themes instead of live fetching", async () => {
+    const { runScan } = await import("./verify");
+    const reviews = {
+      generatedAt: new Date().toISOString(),
+      brands: {
+        "stake.com": {
+          source: "Casino.org", rating: 96, reviews: 1840,
+          negativeThemes: [], positiveThemes: ["fast withdrawals"], url: "https://www.casino.org/reviews/stake/",
+          checkedAt: new Date().toISOString()
+        }
+      }
+    };
+    const report = await runScan({
+      url: "https://stake.com", registry: dataset, readPage: false, reviews,
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch
+    });
+    const reviewEvidence = report.evidence.filter((item) => item.checkId === "reputation");
+    expect(reviewEvidence.some((item) => /96\/100|rating/i.test(item.label))).toBe(true);
+    expect(reviewEvidence.some((item) => item.weight > 0)).toBe(true);
+    // The live review endpoints were never contacted.
+    expect(reviewEvidence.every((item) => item.id !== "reputation.offline")).toBe(true);
+  });
+
+  it("surfaces documented complaints from the snapshot", async () => {
+    const { runScan } = await import("./verify");
+    const reviews = {
+      generatedAt: new Date().toISOString(),
+      brands: {
+        "stake.com": {
+          source: "Casino.org", rating: 40, reviews: 220,
+          negativeThemes: ["withdrawal and payout complaints", "fraud allegations"],
+          positiveThemes: [], url: "https://www.casino.org/reviews/stake/", checkedAt: new Date().toISOString()
+        }
+      }
+    };
+    const report = await runScan({
+      url: "https://stake.com", registry: dataset, readPage: false, reviews,
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch
+    });
+    const negative = report.evidence.filter((item) => item.checkId === "reputation" && item.weight < 0);
+    expect(negative.length).toBeGreaterThan(0);
+    expect(report.verdict).not.toBe("real");
+  });
+});

@@ -41,7 +41,7 @@ import {
   type EvidenceItem
 } from "./checks";
 import { readPage, type PageRead } from "./page-reader";
-import { collectReputation, type ReputationSummary } from "./reputation";
+import { collectReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
 
 /**
  * User-facing verdicts answer one question: is this the real casino or not?
@@ -80,6 +80,8 @@ export interface ScanOptions {
   onCheck?: (result: CheckResult) => void;
   onCheckStart?: (ids: string[]) => void;
   readPage?: boolean;
+  /** CI-collected review snapshot, loaded by the app alongside the registry. */
+  reviews?: ReviewDataset;
 }
 
 const HEADLINES: Record<ScanVerdict, string> = {
@@ -233,7 +235,7 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     8_000
   ).catch(() => undefined);
   const threatPromise = collectThreats(context.fetcher, root, options.signal).catch((): ThreatSummary => ({ checked: 0, listed: [], error: "threat feeds unreachable" }));
-  const reputationPromise = collectReputation(context.fetcher, root, options.signal);
+  const reputationPromise = collectReputation(context.fetcher, root, options.signal, options.reviews);
 
   const page = await pagePromise;
   if (page) {

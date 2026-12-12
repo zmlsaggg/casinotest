@@ -33,6 +33,39 @@ export interface ReviewSource {
   positiveThemes?: string[];
 }
 
+/** One row of the CI-collected review snapshot (public/data/reviews.json). */
+export interface PublishedReview {
+  source: string | null;
+  rating: number | null;
+  reviews?: number;
+  negativeThemes?: string[];
+  positiveThemes?: string[];
+  checkedAt?: string;
+  url?: string;
+}
+
+export interface ReviewDataset {
+  generatedAt?: string;
+  brands: Record<string, PublishedReview>;
+}
+
+/** Converts a published review row into the source shape the scorer understands. */
+export function publishedToSource(domain: string, entry: PublishedReview): ReviewSource {
+  return {
+    id: entry.source === "Trustpilot" ? "trustpilot" : entry.source === "Casino Guru" ? "casino-guru" : "casino-guru",
+    name: entry.source ?? "Review index",
+    ok: Boolean(entry.rating) || Boolean(entry.negativeThemes?.length),
+    url: entry.url,
+    rating: entry.rating ?? undefined,
+    reviewCount: entry.reviews ?? undefined,
+    themes: entry.negativeThemes ?? [],
+    positiveThemes: entry.positiveThemes ?? [],
+    sentiment: entry.rating === null || entry.rating === undefined
+      ? undefined
+      : entry.rating >= 70 ? "positive" : entry.rating >= 45 ? "mixed" : "negative"
+  };
+}
+
 export interface ReputationSummary {
   sources: ReviewSource[];
   reviewsFound: number;
@@ -269,7 +302,21 @@ export async function fetchScamAdviser(fetcher: typeof fetch, root: string, sign
 /* Aggregation                                                        */
 /* ------------------------------------------------------------------ */
 
-export async function collectReputation(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ReputationSummary> {
+/**
+ * Review collection. The CI snapshot is authoritative for ratings because browser
+ * fetches to review platforms are blocked by CORS. Live checks are still attempted
+ * for brands the snapshot does not cover yet.
+ */
+export async function collectReputation(
+  fetcher: typeof fetch,
+  root: string,
+  signal?: AbortSignal,
+  dataset?: ReviewDataset
+): Promise<ReputationSummary> {
+  const published = dataset?.brands?.[root];
+  if (published && (published.rating || (published.negativeThemes?.length ?? 0) > 0 || published.source)) {
+    return summariseReputation([publishedToSource(root, published)], root);
+  }
   const brand = root.split(".")[0];
   const slug = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const failed = (id: ReviewSource["id"], name: string) => (error: unknown): ReviewSource =>

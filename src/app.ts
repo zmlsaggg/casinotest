@@ -7,6 +7,7 @@ const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root element #app was not found.");
 
 const REGISTRY_URL = new URL("data/registry.json", document.baseURI).toString();
+const REVIEWS_URL = new URL("data/reviews.json", document.baseURI).toString();
 
 let registry: RegistryDataset = EMPTY_REGISTRY;
 let index: RegistryIndex = buildIndex(EMPTY_REGISTRY);
@@ -210,6 +211,16 @@ async function loadRegistry() {
 }
 const registryReady = loadRegistry();
 
+/** Optional: CI-collected review ratings. A missing file is not an error. */
+let reviews: import("./reputation").ReviewDataset | undefined;
+const reviewsReady = fetch(REVIEWS_URL, { headers: { Accept: "application/json" } })
+  .then(async (response) => {
+    if (!response.ok) return;
+    const data = await response.json() as import("./reputation").ReviewDataset;
+    if (data?.brands && Object.keys(data.brands).length) reviews = data;
+  })
+  .catch(() => undefined);
+
 document.querySelector<HTMLInputElement>("#dataset-file")!.addEventListener("change", async (event) => {
   const picker = event.currentTarget as HTMLInputElement;
   const file = picker.files?.[0];
@@ -327,9 +338,11 @@ form.addEventListener("submit", async (event) => {
   try { host = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`).hostname; } catch { /* handled below */ }
   renderSkeleton(host);
   try {
+    await reviewsReady;
     const report = await runScan({
       url: raw,
       registry,
+      reviews,
       fetcher: fetch.bind(globalThis),
       onCheck: (check) => {
         const rows = result.querySelectorAll<HTMLElement>(".check-row");

@@ -84,13 +84,20 @@ function parseRating(html, text) {
     const outOfTen = text.match(/(\d(?:\.\d)?)\s*(?:\/\s*10|out of 10)/i);
     const outOfFive = text.match(/(\d(?:\.\d)?)\s*(?:\/\s*5|out of 5|stars?)/i);
     const trustscore = text.match(/trustscore\s*[:\s](\d(?:\.\d)?)/i);
-    if (outOfTen) rating = Math.round(Number(outOfTen[1]) * 10);
-    else if (trustscore) rating = Math.round(Number(trustscore[1]) * 20);
-    else if (outOfFive) rating = Math.round(Number(outOfFive[1]) * 20);
+    // Require a plausible floor so stray UI text like "1/5 filters" cannot become a rating.
+    const credible = (value, max) => {
+      const number = Number(value);
+      return Number.isFinite(number) && number >= 2.5 && number <= max;
+    };
+    if (outOfTen && credible(outOfTen[1], 10)) rating = Math.round(Number(outOfTen[1]) * 10);
+    else if (trustscore && credible(trustscore[1], 5)) rating = Math.round(Number(trustscore[1]) * 20);
+    else if (outOfFive && credible(outOfFive[1], 5)) rating = Math.round(Number(outOfFive[1]) * 20);
   }
   if (reviews === undefined) {
-    const count = text.match(/([\d,.]+)\s+(?:total\s+)?reviews?/i)?.[1]?.replace(/[.,]/g, "");
-    if (count && Number(count) > 4) reviews = Number(count);
+    // Only count explicit "N user reviews" / "N ratings" phrasing; a bare number
+    // near the word "review" is usually a navigation counter.
+    const count = text.match(/([\d,]{2,7})\s+(?:user\s+|player\s+|verified\s+)?(?:reviews?|ratings?)\b/i)?.[1]?.replace(/,/g, "");
+    if (count && Number(count) >= 10 && Number(count) <= 2_000_000) reviews = Number(count);
   }
   return { rating: rating && rating > 0 && rating <= 100 ? rating : undefined, reviews };
 }
@@ -121,22 +128,32 @@ async function fetchSource(platform, slug, signal) {
 /** Brands worth collecting: licensed-domain cores plus known large operators. */
 async function loadBrands() {
   const registry = JSON.parse(await readFile(resolve(ROOT, "public", "data", "registry.json"), "utf8"));
-  const brands = new Map();
-  const GENERIC = new Set(["casino", "casinos", "bet", "bets", "slots", "poker", "games", "play", "win", "online", "lucky", "spin", "vegas", "royal"]);
-  for (const licence of registry.licences ?? []) {
-    for (const domain of licence.domains ?? []) {
-      const core = String(domain).split(".")[0].toLowerCase();
-      if (core.length < 4 || GENERIC.has(core)) continue;
-      brands.set(core, domain);
-    }
-  }
-  // Curated high-traffic operators, so the most-searched brands are never blank.
-  for (const domain of [
+  const GENERIC = new Set([
+    "casino", "casinos", "bet", "bets", "slots", "poker", "games", "game", "play", "win", "wins",
+    "online", "lucky", "spin", "spins", "vegas", "royal", "club", "grand", "star", "stars", "gold",
+    "super", "mega", "best", "live", "777", "888", "world", "zone", "king", "queen", "luck", "gaming"
+  ]);
+  const curated = [
     "stake.com", "1xbet.com", "bet365.com", "roobet.com", "bitcasino.io", "duelbits.com",
     "betway.com", "casumo.com", "unibet.com", "pokerstars.com", "leovegas.com", "betmgm.com",
     "betsson.com", "jackpotjoy.com", "888casino.com", "williamhill.com", "betfair.com",
-    "vavada.com", "pin-up.com", "mostbet.com", "melbet.com", "22bet.com", "bc.game"
-  ]) brands.set(domain.split(".")[0], domain);
+    "vavada.com", "pin-up.com", "mostbet.com", "melbet.com", "22bet.com", "bc.game",
+    "betano.com", "betwinner.com", "megapari.com", "parimatch.com", "marathonbet.com",
+    "royalvegas.com", "playamo.com", "joycasino.com", "mrgreen.com", "videoslots.com",
+    "casinoroom.com", "leovegas.se", "unibet.nl", "betmgm.nl", "jackpotcity.com",
+    "spinpalace.com", "rubyfortune.com", "captaincookscasino.com", "casinoland.com"
+  ];
+  // Curated high-traffic operators first: they are the ones users actually scan and
+  // the ones review sites cover. Register domains follow as a long tail.
+  const brands = new Map();
+  for (const domain of curated) brands.set(domain.split(".")[0], domain);
+  for (const licence of registry.licences ?? []) {
+    for (const domain of licence.domains ?? []) {
+      const core = String(domain).split(".")[0].toLowerCase();
+      if (core.length < 4 || GENERIC.has(core) || brands.has(core)) continue;
+      brands.set(core, domain);
+    }
+  }
   return brands;
 }
 
