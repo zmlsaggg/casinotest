@@ -85,3 +85,40 @@ for (const [url, value] of Object.entries(out.candidates ?? {})) {
     for (const hit of value.hits ?? []) console.log("   endpoints:", (hit.endpoints ?? []).filter((endpoint) => /api|licensee|search/i.test(endpoint)).join(" ").slice(0, 500));
   }
 }
+
+// --- round 3: pull candidate API paths out of the Angular bundle ------------
+{
+  const { readFile, writeFile } = await import("node:fs/promises");
+  const probe = JSON.parse(await readFile("public/data/mga-probe.json", "utf8"));
+  probe.round3 = {};
+  for (const [base, value] of Object.entries(probe.api ?? {})) {
+    const main = value.mains?.[0];
+    if (!main) continue;
+    try {
+      const js = await (await fetch(main, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30_000) })).text();
+      const strings = [...new Set([...js.matchAll(/["'`](\/(?!\/)[a-z0-9][a-z0-9/_.-]{2,90})["'`]/gi)].map((m) => m[1]))];
+      const apiLike = strings.filter((s) => /api|licensee|search|url|domain|regist|list/i.test(s)).slice(0, 60);
+      const urlLike = [...new Set([...js.matchAll(/(?:https?:\/\/|\.)\/?[a-z0-9.-]*mga\.org\.mt[^"'`\s]{0,80}/gi)].map((m) => m[0]))].slice(0, 20);
+      probe.round3[base] = { apiLike, urlLike };
+      // Try the most plausible endpoints.
+      const tries = apiLike.filter((s) => /^\/api/.test(s)).slice(0, 8);
+      probe.round3[base].responses = {};
+      for (const path of tries) {
+        try {
+          const response = await fetch(new URL(path, base), { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(15_000) });
+          const body = await response.text();
+          probe.round3[base].responses[path] = { status: response.status, bytes: body.length, sample: body.slice(0, 260).replace(/\s+/g, " ") };
+        } catch (error) {
+          probe.round3[base].responses[path] = { error: String(error?.cause?.code ?? error).slice(0, 60) };
+        }
+      }
+    } catch (error) {
+      probe.round3[base] = { error: String(error?.cause?.code ?? error).slice(0, 90) };
+    }
+  }
+  await writeFile("public/data/mga-probe.json", JSON.stringify(probe, null, 2));
+  for (const [base, value] of Object.entries(probe.round3)) {
+    console.log("R3", base, "apiLike:", (value.apiLike ?? []).join(" ").slice(0, 600));
+    for (const [path, response] of Object.entries(value.responses ?? {})) console.log("   ", path, response.status ?? response.error, response.bytes ?? "", (response.sample ?? "").slice(0, 140));
+  }
+}

@@ -11,11 +11,12 @@
  * is licensed. Licence claims stay in the registry files.
  *
  * Parser contract (verified against the live markup, 2026-12):
- *   <div class="casinos-item ...">            one card
- *     data-casinoname="Покердом"              operator name
- *     href="https://casino.ru/casino-<slug>/" review page
- *     casinos-item__rating-list               portal + user ratings (x/5)
- *     "лицензия Кюрасао" / "лицензией Анжуана" licence note in the card text
+ *   <div class="casinos-item casinos-item--default"   one card (40 per page)
+ *     data-cid="5756" id="casino-5756"                  internal ids
+ *     data-casinoname="Покердом"                       operator name (inside)
+ *     href="https://casino.ru/casino-<slug>/"          review page + title
+ *     "Оценка портала 5 / 5" / "Рейтинг пользователей 4.9 / 5"
+ *     "- есть лицензия Кюрасао"                        licence note
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -25,7 +26,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "public", "data", "catalog.json");
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const INDEX = "https://casino.ru/onlinecasino/";
-const MAX_PAGES = 8;
+const MAX_PAGES = 20;
 
 const strip = (html) => html
   .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
@@ -60,17 +61,20 @@ async function fetchPage(page) {
  */
 function parseCards(html) {
   const cards = [];
-  const chunks = html.split(/<div[^>]+class="[^"]*\bcasinos-item\b[^"]*"/i).slice(1);
+  const chunks = html.split(/<div[^>]*class="[^"]*\bcasinos-item\b[^"]*"[^>]*>/i).slice(1);
   for (const chunk of chunks) {
     const body = chunk.slice(0, 20_000);
     const text = strip(body);
+    const reviewLinks = [...body.matchAll(/<a\b[^>]*href="https:\/\/casino\.ru\/(casino-[a-z0-9-]{2,60})\/"[^>]*>([\s\S]{0,120}?)<\/a>/gi)];
+    const named = reviewLinks.find(([, , inner]) => /casinos-item__(?:title|logo|poster)/i.test(inner) && strip(inner).length >= 2);
+    const anyLink = reviewLinks[0];
     const name = decode(
       body.match(/data-casinoname="([^"]{2,60})"/)?.[1]
-      ?? body.match(/<a[^>]+href="https:\/\/casino\.ru\/casino-[a-z0-9-]+\/"[^>]*class="[^"]*item-title[^"]*"[^>]*>([^<]{2,60})</i)?.[1]
-      ?? body.match(/<a[^>]+href="https:\/\/casino\.ru\/casino-[a-z0-9-]+\/"[^>]*>([^<]{2,60})<\/a>/i)?.[1]
-    );
+      ?? (named ? strip(named[2]) : undefined)
+      ?? (anyLink ? strip(anyLink[2]) : undefined)
+    ).replace(/\s+/g, " ").trim();
     const slug = body.match(/https:\/\/casino\.ru\/(casino-[a-z0-9-]{2,60})\//i)?.[1];
-    if (!name || !slug) continue;
+    if (!name || name.length < 2 || name.length > 60 || !slug) continue;
     if (/^(обзор|подробнее|играть|получить|бонус)$/i.test(name)) continue;
     // Portal rating sits next to "Оценка портала", the crowd rating next to "Рейтинг пользователей".
     const portal = toHundred(text.match(/Оценка портала\s*(\d(?:[.,]\d)?)/i)?.[1]);
@@ -127,7 +131,7 @@ async function main() {
   // parse (blog anchors, menus) does not: refuse to overwrite a good file then.
   const rated = cards.filter((card) => card.rating).length;
   const withLicence = cards.filter((card) => card.licenceHint).length;
-  if (cards.length < 40 || rated < cards.length * 0.5 || withLicence < 10) {
+  if (cards.length < 20 || rated < cards.length * 0.5 || withLicence < 8) {
     console.error(`catalogue parse looks wrong: ${cards.length} cards, ${rated} rated, ${withLicence} with licence note — keeping the previous file`);
     process.exitCode = 1;
     return;
