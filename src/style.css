@@ -129,3 +129,74 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
 @media(prefers-reduced-motion:reduce){.score-track i{transition:none}}
 
 .verdict.no-enough-info{border-color:rgba(255,213,122,.3);background:rgba(255,213,122,.08);color:#ffd57a}
+.hero-lede{margin:0 0 6px;max-width:520px;color:#c9c2dc;font-size:13px;line-height:1.75}.hero-lede strong{color:var(--mint);font-weight:700}
+.section-note{margin:0;color:#aaa2bd;font-size:11px}
+.coverage{margin:26px 0 0;padding:26px 28px;border-radius:20px}
+.coverage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.coverage-card{padding:15px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px}
+.coverage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.coverage-head strong{font-size:11px;line-height:1.4}
+.coverage-badge{flex:none;padding:3px 7px;border-radius:99px;font:500 8px "DM Mono",monospace;letter-spacing:.07em;border:1px solid rgba(255,255,255,.16);color:#cfc7e2}
+.coverage-badge.synced{border-color:rgba(198,255,107,.4);color:var(--mint);background:rgba(198,255,107,.07)}
+.coverage-badge.partial{border-color:rgba(255,213,122,.4);color:#ffd57a;background:rgba(255,213,122,.06)}
+.coverage-badge.manual{border-color:rgba(169,154,255,.4);color:#c3b8ff}
+.coverage-badge.unavailable{border-color:rgba(255,126,143,.4);color:#ff9baa}
+.coverage-jurisdiction{margin:0;color:#a29ab8;font:9px "DM Mono",monospace;letter-spacing:.04em}
+.coverage-note{margin:0;color:#c3bbd4;font-size:10px;line-height:1.6}
+.coverage-card a{color:var(--mint);font:9px "DM Mono",monospace;text-decoration:none;margin-top:auto}
+.coverage-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.portal-link{position:relative;display:flex;flex-direction:column;gap:4px;padding:11px 12px;border-radius:10px;border:1px solid rgba(169,154,255,.18);background:rgba(169,154,255,.05);text-decoration:none;transition:border-color .2s}
+.portal-link:hover{border-color:rgba(198,255,107,.4)}
+.portal-link strong{font-size:10px;color:#f1edff}.portal-link span{font-size:9px;color:#a29ab8;line-height:1.5}
+.portal-link b{position:absolute;top:9px;right:10px;color:#8d85a4;font:8px "DM Mono",monospace}
+.regulator-list{display:grid;gap:6px;margin-top:10px}
+.regulator-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.03);font:9px "DM Mono",monospace;color:#c3bbd4}
+.regulator-row b{color:var(--mint);font-weight:500}
+.score-panel{display:flex;gap:22px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.score-main{display:flex;flex-direction:column;gap:4px}.score-main span{font:500 9px "DM Mono",monospace;letter-spacing:.1em;color:#aaa2bd}
+.score-main strong{font-size:40px;line-height:1;letter-spacing:-.05em}.score-main small{font-size:13px;color:#aaa2bd}
+.score-meta{flex:1;display:flex;flex-direction:column;gap:8px}.score-meta p{margin:0;color:#b1a9c5;font-size:10px;line-height:1.6}.score-meta strong{color:var(--mint)}
+.score-track{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.score-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a99aff,#c6ff6b);transition:width .6s}
+.result-domain em{color:#a29ab8;font:10px "DM Mono",monospace;letter-spacing:0}
+.verdict.real{border-color:rgba(198,255,107,.35);background:rgba(198,255,107,.1);color:var(--mint)}
+.verdict.caution{border-color:rgba(255,213,122,.35);background:rgba(255,213,122,.09);color:#ffd57a}
+.verdict.unverified{border-color:rgba(169,154,255,.35);background:rgba(169,154,255,.08);color:#c3b8ff}
+.verdict.fake{border-color:rgba(255,126,143,.35);background:rgba(255,126,143,.09);color:#ff9baa}
+.verdict.running{border-color:rgba(169,154,255,.3);background:rgba(169,154,255,.07);color:#c3b8ff}
+.licence-list{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.licence-chip{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:10px;text-decoration:none;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-left:3px solid #a99aff;transition:border-color .2s}
+.licence-chip:hover{border-color:rgba(198,255,107,.35)}
+.licence-chip.active{border-left-color:var(--mint)}.licence-chip.conditional{border-left-color:#ffd57a}.licence-chip.expired{border-left-color:#ffb86b}.licence-chip.adverse{border-left-color:#ff899b}
+.licence-chip span{font:500 9px "DM Mono",monospace;letter-spacing:.08em;color:#a29ab8}
+.licence-chip strong{font-size:12px;color:#f1edff}.licence-chip em{font-style:normal;color:#b1a9c5;font-size:10px}
+.licence-list.empty .empty-note{margin:0;color:#b1a9c5;font-size:11px;line-height:1.6}
+.checks-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.check-row>details{border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.check-row>details>summary{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(0,1.4fr) 14px;align-items:center;gap:12px;padding:11px 13px;cursor:pointer;list-style:none}
+.check-row>details>summary::-webkit-details-marker{display:none}
+.check-state{display:inline-flex;justify-content:center;padding:3px 6px;border-radius:6px;font:600 8px "DM Mono",monospace;letter-spacing:.07em;border:1px solid rgba(255,255,255,.14);color:#c3bbd4}
+.check-state.ok{border-color:rgba(198,255,107,.4);color:var(--mint);background:rgba(198,255,107,.07)}
+.check-state.warn{border-color:rgba(255,213,122,.4);color:#ffd57a;background:rgba(255,213,122,.06)}
+.check-state.fail{border-color:rgba(255,126,143,.4);color:#ff9baa;background:rgba(255,126,143,.06)}
+.check-state.info{border-color:rgba(169,154,255,.35);color:#c3b8ff}
+.check-label{font-size:11px;font-weight:700;color:#f1edff}
+.check-summary{font-size:10px;color:#a29ab8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check-chevron{color:#8d85a4;font-size:14px;transform:rotate(90deg);transition:transform .2s;justify-self:end}
+.check-row details[open] .check-chevron{transform:rotate(-90deg)}
+.check-row .signals-list{padding:0 13px 6px;margin:0}
+.signal-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.weight{flex:none;font:500 8px "DM Mono",monospace;padding:2px 5px;border-radius:5px;background:rgba(255,255,255,.06);color:#a29ab8}
+.weight.pos{color:var(--mint)}.weight.neg{color:#ff9baa}
+.pending-row{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);font-size:11px;color:#b1a9c5}
+.pending-row b{margin-left:auto;font:500 8px "DM Mono",monospace;letter-spacing:.07em;color:#8d85a4}
+.spinner{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(198,255,107,.25);border-top-color:var(--mint);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feature-card p{margin:10px 0 0;color:#b1a9c5;font-size:10px;line-height:1.65;max-width:300px}
+.dataset-copy span.loaded{color:var(--mint)}
+@media(max-width:900px){.coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.coverage{padding:20px}.coverage-grid,.coverage-actions{grid-template-columns:1fr}.score-panel{flex-direction:column;align-items:flex-start;gap:12px}.check-row>details>summary{grid-template-columns:64px minmax(0,1fr) 14px}.check-summary{display:none}}
+
+#dataset-status.degraded { color: #f0b46d; }
+
+.example-scans { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #7d8396); }
+.example-chip { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: inherit; border-radius: 999px; padding: 5px 11px; font: inherit; text-transform: none; letter-spacing: 0; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.example-chip:hover, .example-chip:focus-visible { border-color: rgba(120,220,180,.5); color: #dff7ec; background: rgba(120,220,180,.08); }

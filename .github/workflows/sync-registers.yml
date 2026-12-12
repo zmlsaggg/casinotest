@@ -1,4 +1,4 @@
-name: Sync official public registers
+name: Sync public registers
 
 on:
   schedule:
@@ -13,8 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync-ukgc:
+  sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,16 +23,60 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download and normalize official UKGC data
-        run: node scripts/sync-ukgc.mjs
+      - name: Install dependencies
+        run: npm install
+      - name: Probe regulator endpoints
+        run: node scripts/probe-sources.mjs || true
+      - name: Probe browser review sources
+        run: node scripts/probe-browser-sources.mjs || true
+      - name: Probe review APIs
+        run: node scripts/probe-review-apis.mjs || true
+      - name: Probe CORS relays
+        run: node scripts/probe-cors-relays.mjs || true
+      - name: Probe review sources
+        run: node scripts/probe-review-sources.mjs || true
+      - name: Probe casino.org structure
+        run: node scripts/probe-casinoorg.mjs || true
+      - name: Refresh regulator registry snapshot
+        run: node scripts/sync-registers.mjs
+      - name: Collect public review ratings
+        continue-on-error: true
+        run: node scripts/sync-reviews.mjs
+      - name: Validate snapshot
+        continue-on-error: true
+        run: node scripts/validate-registry.mjs
+      - name: Show sync report
+        if: always()
+        run: cat public/data/sync-report.json || true
+      - name: Upload response diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-debug
+          path: .sync-debug
+          if-no-files-found: ignore
       - name: Commit changed snapshot
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/ukgc-register.json
+          git add public/data
           if git diff --cached --quiet; then
-            echo "Official register snapshot has no changes."
+            echo "Registry snapshot has no changes."
           else
-            git commit -m "chore(data): sync official UKGC register"
-            git push
+            git commit -m "chore(data): sync public gambling registers"
+            # The branch is shared with development pushes: rebase and retry instead of
+            # dropping a completed multi-minute sync because of a non-fast-forward.
+            for attempt in 1 2 3 4 5; do
+              if git push; then
+                echo "Snapshot pushed on attempt $attempt."
+                exit 0
+              fi
+              echo "Push rejected (attempt $attempt); rebasing on origin and retrying."
+              git fetch origin
+              git rebase --autostash origin/${{ github.ref_name }} || git rebase --abort
+              sleep 5
+            done
+            echo "Snapshot could not be pushed after 5 attempts." >&2
+            exit 1
           fi

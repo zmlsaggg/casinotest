@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-12T01:15:26.463Z",
+  "results": {
+    "stake": {
+      "url": "https://www.casino.org/reviews/stake/",
+      "status": 200,
+      "bytes": 598025,
+      "ratings": [
+        "4.8/5",
+        "4.8/5"
+      ],
+      "reviewCounts": [
+        ","
+      ],
+      "themes": [
+        "withdraw",
+        "payout"
+      ],
+      "ratingCount": null,
+      "starWidget": [],
+      "complaintSample": " Stake Review 2026 - Unmissable online crypto casino Skip to content Online casinos Popular in the US Real money casinos Instant withdrawal casinos Best payout online casinos Casino apps Online gambling New online casinos Card rips New Legal US Casinos US casino reviews Parimutuel casinos PA online casinos NJ online casinos MI online casinos WV online casinos Real Money Casinos BetMGM Casino DraftKings Casino Golden Nugget Online Casino Fanatics Casino Bally Casino Payment options PayPal casinos CashApp ",
+      "slugLinks": [
+        "stake",
+        "betmgm-casino",
+        "draftkings-casino",
+        "golden-nugget-casino",
+        "fanatics-casino",
+        "bally"
+      ]
+    },
+    "bet365": {
+      "url": "https://www.casino.org/reviews/bet365/",
+      "status": 200,
+      "bytes": 599717,
+      "ratings": [
+        "4.4/5",
+        "4.4/5",
+        "4.5/5"
+      ],
+      "reviewCounts": [
+        "365",
+        "365",
+        ","
+      ],
+      "themes": [
+        "withdraw",
+        "payout",
+        "complaint"
+      ],
+      "ratingCount": null,
+      "starWidget": [],
+      "complaintSample": " Bet365 Casino Review 2026 - 200 free spins for new players! Skip to content Online casinos Popular in the US Real money casinos Instant withdrawal casinos Best payout online casinos Casino apps Online gambling New online casinos Card rips New Legal US Casinos US casino reviews Parimutuel casinos PA online casinos NJ online casinos MI online casinos WV online casinos Real Money Casinos BetMGM Casino DraftKings Casino Golden Nugget Online Casino Fanatics Casino Bally Casino Payment options PayPal casinos CashApp ",
+      "slugLinks": [
+        "bet365",
+        "betmgm-casino",
+        "draftkings-casino",
+        "golden-nugget-casino",
+        "fanatics-casino",
+        "bally"
+      ]
+    },
+    "roobet": {
+      "url": "https://www.casino.org/reviews/roobet/",
+      "status": 404,
+      "bytes": 14821,
+      "ratings": [],
+      "reviewCounts": [],
+      "themes": [],
+      "ratingCount": null,
+      "starWidget": [],
+      "complaintSample": null,
+      "slugLinks": []
+    },
+    "casumo": {
+      "url": "https://www.casino.org/online-casinos/casumo/",
+      "status": 404,
+      "bytes": 14835,
+      "ratings": [],
+      "reviewCounts": [],
+      "themes": [],
+      "ratingCount": null,
+      "starWidget": [],
+      "complaintSample": null,
+      "slugLinks": []
+    }
+  }
+}

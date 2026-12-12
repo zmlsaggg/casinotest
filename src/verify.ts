@@ -1,0 +1,318 @@
+import {
+  EMPTY_REGISTRY,
+  buildIndex,
+  evaluateStatus,
+  licenceDomainCoverage,
+  findLicencesForDomain,
+  findLookalikes,
+  normalizeHost,
+  registrableDomain,
+  regulatorTier,
+  type LicenceRecord,
+  type RegistryDataset,
+  type RegistryIndex
+} from "./registry";
+import {
+  checkArchive,
+  checkClaimedEntity,
+  checkClaimedLicenceNumber,
+  checkCoverage,
+  checkDns,
+  checkGame,
+  checkInfrastructure,
+  checkLicence,
+  checkPopularity,
+  checkPublisherClaims,
+  checkRdap,
+  checkReputation,
+  checkStructure,
+  checkThreats,
+  checkTransport,
+  getJson,
+  checkWarnings,
+  analyseArchive,
+  collectThreats,
+  type ArchiveSummary,
+  type ThreatSummary,
+  type WaybackResponse,
+  type CheckContext,
+  type CheckResult,
+  type CheckState,
+  type EvidenceItem
+} from "./checks";
+import { readPage, type PageRead } from "./page-reader";
+import { collectReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
+
+/**
+ * User-facing verdicts answer one question: is this the real casino or not?
+ * `real`  - multiple independent signals agree the brand exists and is licensed.
+ * `fake`  - confirmed adverse evidence (enforcement, scam warning, impersonation).
+ * `caution` - real but flagged: a licence with caveats, or mixed review signals.
+ * `unverified` - reserved for scans where every signal was genuinely empty or
+ *                unreachable; it is never used just because one source failed.
+ */
+export type ScanVerdict = "real" | "caution" | "unverified" | "fake";
+
+export interface ScanReport {
+  url: string;
+  hostname: string;
+  root: string;
+  verdict: ScanVerdict;
+  headline: string;
+  summary: string;
+  score: number;
+  confidence: number;
+  checks: CheckResult[];
+  evidence: EvidenceItem[];
+  licenceMatches: LicenceRecord[];
+  page?: PageRead;
+  registryGeneratedAt?: string;
+  regulatorsChecked: number;
+  recordsChecked: number;
+  finishedAt: string;
+}
+
+export interface ScanOptions {
+  url: string;
+  registry?: RegistryDataset;
+  fetcher?: typeof fetch;
+  signal?: AbortSignal;
+  onCheck?: (result: CheckResult) => void;
+  onCheckStart?: (ids: string[]) => void;
+  readPage?: boolean;
+  /** CI-collected review snapshot, loaded by the app alongside the registry. */
+  reviews?: ReviewDataset;
+}
+
+const HEADLINES: Record<ScanVerdict, string> = {
+  real: "Real operator — licensed and corroborated",
+  caution: "Real brand, but read the flags",
+  unverified: "Not enough public data to judge",
+  fake: "Fake or unsafe signals found"
+};
+
+const SUMMARIES: Record<ScanVerdict, string> = {
+  real: "Several independent sources agree: a regulator lists this brand, its history is consistent with a real business, and nothing adverse was found. Licensing is evidence of authorisation, not a guarantee of fair payouts.",
+  caution: "The brand exists, but at least one check needs a human look: a licence with an unusual status, mixed review sentiment, or supporting signals that do not fully agree. Open the flagged evidence and the linked primary sources.",
+  unverified: "Most of the checks returned nothing usable — no register record, no review or news footprint, no archive history, and the network checks were blocked or unavailable. That is a gap in public data, not proof that the casino is fake. Re-run from a different network or check the regulator portal directly.",
+  fake: "Strong adverse evidence was found — an enforcement or warning record, a threat-feed listing, scam coverage naming this domain, or a lookalike pattern imitating a licensed brand. Open the linked primary sources before submitting any personal data."
+};
+
+export function scoreEvidence(evidence: EvidenceItem[]): number {
+  const positive = evidence.filter((item) => item.weight > 0).reduce((sum, item) => sum + item.weight, 0);
+  const negative = evidence.filter((item) => item.weight < 0).reduce((sum, item) => sum + item.weight, 0);
+  // Diminishing returns on stacked positives keep one loud signal from gaming the score.
+  // The curve is calibrated so a verified regulator record (50-60 points of weight for an
+  // active licence plus its domain) lands clearly in the licensed band.
+  const positiveScore = 100 * (1 - Math.exp(-positive / 62));
+  return Math.max(0, Math.min(100, Math.round(positiveScore + negative)));
+}
+
+interface DecideInput {
+  evidence: EvidenceItem[];
+  licenceMatches: LicenceRecord[];
+  hostname: string;
+  root: string;
+  index: RegistryIndex;
+}
+
+interface DecideOutput {
+  verdict: ScanVerdict;
+  score: number;
+  signals: number;
+  adverse: boolean;
+}
+
+/**
+ * Combines evidence into a verdict.
+ *
+ * The important change over the previous model: a verdict is no longer gated on a
+ * single knife-edge score threshold. Independent signal families are counted, so a
+ * popular casino with a licence, years of archive history, a clean threat scan and
+ * review coverage resolves to `real` even when one source is unreachable, while a
+ * bare domain with nothing on it is honestly reported as `unverified` instead of
+ * being given a meaningless score.
+ */
+function decide(base: DecideInput): DecideOutput {
+  const { evidence, licenceMatches, hostname, root, index } = base;
+  const score = scoreEvidence(evidence);
+  const matches = licenceMatches.filter((licence) => licenceDomainCoverage(licence, root, hostname) !== "none");
+  const evaluated = matches.map((licence) => evaluateStatus(licence, Date.now()));
+  const active = evaluated.some((status) => status.kind === "active");
+  const conditional = evaluated.some((status) => status.kind === "conditional");
+  const exactDomain = matches.some((licence) => licenceDomainCoverage(licence, root, hostname) === "exact");
+  const assessmentOnFile = conditional || matches.some((licence) => Boolean(licence.statusDetail) && licence.status !== "adverse");
+  const expired = evaluated.some((status) => status.kind === "expired");
+
+  const warningListed = evidence.some((item) => item.checkId === "warnings" && item.state === "fail");
+  const adverseStatus = evaluated.some((status) => status.kind === "adverse");
+  const decisiveNegative = evidence.some((item) => item.weight <= -30);
+  const threatListed = evidence.some((item) => item.checkId === "threat" && item.state === "fail");
+  const scamWarning = evidence.some((item) => item.id === "review.scamwarning");
+  const lookalike = findLookalikes(hostname, index).length > 0 && !matches.length;
+
+  const adverse = warningListed || adverseStatus || decisiveNegative || threatListed || scamWarning || (lookalike && score < 45);
+
+  // Brand-level licensing: the same brand appears licensed in several jurisdictions even
+  // though no register publishes this exact domain. Counting one family per jurisdiction
+  // would inflate the score, so it is treated as a single, strong family.
+  const licensedJurisdictions = new Set(
+    evidence
+      .filter((item) => item.checkId === "licence" && item.state === "ok" && /licence found via/i.test(item.label))
+      .map((item) => item.label.split(": ").pop() ?? item.id)
+  ).size;
+
+  // Count independent families, not raw weights: one very strong source should not
+  // substitute for six medium ones, but three agreeing ones should be enough.
+  const families = [
+    evidence.some((item) => item.checkId === "licence" && item.state === "ok" && item.weight >= 20),
+    evidence.some((item) => item.checkId === "archive" && item.state === "ok"),
+    evidence.some((item) => item.checkId === "threat" && item.state === "ok"),
+    evidence.some((item) => item.checkId === "reputation" && item.weight > 0),
+    evidence.some((item) => item.checkId === "rdap" && item.state === "ok"),
+    evidence.some((item) => item.checkId === "popularity" && item.weight > 0),
+    evidence.some((item) => item.checkId === "publisher" && item.state === "ok"),
+    evidence.some((item) => item.checkId === "claim" && item.state === "ok")
+  ];
+  const signals = families.filter(Boolean).length;
+  // A brand licensed in several jurisdictions is strongly corroborated even when the
+  // exact TLD is not in a register (leovegas.se resolves through the group's licences).
+  const multiJurisdictionBrand = licensedJurisdictions >= 2;
+
+  if (adverse) return { verdict: "fake", score, signals, adverse };
+
+  // Licensed and consistent with its own claims: real.
+  if (active && exactDomain && score >= 50) return { verdict: "real", score, signals, adverse };
+  if (active && score >= 55) return { verdict: "real", score, signals, adverse };
+  if (multiJurisdictionBrand && score >= 65) return { verdict: "real", score, signals, adverse };
+  if (assessmentOnFile && exactDomain && score >= 40) return { verdict: "real", score, signals, adverse };
+
+  // Broad, independently corroborated existence: a long-lived domain that is clean,
+  // reviewed and popular is a real business even when no register publishes it.
+  if (signals >= 3 && score >= 45) return { verdict: "real", score, signals, adverse };
+
+  // A licence with caveats, or several positive families that do not fully agree.
+  if ((active || assessmentOnFile || expired || multiJurisdictionBrand) && score >= 20) return { verdict: "caution", score, signals, adverse };
+  if (signals >= 2 && score >= 28) return { verdict: "caution", score, signals, adverse };
+  if (score >= 30) return { verdict: "caution", score, signals, adverse };
+
+  return { verdict: "unverified", score, signals, adverse };
+}
+
+export async function runScan(options: ScanOptions): Promise<ScanReport> {
+  const raw = options.url.trim();
+  const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  let parsed: URL;
+  try { parsed = new URL(url); } catch { throw new Error("The address could not be parsed as a URL."); }
+  const hostname = normalizeHost(parsed.hostname);
+  const root = registrableDomain(hostname);
+  const registry = options.registry ?? EMPTY_REGISTRY;
+  const index = buildIndex(registry);
+  const now = Date.now();
+  const cache = new Map<string, unknown>();
+  const context: CheckContext = {
+    url: parsed.toString(), hostname, root, now, registry, index,
+    signal: options.signal, fetcher: (options.fetcher ?? fetch).bind(globalThis), cache
+  };
+
+  const completed: CheckResult[] = [];
+  const run = async (result: Promise<CheckResult> | CheckResult) => {
+    const resolved = await result;
+    completed.push(resolved);
+    options.onCheck?.(resolved);
+    return resolved;
+  };
+
+  const pagePromise = options.readPage === false
+    ? Promise.resolve<PageRead | undefined>(undefined)
+    : readPage(parsed.toString(), { fetcher: context.fetcher, signal: options.signal });
+
+  // Every network source is fetched in parallel and independently: one slow or
+  // blocked third party must never delay or poison the rest of the report.
+  const archivePromise = getJson<WaybackResponse>(
+    context,
+    `https://archive.org/wayback/available?url=${encodeURIComponent(root)}`,
+    8_000
+  ).catch(() => undefined);
+  const threatPromise = collectThreats(context.fetcher, root, options.signal).catch((): ThreatSummary => ({ checked: 0, listed: [], error: "threat feeds unreachable" }));
+  const reputationPromise = collectReputation(context.fetcher, root, options.signal, options.reviews);
+
+  const page = await pagePromise;
+  if (page) {
+    context.page = page.data;
+    context.pageEntity = page.legalEntity;
+  }
+
+  const syncResults: CheckResult[] = [
+    checkStructure(context),
+    checkLicence(context),
+    checkWarnings(context),
+    checkCoverage(context),
+    checkClaimedLicenceNumber(url, context, page?.licenceNumber),
+    checkClaimedEntity(context, page?.legalEntity),
+    checkInfrastructure(context),
+    checkPublisherClaims(context),
+    checkGame(context, { title: page?.gameTitle, provider: page?.providerName })
+  ];
+  for (const result of syncResults) await run(result);
+
+  options.onCheckStart?.(["dns", "rdap", "transport", "popularity", "reputation", "archive", "threat"]);
+  const networkChecks: Array<Promise<CheckResult>> = [
+    checkDns(context),
+    checkRdap(context),
+    checkTransport(context),
+    checkPopularity(context),
+    reputationPromise.then((summary) => {
+      context.reputation = summary;
+      return checkReputation(context);
+    }),
+    archivePromise.then((data) => {
+      const archive = data ? analyseArchive(data) : undefined;
+      context.archive = archive;
+      return checkArchive(context, archive);
+    }),
+    threatPromise.then((summary) => {
+      context.threat = summary;
+      return checkThreats(summary);
+    })
+  ];
+  for (const result of await Promise.allSettled(networkChecks)) {
+    if (result.status === "fulfilled") await run(result.value);
+    else await run({
+      id: "network",
+      label: "Network check",
+      status: "error" as CheckState,
+      evidence: [],
+      summary: `A network source could not be reached (${result.reason instanceof Error ? result.reason.message : "unknown error"}). Unavailable sources are excluded from scoring.`
+    });
+  }
+
+  completed.sort((a, b) => {
+    const order = ["licence", "warnings", "claim", "entity", "structure", "dns", "rdap", "popularity", "reputation", "archive", "threat", "publisher", "game", "infra", "coverage", "transport"];
+    return order.indexOf(a.id) - order.indexOf(b.id);
+  });
+  const evidence = completed.flatMap((result) => result.evidence);
+  const licenceMatches = findLicencesForDomain(index, root);
+  const regulators = registry.regulators.filter((regulator) => regulator.status === "synced");
+  const recordsChecked = regulators.reduce((sum, regulator) => sum + regulator.licenceCount, 0);
+  const base = {
+    url: parsed.toString(), hostname, root, checks: completed, evidence, licenceMatches,
+    page: page ?? undefined, registryGeneratedAt: registry.generatedAt,
+    regulatorsChecked: regulators.length, recordsChecked, finishedAt: new Date().toISOString()
+  };
+  const { verdict, score } = decide({ evidence, licenceMatches, hostname, root, index });
+  const successful = completed.filter((check) => check.status !== "error" && check.status !== "skipped").length;
+  const confidence = Math.min(95, Math.round(
+    30 +
+    (licenceMatches.length ? 25 : 0) +
+    (page && page.data.method !== "none" ? 12 : 0) +
+    (completed.some((check) => check.id === "rdap" && check.status !== "error") ? 8 : 0) +
+    (completed.some((check) => check.id === "dns" && check.status !== "error") ? 5 : 0) +
+    (completed.some((check) => check.id === "reputation" && check.status !== "error") ? 5 : 0) +
+    Math.min(10, recordsChecked > 0 ? 10 : 0) +
+    Math.max(0, successful - 6)
+  ));
+  return { ...base, verdict, headline: HEADLINES[verdict], summary: SUMMARIES[verdict], score, confidence };
+}
+
+export { regulatorTier };

@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "arena/**"]
   pull_request:
     branches: [main, "feature/**"]
 permissions:
@@ -16,11 +16,13 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Validate official public register sync
-        run: node scripts/sync-ukgc.mjs
+      - name: Validate committed registry snapshot
+        run: node scripts/validate-registry.mjs
       - name: Type check
         run: npm run typecheck
       - name: Unit tests
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Sync script syntax
+        run: node --check scripts/sync-registers.mjs

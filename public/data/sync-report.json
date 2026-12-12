@@ -1,0 +1,132 @@
+{
+  "startedAt": "2026-12-12T01:15:26.515Z",
+  "sources": [
+    {
+      "code": "UKGC",
+      "status": "ok",
+      "records": 4515,
+      "ms": 1329,
+      "extra": [],
+      "debug": {
+        "headers": {
+          "businesses": [
+            "accountnumber",
+            "licenceaccountname"
+          ],
+          "trading": [
+            "accountnumber",
+            "tradingname",
+            "status"
+          ],
+          "domains": [
+            "accountnumber",
+            "domainname",
+            "status"
+          ],
+          "licences": [
+            "accountnumber",
+            "licencenumber",
+            "status",
+            "type",
+            "activity",
+            "startdate",
+            "enddate"
+          ]
+        },
+        "rows": {
+          "businesses": 2624,
+          "trading": 2404,
+          "domains": 2202,
+          "licences": 4515
+        },
+        "withDomains": 1112,
+        "withTradingNames": 2174
+      }
+    },
+    {
+      "code": "CGA",
+      "status": "ok",
+      "records": 605,
+      "ms": 1961,
+      "extra": [
+        "30 enforcement records"
+      ],
+      "debug": {
+        "pages": 20,
+        "rowsScanned": 829
+      }
+    },
+    {
+      "code": "SPELINSPEKTIONEN",
+      "status": "ok",
+      "records": 184,
+      "ms": 1528,
+      "extra": [],
+      "debug": {
+        "bytes": 187847,
+        "rows": 2170,
+        "headers": [
+          "adress1",
+          "adress2",
+          "aktr",
+          "butiksid",
+          "inlsarid",
+          "land",
+          "licensfrom",
+          "licenstom",
+          "licenstyp",
+          "notering",
+          "noteringstyp",
+          "noteringswebbadress",
+          "platsadress1",
+          "platsadress2",
+          "platsland",
+          "platsnamn",
+          "platspostnr",
+          "platsstad",
+          "postnr",
+          "stad",
+          "status",
+          "webbadress"
+        ]
+      }
+    },
+    {
+      "code": "GGL",
+      "status": "ok",
+      "records": 135,
+      "ms": 1358,
+      "extra": [],
+      "debug": {
+        "providers": 50,
+        "domains": 135,
+        "bytes": 1339119
+      }
+    },
+    {
+      "code": "KSA",
+      "status": "ok",
+      "records": 510,
+      "ms": 17907,
+      "extra": [],
+      "debug": {
+        "mode": "id-scan",
+        "hits": 498,
+        "misses": 202,
+        "requests": 700,
+        "records": 510,
+        "elapsedMs": 17906
+      }
+    },
+    {
+      "code": "MGA",
+      "status": "ok",
+      "warnings": 260,
+      "ms": 210
+    }
+  ],
+  "cgaDomainsResolved": 8,
+  "finishedAt": "2026-12-12T01:17:25.897Z",
+  "licenceCount": 4839,
+  "warningCount": 290
+}

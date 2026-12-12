@@ -26,9 +26,10 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Refresh official UKGC public register snapshot
-        run: node scripts/sync-ukgc.mjs
-        continue-on-error: true
+      - name: Validate registry snapshot
+        env:
+          STRICT_REGISTRY: "1"
+        run: node scripts/validate-registry.mjs
       - name: Build Vite application
         run: npm run build
       - name: Upload Pages artifact

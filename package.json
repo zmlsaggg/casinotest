@@ -1,8 +1,21 @@
 {
   "name": "slot-verifier",
   "private": true,
-  "version": "0.2.0",
+  "version": "3.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc -b && vite build", "preview": "vite preview", "typecheck": "tsc -b --pretty", "test": "vitest run" },
-  "devDependencies": { "typescript": "^5.9.3", "vite": "^6.4.4", "vitest": "^3.2.4" }
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty",
+    "test": "vitest run",
+    "sync:registers": "node scripts/sync-registers.mjs"
+  },
+  "devDependencies": {
+    "happy-dom": "^15.11.7",
+    "pdfjs-dist": "^4.10.38",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.4",
+    "vitest": "^3.2.4"
+  }
 }

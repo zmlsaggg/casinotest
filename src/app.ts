@@ -1,0 +1,376 @@
+import "./style.css";
+import { EMPTY_REGISTRY, normalizeHost, registrableDomain, validateRegistry, type RegistryDataset, type RegistryIndex, buildIndex, type LicenceRecord, evaluateStatus } from "./registry";
+import { runScan, type ScanReport, type ScanVerdict } from "./verify";
+import type { CheckResult, CheckState } from "./checks";
+
+const app = document.querySelector<HTMLDivElement>("#app");
+if (!app) throw new Error("App root element #app was not found.");
+
+const REGISTRY_URL = new URL("data/registry.json", document.baseURI).toString();
+const REVIEWS_URL = new URL("data/reviews.json", document.baseURI).toString();
+
+let registry: RegistryDataset = EMPTY_REGISTRY;
+let index: RegistryIndex = buildIndex(EMPTY_REGISTRY);
+let registryStatus = "Loading regulator registries…";
+
+app.innerHTML = `
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Slot Verifier home">
+        <span class="brand-mark"><img src="./slot-verifier-icon.svg" alt="" width="39" height="39" /></span>
+        <span class="brand-name">slot<span>verifier</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#coverage">Coverage</a><a href="#method">How it works</a><a href="#signals">Checks</a>
+      </nav>
+      <span class="top-note"><i></i> <span id="regulator-count">Loading registers</span></span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT CASINO INTELLIGENCE</div>
+        <h1>Know what’s<br />behind the <em>spin.</em></h1>
+        <p class="hero-lede">Paste any casino or slot URL. We match the exact domain against <strong id="hero-records">thousands of</strong> official licence records, warning lists and network evidence — and show every source.</p>
+        <div class="hero-proof">
+          <span><b class="proof-icon">✓</b> No account required</span>
+          <span><b class="proof-icon">⌁</b> Runs in your browser</span>
+          <span><b class="proof-icon">↗</b> Every claim sourced</span>
+        </div>
+      </div>
+
+      <section class="scanner-card glass reveal" aria-labelledby="scan-title">
+        <div class="scanner-top">
+          <div><span class="card-kicker">NEW SCAN</span><h2 id="scan-title">Check a casino or slot</h2></div>
+          <span class="live-pill"><i></i> READY</span>
+        </div>
+        <form id="check-form" class="check-form">
+          <label class="field-label" for="slot-url">WEBSITE OR GAME URL</label>
+          <div class="url-field">
+            <span class="url-icon">↗</span>
+            <input id="slot-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://casino.example/slots/…" required />
+            <span class="secure-mark">⌑</span>
+          </div>
+          <button class="scan-button" type="submit"><span>Run verification</span><b>↗</b></button>
+          <div class="example-scans" aria-label="Example scans">
+            <span>Try:</span>
+            <button type="button" class="example-chip" data-url="https://stake.com">stake.com</button>
+            <button type="button" class="example-chip" data-url="https://betmgm.nl">betmgm.nl</button>
+            <button type="button" class="example-chip" data-url="https://bet365.com">bet365.com</button>
+            <button type="button" class="example-chip" data-url="https://unknown-brand-xyz.com">unknown domain</button>
+          </div>
+          <p id="metadata-status" class="metadata-status" aria-live="polite"></p>
+        </form>
+        <details class="data-tools" id="data-tools">
+          <summary>Registers &amp; data <span id="coverage-summary">LOADING</span></summary>
+          <div class="dataset-panel">
+            <div class="dataset-icon">◫</div>
+            <div class="dataset-copy"><strong>Official regulator snapshots</strong><span id="dataset-status">Loading…</span></div>
+          </div>
+          <div id="regulator-list" class="regulator-list"></div>
+          <div class="dataset-source-actions">
+            <label class="import-button" for="dataset-file">Import custom JSON</label>
+            <input id="dataset-file" type="file" accept=".json,application/json" hidden />
+            <a href="#coverage">Coverage details ↗</a>
+          </div>
+          <details class="source-help"><summary>Import notes</summary><p>Custom JSON in the v2 registry format replaces the loaded snapshot for this browser session only. Records must carry an HTTPS source URL; validation rejects unsafe data.</p></details>
+        </details>
+        <p class="privacy-note"><span>◈</span> Reads stay local · no accounts, no stored scans</p>
+      </section>
+    </section>
+
+    <section id="result" class="result glass hidden" aria-live="polite"></section>
+
+    <section id="coverage" class="coverage glass reveal">
+      <div class="section-heading">
+        <div><span class="card-kicker">REGULATOR COVERAGE</span><h2>What the registers actually contain.</h2></div>
+        <p class="section-note" id="coverage-updated">Synced automatically from primary sources.</p>
+      </div>
+      <div id="coverage-grid" class="coverage-grid"></div>
+      <div class="coverage-actions" id="coverage-actions"></div>
+      <details class="source-help"><summary>How coverage is refreshed</summary><p>A scheduled job downloads the public registers, normalises them into a single snapshot and validates it before committing. If a regulator is unreachable, the previous snapshot for that regulator is kept and marked partial. Registers that only publish interactive portals are linked directly and are not mirrored.</p></details>
+    </section>
+
+    <section class="trust-strip glass reveal" id="method">
+      <div class="trust-heading"><span class="card-kicker">THE VERIFICATION MODEL</span><h2>Evidence over appearance.</h2></div>
+      <div class="trust-step"><span>01</span><div><strong>Identity</strong><p>Exact domain, licence number and legal entity against official registers.</p></div></div>
+      <div class="trust-step"><span>02</span><div><strong>Warnings</strong><p>Enforcement notices, unauthorised-URL lists and lookalike patterns.</p></div></div>
+      <div class="trust-step"><span>03</span><div><strong>Network</strong><p>DNS, RDAP, certificate history, popularity and independent coverage.</p></div></div>
+    </section>
+
+    <section class="signals-section" id="signals">
+      <div class="section-heading"><div><span class="card-kicker">WHAT WE CHECK</span><h2>Small details. Big difference.</h2></div></div>
+      <div class="feature-grid">
+        <article class="feature-card glass reveal"><span class="feature-number">01 / LICENCE</span><div class="feature-symbol">◇</div><h3>Exact-domain register match</h3><p>Domain, licence number and legal entity are matched separately, with the register status evaluated against the stated expiry.</p></article>
+        <article class="feature-card glass reveal"><span class="feature-number">02 / WARNINGS</span><div class="feature-symbol">⚠</div><h3>Enforcement &amp; lookalikes</h3><p>Regulator warning lists, revoked licences, parked domains and character-substitution imitations of licensed brands.</p></article>
+        <article class="feature-card glass reveal"><span class="feature-number">03 / CONTEXT</span><div class="feature-symbol">⌘</div><h3>Independent context</h3><p>RDAP age, certificate history, Tranco popularity, review coverage and page-level claims — each weighted on its own.</p></article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="./"><span class="brand-mark"><img src="./slot-verifier-icon.svg" alt="" width="39" height="39" /></span><span class="brand-name">slot<span>verifier</span></span></a>
+        <div class="footer-links"><a href="#method">Method</a><a href="#signals">Checks</a><a href="https://github.com/zmlsaggg" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/zmlsaggg/casinotest" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+      </div>
+      <div class="footer-info">
+        <details><summary>About this project</summary><p>Slot Verifier is an independent, browser-based due-diligence tool for casino domains. It compares a submitted domain with official regulator snapshots, warning lists and public network signals. Scores describe evidence, not honesty.</p></details>
+        <details><summary>Evidence &amp; limitations</summary><p>A missing register record is not proof of fraud: many markets do not publish machine-readable registers and several regulators publish only interactive portals. Licence matches and warning records are copied from primary sources; always open the linked source. HTTPS, popularity and review coverage are supporting signals only.</p></details>
+        <details><summary>Privacy</summary><p>Regulator snapshots load as static files. Page text, RDAP, web-archive, threat-feed and review requests go only to those public services and are never stored by this app. Custom imports stay in this browser session.</p></details>
+      </div>
+      <div class="footer-bottom"><span>Evidence-led. Never trust a badge alone.</span><span>© <span id="year"></span> Slot Verifier</span></div>
+    </footer>
+  </main>`;
+document.querySelector("#year")!.textContent = String(new Date().getFullYear());
+
+const form = document.querySelector<HTMLFormElement>("#check-form")!;
+const input = document.querySelector<HTMLInputElement>("#slot-url")!;
+
+for (const chip of document.querySelectorAll<HTMLButtonElement>(".example-chip")) {
+  chip.addEventListener("click", () => {
+    input.value = chip.dataset.url ?? "";
+    form.requestSubmit();
+  });
+}
+const result = document.querySelector<HTMLElement>("#result")!;
+const metadataStatus = document.querySelector<HTMLElement>("#metadata-status")!;
+const datasetStatus = document.querySelector<HTMLElement>("#dataset-status")!;
+const coverageGrid = document.querySelector<HTMLElement>("#coverage-grid")!;
+const coverageActions = document.querySelector<HTMLElement>("#coverage-actions")!;
+const coverageSummary = document.querySelector<HTMLElement>("#coverage-summary")!;
+const coverageUpdated = document.querySelector<HTMLElement>("#coverage-updated")!;
+const regulatorList = document.querySelector<HTMLElement>("#regulator-list")!;
+const regulatorCount = document.querySelector<HTMLElement>("#regulator-count")!;
+const heroRecords = document.querySelector<HTMLElement>("#hero-records")!;
+
+const DIRECT_PORTALS = [
+  { code: "MGA", name: "Malta Gaming Authority", url: "https://mgalicenseeregister.mga.org.mt/", note: "Interactive licensee register and licence seals" },
+  { code: "MGA", name: "MGA URL checker", url: "https://mgaurlchecker.mga.org.mt/", note: "Check whether a URL belongs to an MGA licensee" },
+  { code: "KSA", name: "Kansspelwijzer (KSA)", url: "https://kanspelautoriteit.nl/kansspelwijzer/", note: "Dutch register of licensed providers" },
+  { code: "KGC", name: "Kahnawà:ke Gaming Commission", url: "https://gamingcommission.ca/land-based-gaming/licensees/", note: "Kahnawà:ke licensees (land-based)" },
+  { code: "IOM", name: "Isle of Man GSC", url: "https://www.iomgambling.com/licensing/licence-holders/", note: "Isle of Man licence holders" },
+  { code: "GI", name: "Gibraltar Licensing Authority", url: "https://www.gibraltar.gov.gi/gambling", note: "Gibraltar gambling licensees" },
+  { code: "IN", name: "GRAI (Ireland)", url: "https://www.grai.ie/", note: "Irish gambling regulatory authority" },
+  { code: "SE", name: "Spelinspektionen", url: "https://www.spelinspektionen.se/licens-o-tillstand/licensregister/", note: "Swedish licence register (all valid licences)" }
+];
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]!));
+}
+function safeUrl(value?: string): string | undefined {
+  if (!value) return undefined;
+  try { const url = new URL(value); return url.protocol === "https:" ? url.toString() : undefined; } catch { return undefined; }
+}
+
+function renderCoverage() {
+  const total = registry.licences.length;
+  const withDomains = registry.licences.filter((licence) => licence.domains.length).length;
+  const synced = registry.regulators.filter((regulator) => regulator.status === "synced" || regulator.status === "partial");
+  const warnings = registry.warnings.length;
+  document.querySelector("#hero-records")!.textContent = `${total.toLocaleString("en")} official`;
+  regulatorCount.textContent = `${synced.length} registers · ${total.toLocaleString("en")} records`;
+  coverageSummary.textContent = `${synced.length} REGISTERS · ${total.toLocaleString("en")} RECORDS`;
+  const failed = registry.regulators.filter((regulator) => regulator.status === "unavailable");
+  const partial = registry.regulators.filter((regulator) => regulator.status === "partial");
+  const health = failed.length
+    ? ` · ${failed.length} register${failed.length === 1 ? "" : "s"} unavailable (${failed.map((regulator) => regulator.code).join(", ")})`
+    : partial.length
+      ? ` · ${partial.length} register${partial.length === 1 ? "" : "s"} partial (${partial.map((regulator) => regulator.code).join(", ")})`
+      : " · all registers healthy";
+  datasetStatus.textContent = `${total.toLocaleString("en")} licence records (${withDomains.toLocaleString("en")} with domains) · ${warnings.toLocaleString("en")} warning records${registry.generatedAt ? ` · snapshot ${registry.generatedAt.slice(0, 10)}` : ""}${health}`;
+  datasetStatus.classList.add("loaded");
+  datasetStatus.classList.toggle("degraded", failed.length > 0 || partial.length > 0);
+  coverageUpdated.textContent = registry.generatedAt ? `Snapshot generated ${new Date(registry.generatedAt).toLocaleString()}. Registers refresh on a daily schedule.` : "Snapshot date unavailable.";
+  const cards = registry.regulators.map((regulator) => `
+    <article class="coverage-card glass">
+      <div class="coverage-head"><strong>${escapeHtml(regulator.name)}</strong><span class="coverage-badge ${regulator.status}">${regulator.status.toUpperCase()}</span></div>
+      <p class="coverage-jurisdiction">${escapeHtml(regulator.jurisdiction)} · ${regulator.licenceCount.toLocaleString("en")} ${regulator.code === "MGA" ? "warning records" : "licence records"}</p>
+      <p class="coverage-note">${escapeHtml(regulator.note ?? regulator.coverage)}</p>
+      <a href="${safeUrl(regulator.sourceUrl) ?? "#"}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>
+    </article>`).join("");
+  coverageGrid.innerHTML = cards;
+  regulatorList.innerHTML = registry.regulators.map((regulator) => `
+    <div class="regulator-row"><span>${escapeHtml(regulator.name)}</span><b>${regulator.licenceCount.toLocaleString("en")} · ${regulator.status.toUpperCase()}</b></div>`).join("");
+  coverageActions.innerHTML = DIRECT_PORTALS.map((portal) => `
+    <a class="portal-link" href="${portal.url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(portal.name)}</strong><span>${escapeHtml(portal.note)}</span><b>${escapeHtml(portal.code)}</b></a>`).join("");
+}
+
+async function loadRegistry() {
+  try {
+    const response = await fetch(REGISTRY_URL, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    registry = validateRegistry(await response.json());
+    index = buildIndex(registry);
+    registryStatus = `${registry.licences.length} licence records loaded`;
+    if (!registry.licences.length) throw new Error("The registry snapshot is empty.");
+  } catch (error) {
+    registryStatus = "Regulator snapshot unavailable — live network checks will still run.";
+    console.warn("Registry snapshot could not be loaded:", error);
+  }
+  renderCoverage();
+}
+const registryReady = loadRegistry();
+
+/** Optional: CI-collected review ratings. A missing file is not an error. */
+let reviews: import("./reputation").ReviewDataset | undefined;
+const reviewsReady = fetch(REVIEWS_URL, { headers: { Accept: "application/json" } })
+  .then(async (response) => {
+    if (!response.ok) return;
+    const data = await response.json() as import("./reputation").ReviewDataset;
+    if (data?.brands && Object.keys(data.brands).length) reviews = data;
+  })
+  .catch(() => undefined);
+
+document.querySelector<HTMLInputElement>("#dataset-file")!.addEventListener("change", async (event) => {
+  const picker = event.currentTarget as HTMLInputElement;
+  const file = picker.files?.[0];
+  if (!file) return;
+  try {
+    registry = validateRegistry(JSON.parse(await file.text()));
+    index = buildIndex(registry);
+    datasetStatus.textContent = `Custom dataset loaded: ${registry.licences.length} licence records · ${registry.warnings.length} warning records`;
+    renderCoverage();
+  } catch (error) {
+    datasetStatus.textContent = error instanceof Error ? error.message : "The custom dataset could not be read.";
+    datasetStatus.classList.remove("loaded");
+  } finally { picker.value = ""; }
+});
+
+const CHECK_LABELS: Array<{ id: string; label: string }> = [
+  { id: "structure", label: "Domain & URL structure" },
+  { id: "licence", label: "Regulator licence registers" },
+  { id: "warnings", label: "Regulator warning lists" },
+  { id: "claim", label: "Claimed licence number" },
+  { id: "entity", label: "Claimed legal entity" },
+  { id: "dns", label: "DNS health & parking" },
+  { id: "rdap", label: "Domain registration (RDAP)" },
+  { id: "transport", label: "Certificates (CT logs)" },
+  { id: "popularity", label: "Popularity (Tranco)" },
+  { id: "reputation", label: "Independent reviews & sentiment" },
+  { id: "archive", label: "Domain history (web archive)" },
+  { id: "threat", label: "Public threat & blocklists" },
+  { id: "publisher", label: "Page claims" },
+  { id: "game", label: "Game & provider" },
+  { id: "infra", label: "Infrastructure" }
+];
+
+const STATE_BADGE: Record<CheckState, string> = {
+  ok: "MATCH", info: "INFO", warn: "FLAG", fail: "FAIL", error: "N/A", skipped: "SKIP", running: "RUNNING"
+};
+
+function checkRow(check: CheckResult): string {
+  const evidence = check.evidence.map((item) => `
+    <li class="signal-row ${item.state === "fail" ? "danger" : item.state === "warn" ? "warning" : "info"}">
+      <span class="signal-dot"></span>
+      <div class="signal-content">
+        <div class="signal-title"><strong>${escapeHtml(item.label)}</strong><span class="weight ${item.weight > 0 ? "pos" : item.weight < 0 ? "neg" : "zero"}">${item.weight > 0 ? "+" : ""}${item.weight}</span></div>
+        <p>${escapeHtml(item.detail)}</p>
+        ${item.sourceUrl && safeUrl(item.sourceUrl) ? `<a href="${safeUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>` : ""}
+      </div>
+    </li>`).join("");
+  return `
+    <li class="check-row">
+      <details>
+        <summary>
+          <span class="check-state ${check.status}">${STATE_BADGE[check.status] ?? check.status.toUpperCase()}</span>
+          <span class="check-label">${escapeHtml(check.label)}</span>
+          <span class="check-summary">${escapeHtml(check.summary)}</span>
+          <b class="check-chevron">›</b>
+        </summary>
+        <ul class="signals-list">${evidence || '<li class="empty-signal">No evidence collected for this check.</li>'}</ul>
+      </details>
+    </li>`;
+}
+
+function renderReport(report: ScanReport) {
+  const verdictLabel: Record<ScanVerdict, string> = {
+    real: "REAL · LICENSED", caution: "REAL · CAUTION", unverified: "NOT ENOUGH DATA", fake: "FAKE / HIGH RISK"
+  };
+  const licences = report.licenceMatches.map((licence) => {
+    const status = evaluateStatus(licence);
+    return `<a class="licence-chip ${status.kind}" href="${safeUrl(licence.sourceUrl) ?? "#"}" target="_blank" rel="noopener noreferrer">
+      <span>${escapeHtml(licence.regulator)}</span><strong>${escapeHtml(licence.licensee)}</strong>
+      <em>${escapeHtml(licence.licenceNumber || "no number published")} · ${status.kind}${licence.expires ? ` · to ${licence.expires}` : ""}</em>
+    </a>`;
+  }).join("");
+  const pageMethod = report.page?.data.method === "direct" ? "page read directly" : report.page?.data.method === "reader" ? "page text read through a public reader" : "page not readable";
+  result.innerHTML = `
+    <div class="result-head">
+      <div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(report.headline)}</h2></div>
+      <span class="verdict ${report.verdict}">${verdictLabel[report.verdict]}</span>
+    </div>
+    <div class="score-panel">
+      <div class="score-main"><span>EVIDENCE SCORE</span><strong>${report.score}<small>/100</small></strong></div>
+      <div class="score-meta">
+        <div class="score-track"><i style="width:${report.score}%"></i></div>
+        <p>Confidence <strong>${report.confidence}%</strong> · ${report.recordsChecked.toLocaleString("en")} licence records checked across ${report.regulatorsChecked} registers · ${report.evidence.length} evidence items · ${pageMethod}.</p>
+      </div>
+    </div>
+    <p class="result-summary">${escapeHtml(report.summary)}</p>
+    <div class="result-domain"><span>ROOT DOMAIN CHECKED</span><strong>${escapeHtml(report.root)}</strong><em>${escapeHtml(report.hostname)}</em></div>
+    ${report.licenceMatches.length ? `<div class="licence-list"><span class="card-kicker">REGISTER RECORDS FOR THIS DOMAIN</span>${licences}</div>` : `<div class="licence-list empty"><span class="card-kicker">REGISTER RECORDS FOR THIS DOMAIN</span><p class="empty-note">No register in this snapshot lists the exact domain. Coverage above shows which registers were checked.</p></div>`}
+    <ol class="checks-list">${report.checks.map(checkRow).join("")}</ol>
+    <p class="disclaimer">A register match proves that a regulator lists this domain; it does not certify fair play, payout reliability or the live game binary. A missing record does not prove fraud. Snapshot ${escapeHtml(registry.generatedAt?.slice(0, 10) ?? "unknown")} · scan ${new Date(report.finishedAt).toLocaleString()}.</p>`;
+  result.classList.remove("hidden");
+  result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderSkeleton(host: string) {
+  result.classList.remove("hidden");
+  result.innerHTML = `
+    <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Collecting evidence</h2></div><span class="verdict running">SCANNING</span></div>
+    <p class="result-summary">Checks are running against <strong>${escapeHtml(host)}</strong>. Registers, warning lists, DNS, RDAP, certificates, popularity and independent coverage are collected in parallel.</p>
+    <ol class="checks-list skeleton">${CHECK_LABELS.map((check) => `<li class="check-row"><div class="pending-row"><span class="spinner"></span><span>${escapeHtml(check.label)}</span><b>WAITING</b></div></li>`).join("")}</ol>`;
+  result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  await registryReady;
+  const raw = input.value.trim();
+  if (!raw) return;
+  const button = form.querySelector<HTMLButtonElement>(".scan-button")!;
+  const buttonLabel = button.querySelector("span")!;
+  button.disabled = true;
+  buttonLabel.textContent = "Scanning…";
+  metadataStatus.textContent = "";
+  let host = raw;
+  try { host = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`).hostname; } catch { /* handled below */ }
+  renderSkeleton(host);
+  try {
+    await reviewsReady;
+    const report = await runScan({
+      url: raw,
+      registry,
+      reviews,
+      fetcher: fetch.bind(globalThis),
+      onCheck: (check) => {
+        const rows = result.querySelectorAll<HTMLElement>(".check-row");
+        const position = CHECK_LABELS.findIndex((entry) => entry.id === check.id);
+        if (position >= 0 && rows[position]) {
+          rows[position].outerHTML = checkRow(check);
+        }
+      }
+    });
+    renderReport(report);
+    metadataStatus.textContent = `Scan complete · ${report.evidence.length} evidence items · ${report.verdict}.`;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "The scan could not be completed.";
+    metadataStatus.textContent = message;
+    result.classList.remove("hidden");
+    result.innerHTML = `<div class="result-head"><div><span class="card-kicker">SCAN ERROR</span><h2>Verification could not run</h2></div><span class="verdict high-risk">ERROR</span></div><p class="result-summary">${escapeHtml(message)}</p>`;
+  } finally {
+    button.disabled = false;
+    buttonLabel.textContent = "Run verification";
+  }
+});
+
+/* Prefill from ?url= so shared links re-run the same check. */
+const prefill = new URLSearchParams(location.search).get("url");
+if (prefill) {
+  input.value = prefill;
+  setTimeout(() => form.requestSubmit(), 400);
+}
+
+export { registrableDomain, normalizeHost };
+export type { LicenceRecord };
