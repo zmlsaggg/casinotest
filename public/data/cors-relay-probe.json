@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-12T01:15:12.236Z",
+  "generatedAt": "2026-12-12T09:35:59.097Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
     "corsproxy": {
       "status": 403,
-      "ms": 437,
+      "ms": 300,
       "bytes": 322,
       "cors": "*",
       "usable": false,
       "sample": "{\"success\":false,\"status\":403,\"error\":\"keyless_legacy_url\",\"message\":\"Anonymous legacy proxy URLs are no longer supported. Use the CORSPROXY"
     },
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 547
-    },
     "codetabs": {
       "status": 521,
-      "ms": 603,
-      "bytes": 6998,
+      "ms": 345,
+      "bytes": 6993,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 375
+    },
     "whateverorigin": {
       "status": 200,
-      "ms": 624,
+      "ms": 584,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
@@ -32,7 +32,7 @@
     },
     "cors-anywhere": {
       "status": 403,
-      "ms": 820,
+      "ms": 882,
       "bytes": 550,
       "cors": null,
       "usable": false,
@@ -40,24 +40,24 @@
     },
     "jina": {
       "status": 200,
-      "ms": 3920,
-      "bytes": 339,
+      "ms": 4708,
+      "bytes": 315,
       "cors": null,
       "usable": false,
-      "sample": "Title: https://match.adsrvr.org/track/cmf/google URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/track"
+      "sample": "Title: https://match.adsrvr.org/track/cmf/rubicon URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
     "allorigins-get": {
       "status": 522,
-      "ms": 19869,
-      "bytes": 7261,
+      "ms": 19426,
+      "bytes": 7256,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "allorigins-raw": {
       "status": 522,
-      "ms": 19926,
-      "bytes": 7261,
+      "ms": 19885,
+      "bytes": 7256,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
