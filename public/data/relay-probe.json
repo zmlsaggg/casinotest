@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-12T16:10:33.243Z",
+  "generatedAt": "2026-12-12T16:39:09.373Z",
   "base": "https://tpvurfuzsemfjbzhtsep.supabase.co/functions/v1/probe",
   "host": "stake.com",
   "sections": {
     "dns": {
-      "ms": 330,
+      "ms": 316,
       "cors": "*",
       "via": "dns.google",
       "nameservers": 2,
       "passed": true,
-      "detail": "via=dns.google ns=2 soa=yes 330ms"
+      "detail": "via=dns.google ns=2 soa=yes 316ms"
     },
     "dns.cors": {
       "passed": true,
@@ -25,20 +25,21 @@
         "last update of RDAP database"
       ],
       "passed": true,
-      "detail": "events=registration,expiration,last changed,last update of RDAP database registrar=1 196ms"
+      "detail": "events=registration,expiration,last changed,last update of RDAP database registrar=1 149ms"
     },
     "page": {
       "status": 200,
       "passed": true,
-      "detail": "status=200 role=- bytes=839999"
+      "detail": "status=200 role=- bytes=839154"
     },
     "reviews": {
       "reached": [
         "guru",
+        "scamadviser",
         "news"
       ],
       "passed": true,
-      "detail": "reached=guru,news 9251ms"
+      "detail": "reached=guru,scamadviser,news 4380ms"
     },
     "threats": {
       "feeds": {

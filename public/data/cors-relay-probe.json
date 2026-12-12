@@ -1,10 +1,18 @@
 {
-  "generatedAt": "2026-12-12T16:00:57.491Z",
+  "generatedAt": "2026-12-12T16:31:42.679Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
+    "allorigins-raw": {
+      "status": 500,
+      "ms": 126,
+      "bytes": 579,
+      "cors": null,
+      "usable": false,
+      "sample": "<html> <head><title>500 Internal Server Error</title></head> <body> <center><h1>500 Internal Server Error</h1></center> <hr><center>nginx/1."
+    },
     "corsproxy": {
       "status": 403,
-      "ms": 228,
+      "ms": 149,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -12,55 +20,47 @@
     },
     "codetabs": {
       "status": 521,
-      "ms": 241,
-      "bytes": 6998,
+      "ms": 211,
+      "bytes": 6993,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "thingproxy": {
       "error": "TypeError: fetch failed",
-      "ms": 252
-    },
-    "whateverorigin": {
-      "status": 200,
-      "ms": 410,
-      "bytes": 10815,
-      "cors": "*",
-      "usable": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
+      "ms": 251
     },
     "cors-anywhere": {
       "status": 403,
-      "ms": 463,
+      "ms": 304,
       "bytes": 550,
       "cors": null,
       "usable": false,
       "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
     },
+    "whateverorigin": {
+      "status": 200,
+      "ms": 427,
+      "bytes": 10815,
+      "cors": "*",
+      "usable": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
+    },
     "jina": {
       "status": 200,
-      "ms": 7067,
+      "ms": 2904,
       "bytes": 339,
       "cors": null,
       "usable": false,
       "sample": "Title: https://match.adsrvr.org/track/cmf/google URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/track"
     },
-    "allorigins-raw": {
-      "status": 522,
-      "ms": 19818,
-      "bytes": 7261,
-      "cors": null,
-      "usable": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
-    },
     "allorigins-get": {
-      "status": 522,
-      "ms": 19796,
-      "bytes": 7261,
+      "status": 500,
+      "ms": 14689,
+      "bytes": 579,
       "cors": null,
       "usable": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
+      "sample": "<html> <head><title>500 Internal Server Error</title></head> <body> <center><h1>500 Internal Server Error</h1></center> <hr><center>nginx/1."
     }
   }
 }

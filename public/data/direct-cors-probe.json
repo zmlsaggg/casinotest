@@ -1,58 +1,66 @@
 {
-  "generatedAt": "2026-12-12T16:10:55.121Z",
+  "generatedAt": "2026-12-12T16:39:18.867Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-google": {
-      "status": 200,
-      "ms": 105,
-      "bytes": 291,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 119,
+      "ms": 51,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
+    "doh-google": {
+      "status": 200,
+      "ms": 76,
+      "bytes": 250,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 175,
+      "ms": 79,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 301,
+      "bytes": 5416,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "urlhaus": {
       "status": 410,
-      "ms": 312,
+      "ms": 304,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "trustpilot": {
-      "status": 403,
-      "ms": 406,
-      "bytes": 991,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
-    },
     "rdap-org": {
       "status": 200,
-      "ms": 478,
+      "ms": 371,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "trustpilot": {
+      "status": 403,
+      "ms": 372,
+      "bytes": 991,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
+    },
     "tranco": {
       "status": 200,
-      "ms": 520,
+      "ms": 450,
       "bytes": 1554,
       "cors": "*",
       "browserOk": true,
@@ -60,39 +68,31 @@
     },
     "bing-news": {
       "status": 200,
-      "ms": 611,
-      "bytes": 7438,
+      "ms": 512,
+      "bytes": 8272,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 642,
-      "bytes": 5423,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
-    "crt-sh": {
-      "status": 502,
-      "ms": 673,
-      "bytes": 552,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
-    },
     "openphish": {
       "status": 200,
-      "ms": 772,
+      "ms": 655,
       "bytes": 14164,
       "cors": "*",
       "browserOk": true,
       "sample": "https://www.instagramfollowers7894.blogspot.com/ http://teuku.gamerstored.com/ http://id32"
     },
+    "crt-sh": {
+      "status": 200,
+      "ms": 878,
+      "bytes": 522908,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
+    },
     "wayback": {
       "status": 200,
-      "ms": 4901,
+      "ms": 3299,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
@@ -100,8 +100,8 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 8567,
-      "bytes": 130009,
+      "ms": 3897,
+      "bytes": 130008,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"

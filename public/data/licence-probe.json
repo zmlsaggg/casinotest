@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:02:10.899Z",
+  "generatedAt": "2026-12-12T16:32:43.873Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5411,
+      "bytes": 5402,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -209,7 +209,7 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 540805,
+      "bytes": 540811,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
@@ -281,7 +281,7 @@
     "brazil": {
       "status": 200,
       "finalUrl": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas",
-      "bytes": 178128,
+      "bytes": 178122,
       "title": "Secretaria de Prêmios e Apostas — Ministério da Fazenda",
       "kind": "links",
       "licenceMentions": 0,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77533,
+      "bytes": 77537,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
