@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T09:35:36.741Z",
+  "generatedAt": "2026-12-12T09:51:38.649Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "casino-guru": {
       "status": 403,
       "ok": false,
-      "ms": 315,
-      "bytes": 5559,
+      "ms": 472,
+      "bytes": 5562,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
@@ -17,8 +17,8 @@
     "casino-guru-alt": {
       "status": 403,
       "ok": false,
-      "ms": 67,
-      "bytes": 5558,
+      "ms": 36,
+      "bytes": 5559,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" "
@@ -26,7 +26,7 @@
     "bing-news-rss": {
       "status": 200,
       "ok": true,
-      "ms": 317,
+      "ms": 228,
       "bytes": 11099,
       "cors": null,
       "type": "application/xml; charset=utf-8",
@@ -36,7 +36,7 @@
     "wayback": {
       "status": 200,
       "ok": true,
-      "ms": 779,
+      "ms": 4922,
       "bytes": 195,
       "cors": "*",
       "type": "application/json",
@@ -46,7 +46,7 @@
     "scamadviser": {
       "status": 200,
       "ok": true,
-      "ms": 4973,
+      "ms": 3574,
       "bytes": 130370,
       "cors": null,
       "type": "text/html; charset=utf-8",
@@ -55,7 +55,7 @@
     "tranco": {
       "status": 200,
       "ok": true,
-      "ms": 778,
+      "ms": 622,
       "bytes": 1554,
       "cors": "*",
       "type": "application/json; charset=utf-8",
@@ -64,7 +64,7 @@
     "rdap": {
       "status": 200,
       "ok": true,
-      "ms": 283,
+      "ms": 241,
       "bytes": 2710,
       "cors": "*",
       "type": "application/rdap+json",
