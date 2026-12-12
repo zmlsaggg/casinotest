@@ -654,18 +654,67 @@ export async function checkDns(context: CheckContext): Promise<CheckResult> {
   };
 }
 
+/**
+ * Registry endpoints that answer RDAP directly, without the redirect chain
+ * `rdap.org` uses. IANA's bootstrap table has the full list; keeping the small
+ * tld map here avoids a second round trip for the common cases, and any tld not
+ * listed still falls back to `rdap.org`.
+ */
+const RDAP_ENDPOINTS: Record<string, string> = {
+  com: "https://rdap.verisign.com/com/v1/domain/",
+  net: "https://rdap.verisign.com/net/v1/domain/",
+  org: "https://rdap.publicinterestregistry.org/rdap/domain/",
+  io: "https://rdap.identitydigital.services/rdap/domain/",
+  ai: "https://rdap.identitydigital.services/rdap/domain/",
+  co: "https://rdap.registrypro.pro/rdap/domain/",
+  xyz: "https://rdap.centralnic.com/xyz/domain/",
+  bet: "https://rdap.centralnic.com/bet/domain/",
+  casino: "https://rdap.centralnic.com/casino/domain/",
+  app: "https://rdap.nic.google/domain/",
+  dev: "https://rdap.nic.google/domain/"
+};
+
+interface RdapRecord {
+  ldhName?: string;
+  events?: Array<{ eventAction?: string; eventDate?: string }>;
+  nameservers?: Array<{ ldhName?: string }>;
+  entities?: Array<{ vcardArray?: unknown[]; roles?: string[] }>;
+  status?: string[];
+}
+
+/**
+ * Reads the registry's own record. Tries the tld's registry first so the scan
+ * does not depend on a redirect-following proxy, then `rdap.org`, reporting the
+ * first answer that parses.
+ */
+async function getRdap(context: CheckContext): Promise<RdapRecord> {
+  const tld = context.root.split(".").pop()?.toLowerCase() ?? "";
+  const direct = RDAP_ENDPOINTS[tld];
+  const attempts = [
+    ...(direct ? [{ url: `${direct}${encodeURIComponent(context.root)}`, label: "registry" }] : []),
+    { url: `https://rdap.org/domain/${encodeURIComponent(context.root)}`, label: "rdap.org" }
+  ];
+  const failures: string[] = [];
+  for (const attempt of attempts) {
+    try {
+      return await getJson<RdapRecord>(context, attempt.url, 10000);
+    } catch (error) {
+      failures.push(`${attempt.label}: ${error instanceof Error ? error.message : "no answer"}`);
+    }
+  }
+  throw new Error(failures.join("; "));
+}
+
 export async function checkRdap(context: CheckContext): Promise<CheckResult> {
   const evidence: EvidenceItem[] = [];
   const label = "Domain registration (RDAP)";
   try {
-    // Relay first (the browser cannot follow IANA's bootstrap redirects), direct last.
-    const data = (context.relay?.rdap?.ok && context.relay.rdap.data) ? context.relay.rdap.data : await getJson<{
-      ldhName?: string;
-      events?: Array<{ eventAction?: string; eventDate?: string }>;
-      nameservers?: Array<{ ldhName?: string }>;
-      entities?: Array<{ vcardArray?: unknown[]; roles?: string[] }>;
-      status?: string[];
-    }>(context, `https://rdap.org/domain/${encodeURIComponent(context.root)}`, 10000);
+    // Relay first, then the registry itself, then the public proxy. rdap.org
+    // answers with an HTTP redirect chain that a browser cannot follow, and it
+    // 403s some datacenter addresses; the registries it redirects to (Verisign
+    // for .com/.net, IANA for everything else) answer the same JSON with
+    // `Access-Control-Allow-Origin: *`.
+    const data = (context.relay?.rdap?.ok && context.relay.rdap.data) ? context.relay.rdap.data : await getRdap(context);
     const events = data.events ?? [];
     const registration = events.find((event) => event.eventAction === "registration")?.eventDate;
     const expires = events.find((event) => event.eventAction === "expiration")?.eventDate;

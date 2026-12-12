@@ -216,7 +216,7 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
     const fromReader = analyse(text, undefined, "reader", undefined, text.length);
     if (!fromReader.title) {
       const readerTitle = raw.match(/^Title:\s*(.+)$/m)?.[1]?.trim();
-      if (readerTitle) fromReader.title = readerTitle.slice(0, 200);
+      if (readerTitle) fromReader.title = readerTitle.replace(/^Title:\s*/i, "").trim().slice(0, 200);
     }
     if (!fromReader.operatorName && fromReader.title) {
       fromReader.operatorName = fromReader.title.split(/[|–—·:]/)[0]?.trim().slice(0, 120);
