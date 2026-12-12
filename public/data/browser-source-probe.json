@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T00:39:55.606Z",
+  "generatedAt": "2026-12-12T00:45:21.623Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "casino-guru": {
       "status": 403,
       "ok": false,
-      "ms": 368,
-      "bytes": 5572,
+      "ms": 268,
+      "bytes": 5560,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
@@ -18,7 +18,7 @@
       "status": 403,
       "ok": false,
       "ms": 35,
-      "bytes": 5567,
+      "bytes": 5553,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" "
@@ -26,7 +26,7 @@
     "bing-news-rss": {
       "status": 200,
       "ok": true,
-      "ms": 323,
+      "ms": 162,
       "bytes": 10686,
       "cors": null,
       "type": "application/xml; charset=utf-8",
@@ -36,7 +36,7 @@
     "wayback": {
       "status": 200,
       "ok": true,
-      "ms": 471,
+      "ms": 570,
       "bytes": 195,
       "cors": "*",
       "type": "application/json",
@@ -46,8 +46,8 @@
     "scamadviser": {
       "status": 200,
       "ok": true,
-      "ms": 2744,
-      "bytes": 130370,
+      "ms": 2938,
+      "bytes": 130369,
       "cors": null,
       "type": "text/html; charset=utf-8",
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0\"> <meta property=\"fb:app_id\" content=\"380732709336812\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"ht"
@@ -55,15 +55,20 @@
     "tranco": {
       "status": 200,
       "ok": true,
-      "ms": 334,
+      "ms": 755,
       "bytes": 1554,
       "cors": "*",
       "type": "application/json; charset=utf-8",
       "sample": "{\"ranks\": [{\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\", \"rank\": 5300}, {\"date\": \"2026-12-09\", \"rank\": 5289}, {\"date\": \"2026-12-08\", \"rank\": 5291}, {\"date\": \"2026-12-07\", \"rank\": 5302}, {\"date\": \"2026-12-06\", \"rank\": 5345}, {\"date\": \"2026-12-05\""
     },
     "rdap": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 25000
+      "status": 200,
+      "ok": true,
+      "ms": 115,
+      "bytes": 2710,
+      "cors": "*",
+      "type": "application/rdap+json",
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"links\":[{\"value\":\"https:\\/\\/rdap.verisign.com\\/com\\/v1\\/domain\\/stake.com\",\"rel\":\"self\",\"href\":\"https:\\/\\/rdap.verisign.com\\/com\\/v1\\/domain\\/stake.com\",\"type\":\"application\\/"
     }
   }
 }
