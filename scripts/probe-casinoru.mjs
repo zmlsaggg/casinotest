@@ -65,3 +65,15 @@ console.log("SLICE:", out.index?.slice?.slice(0, 3000));
   console.log("counts: dataNames", dataNames, "portal", portalRatings, "users", userRatings, "licence", licenceNotes);
   console.log("STAR:", (starWindow ?? "").slice(0, 2600));
 }
+
+// --- v5: first card markup + dry run of the catalogue parser ---------------
+{
+  const { readFile, writeFile } = await import("node:fs/promises");
+  const indexHtml = await (await fetch(URL_INDEX, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(25_000) })).text();
+  const start = indexHtml.search(/<div[^>]*\bclass="[^"]*\bcasinos-item\b[^"]*"[^>]*>/i);
+  const cardHtml = start > 0 ? indexHtml.slice(start, start + 7000) : null;
+  const probe = JSON.parse(await readFile("public/data/casinoru-probe.json", "utf8"));
+  probe.results.card = cardHtml ? cardHtml.replace(/\s+/g, " ").slice(0, 6500) : null;
+  await writeFile("public/data/casinoru-probe.json", JSON.stringify(probe, null, 2));
+  console.log("CARD:", (cardHtml ?? "none").replace(/\s+/g, " ").slice(0, 3000));
+}

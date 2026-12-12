@@ -56,7 +56,7 @@ jobs:
         run: node scripts/sync-reviews.mjs
       - name: Collect public casino catalogue
         continue-on-error: true
-        run: node scripts/sync-catalog.mjs
+        run: node scripts/sync-catalog.mjs; echo "--- report ---"; cat public/data/catalog-report.json || true
       - name: Validate snapshot
         continue-on-error: true
         run: node scripts/validate-registry.mjs

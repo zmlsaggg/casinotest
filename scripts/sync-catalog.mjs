@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "public", "data", "catalog.json");
+const REPORT = resolve(ROOT, "public", "data", "catalog-report.json");
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const INDEX = "https://casino.ru/onlinecasino/";
 const MAX_PAGES = 20;
@@ -34,6 +35,14 @@ const strip = (html) => html
   .replace(/<[^>]+>/g, " ")
   .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#8217;|&rsquo;/g, "'")
   .replace(/\s+/g, " ");
+
+let report = { startedAt: new Date().toISOString(), pages: 0, cards: 0, rated: 0, withLicence: 0, matched: 0, sample: [], errors: [] };
+const writeReport = async () => {
+  try {
+    await mkdir(dirname(REPORT), { recursive: true });
+    await writeFile(REPORT, JSON.stringify(report, null, 2));
+  } catch { /* diagnostics only */ }
+};
 
 const decode = (value) => String(value ?? "")
   .replace(/&quot;/g, '"').replace(/&#039;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").trim();
@@ -61,21 +70,27 @@ async function fetchPage(page) {
  */
 function parseCards(html) {
   const cards = [];
-  const chunks = html.split(/<div[^>]*class="[^"]*\bcasinos-item\b[^"]*"[^>]*>/i).slice(1);
+  const chunks = html.split(/<div[^>]*\bclass="[^"]*\bcasinos-item\b[^"]*"[^>]*>/i).slice(1);
   for (const chunk of chunks) {
     const body = chunk.slice(0, 20_000);
     const text = strip(body);
-    const reviewLinks = [...body.matchAll(/<a\b[^>]*href="https:\/\/casino\.ru\/(casino-[a-z0-9-]{2,60})\/"[^>]*>([\s\S]{0,120}?)<\/a>/gi)];
-    const named = reviewLinks.find(([, , inner]) => /casinos-item__(?:title|logo|poster)/i.test(inner) && strip(inner).length >= 2);
-    const anyLink = reviewLinks[0];
+    const anchors = [...body.matchAll(/<a\b([^>]*)>([\s\S]{0,200}?)<\/a>/gi)]
+      .map((match) => ({ attrs: match[1], inner: match[2] }))
+      .filter((anchor) => /href="https:\/\/casino\.ru\/casino-[a-z0-9-]{2,60}\//i.test(anchor.attrs));
+    if (!anchors.length) continue;
+    const slug = anchors[0].attrs.match(/https:\/\/casino\.ru\/(casino-[a-z0-9-]{2,60})\//i)?.[1];
+    if (!slug) continue;
+    const titled = anchors.find((anchor) => /casinos-item__title|item-title/i.test(anchor.attrs) && strip(anchor.inner).length >= 2);
+    const imgAlt = body.match(/<img\b[^>]*\balt="([^"]{2,60})"[^>]*>/i)?.[1];
     const name = decode(
-      body.match(/data-casinoname="([^"]{2,60})"/)?.[1]
-      ?? (named ? strip(named[2]) : undefined)
-      ?? (anyLink ? strip(anyLink[2]) : undefined)
+      titled ? strip(titled.inner)
+        : anchors.map((anchor) => strip(anchor.inner)).find((value) => value.length >= 2 && value.length <= 60)
+        ?? imgAlt
+        ?? body.match(/data-casinoname="([^"]{2,60})"/)?.[1]
+        ?? ""
     ).replace(/\s+/g, " ").trim();
-    const slug = body.match(/https:\/\/casino\.ru\/(casino-[a-z0-9-]{2,60})\//i)?.[1];
-    if (!name || name.length < 2 || name.length > 60 || !slug) continue;
-    if (/^(обзор|подробнее|играть|получить|бонус)$/i.test(name)) continue;
+    if (!name || name.length < 2 || name.length > 60) continue;
+    if (/^(обзор|подробнее|играть|получить|бонус|отзывы)$/i.test(name)) continue;
     // Portal rating sits next to "Оценка портала", the crowd rating next to "Рейтинг пользователей".
     const portal = toHundred(text.match(/Оценка портала\s*(\d(?:[.,]\d)?)/i)?.[1]);
     const users = toHundred(text.match(/Рейтинг пользователей\s*(\d(?:[.,]\d)?)/i)?.[1]);
@@ -126,12 +141,19 @@ async function main() {
     }
   }
   const cards = [...bySlug.values()];
+  report.pages = pages;
+  report.cards = cards.length;
+  report.sample = cards.slice(0, 6).map((card) => ({ slug: card.slug, name: card.name, rating: card.rating, licenceHint: card.licenceHint }));
 
   // A correct parse has names with letters, ratings and licence notes. A wrong
   // parse (blog anchors, menus) does not: refuse to overwrite a good file then.
   const rated = cards.filter((card) => card.rating).length;
   const withLicence = cards.filter((card) => card.licenceHint).length;
   if (cards.length < 20 || rated < cards.length * 0.5 || withLicence < 8) {
+    report.errors.push(`parse looks wrong: ${cards.length} cards, ${rated} rated, ${withLicence} with licence note`);
+    report.rated = rated;
+    report.withLicence = withLicence;
+    await writeReport();
     console.error(`catalogue parse looks wrong: ${cards.length} cards, ${rated} rated, ${withLicence} with licence note — keeping the previous file`);
     process.exitCode = 1;
     return;
@@ -171,6 +193,11 @@ async function main() {
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(payload, null, 0));
   const matched = cards.filter((card) => card.licensedBy).length;
+  report.rated = rated;
+  report.withLicence = withLicence;
+  report.matched = matched;
+  report.finishedAt = new Date().toISOString();
+  await writeReport();
   console.log(`catalogue: ${cards.length} brands from ${pages} pages (${rated} rated, ${withLicence} with licence note, ${matched} matched to a register)`);
 }
 
