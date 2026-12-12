@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:30:39.872Z",
+  "generatedAt": "2026-12-12T12:40:18.954Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -47,7 +47,25 @@
       "textSample": " Permit Holders - Kahnawà:ke Gaming Commission img:is([sizes=auto i],[sizes^=\"auto,\" i]){contain-intrinsic-size:3000px 1500px} /*# sourceURL=wp-img-auto-sizes-contain-inline-css */"
     },
     "iom": {
-      "error": "ECONNRESET"
+      "status": 200,
+      "finalUrl": "https://www.isleofmangsc.com/gambling/supervision/online-gambling-licensee-register/",
+      "bytes": 109292,
+      "title": "GSC Online Gambling Licence Holders",
+      "kind": "table",
+      "licenceMentions": 209,
+      "tableRows": 257,
+      "anchorCount": 170,
+      "domainSample": [
+        "cookiebot.com",
+        "expertrec.com",
+        "veryicon.com",
+        "kkpoker.net",
+        "agreegain.com",
+        "babylon-gaming.com",
+        "digitain.com",
+        "betmaster.io"
+      ],
+      "textSample": " GSC Online Gambling Licence Holders What We Do About the GSC AML/CFT Enforcement GSC News GSC Regulatory Videos Protecting Players Player Protection Responsible Gambling Unlicense"
     },
     "denmark": {
       "status": 200,
@@ -177,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5402,
+      "bytes": 5410,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -191,7 +209,7 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 540811,
+      "bytes": 540805,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
@@ -263,7 +281,7 @@
     "brazil": {
       "status": 200,
       "finalUrl": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas",
-      "bytes": 178128,
+      "bytes": 178122,
       "title": "Secretaria de Prêmios e Apostas — Ministério da Fazenda",
       "kind": "links",
       "licenceMentions": 0,
@@ -313,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77535,
+      "bytes": 77659,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
@@ -372,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68042,
+      "bytes": 68041,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,

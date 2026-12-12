@@ -1,6 +1,16 @@
 {
-  "generatedAt": "2026-12-12T12:29:30.049Z",
+  "generatedAt": "2026-12-12T12:39:10.936Z",
   "results": {
+    "casino.org-leovegas": {
+      "status": 404,
+      "bytes": 14825,
+      "hasJsonLdRating": false,
+      "ratingJsonLd": null,
+      "reviewCountJsonLd": null,
+      "starPattern": null,
+      "complaintWords": 0,
+      "jsonApi": []
+    },
     "casino.org": {
       "status": 200,
       "bytes": 598736,
@@ -14,19 +24,9 @@
     "casinobonuses": {
       "error": "TypeError: fetch failed"
     },
-    "trustpilot-api": {
-      "status": 403,
-      "bytes": 919,
-      "hasJsonLdRating": false,
-      "ratingJsonLd": null,
-      "reviewCountJsonLd": null,
-      "starPattern": null,
-      "complaintWords": 0,
-      "jsonApi": []
-    },
     "askgamblers-ua": {
       "status": 403,
-      "bytes": 5422,
+      "bytes": 5421,
       "hasJsonLdRating": false,
       "ratingJsonLd": null,
       "reviewCountJsonLd": null,
@@ -36,7 +36,17 @@
     },
     "casino-guru-ru": {
       "status": 403,
-      "bytes": 5378,
+      "bytes": 5372,
+      "hasJsonLdRating": false,
+      "ratingJsonLd": null,
+      "reviewCountJsonLd": null,
+      "starPattern": null,
+      "complaintWords": 0,
+      "jsonApi": []
+    },
+    "trustpilot-api": {
+      "status": 403,
+      "bytes": 919,
       "hasJsonLdRating": false,
       "ratingJsonLd": null,
       "reviewCountJsonLd": null,
@@ -52,16 +62,6 @@
       "reviewCountJsonLd": null,
       "starPattern": null,
       "complaintWords": 1,
-      "jsonApi": []
-    },
-    "casino.org-leovegas": {
-      "status": 404,
-      "bytes": 14825,
-      "hasJsonLdRating": false,
-      "ratingJsonLd": null,
-      "reviewCountJsonLd": null,
-      "starPattern": null,
-      "complaintWords": 0,
       "jsonApi": []
     },
     "gamblingusa": {
@@ -107,16 +107,6 @@
       "complaintWords": 0,
       "jsonApi": []
     },
-    "casinoreviews-net": {
-      "status": 200,
-      "bytes": 60651,
-      "hasJsonLdRating": false,
-      "ratingJsonLd": null,
-      "reviewCountJsonLd": null,
-      "starPattern": null,
-      "complaintWords": 1,
-      "jsonApi": []
-    },
     "casinochecking": {
       "status": 200,
       "bytes": 93763,
@@ -127,9 +117,19 @@
       "complaintWords": 1,
       "jsonApi": []
     },
+    "casinoreviews-net": {
+      "status": 200,
+      "bytes": 60651,
+      "hasJsonLdRating": false,
+      "ratingJsonLd": null,
+      "reviewCountJsonLd": null,
+      "starPattern": null,
+      "complaintWords": 1,
+      "jsonApi": []
+    },
     "scamadviser-api": {
       "status": 404,
-      "bytes": 37181,
+      "bytes": 37180,
       "hasJsonLdRating": false,
       "ratingJsonLd": null,
       "reviewCountJsonLd": null,

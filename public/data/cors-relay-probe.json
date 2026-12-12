@@ -1,59 +1,63 @@
 {
-  "generatedAt": "2026-12-12T12:29:28.463Z",
+  "generatedAt": "2026-12-12T12:39:08.161Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 290
-    },
     "corsproxy": {
       "status": 403,
-      "ms": 420,
+      "ms": 212,
       "bytes": 322,
       "cors": "*",
       "usable": false,
       "sample": "{\"success\":false,\"status\":403,\"error\":\"keyless_legacy_url\",\"message\":\"Anonymous legacy proxy URLs are no longer supported. Use the CORSPROXY"
     },
-    "codetabs": {
-      "status": 521,
-      "ms": 448,
-      "bytes": 6997,
-      "cors": null,
-      "usable": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
-    },
     "whateverorigin": {
       "status": 200,
-      "ms": 464,
+      "ms": 336,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
-    "cors-anywhere": {
-      "status": 403,
-      "ms": 705,
-      "bytes": 550,
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 347
+    },
+    "codetabs": {
+      "status": 521,
+      "ms": 370,
+      "bytes": 6998,
       "cors": null,
       "usable": false,
-      "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "jina": {
       "status": 200,
-      "ms": 3113,
+      "ms": 374,
       "bytes": 326,
       "cors": null,
       "usable": false,
       "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
+    "cors-anywhere": {
+      "status": 403,
+      "ms": 567,
+      "bytes": 550,
+      "cors": null,
+      "usable": false,
+      "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
+    },
     "allorigins-get": {
-      "error": "TypeError: terminated",
-      "ms": 11889
+      "status": 522,
+      "ms": 19689,
+      "bytes": 7261,
+      "cors": null,
+      "usable": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "allorigins-raw": {
-      "status": 520,
-      "ms": 16924,
-      "bytes": 7364,
+      "status": 522,
+      "ms": 19777,
+      "bytes": 7261,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
