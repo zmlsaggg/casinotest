@@ -56,7 +56,7 @@ export interface PagePublisherData {
   advertisedBonus: boolean;
   internalLinksRatio?: number;
   blocked: boolean;
-  method: "direct" | "reader" | "none";
+  method: "direct" | "reader" | "direct+reader" | "none";
   detail?: string;
   bytes?: number;
 }
@@ -74,6 +74,10 @@ export interface CheckContext {
   page?: PagePublisherData;
   /** Legal entity read from the scanned page, when the reader found one. */
   pageEntity?: string;
+  /** How the page was read: direct HTML, a reader proxy, or both. */
+  pageMethod?: "direct" | "reader" | "direct+reader" | "none";
+  /** Page title, used in the "live page" evidence line. */
+  pageTitle?: string;
   /** Pre-computed reputation result, so scans and tests share one network pass. */
   reputation?: ReputationSummary;
   /** Wayback Machine capture summary. */
@@ -758,8 +762,26 @@ export function checkPublisherClaims(context: CheckContext): CheckResult {
   }
   const licenceMentions = page.licenceMentions ?? [];
   const mentionsRegulator = licenceMentions.some((mention) => /mga|malta|curaçao|curacao|ukgc|gambling commission|spelinspektionen|kansspelautoriteit|glücksspiel|gibraltar|isle of man|anjouan|kahnawake/i.test(mention.regulator));
+
+  // The domain answered with a real casino page. Even a client-rendered shell counts:
+  // the operator is serving content at this address, which separates a working casino
+  // from a dead or parked domain.
+  if (context.pageMethod && context.pageMethod !== "none") {
+    const shellNote = page.method === "direct+reader" || page.method === "reader"
+      ? " The page is client-rendered, so the static HTML is thin and the rendered text was read through a public reader."
+      : "";
+    evidence.push({
+      ...structuralEvidence(
+        "publisher.live",
+        "Live casino page served at this domain",
+        `The domain answered with a working casino page ("${context.pageTitle ?? "untitled"}").${shellNote} A reachable site is evidence the operator exists; it says nothing yet about licensing or fairness.`,
+        8,
+        "publisher"
+      )
+    });
+  }
   if (!mentionsRegulator) {
-    evidence.push({ ...structuralEvidence("publisher.nolicence", "No licence disclosure detected on the page", "A casino that does not name any regulator, licence number or legal entity on its public pages gives you nothing to verify. This is context, not proof of fraud.", -4, "publisher") });
+    evidence.push({ ...structuralEvidence("publisher.nolicence", "No licence disclosure in the readable text", "No regulator name or licence number appeared in the text this scan could read. Many licensed brands publish the licence only in a footer modal or after login, so this is context and carries no penalty.", 0, "publisher") });
   } else {
     evidence.push({ ...structuralEvidence("publisher.licence", "Licence disclosure found on the publisher's page", "The page names a regulator and/or licence number. Publisher claims are checked separately against registers above — a claim on a page is not proof.", 1, "publisher") });
   }

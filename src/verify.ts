@@ -172,6 +172,9 @@ function decide(base: DecideInput): DecideOutput {
     evidence.some((item) => item.checkId === "rdap" && item.state === "ok"),
     evidence.some((item) => item.checkId === "popularity" && item.weight > 0),
     evidence.some((item) => item.checkId === "publisher" && item.state === "ok"),
+    // A live, reachable casino page at this domain is its own family: the operator
+    // demonstrably serves a product here, which a parked or dead domain does not.
+    evidence.some((item) => item.id === "publisher.live"),
     evidence.some((item) => item.checkId === "claim" && item.state === "ok")
   ];
   const signals = families.filter(Boolean).length;
@@ -195,6 +198,13 @@ function decide(base: DecideInput): DecideOutput {
   if ((active || assessmentOnFile || expired || multiJurisdictionBrand) && score >= 20) return { verdict: "caution", score, signals, adverse };
   if (signals >= 2 && score >= 28) return { verdict: "caution", score, signals, adverse };
   if (score >= 30) return { verdict: "caution", score, signals, adverse };
+
+  // The page answered and something about it is real (rendered content, a licence claim,
+  // a brand in the title). A live operator with no register record is "caution", never
+  // "not enough data" — the data was thin, not absent.
+  if (evidence.some((item) => item.id === "publisher.live") && score >= 8) {
+    return { verdict: "caution", score, signals, adverse };
+  }
 
   return { verdict: "unverified", score, signals, adverse };
 }
@@ -241,6 +251,8 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
   if (page) {
     context.page = page.data;
     context.pageEntity = page.legalEntity;
+    context.pageMethod = page.data.method;
+    context.pageTitle = page.title;
   }
 
   const syncResults: CheckResult[] = [

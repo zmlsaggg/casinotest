@@ -21,7 +21,11 @@ export interface PageRead {
 const MAX_BYTES = 700_000;
 
 const REGULATOR_PATTERNS: Array<{ pattern: RegExp; regulator: string; code: string }> = [
-  { pattern: /curaçao gaming authority|curaçao gaming control board|antillephone|gaming curacao|cga/i, regulator: "Curaçao Gaming Authority", code: "CGA" },
+  {
+    pattern: /cura[cç]?ao gaming|cura[cç]?ao\s+(?:licen|gaming|authorit)|antillephone|gaming\s+cura[cç]?ao|\bcga\b/i,
+    regulator: "Curaçao Gaming Authority",
+    code: "CGA"
+  },
   { pattern: /malta gaming authority|\bmga\b|mga\/b2c/i, regulator: "Malta Gaming Authority", code: "MGA" },
   { pattern: /uk gambling commission|gambling commission|\bukgc\b/i, regulator: "UK Gambling Commission", code: "UKGC" },
   { pattern: /spelinspektionen|spelinspektion/i, regulator: "Spelinspektionen", code: "SE" },
@@ -141,6 +145,7 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
     return { data: { copyrightYears: [], licenceMentions: [], brandHints: [], advertisedBonus: false, blocked: false, method: "none", detail: "Private, local or credentialed hosts are not read." } };
   }
   let directError = "";
+  let direct: PageRead | undefined;
   try {
     const response = await fetcher(target.toString(), { headers: { Accept: "text/html,application/xhtml+xml" }, signal: options.signal, redirect: "follow" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -148,8 +153,11 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
     if (!/text\/html|application\/xhtml/i.test(type)) throw new Error(`not HTML (${type || "unknown type"})`);
     const html = await readLimited(response);
     const result = analyse(visibleText(html), html, "direct", undefined, html.length);
-    if (!result.data.licenceMentions.length && !result.legalEntity && !result.title) throw new Error("no usable page text");
-    return result;
+    // The page answered. Keep it even when it is a thin single-page-app shell: the
+    // reader fallback below can still add licence and entity text, and a reachable
+    // page is itself evidence that the operator exists.
+    if (result.data.licenceMentions.length || result.legalEntity || result.title) return result;
+    direct = result;
   } catch (error) {
     directError = error instanceof Error ? error.message : String(error);
   }
@@ -157,9 +165,26 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
     const readerResponse = await fetcher(`https://r.jina.ai/${target.toString()}`, { headers: { Accept: "text/plain" }, signal: options.signal });
     if (!readerResponse.ok) throw new Error(`Reader HTTP ${readerResponse.status}`);
     const text = (await readerResponse.text()).slice(0, 600_000);
-    return analyse(text, undefined, "reader", undefined, text.length);
+    const fromReader = analyse(text, undefined, "reader", undefined, text.length);
+    // Merge: the reader sees rendered client-side content the direct fetch cannot.
+    if (direct) {
+      return {
+        ...fromReader,
+        title: fromReader.title ?? direct.title,
+        data: {
+          ...fromReader.data,
+          copyrightYears: [...new Set([...(fromReader.data.copyrightYears ?? []), ...(direct.data.copyrightYears ?? [])])],
+          brandHints: [...new Set([...(fromReader.data.brandHints ?? []), ...(direct.data.brandHints ?? [])])],
+          advertisedBonus: fromReader.data.advertisedBonus || direct.data.advertisedBonus,
+          method: "direct+reader"
+        }
+      };
+    }
+    return fromReader;
   } catch (error) {
     const readerError = error instanceof Error ? error.message : String(error);
+    // Direct fetch worked but the reader did not: report the page as read, not blocked.
+    if (direct) return direct;
     return {
       data: { copyrightYears: [], licenceMentions: [], brandHints: [], advertisedBonus: false, blocked: true, method: "none", detail: `Direct: ${directError}. Reader: ${readerError}` }
     };
