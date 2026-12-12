@@ -17,6 +17,7 @@ import { syncCga } from "./sources/cga.mjs";
 import { syncSpelinspektionen } from "./sources/spelinspektionen.mjs";
 import { syncGgl } from "./sources/ggl.mjs";
 import { syncKansspelautoriteit } from "./sources/kansspelautoriteit.mjs";
+import { syncKahnawake } from "./sources/kahnawake.mjs";
 import { syncMgaUnauthorised } from "./sources/mga.mjs";
 import { CURATED_LICENCES } from "./sources/certified-providers.mjs";
 
@@ -30,6 +31,7 @@ const SOURCES = [
   { code: "SPELINSPEKTIONEN", run: syncSpelinspektionen, kind: "licences" },
   { code: "GGL", run: syncGgl, kind: "licences" },
   { code: "KSA", run: syncKansspelautoriteit, kind: "licences" },
+  { code: "KGC", run: syncKahnawake, kind: "licences" },
   { code: "MGA", run: syncMgaUnauthorised, kind: "warnings" }
 ];
 

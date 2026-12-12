@@ -186,6 +186,9 @@ export function evaluateStatus(licence: Pick<LicenceRecord, "status" | "expires"
 
 /** Regulatory rigour affects how much weight a licence match carries, not whether it counts. */
 export function regulatorTier(code: string): 1 | 2 {
+  // Kahnawà:ke sits in tier two on purpose: the Commission's permit table is public
+  // and domain-specific, but the jurisdiction is offshore and its oversight is
+  // lighter than a national regulator's. A match still counts, with less weight.
   const tierOne = new Set(["UKGC", "MGA", "GGL", "KSA", "AGCO", "GRAI", "GIB", "IOM", "SPELINSPEKTIONEN", "DK", "NJ", "PA", "MI", "WV", "CT"]);
   return tierOne.has(code.toUpperCase()) ? 1 : 2;
 }
