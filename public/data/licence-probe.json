@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:16:53.890Z",
+  "generatedAt": "2026-12-12T12:22:41.581Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -178,7 +178,7 @@
     "nj-dge": {
       "status": 404,
       "finalUrl": "https://www.nj.gov/oag/ge/onlinegambling.htm",
-      "bytes": 11707,
+      "bytes": 11705,
       "title": "404 - Page Not Found | The Official Web Site for The State of New Jersey",
       "kind": "links",
       "licenceMentions": 0,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5398,
+      "bytes": 5403,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77535,
+      "bytes": 77536,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
@@ -390,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68041,
+      "bytes": 68042,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,

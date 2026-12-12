@@ -1,0 +1,49 @@
+{
+  "startedAt": "2026-12-12T12:24:41.613Z",
+  "pages": 19,
+  "cards": 725,
+  "rated": 725,
+  "withLicence": 0,
+  "matched": 0,
+  "sample": [
+    {
+      "slug": "casino-pinco",
+      "name": "Pinco Casino",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-norm",
+      "name": "Norm Casino",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-dragon-mani",
+      "name": "Драгон Мани",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-volk",
+      "name": "Volk",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-7k",
+      "name": "7K Casino",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-la",
+      "name": "La Casino",
+      "rating": 100,
+      "licenceHint": null
+    }
+  ],
+  "errors": [
+    "parse looks wrong: 725 cards, 725 rated, 0 with licence note"
+  ]
+}
