@@ -1,0 +1,31 @@
+name: probe-domain
+on:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: Domain to inspect
+        required: false
+        default: sneket.net
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --omit=dev --ignore-scripts
+      - name: Probe domain
+        run: node scripts/probe-domain.mjs
+        env:
+          PROBE_DOMAIN: ${{ inputs.domain }}
+      - name: Commit probe
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          git diff --cached --quiet && echo "no changes" || (git commit -m "chore(probe): inspect ${{ inputs.domain }}" && git push)
