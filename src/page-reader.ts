@@ -88,7 +88,13 @@ function visibleText(html: string): string {
 }
 
 function analyse(text: string, html: string | undefined, method: "direct" | "reader", detail?: string, bytes?: number): PageRead {
-  const title = html ? extractTitle(html) : text.split("\n").find((line) => line.trim())?.slice(0, 200);
+  // Reader output starts with metadata lines ("Title: ...", "URL Source: ..."),
+  // so the first non-empty line is not the title — the label has to be stripped,
+  // otherwise the brand becomes "Title: Stake: ..." and never matches the domain.
+  const firstLine = text.split("\n").find((line) => line.trim());
+  const title = html
+    ? extractTitle(html)
+    : firstLine?.replace(/^Title:\s*/i, "").trim().slice(0, 200) || firstLine?.slice(0, 200);
   const copyrightYears = [...text.matchAll(/(?:©|&copy;|copyright)\s*(?:[^\d]{0,20})((?:19|20)\d{2})/gi)].map((match) => Number(match[1]));
   const licenceMentions = collectLicenceMentions(text);
   const legalEntity = [...text.matchAll(ENTITY_PATTERN)].map((match) => match[1].trim())[0];
@@ -96,12 +102,13 @@ function analyse(text: string, html: string | undefined, method: "direct" | "rea
   const licenceNumber = licenceMatch?.[1]?.replace(/[.,;:]+$/, "");
   const brandHints = TRUST_BADGE_HINTS.filter((hint) => text.toLowerCase().includes(hint));
   const advertisedBonus = /\b(?:100%|200%|500%|no[- ]deposit|free spins|welcome bonus)\b/i.test(text);
-  const operatorName = title?.split(/[|–—·:]/)[0]?.trim().slice(0, 120);
+  const usableTitle = title && !/^(?:url source|markdown content|published time|warning)\b/i.test(title) ? title : undefined;
+  const operatorName = usableTitle?.split(/[|–—·:]/)[0]?.trim().slice(0, 120);
   const providerMatch = text.match(/(?:powered by|provider|software by)[:\s-]{1,10}([A-Z][A-Za-z0-9 &.'’\-]{2,40})/i);
   const gameMatch = text.match(/<h1[^>]*>([\s\S]{2,120}?)<\/h1>/i);
   return {
     data: { copyrightYears, licenceMentions, brandHints, advertisedBonus, blocked: false, method, detail, bytes },
-    title,
+    title: usableTitle,
     text: text.slice(0, 40_000),
     licenceNumber,
     legalEntity,
@@ -216,7 +223,7 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
     const fromReader = analyse(text, undefined, "reader", undefined, text.length);
     if (!fromReader.title) {
       const readerTitle = raw.match(/^Title:\s*(.+)$/m)?.[1]?.trim();
-      if (readerTitle) fromReader.title = readerTitle.slice(0, 200);
+      if (readerTitle) fromReader.title = readerTitle.replace(/^Title:\s*/i, "").trim().slice(0, 200);
     }
     if (!fromReader.operatorName && fromReader.title) {
       fromReader.operatorName = fromReader.title.split(/[|–—·:]/)[0]?.trim().slice(0, 120);

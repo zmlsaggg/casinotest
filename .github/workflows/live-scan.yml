@@ -9,7 +9,7 @@ on:
     - cron: "41 6 * * 1"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   live:
@@ -26,3 +26,20 @@ jobs:
         env:
           LIVE_SCAN: "1"
         run: npx vitest run src/live.test.ts --reporter=verbose
+      - name: Commit the report
+        if: always()
+        run: |
+          mkdir -p public/data
+          if [ -f live-scan-report.json ]; then cp live-scan-report.json public/data/live-scan-report.json; fi
+          git config user.name "slotverifier-live-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/live-scan-report.json
+          git diff --cached --quiet || git commit -m "chore(live): record the no-relay scan report"
+          git push
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-scan-report
+          path: live-scan-report.json
+          if-no-files-found: warn

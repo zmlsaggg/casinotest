@@ -277,7 +277,17 @@ function decide(base: DecideInput): DecideOutput {
     && !active;
   // Documented scam coverage is named evidence, not a low score. When review or
   // news sources name this exact brand as a scam, the verdict follows the sources.
-  const namedScam = evidence.some((item) => item.checkId === "reputation" && item.state === "warn" && item.weight <= -12);
+  //
+  // "Negative review themes" is deliberately excluded: a live scan of stake.com —
+  // a licensed operator with 12k reviews and Trustpilot 78/100 — produced that
+  // item at weight -22 and flipped the whole verdict to fake. Withdrawal
+  // complaints are normal for any large casino and are already priced into the
+  // score. Only an explicit scam warning, a fake/blacklist claim or a scam-labelled
+  // headline is decisive.
+  const decisiveReputation = (item: { id: string; weight: number; label: string }) =>
+    item.id === "review.scamwarning" ||
+    /scam|fraud|blacklist/i.test(item.label);
+  const namedScam = evidence.some((item) => item.checkId === "reputation" && item.state === "warn" && item.weight <= -12 && decisiveReputation(item));
   // The clone profile: aggregated, not a single fact. checkProfile only emits it
   // when several independent signals agree, so it is safe to treat as decisive.
   const cloneProfile = evidence.some((item) => item.id === "profile.clone" && item.state === "fail");
@@ -529,3 +539,5 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
 }
 
 export { regulatorTier };
+/** Exposed for regression tests that replay evidence captured by a live scan. */
+export const decideVerdict = decide;

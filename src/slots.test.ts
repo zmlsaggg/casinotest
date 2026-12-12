@@ -183,6 +183,22 @@ describe("reviews without a backend (public reader output)", () => {
     expect(source.rating).toBeUndefined();
   });
 
+  it("strips the reader's own metadata labels from the page title", async () => {
+    const { readPage } = await import("./page-reader");
+    // Verbatim shape of r.jina.ai output, as captured by the live scan: the text
+    // body begins with "Title:" and "URL Source:" lines, not with content.
+    const readerText = [
+      "Title: Stake: Online Casino & Sports Betting - Play & Bet Online",
+      "URL Source: https://stake.com/",
+      "Markdown Content:",
+      "Stake is a licensed casino operator. Powered by Stake Engine. 18+. Gamble responsibly."
+    ].join("\n");
+    const fetcher = (() => Promise.resolve(new Response(readerText, { status: 200 }))) as unknown as typeof fetch;
+    const read = await readPage("https://stake.com/", { fetcher, html: "" });
+    expect(read.title).toBe("Stake: Online Casino & Sports Betting - Play & Bet Online");
+    expect(read.operatorName).toBe("Stake");
+  });
+
   it("extracts a page title from reader output so the clone profile can use it", async () => {
     const { readPage } = await import("./page-reader");
     const html = `<!doctype html><html><head><title>HOTSKINS – the best winnings are only here!</title></head><body><div id="app"></div><h1>Lucky Spins</h1><p>Hundreds of slots, welcome bonus, free spins, live casino tables and instant withdrawals for every player.</p><script src="/static/app.js"></script></body></html>`;
