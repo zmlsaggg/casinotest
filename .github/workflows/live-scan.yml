@@ -26,3 +26,10 @@ jobs:
         env:
           LIVE_SCAN: "1"
         run: npx vitest run src/live.test.ts --reporter=verbose
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-scan-report
+          path: live-scan-report.json
+          if-no-files-found: warn
