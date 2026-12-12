@@ -1,42 +1,34 @@
 {
-  "generatedAt": "2026-12-12T16:55:23.554Z",
+  "generatedAt": "2026-12-12T19:52:49.266Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-cloudflare": {
-      "status": 400,
-      "ms": 40,
-      "bytes": 0,
-      "cors": "*",
-      "browserOk": false,
-      "sample": ""
-    },
     "doh-google": {
       "status": 200,
-      "ms": 107,
-      "bytes": 293,
+      "ms": 93,
+      "bytes": 291,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
-    "urlhaus": {
-      "status": 410,
-      "ms": 113,
-      "bytes": 283,
-      "cors": null,
-      "browserOk": false,
-      "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
-    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 127,
+      "ms": 62,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "doh-cloudflare": {
+      "status": 400,
+      "ms": 88,
+      "bytes": 0,
+      "cors": "*",
+      "browserOk": false,
+      "sample": ""
+    },
     "trustpilot": {
       "status": 403,
-      "ms": 124,
+      "ms": 202,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
@@ -44,39 +36,47 @@
     },
     "casino-guru": {
       "status": 403,
-      "ms": 125,
-      "bytes": 5428,
+      "ms": 207,
+      "bytes": 5436,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
     },
     "rdap-org": {
       "status": 200,
-      "ms": 281,
+      "ms": 260,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "bing-news": {
-      "status": 200,
-      "ms": 343,
-      "bytes": 7438,
+    "urlhaus": {
+      "status": 410,
+      "ms": 271,
+      "bytes": 283,
       "cors": null,
       "browserOk": false,
-      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
+      "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
     "wayback": {
       "status": 200,
-      "ms": 585,
+      "ms": 377,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
     },
+    "bing-news": {
+      "status": 200,
+      "ms": 385,
+      "bytes": 8089,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
+    },
     "openphish": {
       "status": 200,
-      "ms": 744,
+      "ms": 554,
       "bytes": 14164,
       "cors": "*",
       "browserOk": true,
@@ -84,27 +84,21 @@
     },
     "tranco": {
       "status": 200,
-      "ms": 936,
+      "ms": 638,
       "bytes": 1554,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"ranks\": [{\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\", \"rank\": 5300}, {\"d"
     },
     "crt-sh": {
-      "status": 200,
-      "ms": 2364,
-      "bytes": 517912,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 20001,
+      "browserOk": false
     },
     "scamadviser": {
-      "status": 200,
-      "ms": 4793,
-      "bytes": 130008,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 20000,
+      "browserOk": false
     }
   }
 }

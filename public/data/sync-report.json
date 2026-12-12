@@ -1,11 +1,11 @@
 {
-  "startedAt": "2026-12-12T16:48:17.408Z",
+  "startedAt": "2026-12-12T19:49:45.277Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4513,
-      "ms": 1399,
+      "ms": 964,
       "extra": [],
       "debug": {
         "headers": {
@@ -47,7 +47,7 @@
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 2526,
+      "ms": 1377,
       "extra": [
         "30 enforcement records"
       ],
@@ -60,10 +60,10 @@
       "code": "SPELINSPEKTIONEN",
       "status": "ok",
       "records": 184,
-      "ms": 1925,
+      "ms": 1488,
       "extra": [],
       "debug": {
-        "bytes": 187891,
+        "bytes": 187794,
         "rows": 2170,
         "headers": [
           "adress1",
@@ -95,7 +95,7 @@
       "code": "GGL",
       "status": "ok",
       "records": 135,
-      "ms": 1737,
+      "ms": 1526,
       "extra": [],
       "debug": {
         "providers": 50,
@@ -107,7 +107,7 @@
       "code": "KSA",
       "status": "ok",
       "records": 510,
-      "ms": 19978,
+      "ms": 34526,
       "extra": [],
       "debug": {
         "mode": "id-scan",
@@ -115,41 +115,41 @@
         "misses": 202,
         "requests": 700,
         "records": 510,
-        "elapsedMs": 19976
+        "elapsedMs": 34525
       }
     },
     {
       "code": "KGC",
       "status": "ok",
       "records": 214,
-      "ms": 29,
+      "ms": 59,
       "extra": [],
       "debug": {
         "records": 214,
-        "bytes": 151882
+        "bytes": 151881
       }
     },
     {
       "code": "AGCC",
       "status": "ok",
       "records": 95,
-      "ms": 54,
+      "ms": 51,
       "extra": [],
       "debug": {
         "records": 95,
         "withDomain": 87,
-        "bytes": 619809
+        "bytes": 619679
       }
     },
     {
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 72
+      "ms": 65
     }
   ],
   "cgaDomainsResolved": 8,
-  "finishedAt": "2026-12-12T16:50:25.143Z",
+  "finishedAt": "2026-12-12T19:51:37.791Z",
   "licenceCount": 5134,
   "warningCount": 290
 }
