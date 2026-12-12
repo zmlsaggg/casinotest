@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-12T16:56:28.714Z",
+  "results": {
+    "casinoPage": {
+      "status": 200,
+      "ms": 6038,
+      "bytes": 18298,
+      "cors": "https://zmlsaggg.github.io",
+      "title": "Game not found",
+      "hasRating": false,
+      "ratingSamples": [],
+      "hasJsonLd": false,
+      "mentionsLicence": true,
+      "firstLines": [
+        "Title: Game not found",
+        "URL Source: https://stake.com/casino/games/sweet-bonanza",
+        "Final URL: https://stake.com/casino/games/sweet-bonanza?regionKey=US&country=US&region=OR&dir=redire",
+        "Markdown Content:",
+        "![Image 1: Stake logo](https://stake.com/_app/immutable/assets/stake-full.B38fTPet.svg)",
+        "## Sorry, Stake.com is not available in your region"
+      ]
+    },
+    "trustpilot": {
+      "status": 200,
+      "ms": 342,
+      "bytes": 31891,
+      "cors": "https://zmlsaggg.github.io",
+      "title": "Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
+      "hasRating": true,
+      "ratingSamples": [
+        "3.9 / 5",
+        "4 out of 5",
+        "5 out of 5",
+        "5 out of 5",
+        "1 out of 5",
+        "5 out of 5"
+      ],
+      "hasJsonLd": false,
+      "mentionsLicence": true,
+      "firstLines": [
+        "Title: Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
+        "URL Source: https://www.trustpilot.com/review/stake.com",
+        "Markdown Content:",
+        "[![Image 1: Trustpilot reviews](https://cdn.trustpilot.net/brand-assets/4.3.0/logo-black.svg)](https",
+        "#### Suggested searches",
+        "[Sunglasses store near me](https://www.trustpilot.com/search?query=Sunglasses%20store%20near%20me&ex"
+      ]
+    },
+    "casinoGuru": {
+      "status": 200,
+      "ms": 4641,
+      "bytes": 95733,
+      "cors": "https://zmlsaggg.github.io",
+      "title": "TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
+      "hasRating": true,
+      "ratingSamples": [],
+      "hasJsonLd": false,
+      "mentionsLicence": true,
+      "firstLines": [
+        "Title: TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
+        "URL Source: https://casino.guru/en/online-casinos/stake/",
+        "Final URL: https://casino.guru/top-online-casinos",
+        "Markdown Content:",
+        "[![Image 1: TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]](https://static.casino.guru/",
+        "EN| ![Image 2: us](https://static.casino.guru/res/b66bd3c865050fa8181c388bd72c929ba/images/shared/fl"
+      ]
+    },
+    "scamadviser": {
+      "status": 200,
+      "ms": 6051,
+      "bytes": 18839,
+      "cors": "https://zmlsaggg.github.io",
+      "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
+      "hasRating": false,
+      "ratingSamples": [],
+      "hasJsonLd": false,
+      "mentionsLicence": false,
+      "firstLines": [
+        "Title: stake.com Reviews | check if the site is a scam or legit | Scamadviser",
+        "URL Source: https://www.scamadviser.com/check-website/stake.com",
+        "Markdown Content:",
+        "[![Image 1: Scamadviser logo](https://www.scamadviser.com/images/static/logo/logo.svg)](https://www.",
+        "*   [Report a Scam](https://www.scamadviser.com/report-a-scam)",
+        "*   [Scam IQ Test](https://scam-iq-test.scamadviser.com/)"
+      ]
+    },
+    "slotClone": {
+      "status": 200,
+      "ms": 7449,
+      "bytes": 17904,
+      "cors": "https://zmlsaggg.github.io",
+      "title": "HOTSKINS – the best winnings are only here!",
+      "hasRating": false,
+      "ratingSamples": [],
+      "hasJsonLd": false,
+      "mentionsLicence": false,
+      "firstLines": [
+        "Title: HOTSKINS – the best winnings are only here!",
+        "URL Source: https://hotskins31.ai/",
+        "Markdown Content:",
+        "[](https://hotskins31.ai/)",
+        "Games",
+        "[![Image 1: game](https://hotskins31.ai/_ipx/f_webp&s_24x24/storage/images/sidebar-games/jackpot.web"
+      ]
+    }
+  }
+}

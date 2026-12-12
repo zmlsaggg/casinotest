@@ -46,8 +46,8 @@ import {
 } from "./checks";
 import { readPage, type PageRead } from "./page-reader";
 import { parseSlotUrl, type SlotHint } from "./slots";
-import { collectReputation, reputationFromRelay, summariseReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
-import { fetchRelay } from "./network";
+import { collectReputation, collectReputationViaReader, reputationFromRelay, summariseReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
+import { fetchRelay, DEFAULT_RELAY_URL } from "./network";
 import type { RelayData } from "./checks";
 
 /**
@@ -95,6 +95,10 @@ export interface ScanOptions {
   reviews?: ReviewDataset;
   /** Public casino catalogue snapshot (casino.ru and friends), discovery only. */
   catalog?: CatalogDataset;
+  /** Fetcher for the optional relay, so tests can inject a recorded payload. */
+  relayFetcher?: typeof fetch;
+  /** Override the relay endpoint (self-hosted relay, staging, tests). */
+  relayUrl?: string;
   /**
    * Set false to skip the server-side relay and run browser-only checks (tests,
    * offline use, and the fallback path when the relay is unavailable).
@@ -360,9 +364,15 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
   // One relay call fetches everything the browser cannot: DNS through a real
   // resolver, RDAP, the page HTML, review platforms and abuse feeds. It runs
   // before the page read so the page check can reuse the bytes.
+  // An injected relay fetcher always means "a relay is available" — that is how
+  // tests and a self-hosted relay opt in without depending on build-time config.
   const relay: RelayData | undefined = options.useRelay === false
     ? undefined
-    : await fetchRelay(parsed.toString(), { signal: options.signal }).then((payload) => payload as RelayData | undefined).catch(() => undefined);
+    : await fetchRelay(parsed.toString(), {
+        signal: options.signal,
+        fetcher: options.relayFetcher,
+        relayUrl: options.relayUrl ?? (options.relayFetcher ? DEFAULT_RELAY_URL : undefined)
+      }).then((payload) => payload as RelayData | undefined).catch(() => undefined);
   if (relay) context.relay = relay;
   if (relay?.page?.ok && relay.page.body && relay.page.body.length > 200) {
     // The relay page read is authoritative when it succeeded: it saw the same
@@ -395,11 +405,21 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     8_000
   ).catch(() => undefined);
   const threatPromise = collectThreats(context.fetcher, root, options.signal, relay?.threats).catch((): ThreatSummary => ({ checked: 0, listed: [], error: "threat feeds unreachable" }));
-  const reputationPromise = (options.reviews?.brands?.[root] || !relay?.reviews)
+  /**
+   * Three review paths, best available first:
+   *  1. the CI snapshot — authoritative, but only for brands it has seen;
+   *  2. the relay, when one is configured;
+   *  3. the public text reader, which needs no backend and is the only path that
+   *     covers a brand-new clone (the snapshot has never heard of it).
+   */
+  const snapshotBrand = options.reviews?.brands?.[root];
+  const reputationPromise = snapshotBrand
     ? collectReputation(context.fetcher, root, options.signal, options.reviews)
-    // The CI-collected snapshot beats live parsing when it covers this brand; the
-    // relay fills the gap for everything the snapshot has never seen.
-    : Promise.resolve(summariseReputation(reputationFromRelay(root, relay.reviews), root));
+    : relay?.reviews
+      ? Promise.resolve(summariseReputation(reputationFromRelay(root, relay.reviews), root))
+      : collectReputationViaReader(context.fetcher, root, options.signal)
+          .then((sources) => summariseReputation(sources, root))
+          .catch(() => collectReputation(context.fetcher, root, options.signal, options.reviews));
 
   // Registry-backed checks do not need the page, so they run while it is still loading.
   // That removes a full network round-trip from the critical path.

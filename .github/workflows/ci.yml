@@ -25,6 +25,9 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Which sources work without a relay (informational)
+        continue-on-error: true
+        run: node scripts/probe-direct-cors.mjs
       - name: Relay probe (informational)
         continue-on-error: true
         run: node scripts/probe-relay.mjs stake.com

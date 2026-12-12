@@ -1,0 +1,28 @@
+name: Live scan (no relay)
+
+# Proves the browser-only pipeline still works against the real internet:
+# Google DNS, RDAP, the public text reader, OpenPhish, Tranco and Wayback —
+# no relay, no Supabase, no server of any kind.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Live scan without the relay
+        env:
+          LIVE_SCAN: "1"
+        run: npx vitest run src/live.test.ts --reporter=verbose

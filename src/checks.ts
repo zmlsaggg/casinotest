@@ -534,11 +534,26 @@ export async function checkDns(context: CheckContext): Promise<CheckResult> {
   const label = "DNS health";
   const relayed = context.relay?.dns;
 
-  // Prefer the relay: browsers cannot query Cloudflare's DoH endpoint (CORS) and
-  // firefox/chrome cap parallel connections, so the direct path is a fallback.
+  // DNS needs no server: Google's JSON resolver is a public endpoint that sends
+  // `Access-Control-Allow-Origin: *`, so the browser reads it directly. Cloudflare
+  // is tried second because it sends the same header from most networks but
+  // answers 400 to some GET forms. The relay, when present, is preferred only
+  // because it costs one connection instead of six.
+  const resolverUrls = (type: string) => [
+    `https://dns.google/resolve?name=${encodeURIComponent(context.root)}&type=${type}`,
+    `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=${type}&ct=application/dns-json`
+  ];
   const query = async (type: string): Promise<Array<{ type: number; data: string }>> => {
-    const data = await getJson<{ Answer?: Array<{ type: number; data: string }> }>(context, `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=${type}`, 6000);
-    return data.Answer ?? [];
+    let lastError: unknown;
+    for (const url of resolverUrls(type)) {
+      try {
+        const data = await getJson<{ Answer?: Array<{ type: number; data: string }> }>(context, url, 6000);
+        return data.Answer ?? [];
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError ?? new Error("no DNS resolver answered");
   };
 
   try {
@@ -559,6 +574,17 @@ export async function checkDns(context: CheckContext): Promise<CheckResult> {
         return { id: "dns", label, status: "warn", evidence, summary: "The domain does not resolve." };
       }
     } else {
+      // Ask Google first for a machine-readable status so NXDOMAIN is detectable
+      // without a relay: status 3 is "no such name", and that is a real answer.
+      const status = await getJson<{ Status?: number; Answer?: Array<{ type: number; data: string }> }>(
+        context,
+        `https://dns.google/resolve?name=${encodeURIComponent(context.root)}&type=SOA`,
+        6000
+      ).then((data) => Number(data.Status ?? 0)).catch(() => undefined);
+      if (status === 3) {
+        evidence.push({ id: "dns.nxdomain", checkId: "dns", state: "warn", source: "network", weight: -12, checkedAt: now(), label: "The domain does not resolve (NXDOMAIN)", detail: `${context.root} has no DNS record in the public resolvers (asked dns.google). A name that does not resolve hosts no casino: it may be misspelled, not yet launched, or taken down. That is a dead end for the visitor, not evidence of fraud.` });
+        return { id: "dns", label, status: "warn", evidence, summary: "The domain does not resolve." };
+      }
       const soaAnswer = await query("SOA");
       soa = soaAnswer.find((answer) => answer.type === 6)?.data;
       const nsAnswer = await query("NS");
@@ -593,8 +619,9 @@ export async function checkDns(context: CheckContext): Promise<CheckResult> {
     if (!nameservers.length && !soa && !answered) evidence.push({ id: "dns.empty", checkId: "dns", state: "warn", source: "network", weight: -10, checkedAt: now(), label: "No SOA/NS answer", detail: "The resolver returned no SOA or NS record. The domain may be inactive." });
 
     if (!mail.length && !relayed) {
-      const mx = await getJson<{ Answer?: Array<{ type: number; data: string }> }>(context, `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=MX`, 5000);
-      mail = (mx.Answer ?? []).filter((answer) => answer.type === 15).map((answer) => answer.data.toLowerCase());
+      mail = (await query("MX").catch(() => []))
+        .filter((answer) => answer.type === 15)
+        .map((answer) => answer.data.toLowerCase());
     }
     if (mail.some((record) => /improvmx|forwardemail/.test(record))) {
       evidence.push({ id: "dns.mx.forward", checkId: "dns", state: "info", source: "network", weight: -1, checkedAt: now(), label: "Email is forwarded, not hosted", detail: "MX records point at forwarding services. This is common for landing pages and rare for licensed operators with support mailboxes." });
