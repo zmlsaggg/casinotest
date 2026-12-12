@@ -1,14 +1,10 @@
 {
-  "generatedAt": "2026-12-12T12:06:15.272Z",
+  "generatedAt": "2026-12-12T12:15:28.914Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 124
-    },
     "corsproxy": {
       "status": 403,
-      "ms": 132,
+      "ms": 366,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -16,48 +12,52 @@
     },
     "codetabs": {
       "status": 521,
-      "ms": 238,
-      "bytes": 6994,
+      "ms": 490,
+      "bytes": 6998,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 490
+    },
     "whateverorigin": {
       "status": 200,
-      "ms": 239,
+      "ms": 560,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
     "jina": {
-      "status": 401,
-      "ms": 254,
-      "bytes": 343,
+      "status": 200,
+      "ms": 582,
+      "bytes": 326,
       "cors": null,
       "usable": false,
-      "sample": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from performing anonymous queri"
+      "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
     "cors-anywhere": {
       "status": 403,
-      "ms": 585,
+      "ms": 618,
       "bytes": 550,
       "cors": null,
       "usable": false,
       "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
     },
-    "allorigins-raw": {
+    "allorigins-get": {
       "status": 522,
-      "ms": 19419,
-      "bytes": 7257,
+      "ms": 19689,
+      "bytes": 7261,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "allorigins-get": {
+    "allorigins-raw": {
       "status": 522,
-      "ms": 19676,
-      "bytes": 7257,
+      "ms": 20057,
+      "bytes": 7261,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"

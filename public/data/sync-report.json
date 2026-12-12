@@ -1,11 +1,11 @@
 {
-  "startedAt": "2026-12-12T12:07:22.759Z",
+  "startedAt": "2026-12-12T12:16:57.649Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4513,
-      "ms": 1086,
+      "ms": 913,
       "extra": [],
       "debug": {
         "headers": {
@@ -47,7 +47,7 @@
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 4208,
+      "ms": 1643,
       "extra": [
         "30 enforcement records"
       ],
@@ -60,10 +60,10 @@
       "code": "SPELINSPEKTIONEN",
       "status": "ok",
       "records": 184,
-      "ms": 2143,
+      "ms": 2064,
       "extra": [],
       "debug": {
-        "bytes": 188133,
+        "bytes": 187888,
         "rows": 2170,
         "headers": [
           "adress1",
@@ -95,7 +95,7 @@
       "code": "GGL",
       "status": "ok",
       "records": 135,
-      "ms": 1650,
+      "ms": 1666,
       "extra": [],
       "debug": {
         "providers": 50,
@@ -107,7 +107,7 @@
       "code": "KSA",
       "status": "ok",
       "records": 510,
-      "ms": 41548,
+      "ms": 35810,
       "extra": [],
       "debug": {
         "mode": "id-scan",
@@ -115,18 +115,18 @@
         "misses": 202,
         "requests": 700,
         "records": 510,
-        "elapsedMs": 41547
+        "elapsedMs": 35809
       }
     },
     {
       "code": "MGA",
       "status": "ok",
       "warnings": 260,
-      "ms": 48
+      "ms": 62
     }
   ],
   "cgaDomainsResolved": 8,
-  "finishedAt": "2026-12-12T12:09:46.349Z",
+  "finishedAt": "2026-12-12T12:19:00.699Z",
   "licenceCount": 4837,
   "warningCount": 290
 }

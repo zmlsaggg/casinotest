@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:06:29.146Z",
+  "generatedAt": "2026-12-12T12:15:57.106Z",
   "results": {
     "casino.ru": {
       "status": 200,
@@ -106,7 +106,7 @@
     },
     "askgamblers-home": {
       "status": 403,
-      "bytes": 5273,
+      "bytes": 5258,
       "title": "Just a moment...",
       "casinoLinks": [],
       "linkCount": 0,
