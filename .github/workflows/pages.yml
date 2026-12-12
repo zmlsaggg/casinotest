@@ -31,7 +31,11 @@ jobs:
           STRICT_REGISTRY: "1"
         run: node scripts/validate-registry.mjs
       - name: Build Vite application
-        run: npm run build
+        env:
+          VITE_APP_BUILD_ID: ${{ github.sha }}
+        run: |
+          npm run build
+          printf '{"build":"%s"}\n' "$GITHUB_SHA" > dist/version.json
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
