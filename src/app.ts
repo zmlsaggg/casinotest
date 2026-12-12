@@ -61,6 +61,7 @@ app.innerHTML = `
       </div>
 
       <section class="scanner-card glass reveal" aria-labelledby="scan-title">
+        <span class="card-glow" aria-hidden="true"></span>
         <div class="scanner-top">
           <div><span class="card-kicker">NEW SCAN</span><h2 id="scan-title">Check a casino or slot</h2></div>
           <span class="live-pill"><i></i> READY</span>
@@ -157,6 +158,39 @@ for (const chip of document.querySelectorAll<HTMLButtonElement>(".example-chip")
   });
 }
 const result = document.querySelector<HTMLElement>("#result")!;
+
+/**
+ * Lower sections fade up as they enter the viewport. Sections already on screen
+ * at load are marked immediately so the page never looks blank on a slow phone.
+ */
+const revealTargets = [...document.querySelectorAll<HTMLElement>(".coverage, .trust-strip, .feature-grid, .footer-main")];
+for (const target of revealTargets) target.classList.add("reveal-on-scroll");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  for (const target of revealTargets) {
+    const box = target.getBoundingClientRect();
+    if (box.top < window.innerHeight * 0.92) target.classList.add("is-visible");
+    else observer.observe(target);
+  }
+} else {
+  for (const target of revealTargets) target.classList.add("is-visible");
+}
+
+/** Pointer-tracking glow on the scanner card; a small thing that reads as "alive". */
+const scannerCard = document.querySelector<HTMLElement>(".scanner-card");
+if (scannerCard && window.matchMedia("(hover: hover)").matches) {
+  scannerCard.addEventListener("pointermove", (event) => {
+    const box = scannerCard.getBoundingClientRect();
+    scannerCard.style.setProperty("--pointer-x", `${((event.clientX - box.left) / box.width) * 100}%`);
+    scannerCard.style.setProperty("--pointer-y", `${((event.clientY - box.top) / box.height) * 100}%`);
+  });
+}
 const metadataStatus = document.querySelector<HTMLElement>("#metadata-status")!;
 const datasetStatus = document.querySelector<HTMLElement>("#dataset-status")!;
 const coverageGrid = document.querySelector<HTMLElement>("#coverage-grid")!;
@@ -189,10 +223,14 @@ function safeUrl(value?: string): string | undefined {
 function renderCoverage() {
   const total = registry.licences.length;
   const withDomains = registry.licences.filter((licence) => licence.domains.length).length;
-  const synced = registry.regulators.filter((regulator) => regulator.status === "synced" || regulator.status === "partial");
+  const synced = registry.regulators.filter((regulator) => (regulator.status === "synced" || regulator.status === "partial") && regulator.licenceCount > 0);
+  const advisory = registry.regulators.filter((regulator) => regulator.status === "manual" || (regulator.status !== "unavailable" && regulator.licenceCount === 0));
   const warnings = registry.warnings.length;
   document.querySelector("#hero-records")!.textContent = total.toLocaleString("en");
   regulatorCount.textContent = `${synced.length} registers · ${total.toLocaleString("en")} records`;
+  // Only registers that contributed records are counted as "registers" in the UI;
+  // warning lists and manual portals are named separately, so the number the user
+  // reads against the licence count is the one that actually produced those records.
   coverageSummary.textContent = `${synced.length} REGISTERS · ${total.toLocaleString("en")} RECORDS`;
   const failed = registry.regulators.filter((regulator) => regulator.status === "unavailable");
   const partial = registry.regulators.filter((regulator) => regulator.status === "partial");
@@ -201,7 +239,7 @@ function renderCoverage() {
     : partial.length
       ? ` · ${partial.length} register${partial.length === 1 ? "" : "s"} partial (${partial.map((regulator) => regulator.code).join(", ")})`
       : " · all registers healthy";
-  datasetStatus.textContent = `${total.toLocaleString("en")} licence records (${withDomains.toLocaleString("en")} with domains) · ${warnings.toLocaleString("en")} warning records${registry.generatedAt ? ` · snapshot ${registry.generatedAt.slice(0, 10)}` : ""}${health}`;
+  datasetStatus.textContent = `${total.toLocaleString("en")} licence records from ${synced.length} registers (${withDomains.toLocaleString("en")} with domains) · ${warnings.toLocaleString("en")} warning records${advisory.length ? ` · ${advisory.length} advisory source${advisory.length === 1 ? "" : "s"}` : ""}${registry.generatedAt ? ` · snapshot ${registry.generatedAt.slice(0, 10)}` : ""}${health}`;
   datasetStatus.classList.add("loaded");
   datasetStatus.classList.toggle("degraded", failed.length > 0 || partial.length > 0);
   coverageUpdated.textContent = registry.generatedAt ? `Snapshot generated ${new Date(registry.generatedAt).toLocaleString()}. Registers refresh on a daily schedule.` : "Snapshot date unavailable.";
@@ -348,7 +386,25 @@ function renderReport(report: ScanReport) {
         <p><strong>${escapeHtml(report.root)}</strong> · confidence ${report.confidence}% · ${report.recordsChecked.toLocaleString("en")} licence records from ${report.regulatorsChecked} registers</p>
       </div>
     </div>
-    <p class="result-summary">${escapeHtml(report.summary)}</p>
+    <div class="score-explainer">
+      <div class="explainer-grid">
+        <div class="explainer-col lifted">
+          <span class="explainer-title">What lifted the score</span>
+          ${report.explanation.lifted.length
+            ? `<ul>${report.explanation.lifted.map((item) => `<li><b>+${item.weight}</b><span>${escapeHtml(shortLabel(item.label))}</span></li>`).join("")}</ul>`
+            : `<p class="explainer-empty">Nothing positive yet — every check below is either silent or unavailable.</p>`}
+        </div>
+        <div class="explainer-col missing">
+          <span class="explainer-title">What could not be checked</span>
+          ${report.explanation.unresolved.length || report.explanation.missing.length
+            ? `<ul>${report.explanation.unresolved.map((item) => `<li><b>?</b><span>${escapeHtml(item.reason)}</span></li>`).join("")}
+               ${report.explanation.missing.filter((label) => !report.explanation.unresolved.some((item) => item.label.includes(label.split(" ")[0]))).slice(0, 3).map((label) => `<li><b>?</b><span>${escapeHtml(label)} — no usable answer</span></li>`).join("")}</ul>`
+            : `<p class="explainer-empty">Every check returned usable data.</p>`}
+        </div>
+      </div>
+      ${report.explanation.nextStep ? `<p class="explainer-next"><span>Next evidence that would change this</span>${escapeHtml(report.explanation.nextStep)}</p>` : ""}
+    </div>
+    <details class="summary-toggle"><summary>What this verdict means</summary><p>${escapeHtml(report.summary)}</p></details>
     ${positives.length || negatives.length ? `<div class="signal-chips">${positives.map((item) => chip(item, "good")).join("")}${negatives.map((item) => chip(item, "bad")).join("")}</div>` : ""}
     ${licences ? `<div class="licence-list">${licences}</div>` : ""}
 
@@ -419,7 +475,12 @@ function updateLiveFocus(check: CheckResult) {
     state.className = `live-focus-state ${check.status}`;
   }
   if (progress) progress.style.width = `${Math.round((liveDone / liveTotal) * 100)}%`;
-  if (counter) counter.textContent = String(liveDone);
+  if (counter) {
+    counter.textContent = String(liveDone);
+    // Re-trigger the tick animation on every completed check.
+    const meta = counter.closest<HTMLElement>(".live-focus-meta");
+    if (meta) { meta.classList.remove("tick"); void meta.offsetWidth; meta.classList.add("tick"); }
+  }
 }
 
 const shortSummary = (text: string) => {

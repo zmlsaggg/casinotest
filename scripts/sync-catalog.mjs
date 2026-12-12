@@ -44,6 +44,20 @@ const writeReport = async () => {
   } catch { /* diagnostics only */ }
 };
 
+/**
+ * casino.ru names 136 of 744 brands in Cyrillic ("Драгон Мани", "Покердом"), while
+ * domains are always Latin. A slug built from the Russian name would never match
+ * dragon-money.com, so every entry also ships a Latin alias set produced here.
+ */
+const TRANSLIT = { а:"a", б:"b", в:"v", г:"g", д:"d", е:"e", ё:"e", ж:"zh", з:"z", и:"i", й:"i", к:"k", л:"l", м:"m", н:"n", о:"o", п:"p", р:"r", с:"s", т:"t", у:"u", ф:"f", х:"kh", ц:"ts", ч:"ch", ш:"sh", щ:"shch", ъ:"", ы:"y", ь:"", э:"e", ю:"yu", я:"ya" };
+const translit = (value) => String(value ?? "").toLowerCase().split("").map((character) => TRANSLIT[character] ?? character).join("");
+const aliases = (name, slug) => [...new Set([
+  translit(name).replace(/[^a-z0-9]/g, ""),
+  translit(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+  String(slug).replace(/^casino-/, "").replace(/-casino$/, ""),
+  String(slug).replace(/^casino-/, "").replace(/-casino$/, "").replace(/-/g, "")
+].filter((value) => value.length >= 3))];
+
 const decode = (value) => String(value ?? "")
   .replace(/&quot;/g, '"').replace(/&#039;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").trim();
 
@@ -132,6 +146,7 @@ function parseCards(html) {
     cards.push({
       slug,
       name,
+      aliases: aliases(name, slug),
       url: `https://casino.ru/${slug}/`,
       rating: portal ?? users,
       portalRating: portal,
