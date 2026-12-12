@@ -80,9 +80,12 @@ Paste a casino homepage URL or a direct slot URL. The app runs a fixed pipeline 
 5. **Lookalike detection** — compares the host against licensed brands using edit distance and separator tricks (`stake-casino`, `stakee`, `stake.com.co`).
 6. **RDAP** — registration date, age and nameservers for the root domain.
 7. **Live page identity** — HTML, JSON-LD and visible text are read for operator names, legal entities and licence numbers; identifiers found on the page are matched back to the registry.
-8. **Hosting signals** — free-hosting / tunnel hosts and parked-domain markers.
+8. **Independent reviews** — Casino Guru ratings and documented complaints, ScamAdviser trust score, and Bing News headlines are parsed for **positive and negative themes** (fast withdrawals vs. refused payouts, confiscated winnings, fraud allegations, regulatory action, scam warnings).
+9. **Domain history** — the Internet Archive shows how long the domain has been publicly online.
+10. **Public threat feeds** — abuse.ch URLhaus is queried for malware/phishing listings.
+11. **Hosting signals** — free-hosting / tunnel hosts and parked-domain markers.
 
-Checks that cannot run (offline, blocked page, no RDAP record) are reported as **skipped or inconclusive**, never as negative evidence.
+Checks that cannot run (offline, blocked page, no RDAP record, blocked review site) are reported as **skipped or unavailable** and are **excluded from scoring**. A failing source can never lower the score and never blocks a verdict — that was a deliberate design change after the earlier build punished users for third-party outages.
 
 **Privacy:** page reading goes through the public Jina Reader proxy and registry data is loaded from the site's own origin. No scan data is stored server-side; there is no backend or account system.
 
@@ -104,19 +107,28 @@ Each check contributes independently weighted evidence. Positive evidence accumu
 | Expired or revoked licence | −20 |
 | Licence revoked / suspended in enforcement register | −60 |
 | Domain on an unauthorised-URL warning list | −100 |
+| Casino Guru / ScamAdviser rating ≥ 80 | +12 |
+| Long public web history (≥ 7 years) | +10 |
+| Clean threat-feed result | +3 |
+| Documented review volume (≥ 1,000) | +8 |
 | Lookalike of a licensed brand | −20 to −26 |
+| Documented withdrawal or confiscation complaints | −8 to −22 |
+| Threat-feed listing | −60 |
+| Scam warning naming the domain | −35 |
 | Parked / for-sale page | −45 |
 | Domain younger than 90 days | −12 |
 | Free-hosting or tunnel host | −18 |
 
 ### Verdicts
 
+The verdict answers one question — **is this a real casino or not?** Independent signal *families* are counted (licence, archive history, threat scan, reviews, RDAP, popularity, publisher claims), so one unavailable source cannot flip the answer.
+
 | Verdict | Meaning |
 |---|---|
-| **Licensed** | A current register record matches the domain (or the operator named on the page), score ≥ 55. Not a guarantee of fair play. |
-| **Licensed — flags** | A licence exists but something needs a manual look: conditional status, expired dates, mismatched entity or a supporting warning. |
-| **Unverified** | No conclusive registry or page evidence either way. Explicitly *not* a fraud finding. |
-| **High risk** | Enforcement action, an unauthorised-URL warning or a lookalike-domain pattern was confirmed. |
+| **REAL · LICENSED** | A regulator lists this exact domain, or the brand is licensed in several jurisdictions, and nothing adverse was found. |
+| **REAL · CAUTION** | The brand is real but something needs a human look: a licence with an unusual status, mixed review sentiment, or partially conflicting support. |
+| **NOT ENOUGH DATA** | Reserved for scans where essentially every source came back empty or unreachable. A gap in public data, not a fraud finding. |
+| **FAKE / HIGH RISK** | Confirmed adverse evidence: enforcement or warning record, threat-feed listing, scam coverage naming the domain, or a lookalike pattern imitating a licensed brand. |
 
 ## Registry format
 
