@@ -52,6 +52,13 @@ app.innerHTML = `
             <span class="secure-mark">⌑</span>
           </div>
           <button class="scan-button" type="submit"><span>Run verification</span><b>↗</b></button>
+          <div class="example-scans" aria-label="Example scans">
+            <span>Try:</span>
+            <button type="button" class="example-chip" data-url="https://stake.com">stake.com</button>
+            <button type="button" class="example-chip" data-url="https://betmgm.nl">betmgm.nl</button>
+            <button type="button" class="example-chip" data-url="https://bet365.com">bet365.com</button>
+            <button type="button" class="example-chip" data-url="https://unknown-brand-xyz.com">unknown domain</button>
+          </div>
           <p id="metadata-status" class="metadata-status" aria-live="polite"></p>
         </form>
         <details class="data-tools" id="data-tools">
@@ -117,6 +124,13 @@ document.querySelector("#year")!.textContent = String(new Date().getFullYear());
 
 const form = document.querySelector<HTMLFormElement>("#check-form")!;
 const input = document.querySelector<HTMLInputElement>("#slot-url")!;
+
+for (const chip of document.querySelectorAll<HTMLButtonElement>(".example-chip")) {
+  chip.addEventListener("click", () => {
+    input.value = chip.dataset.url ?? "";
+    form.requestSubmit();
+  });
+}
 const result = document.querySelector<HTMLElement>("#result")!;
 const metadataStatus = document.querySelector<HTMLElement>("#metadata-status")!;
 const datasetStatus = document.querySelector<HTMLElement>("#dataset-status")!;

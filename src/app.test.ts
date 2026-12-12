@@ -43,6 +43,13 @@ describe("application shell", () => {
     await vi.waitFor(() => expect(input.value).toContain("stake.com"), { timeout: 2000 });
   });
 
+  it("exposes one-click example scans", async () => {
+    await mount();
+    const chips = [...document.querySelectorAll<HTMLButtonElement>(".example-chip")];
+    expect(chips.length).toBeGreaterThanOrEqual(3);
+    expect(chips.map((chip) => chip.dataset.url)).toContain("https://stake.com");
+  });
+
   it("produces a licensed verdict for stake.com end to end", async () => {
     window.history.replaceState(null, "", "/?url=stake.com");
     await mount();
