@@ -30,14 +30,8 @@ app.innerHTML = `
 
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT CASINO INTELLIGENCE</div>
-        <h1>Know what’s<br />behind the <em>spin.</em></h1>
-        <p class="hero-lede">Paste any casino or slot URL. We match the exact domain against <strong id="hero-records">thousands of</strong> official licence records, warning lists and network evidence — and show every source.</p>
-        <div class="hero-proof">
-          <span><b class="proof-icon">✓</b> No account required</span>
-          <span><b class="proof-icon">⌁</b> Runs in your browser</span>
-          <span><b class="proof-icon">↗</b> Every claim sourced</span>
-        </div>
+        <h1>Know what’s behind the <em>spin.</em></h1>
+        <p class="hero-lede">Paste any casino or slot URL — we check it against <strong id="hero-records">thousands of</strong> official licence records, warning lists, reviews and network evidence.</p>
       </div>
 
       <section class="scanner-card glass reveal" aria-labelledby="scan-title">
@@ -77,7 +71,12 @@ app.innerHTML = `
           <details class="source-help"><summary>Import notes</summary><p>Custom JSON in the v2 registry format replaces the loaded snapshot for this browser session only. Records must carry an HTTPS source URL; validation rejects unsafe data.</p></details>
         </details>
         <section id="result" class="result hidden" aria-live="polite"></section>
-        <p class="privacy-note"><span>◈</span> Reads stay local · no accounts, no stored scans</p>
+        <div class="hero-proof compact">
+          <span><b class="proof-icon">✓</b> No account</span>
+          <span><b class="proof-icon">⌁</b> Runs in your browser</span>
+          <span><b class="proof-icon">↗</b> Every claim sourced</span>
+          <span><b class="proof-icon">◈</b> Nothing stored</span>
+        </div>
       </section>
     </section>
 
@@ -340,24 +339,50 @@ const shortLabel = (text: string) => {
 };
 
 function renderSkeleton(host: string) {
+  liveDone = 0;
+  liveTotal = CHECK_LABELS.length;
   result.classList.remove("hidden");
   result.classList.add("live");
   result.innerHTML = `
     <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Checking ${escapeHtml(host)}</h2></div><span class="verdict running">SCANNING</span></div>
     <p class="result-summary">Registers, warning lists, DNS, RDAP, certificates, reviews and archive history are collected in parallel. Each check appears here as it answers.</p>
-    <ul class="live-list">${CHECK_LABELS.map((check) => `<li class="live-row" data-check="${check.id}"><span class="spinner"></span><span class="live-label">${escapeHtml(check.label)}</span><b class="live-state">WAITING</b></li>`).join("")}</ul>`;
+    <div class="live-focus" role="status" aria-live="polite">
+      <div class="live-focus-row">
+        <span class="spinner"></span>
+        <span class="live-focus-label" id="live-label">Starting…</span>
+        <b class="live-focus-state" id="live-state"></b>
+      </div>
+      <div class="live-progress"><i id="live-progress" style="width:0%"></i></div>
+      <p class="live-focus-meta"><span id="live-counter">0</span> of ${CHECK_LABELS.length} checks</p>
+    </div>`;
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-/** Updates one row in place while the scan runs, so nothing jumps around. */
-function updateLiveRow(check: CheckResult) {
-  const row = result.querySelector<HTMLElement>(`.live-row[data-check="${check.id}"]`);
-  if (!row) return;
-  row.classList.remove("pending");
-  row.classList.add(check.status);
-  row.innerHTML = `<span class="live-badge ${check.status}">${STATE_BADGE[check.status] ?? check.status.toUpperCase()}</span>
-    <span class="live-label">${escapeHtml(row.dataset.label ?? row.querySelector(".live-label")?.textContent ?? check.id)}</span>
-    <b class="live-state">${escapeHtml(shortSummary(check.summary))}</b>`;
+let liveDone = 0;
+let liveTotal = CHECK_LABELS.length;
+
+/**
+ * The scan shows exactly one check at a time: the label swaps as each stage
+ * completes, so the card stays calm instead of filling with fifteen rows.
+ */
+function updateLiveFocus(check: CheckResult) {
+  liveDone += 1;
+  const label = result.querySelector<HTMLElement>("#live-label");
+  const state = result.querySelector<HTMLElement>("#live-state");
+  const progress = result.querySelector<HTMLElement>("#live-progress");
+  const counter = result.querySelector<HTMLElement>("#live-counter");
+  const row = result.querySelector<HTMLElement>(".live-focus-row");
+  if (row) {
+    row.classList.remove("pending", "ok", "warn", "fail", "info", "skipped", "error");
+    row.classList.add(check.status);
+  }
+  if (label) label.textContent = `${check.label} — ${shortSummary(check.summary)}`;
+  if (state) {
+    state.textContent = STATE_BADGE[check.status] ?? check.status.toUpperCase();
+    state.className = `live-focus-state ${check.status}`;
+  }
+  if (progress) progress.style.width = `${Math.round((liveDone / liveTotal) * 100)}%`;
+  if (counter) counter.textContent = String(liveDone);
 }
 
 const shortSummary = (text: string) => {
@@ -385,7 +410,8 @@ form.addEventListener("submit", async (event) => {
       registry,
       reviews,
       fetcher: fetch.bind(globalThis),
-      onCheck: (check) => updateLiveRow(check)
+      onCheckStart: (ids) => { if (ids.length) liveTotal = Math.max(liveTotal, ids.length + 9); },
+      onCheck: (check) => updateLiveFocus(check)
     });
     renderReport(report);
     metadataStatus.textContent = `Scan complete · ${report.evidence.length} evidence items · ${report.verdict}.`;
