@@ -231,6 +231,37 @@ try {
   results["ksa-pages"] = { error: String(error).slice(0, 200) };
 }
 
+// Full Kansspelwijzer id coverage: where do providers actually live?
+try {
+  const { poolMap } = await import("./lib/http.mjs");
+  const ids = Array.from({ length: 900 }, (_, index) => index + 1);
+  const scan = await poolMap(ids, async (id) => {
+    try {
+      const response = await fetch(`https://openovergokken.nl/kansspelwijzer/${id}`, { headers: { "User-Agent": BROWSER_UA }, signal: AbortSignal.timeout(12_000) });
+      const html = await response.text();
+      const notFound = /Pagina niet gevonden/i.test(html);
+      const provider = /Kruimelpad[\s\S]{0,400}?Kansspelwijzer[\s\S]{0,200}?<\/a>[^<]*<[^>]*>\s*([^<]{2,80})/i.exec(html)?.[1]?.trim();
+      const casino = /Type kansspel[\s\S]{0,300}?Online gokspel|Type kansspel[\s\S]{0,300}?Speelcasino/i.test(html);
+      return { id, status: response.status, notFound, provider: provider ?? null, casino, bytes: html.length };
+    } catch (error) {
+      return { id, error: String(error).slice(0, 60) };
+    }
+  }, { concurrency: 10 });
+  const ok = scan.filter((entry) => entry && !entry.error && !entry.notFound);
+  results["ksa-coverage"] = {
+    total: scan.length,
+    notFound: scan.filter((entry) => entry && entry.notFound).length,
+    errors: scan.filter((entry) => entry && entry.error).length,
+    ok: ok.length,
+    casino: ok.filter((entry) => entry.casino).length,
+    range: [Math.min(...ok.map((entry) => entry.id)), Math.max(...ok.map((entry) => entry.id))],
+    providers: ok.slice(0, 25).map((entry) => `${entry.id}:${entry.provider}`),
+    providerCount: new Set(ok.map((entry) => entry.provider).filter(Boolean)).size
+  };
+} catch (error) {
+  results["ksa-coverage"] = { error: String(error).slice(0, 200) };
+}
+
 await mkdir("public/data", { recursive: true });
 await writeFile("public/data/regulator-probe.json", JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([url, result]) => [url, { status: result.status, type: result.type, bytes: result.bytes, markers: result.markers, error: result.error }])), null, 2));
