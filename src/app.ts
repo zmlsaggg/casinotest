@@ -82,6 +82,7 @@ app.innerHTML = `
             <button type="button" class="example-chip" data-url="https://unknown-brand-xyz.com">unknown domain</button>
           </div>
           <p id="metadata-status" class="metadata-status" aria-live="polite"></p>
+          <div id="recent-scans" class="recent-scans hidden" aria-label="Recent scans in this browser"></div>
         </form>
         <details class="data-tools" id="data-tools">
           <summary>Registers &amp; data <span id="coverage-summary">LOADING</span></summary>
@@ -158,6 +159,7 @@ for (const chip of document.querySelectorAll<HTMLButtonElement>(".example-chip")
   });
 }
 const result = document.querySelector<HTMLElement>("#result")!;
+renderRecent();
 
 /**
  * Lower sections fade up as they enter the viewport. Sections already on screen
@@ -382,7 +384,7 @@ function renderReport(report: ScanReport) {
     <div class="score-panel">
       <div class="score-main"><span>TRUST SCORE</span><strong>${report.score}<small>/100</small></strong></div>
       <div class="score-meta">
-        <div class="score-track"><i style="width:${report.score}%"></i></div>
+        <div class="score-track" role="img" aria-label="Trust score ${report.score} out of 100"><i style="width:${report.score}%"></i><b class="score-band ${report.verdict}">${bandLabel(report.score)}</b></div>
         <p><strong>${escapeHtml(report.root)}</strong> · confidence ${report.confidence}% · ${report.recordsChecked.toLocaleString("en")} licence records from ${report.regulatorsChecked} registers</p>
       </div>
     </div>
@@ -391,21 +393,26 @@ function renderReport(report: ScanReport) {
         <div class="explainer-col lifted">
           <span class="explainer-title">What lifted the score</span>
           ${report.explanation.lifted.length
-            ? `<ul>${report.explanation.lifted.map((item) => `<li><b>+${item.weight}</b><span>${escapeHtml(shortLabel(item.label))}</span></li>`).join("")}</ul>`
+            ? `<ul>${report.explanation.lifted.map((item) => `<li><b>+${item.weight}</b><span>${escapeHtml(item.label)}</span></li>`).join("")}</ul>`
             : `<p class="explainer-empty">Nothing positive yet — every check below is either silent or unavailable.</p>`}
         </div>
         <div class="explainer-col missing">
           <span class="explainer-title">What could not be checked</span>
           ${report.explanation.unresolved.length || report.explanation.missing.length
             ? `<ul>${report.explanation.unresolved.map((item) => `<li><b>?</b><span>${escapeHtml(item.reason)}</span></li>`).join("")}
-               ${report.explanation.missing.filter((label) => !report.explanation.unresolved.some((item) => item.label.includes(label.split(" ")[0]))).slice(0, 3).map((label) => `<li><b>?</b><span>${escapeHtml(label)} — no usable answer</span></li>`).join("")}</ul>`
+               ${report.explanation.missing
+                 .filter((label) => !/archive|publisher|page claims/i.test(label))
+                 .filter((label) => !report.explanation.unresolved.some((item) => item.reason.startsWith(label.split(" ")[0]) || item.label.includes(label.split(" ")[0])))
+                 .filter((label) => !/claimed|\bgame\b|legal entity|publisher|page claims/i.test(label))
+                 .slice(0, 2)
+                 .map((label) => `<li><b>?</b><span>${escapeHtml(label)} — no result from this source</span></li>`).join("")}</ul>`
             : `<p class="explainer-empty">Every check returned usable data.</p>`}
         </div>
       </div>
       ${report.explanation.nextStep ? `<p class="explainer-next"><span>Next evidence that would change this</span>${escapeHtml(report.explanation.nextStep)}</p>` : ""}
     </div>
     <details class="summary-toggle"><summary>What this verdict means</summary><p>${escapeHtml(report.summary)}</p></details>
-    ${positives.length || negatives.length ? `<div class="signal-chips">${positives.map((item) => chip(item, "good")).join("")}${negatives.map((item) => chip(item, "bad")).join("")}</div>` : ""}
+    ${negatives.length ? `<div class="signal-chips">${negatives.map((item) => chip(item, "bad")).join("")}</div>` : ""}
     ${licences ? `<div class="licence-list">${licences}</div>` : ""}
 
     <details class="details-toggle">
@@ -483,6 +490,55 @@ function updateLiveFocus(check: CheckResult) {
   }
 }
 
+/** Plain-language band for a 0-100 score, so "9" is not just a mystery number. */
+function bandLabel(score: number): string {
+  if (score >= 80) return "strong evidence";
+  if (score >= 60) return "good evidence";
+  if (score >= 40) return "mixed evidence";
+  if (score >= 20) return "thin evidence";
+  return "very thin evidence";
+}
+
+/**
+ * Last scans, kept in this browser only. It makes the tool feel like a tool —
+ * you can compare two operators — without a backend or a cookie banner.
+ */
+interface RecentScan { root: string; score: number; verdict: string; at: number }
+const RECENT_KEY = "slotverifier.recent.v1";
+
+function readRecent(): RecentScan[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]");
+    return Array.isArray(raw) ? raw.filter((item) => item && typeof item.root === "string").slice(0, 4) : [];
+  } catch { return []; }
+}
+
+function rememberScan(report: ScanReport) {
+  try {
+    const entry: RecentScan = { root: report.root, score: report.score, verdict: report.verdict, at: Date.now() };
+    const next = [entry, ...readRecent().filter((item) => item.root !== entry.root)].slice(0, 4);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+  } catch { /* storage can be disabled; the strip is a convenience */ }
+}
+
+function renderRecent() {
+  const host = document.querySelector<HTMLElement>("#recent-scans");
+  if (!host) return;
+  const recent = readRecent();
+  if (recent.length < 2) { host.innerHTML = ""; host.classList.add("hidden"); return; }
+  host.classList.remove("hidden");
+  host.innerHTML = `<span class="recent-label">Recent in this browser</span>${recent.map((item) => `
+    <button type="button" class="recent-chip ${item.verdict}" data-url="${escapeHtml(item.root)}">
+      <b>${item.score}</b>${escapeHtml(item.root)}
+    </button>`).join("")}`;
+  for (const chip of host.querySelectorAll<HTMLButtonElement>(".recent-chip")) {
+    chip.addEventListener("click", () => {
+      input.value = chip.dataset.url ?? "";
+      form.requestSubmit();
+    });
+  }
+}
+
 const shortSummary = (text: string) => {
   const clean = text.replace(/\s+/g, " ").trim();
   return clean.length > 64 ? `${clean.slice(0, 61)}…` : clean;
@@ -515,6 +571,8 @@ form.addEventListener("submit", async (event) => {
     });
     renderReport(report);
     metadataStatus.textContent = `Scan complete · ${report.evidence.length} evidence items · ${report.verdict}.`;
+    rememberScan(report);
+    renderRecent();
   } catch (error) {
     const message = error instanceof Error ? error.message : "The scan could not be completed.";
     metadataStatus.textContent = message;

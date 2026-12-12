@@ -148,15 +148,16 @@ export interface ScoreExplanation {
 
 /** One short, honest reason per unresolved item — "nothing usable" repeated five times is noise. */
 function reasonFor(item: EvidenceItem): string {
-  if (item.id.startsWith("catalog")) return "Not in the review catalogue";
+  if (item.id.startsWith("catalog.none")) return "Not in the review catalogue";
   if (item.id.startsWith("licence")) return "No register lists this exact domain";
   if (item.id.startsWith("claim.number")) return item.label.includes("do not sync") ? "Licence register not published" : "Licence number not in a synced register";
   if (item.id.startsWith("claim")) return "Page did not state a licence";
-  if (item.id.startsWith("entity")) return "No company name on the page";
+  if (item.id.startsWith("entity")) return "No company name found on the page";
+  if (item.id.startsWith("archive")) return "No web-archive history";
   if (item.id.startsWith("reputation")) return "Review sites unreachable from this network";
   if (item.id.startsWith("threat")) return "Abuse feeds unreachable from this network";
   if (item.id.startsWith("archive")) return "No web-archive history";
-  if (item.id.startsWith("popularity")) return "Not in the popularity ranking";
+  if (item.id.startsWith("popularity")) return "No popularity ranking entry";
   if (item.id.startsWith("game")) return "No slot page was submitted";
   if (item.id.startsWith("publisher")) return "Page had no licence claim to verify";
   return "No usable answer from this source";
@@ -171,10 +172,22 @@ export function explainScore(evidence: EvidenceItem[], checks: CheckResult[]): S
     .slice(0, 5)
     .map((item) => ({ label: item.label, weight: item.weight, checkId: item.checkId }));
   // Zero-weight items that are really "we have no data", not "nothing to report".
+  // Only reasons that genuinely explain a missing signal. A page with no slot URL
+  // submitted, or no licence claim to check, is not a gap in the evidence — the
+  // user simply did not ask that question — so those rows would be noise.
+  const NOISY_GAPS = /^(game|claim|entity)$/;
+  const seenReasons = new Set<string>();
   const unresolved = evidence
-    .filter((item) => item.weight === 0 && /unavailable|unreachable|not (?:been )?(?:matched|confirmed|catalogued)|no exact-domain|could not|not listed/i.test(`${item.label} ${item.detail}`))
-    .slice(0, 5)
-    .map((item) => ({ label: item.label, reason: reasonFor(item), checkId: item.checkId }));
+    .filter((item) => item.weight === 0 && !NOISY_GAPS.test(item.checkId))
+    .filter((item) => item.id !== "claim.number")
+    .map((item) => ({ label: item.label, reason: reasonFor(item), checkId: item.checkId }))
+    .filter((item) => {
+      if (item.reason === "No usable answer from this source") return false;
+      if (seenReasons.has(item.reason)) return false;
+      seenReasons.add(item.reason);
+      return true;
+    })
+    .slice(0, 4);
   const missing = checks
     .filter((check) => check.status === "skipped" || check.status === "error")
     .map((check) => check.label);

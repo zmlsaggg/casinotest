@@ -413,3 +413,20 @@ result-head .verdict { flex-shrink: 0; }
 /* ::before already draws the hairline border, so the pointer glow needs its own layer. */
 .scanner-card > .card-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: radial-gradient(420px circle at var(--pointer-x, 50%) var(--pointer-y, 0%), rgba(198,255,107,.07), transparent 62%); }
 .scanner-card:hover > .card-glow { opacity: 1; }
+
+/* Score band label on the track */
+.score-track { position: relative; }
+.score-band { position: absolute; right: 0; bottom: calc(100% + 7px); white-space: nowrap; font: 500 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #8f88a6; }
+.score-band.real { color: #9fe3c2; }
+.score-band.caution { color: #ffd08a; }
+.score-band.fake { color: #ff9baa; }
+
+/* Recent scans strip */
+.recent-scans { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.06); animation: rise .4s ease both; }
+.recent-label { font: 500 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #7f7994; }
+.recent-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); color: #d5cfe4; font: 500 11px Manrope, sans-serif; cursor: pointer; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
+.recent-chip:hover { transform: translateY(-2px); border-color: rgba(198,255,107,.35); background: rgba(198,255,107,.07); }
+.recent-chip b { font: 700 10px "DM Mono", monospace; color: #b9b2cc; }
+.recent-chip.real b { color: #9fe3c2; }
+.recent-chip.caution b { color: #ffd08a; }
+.recent-chip.fake b { color: #ff9baa; }
