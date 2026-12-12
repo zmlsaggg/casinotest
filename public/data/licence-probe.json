@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:55:13.960Z",
+  "generatedAt": "2026-12-12T13:01:47.015Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 619679,
+      "bytes": 619809,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -28,7 +28,7 @@
     "kahnawake": {
       "status": 200,
       "finalUrl": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
-      "bytes": 151881,
+      "bytes": 151882,
       "title": "Permit Holders - Kahnawà:ke Gaming Commission",
       "kind": "table",
       "licenceMentions": 7,
@@ -178,7 +178,7 @@
     "nj-dge": {
       "status": 404,
       "finalUrl": "https://www.nj.gov/oag/ge/onlinegambling.htm",
-      "bytes": 11707,
+      "bytes": 11706,
       "title": "404 - Page Not Found | The Official Web Site for The State of New Jersey",
       "kind": "links",
       "licenceMentions": 0,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5394,
+      "bytes": 5401,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -209,7 +209,7 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 540805,
+      "bytes": 540811,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
@@ -281,7 +281,7 @@
     "brazil": {
       "status": 200,
       "finalUrl": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas",
-      "bytes": 178128,
+      "bytes": 178122,
       "title": "Secretaria de Prêmios e Apostas — Ministério da Fazenda",
       "kind": "links",
       "licenceMentions": 0,
