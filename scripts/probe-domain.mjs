@@ -1,7 +1,8 @@
 /** Fast forensic dump for one domain: what does the page actually reveal? */
 import { mkdir, writeFile } from "node:fs/promises";
 
-const DOMAIN = process.env.PROBE_DOMAIN ?? "sneket.net";
+// The sync workflow probes a small set of domains the community keeps scanning.
+const DOMAINS = (process.env.PROBE_DOMAINS ?? "sneket.net").split(",").map((value) => value.trim()).filter(Boolean);
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
 const strip = (html) => html
@@ -12,7 +13,6 @@ const strip = (html) => html
   .replace(/\s+/g, " ");
 
 const out = {};
-for (const [label, url] of [
   ["direct", `https://${DOMAIN}/`],
   ["direct-www", `https://www.${DOMAIN}/`],
   ["jina", `https://r.jina.ai/https://${DOMAIN}/`]
@@ -57,4 +57,10 @@ try {
 
 await mkdir("public/data", { recursive: true });
 await writeFile(`public/data/domain-probe-${DOMAIN.replace(/\./g, "-")}.json`, JSON.stringify({ generatedAt: new Date().toISOString(), domain: DOMAIN, ...out }, null, 2));
-console.log(JSON.stringify(out, null, 1).slice(0, 4000));
+return out;
+}
+
+for (const domain of DOMAINS) {
+  const result = await probeDomain(domain);
+  console.log(domain, "=>", JSON.stringify({ direct: result.direct?.status, jina: result.jina?.status, textBytes: result.direct?.textBytes, registry: result.registry }).slice(0, 900));
+}
