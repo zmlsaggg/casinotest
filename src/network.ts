@@ -23,7 +23,13 @@
  * `scripts/relay-dev.mjs` behind Vite's `/relay` proxy, so local scans exercise
  * every check even when the browser cannot reach supabase.co.
  */
-const HOSTED_RELAY = "https://tpvurfuzsemfjbzhtsep.supabase.co/functions/v1/probe";
+/**
+ * Where the optional relay lives. Set `VITE_RELAY_URL` at build time to point at
+ * any Deno-compatible host (Deno Deploy, Workers, your own box); set it to an
+ * empty string to ship a build with no relay at all. The value is baked into the
+ * bundle, so switching hosts is a CI variable, not a code change.
+ */
+const HOSTED_RELAY = (import.meta.env.VITE_RELAY_URL ?? "https://tpvurfuzsemfjbzhtsep.supabase.co/functions/v1/probe").trim();
 // Node (tests) has no `location`; the value is only used by the browser build.
 const DEV_RELAY = import.meta.env.DEV && typeof location !== "undefined"
   ? new URL("relay/probe", location.href.replace(/[?#].*$/, "")).toString()

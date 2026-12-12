@@ -32,14 +32,16 @@ good fit for the free tier of nearly any host:
   compatible with the `fetch(url)` API and only needs the handler signature changed.
 - **Your own box** — `deno run --allow-net --allow-env relay/index.ts`.
 
-After deploying, point the app at it in one line (`src/network.ts`):
+After deploying, point the app at it with a build variable — no code change:
 
-```ts
-const HOSTED_RELAY = "https://<your-host>/probe";
+```
+VITE_RELAY_URL=https://<your-host>/probe
 ```
 
-and optionally update `scripts/probe-relay.mjs` (`SLOTVERIFIER_RELAY`) so CI
-keeps checking the contract.
+(Set it in the Pages workflow, or in `.env.local` for a local build.) Set it to an
+empty string to ship a build with no relay at all. Update
+`scripts/probe-relay.mjs` (`SLOTVERIFIER_RELAY`) as well so CI keeps checking the
+contract of whichever host you use.
 
 ## Local development
 
