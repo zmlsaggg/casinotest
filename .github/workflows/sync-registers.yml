@@ -51,6 +51,8 @@ jobs:
         run: node scripts/probe-mga.mjs || true
       - name: Probe register structure
         run: node scripts/probe-registers2.mjs || true
+      - name: Probe Kahnawake rows
+        run: node scripts/probe-kahnawake.mjs || true
       - name: Refresh regulator registry snapshot
         run: node scripts/sync-registers.mjs
       - name: Collect public review ratings
