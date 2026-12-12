@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-12T15:54:18.911Z",
+  "origin": "https://zmlsaggg.github.io",
+  "results": {
+    "doh-google": {
+      "error": "TypeError: fetch failed",
+      "ms": 67,
+      "browserOk": false
+    },
+    "doh-cloudflare": {
+      "error": "TypeError: fetch failed",
+      "ms": 19,
+      "browserOk": false
+    },
+    "rdap-verisign": {
+      "error": "TypeError: fetch failed",
+      "ms": 16,
+      "browserOk": false
+    },
+    "crt-sh": {
+      "error": "TypeError: fetch failed",
+      "ms": 16,
+      "browserOk": false
+    },
+    "rdap-org": {
+      "error": "TypeError: fetch failed",
+      "ms": 19,
+      "browserOk": false
+    },
+    "wayback": {
+      "error": "TypeError: fetch failed",
+      "ms": 15,
+      "browserOk": false
+    },
+    "tranco": {
+      "error": "TypeError: fetch failed",
+      "ms": 21,
+      "browserOk": false
+    },
+    "urlhaus": {
+      "error": "TypeError: fetch failed",
+      "ms": 29,
+      "browserOk": false
+    },
+    "openphish": {
+      "error": "TypeError: fetch failed",
+      "ms": 31,
+      "browserOk": false
+    },
+    "casino-guru": {
+      "error": "TypeError: fetch failed",
+      "ms": 38,
+      "browserOk": false
+    },
+    "trustpilot": {
+      "error": "TypeError: fetch failed",
+      "ms": 42,
+      "browserOk": false
+    },
+    "scamadviser": {
+      "error": "TypeError: fetch failed",
+      "ms": 48,
+      "browserOk": false
+    },
+    "bing-news": {
+      "error": "TypeError: fetch failed",
+      "ms": 61,
+      "browserOk": false
+    }
+  }
+}
