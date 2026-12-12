@@ -1,5 +1,13 @@
 # Optional probe relay
 
+> **The deployed site ships without it.** `pages.yml` builds with
+> `VITE_RELAY_URL` empty (from the `RELAY_URL` repo variable, unset by default),
+> and the build fails if the bundle references a hosted backend. So this project
+> can be deleted with no feature loss on the site; re-attach one any time by
+> setting `RELAY_URL`. What the browser does on its own is measured in
+> `public/data/direct-cors-probe.json`, `cors-proxy-probe.json` and
+> `jina-probe.json`.
+
 The scan is designed to work **without** this. Regulator matching, warning lists,
 catalogue lookup, URL structure and the verdict all run locally against the
 snapshot shipped in `public/data/`. The relay only fills in the *network-side*
@@ -7,11 +15,11 @@ evidence a browser cannot collect itself:
 
 | Check | Browser alone | With relay |
 |---|---|---|
-| DNS (SOA/NS/MX, NXDOMAIN vs SERVFAIL) | CORS-blocked, reports "unavailable" | real answers from Google + Cloudflare DoH |
-| RDAP registration age | follows redirects unreliably | IANA bootstrap, registrar + events |
-| Page text (licence, entity) | only if the site allows CORS | always, with redirects |
-| Review platforms | blocked | fetched and parsed |
-| Abuse feeds (OpenPhish, URLhaus, Spamhaus) | rate-limited / blocked | fetched once, reused |
+| DNS (SOA/NS/MX, NXDOMAIN vs SERVFAIL) | dns.google sends `*`, Cloudflare as backup | real answers, six requests in one |
+| RDAP registration age | registry endpoints (Verisign, IANA-adjacent) answer CORS directly | any tld via bootstrap, registrar + events |
+| Page text (licence, entity) | `r.jina.ai` reader for sites that block CORS | always, with redirects |
+| Review platforms | Trustpilot and ScamAdviser through the reader; Casino Guru's own rating needs the relay | fetched and parsed |
+| Abuse feeds (OpenPhish, URLhaus, Spamhaus) | OpenPhish sends `*`; the others are dead endpoints | fetched once, reused |
 
 Verdicts never depend on it: a licensed operator is still `real` from the local
 snapshot, and a missing relay is reported as "unavailable — not scored", never as
@@ -52,6 +60,10 @@ sandbox cannot reach.
 
 ## Running with no relay at all
 
-Remove `HOSTED_RELAY` (or set it to `""`). Every network check then falls back to
-direct browser fetch and reports "unavailable — not scored" when blocked. The CI
-test `relay impact` pins that behaviour: same verdicts, fewer collected facts.
+This is the default. `HOSTED_RELAY` is empty unless `VITE_RELAY_URL` is set, and
+the deployed bundle is asserted to contain no backend URL at all.
+
+The live CI workflow `.github/workflows/live-scan.yml` runs the whole pipeline
+with `useRelay: false` against the real internet and commits its report to
+`public/data/live-scan-report.json`. Last run: `stake.com` → **real 60** (register
+hit, RDAP 1998, Trustpilot 78/100), `hotskins31.ai` → **fake 0** (clone profile).

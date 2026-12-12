@@ -66,8 +66,12 @@ jobs:
       - name: Validate snapshot
         continue-on-error: true
         run: node scripts/validate-registry.mjs
+      # Only meaningful when a relay is attached (RELAY_URL variable).
       - name: Probe the browser relay
+        if: vars.RELAY_URL != ''
         continue-on-error: true
+        env:
+          SLOTVERIFIER_RELAY: ${{ vars.RELAY_URL }}
         run: node scripts/probe-relay.mjs stake.com
       - name: Probe which sources a browser can read directly
         continue-on-error: true

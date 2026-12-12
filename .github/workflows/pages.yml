@@ -33,9 +33,20 @@ jobs:
       - name: Build Vite application
         env:
           VITE_APP_BUILD_ID: ${{ github.sha }}
+          # The site ships with no relay: every check runs in the browser, and the
+          # public reader covers pages and ratings. Deleting the Supabase project
+          # must not leave a dead URL baked into the bundle, so the empty value is
+          # pinned here. Set the repo variable RELAY_URL to re-attach a relay.
+          VITE_RELAY_URL: ${{ vars.RELAY_URL }}
         run: |
           npm run build
           printf '{"build":"%s"}\n' "$GITHUB_SHA" > dist/version.json
+      - name: Assert no backend is baked in
+        run: |
+          if grep -rl "supabase.co" dist; then
+            echo "::error::The bundle references a hosted backend; this build must run fully in the browser."
+            exit 1
+          fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
