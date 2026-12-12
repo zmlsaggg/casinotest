@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:52:05.853Z",
+  "generatedAt": "2026-12-12T11:58:46.211Z",
   "domain": "sneket.net",
   "direct": {
     "status": 200,
@@ -72,6 +72,6 @@
   "registry": {
     "domainHits": [],
     "nameHits": [],
-    "totalRecords": 4837
+    "totalRecords": 4835
   }
 }

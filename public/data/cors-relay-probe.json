@@ -1,10 +1,18 @@
 {
-  "generatedAt": "2026-12-12T11:51:59.768Z",
+  "generatedAt": "2026-12-12T11:58:42.171Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
+    "allorigins-raw": {
+      "status": 500,
+      "ms": 229,
+      "bytes": 579,
+      "cors": null,
+      "usable": false,
+      "sample": "<html> <head><title>500 Internal Server Error</title></head> <body> <center><h1>500 Internal Server Error</h1></center> <hr><center>nginx/1."
+    },
     "corsproxy": {
       "status": 403,
-      "ms": 346,
+      "ms": 217,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -12,19 +20,15 @@
     },
     "codetabs": {
       "status": 521,
-      "ms": 354,
-      "bytes": 6994,
+      "ms": 274,
+      "bytes": 6996,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 367
-    },
     "cors-anywhere": {
       "status": 403,
-      "ms": 408,
+      "ms": 285,
       "bytes": 550,
       "cors": null,
       "usable": false,
@@ -32,35 +36,31 @@
     },
     "whateverorigin": {
       "status": 200,
-      "ms": 452,
+      "ms": 328,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 359
+    },
     "jina": {
       "status": 200,
-      "ms": 716,
+      "ms": 492,
       "bytes": 326,
       "cors": null,
       "usable": false,
       "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
-    "allorigins-raw": {
-      "status": 200,
-      "ms": 7398,
-      "bytes": 528520,
-      "cors": "*",
-      "usable": true,
-      "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:n"
-    },
     "allorigins-get": {
-      "status": 500,
-      "ms": 13342,
-      "bytes": 579,
-      "cors": null,
+      "status": 408,
+      "ms": 21121,
+      "bytes": 24,
+      "cors": "*",
       "usable": false,
-      "sample": "<html> <head><title>500 Internal Server Error</title></head> <body> <center><h1>500 Internal Server Error</h1></center> <hr><center>nginx/1."
+      "sample": "Oops... Request Timeout."
     }
   }
 }

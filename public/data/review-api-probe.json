@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T11:51:46.335Z",
+  "generatedAt": "2026-12-12T11:58:20.966Z",
   "results": {
     "trustpilot-uk": {
       "status": 403,
-      "ms": 39,
+      "ms": 67,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
@@ -11,7 +11,7 @@
     },
     "trustpilot-www": {
       "status": 403,
-      "ms": 102,
+      "ms": 119,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
@@ -19,23 +19,23 @@
     },
     "casino-guru-api": {
       "status": 403,
-      "ms": 83,
-      "bytes": 5370,
+      "ms": 102,
+      "bytes": 5377,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
     "askgamblers": {
       "status": 403,
-      "ms": 112,
-      "bytes": 5397,
+      "ms": 143,
+      "bytes": 5413,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
     "casinoorg": {
       "status": 200,
-      "ms": 160,
+      "ms": 199,
       "bytes": 597569,
       "cors": null,
       "hasRatingPattern": true,
@@ -43,11 +43,11 @@
     },
     "itchy-top100": {
       "error": "TypeError: fetch failed",
-      "ms": 222
+      "ms": 256
     },
     "searx": {
       "status": 200,
-      "ms": 591,
+      "ms": 623,
       "bytes": 11324,
       "cors": null,
       "hasRatingPattern": false,
@@ -55,7 +55,7 @@
     },
     "reddit-search": {
       "status": 403,
-      "ms": 636,
+      "ms": 682,
       "bytes": 190238,
       "cors": null,
       "hasRatingPattern": false,
@@ -63,39 +63,39 @@
     },
     "casinomeister": {
       "status": 403,
-      "ms": 655,
-      "bytes": 4552,
+      "ms": 699,
+      "bytes": 4554,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
     },
     "yandex-suggest": {
       "status": 200,
-      "ms": 663,
+      "ms": 707,
       "bytes": 311,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "[\"stake.com\",[\"stake.com\",\"stake.com us\",\"stake.com reddit\",\"stake.com sign up bonus\",\"stake.come\",\"stake.com referral code\",\"stake.com vs stake.us\",\"stake.com codes\",\"stake.com casino\",\"stake.com bon"
-    },
-    "startpage": {
-      "status": 200,
-      "ms": 712,
-      "bytes": 22085,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"anubis_version\" type=\"application/json\">\"v1.26.4\" </script><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"fast\",\"diffi"
+      "sample": "[\"stake.com\",[\"stake.com\",\"stake.com us\",\"stake.com reddit\",\"stake.com sign up bonus\",\"stake.com referral code\",\"stake.come\",\"stake.com vs stake.us\",\"stake.com codes\",\"stake.com bonus codes\",\"stake.co"
     },
     "brave-search-html": {
       "status": 429,
-      "ms": 741,
+      "ms": 728,
       "bytes": 82851,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
     },
+    "startpage": {
+      "status": 200,
+      "ms": 740,
+      "bytes": 22087,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"anubis_version\" type=\"application/json\">\"v1.26.4\" </script><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"fast\",\"diffi"
+    },
     "mojeek": {
       "status": 403,
-      "ms": 769,
+      "ms": 880,
       "bytes": 344,
       "cors": "*",
       "hasRatingPattern": false,
@@ -103,15 +103,23 @@
     },
     "duckduckgo-html": {
       "status": 200,
-      "ms": 821,
-      "bytes": 32329,
+      "ms": 928,
+      "bytes": 32086,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
     },
+    "lcb": {
+      "status": 404,
+      "ms": 938,
+      "bytes": 82434,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
+    },
     "wildjackpots": {
       "status": 404,
-      "ms": 890,
+      "ms": 961,
       "bytes": 159673,
       "cors": null,
       "hasRatingPattern": false,
@@ -119,19 +127,11 @@
     },
     "duckduckgo-lite": {
       "status": 200,
-      "ms": 947,
-      "bytes": 23057,
+      "ms": 1089,
+      "bytes": 23026,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta name=\"vie"
-    },
-    "lcb": {
-      "status": 404,
-      "ms": 1078,
-      "bytes": 82435,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
     }
   }
 }

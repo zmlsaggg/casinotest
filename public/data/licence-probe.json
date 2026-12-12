@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:52:56.763Z",
+  "generatedAt": "2026-12-12T11:59:38.111Z",
   "results": {
     "gibraltar": {
       "status": 404,
@@ -19,7 +19,7 @@
     "alderney": {
       "status": 404,
       "finalUrl": "https://alderneygambling.com/licensees/",
-      "bytes": 45757,
+      "bytes": 45759,
       "title": "404 Error | Alderney Gambling",
       "kind": "links",
       "licenceMentions": 2,
@@ -163,7 +163,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5403,
+      "bytes": 5415,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -299,7 +299,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77538,
+      "bytes": 77659,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
@@ -358,7 +358,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68042,
+      "bytes": 68041,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,
