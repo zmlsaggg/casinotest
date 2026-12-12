@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_REGISTRY, buildIndex, findLicencesForDomain, findLicenceByNumber, findLookalikes, evaluateStatus, registrableDomain, normalizeHost, validateRegistry, type RegistryDataset } from "./registry";
+import { EMPTY_REGISTRY, buildIndex, findLicencesForDomain, findLicenceByNumber, findLookalikes, evaluateStatus, licenceDomainCoverage, registrableDomain, normalizeHost, validateRegistry, type RegistryDataset } from "./registry";
 import { checkLicence, checkWarnings, checkStructure, type CheckContext } from "./checks";
 import { scoreEvidence } from "./verify";
 
@@ -196,5 +196,17 @@ describe("brand matching precision", () => {
     const registry: RegistryDataset = { ...dataset, licences: [...dataset.licences, licensed] };
     const ctx = brandContext("https://betmgm.nl", registry);
     expect(findLookalikes(ctx.hostname, ctx.index)).toHaveLength(0);
+  });
+});
+
+describe("licence coverage for a scanned subdomain", () => {
+  it("treats the registrable root of a www host as an exact register match", () => {
+    const licence = { ...CGA_ACTIVE, id: "SE:L", licensee: "Roar Vegas Ltd", domains: ["leovegas.se"], regulator: "SPELINSPEKTIONEN" };
+    expect(licenceDomainCoverage(licence, "leovegas.se", "www.leovegas.se")).toBe("exact");
+    expect(licenceDomainCoverage(licence, "leovegas.se", "leovegas.se")).toBe("exact");
+    // A register entry for leovegas.se covers shop.leovegas.se: same registrable domain.
+    expect(licenceDomainCoverage(licence, "shop.leovegas.se", "shop.leovegas.se")).toBe("exact");
+    // A different registrable domain that merely contains the brand is not covered.
+    expect(licenceDomainCoverage(licence, "leovegas-shop.com", "leovegas-shop.com")).toBe("none");
   });
 });

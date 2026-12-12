@@ -26,6 +26,15 @@ export async function syncUkgc() {
       return parseCsv(body);
     })
   );
+  const debug = {
+    headers: {
+      businesses: Object.keys(businesses[0] ?? {}),
+      trading: Object.keys(trading[0] ?? {}),
+      domains: Object.keys(domains[0] ?? {}),
+      licences: Object.keys(licences[0] ?? {})
+    },
+    rows: { businesses: businesses.length, trading: trading.length, domains: domains.length, licences: licences.length }
+  };
   const names = new Map();
   for (const row of businesses) {
     const id = pick(row, "Account Number", "Account No", "Account ID");
@@ -76,9 +85,16 @@ export async function syncUkgc() {
       checkedAt: new Date().toISOString().slice(0, 10)
     });
   }
-  if (!records.length) throw new Error("UKGC produced zero licence records");
+  debug.withDomains = records.filter((record) => record.domains.length).length;
+  debug.withTradingNames = records.filter((record) => record.tradingNames.length).length;
+  if (!records.length) {
+    const error = new Error("UKGC produced zero licence records");
+    error.debug = debug;
+    throw error;
+  }
   return {
     records,
+    debug,
     info: {
       code: "UKGC",
       name: "UK Gambling Commission",

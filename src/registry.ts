@@ -190,12 +190,21 @@ export function regulatorTier(code: string): 1 | 2 {
   return tierOne.has(code.toUpperCase()) ? 1 : 2;
 }
 
+/**
+ * How well a licence's approved-domain list covers the scanned address.
+ * `exact`  - the register publishes the registrable domain (or the very host) being scanned.
+ * `subdomain` - the register publishes a wider domain that contains the scanned one.
+ * `none` - unrelated.
+ * The page hostname is reduced to its registrable root first, otherwise `www.leovegas.se`
+ * would not match a register entry for `leovegas.se`.
+ */
 export function licenceDomainCoverage(licence: LicenceRecord, root: string, host: string): "exact" | "subdomain" | "none" {
-  const rootHost = normalizeHost(root);
+  const rootHost = normalizeHost(root) || registrableDomain(normalizeHost(host));
   const currentHost = normalizeHost(host);
-  const listed = (licence.domains ?? []).map(normalizeHost);
-  if (listed.includes(currentHost)) return "exact";
-  if (listed.some((domain) => domain === rootHost)) return "subdomain";
+  const currentRoot = registrableDomain(currentHost);
+  const listed = (licence.domains ?? []).map((domain) => normalizeHost(domain)).filter(Boolean);
+  if (listed.includes(currentHost) || listed.includes(currentRoot) || listed.includes(rootHost)) return "exact";
+  if (listed.some((domain) => currentRoot.endsWith(`.${registrableDomain(domain)}`))) return "subdomain";
   return "none";
 }
 
