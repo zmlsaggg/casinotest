@@ -107,6 +107,8 @@ export interface CatalogEntry {
   reviews?: number;
   /** The licence the review page mentions ("Кюрасао", "Анжуана"). A claim by the catalogue, not a register hit. */
   licenceHint?: string | null;
+  /** Latin spellings of the brand name, so Cyrillic-named entries can match a domain. */
+  aliases?: string[];
   bonusHint?: string;
   licensedBy?: string | null;
   licenceNumber?: string;
@@ -329,14 +331,43 @@ export function checkLicence(context: CheckContext): CheckResult {
 /* 2. Claimed identity cross-checks (licence number, legal entity)     */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Jurisdictions that publish no machine-readable licensee register. Recognising
+ * their number format lets the claim check say "cannot be verified here" instead
+ * of implying the number is invented.
+ */
+const KNOWN_UNSYNCED_REGULATORS: Array<{ pattern: RegExp; label: string }> = [
+  { pattern: /\b(?:8048|365\/JAZ|JAZ)\b/i, label: "Curaçao eGaming (pre-2024 sub-licences)" },
+  { pattern: /\bALSI-|Anjouan|\bALSI\b/i, label: "Anjouan" },
+  { pattern: /\b(?:CR|Costa Rica)\s*-?\s*\d{4,}/i, label: "Costa Rica" },
+  { pattern: /\bSBP\b|Panama/i, label: "Panama" },
+  { pattern: /\bN[Vv]?G-?20\d\d|Seychelles/i, label: "Seychelles" },
+  { pattern: /\bKO\/|Kyrgyz/i, label: "Kyrgyzstan" }
+];
+
 export function checkClaimedLicenceNumber(url: string, context: CheckContext, claimed?: string): CheckResult {
   const evidence: EvidenceItem[] = [];
   const number = (claimed ?? "").trim();
   if (number.length < 4) return { id: "claim", label: "Claimed licence number", status: "skipped", evidence, summary: "No licence number was found on the page." };
   const hits = findLicenceByNumber(context.index, number);
   if (!hits.length) {
-    evidence.push({ id: "claim.number", checkId: "claim", state: "warn", source: "registry", weight: -8, checkedAt: now(), label: "Claimed licence number not found in registers", detail: `The page states “${number}”. It was not found in the loaded regulator snapshots (a regulator may publish it in a register this project does not sync yet).` });
-    return { id: "claim", label: "Claimed licence number", status: "warn", evidence, summary: "Claimed licence number not found in the loaded registers." };
+    // A number we cannot see is not a number that is wrong. Anjouan, Costa Rica,
+    // Panama, Curacao sub-licences and every nascent regime publish no register this
+    // project syncs, so a legitimate operator would be punished for our blind spot.
+    const regulatorNamed = KNOWN_UNSYNCED_REGULATORS.find((entry) => entry.pattern.test(number));
+    evidence.push({
+      id: "claim.number",
+      checkId: "claim",
+      state: "info",
+      source: "registry",
+      weight: 0,
+      checkedAt: now(),
+      label: regulatorNamed ? `Licence number in a register we do not sync (${regulatorNamed.label})` : "Licence number not published in a synced register",
+      detail: regulatorNamed
+        ? `The page states “${number}”, which follows the ${regulatorNamed.label} format. ${regulatorNamed.label} does not publish a machine-readable licensee register, so this cannot be confirmed or denied here — it is neither evidence for nor against the operator.`
+        : `The page states “${number}”. It appears in none of the registers this project syncs, which cover 7 regulators but not every jurisdiction. An unmatched number is not evidence of a fake licence, so it carries no penalty.`
+    });
+    return { id: "claim", label: "Claimed licence number", status: "info", evidence, summary: "Licence number could not be confirmed against a synced register." };
   }
   const domainLicences = findLicencesForDomain(context.index, context.root);
   for (const licence of hits.slice(0, 3)) {
@@ -623,18 +654,20 @@ export async function checkReputation(context: CheckContext): Promise<CheckResul
   const reviewsUrl = summary.sources.find((source) => source.listingUrl)?.listingUrl;
 
   if (summary.allFailed) {
+    // Failing to reach review sites tells us nothing about the operator. Say so
+    // plainly instead of leaving a dead "SKIP" row that looks like a red flag.
     return {
       id: "reputation",
       label,
-      status: "skipped",
+      status: "info",
       evidence: [structuralEvidence(
         "reputation.offline",
-        "Review sources unavailable — no impact on the score",
-        `Casino Guru, ScamAdviser and news search could not be reached from this browser (${summary.sources.map((source) => source.name).join(", ")}). Unavailable sources are excluded from scoring, so this scan neither rewards nor penalises the operator for missing review data.`,
+        "Review sources unreachable — excluded from scoring",
+        `Casino Guru, ScamAdviser and news search could not be reached from this network (${summary.sources.map((source) => source.name).join(", ")}). This says nothing about the operator: an unreachable source is removed from the score rather than counted as missing coverage.`,
         0,
         "independent"
       )],
-      summary: "Reviews unavailable — excluded from scoring."
+      summary: "Review sources unreachable — not counted."
     };
   }
 
@@ -952,45 +985,79 @@ export function checkArchive(context: CheckContext, archive: ArchiveSummary | un
  */
 export async function collectThreats(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ThreatSummary> {
   /**
-   * Mobile browsers are strict here: a cross-origin POST with a JSON content type
-   * triggers a preflight that most public abuse feeds do not answer, so the check
-   * silently returned "unavailable" on every phone. URLhaus also exposes a plain
-   * GET download of the recent-hosts list, which needs no preflight at all.
+   * Two keyless, CORS-open feeds are tried in parallel:
+   *  - OpenPhish publishes a plain-urls list of live phishing sites (verified from
+   *    CI as reachable with `Access-Control-Allow-Origin: *`);
+   *  - URLhaus used to serve a keyless hostfile, but abuse.ch returns HTTP 410 for
+   *    anonymous exports since 2026, so it is kept only as a best-effort extra and
+   *    never causes a "feeds unavailable" result on its own.
+   *
+   * Mobile browsers are strict: a cross-origin GET with no custom headers stays a
+   * simple request, so both calls below avoid preflight entirely.
    */
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12_000);
   const onAbort = () => controller.abort();
   signal?.addEventListener("abort", onAbort, { once: true });
 
-  try {
-    const response = await fetcher("https://urlhaus.abuse.ch/downloads/hostfile/", {
-      signal: controller.signal,
-      // A simple GET with no custom headers stays a "simple request": no preflight.
-      headers: { Accept: "text/plain" },
-      mode: "cors"
-    });
-    if (!response.ok) return { checked: 0, listed: [], error: `threat feed HTTP ${response.status}` };
-    const body = await response.text();
-    if (body.length < 1_000) return { checked: 0, listed: [], error: "threat feed returned no data" };
+  const fetchList = async (url: string) => {
+    try {
+      const response = await fetcher(url, { signal: controller.signal, headers: { Accept: "text/plain" }, mode: "cors" });
+      if (!response.ok) return { ok: false as const, status: response.status };
+      const body = await response.text();
+      if (body.length < 500) return { ok: false as const, status: 0 };
+      return { ok: true as const, body };
+    } catch {
+      return { ok: false as const, status: 0 };
+    }
+  };
 
-    // Hosts file format: "0.0.0.0 malware.example.com # comment".
+  try {
+    const [openphish, urlhaus] = await Promise.all([
+      fetchList("https://openphish.com/feed.txt"),
+      fetchList("https://urlhaus.abuse.ch/downloads/hostfile/")
+    ]);
+
     const listed: ThreatSummary["listed"] = [];
-    let matched = 0;
-    for (const line of body.split("\n")) {
-      if (!line.startsWith("0.0.0.0") && !line.startsWith("127.0.0.1")) continue;
-      const host = line.trim().split(/\s+/)[1]?.toLowerCase();
-      if (!host) continue;
-      if (host === root || host.endsWith(`.${root}`)) {
-        matched++;
-        listed.push({
-          list: "URLhaus (abuse.ch)",
-          detail: `abuse.ch lists ${host} in its malware/phishing feed. A casino brand should never share a host with known malware distribution.`,
-          url: "https://urlhaus.abuse.ch/browse/",
-          weight: -60
-        });
+    let checked = 0;
+
+    if (openphish.ok) {
+      checked += 1;
+      for (const line of openphish.body.split("\n")) {
+        const candidate = line.trim();
+        if (!candidate || candidate.startsWith("#")) continue;
+        let host: string;
+        try { host = new URL(candidate).hostname.toLowerCase(); } catch { continue; }
+        if (host === root || host.endsWith(`.${root}`)) {
+          listed.push({
+            list: "OpenPhish",
+            detail: `OpenPhish lists ${host} as an active phishing site. A casino brand sharing a host with a phishing page is a serious warning sign.`,
+            url: "https://openphish.com/",
+            weight: -50
+          });
+        }
       }
     }
-    return { checked: 1, listed, error: undefined };
+
+    if (urlhaus.ok) {
+      checked += 1;
+      for (const line of urlhaus.body.split("\n")) {
+        if (!line.startsWith("0.0.0.0") && !line.startsWith("127.0.0.1")) continue;
+        const host = line.trim().split(/\s+/)[1]?.toLowerCase();
+        if (!host) continue;
+        if (host === root || host.endsWith(`.${root}`)) {
+          listed.push({
+            list: "URLhaus (abuse.ch)",
+            detail: `abuse.ch lists ${host} in its malware/phishing feed. A casino brand should never share a host with known malware distribution.`,
+            url: "https://urlhaus.abuse.ch/browse/",
+            weight: -60
+          });
+        }
+      }
+    }
+
+    if (!checked) return { checked: 0, listed: [], error: `threat feeds unreachable (OpenPhish ${openphish.status || "error"}, URLhaus ${urlhaus.status || "error"})` };
+    return { checked, listed };
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener("abort", onAbort);
@@ -1002,8 +1069,8 @@ export function checkThreats(threat: ThreatSummary | undefined): CheckResult {
   const evidence: EvidenceItem[] = [];
   if (!threat || threat.checked === 0) {
     return {
-      id: "threat", label, status: "skipped",
-      evidence: [structuralEvidence("threat.unavailable", "Threat feeds unavailable", "Public abuse feeds could not be reached from this browser. An unavailable feed is never counted as a clean or a dirty result.", 0, "independent")],
+      id: "threat", label, status: "info",
+      evidence: [structuralEvidence("threat.unavailable", "Threat feeds unreachable — excluded from scoring", "Public abuse feeds could not be reached from this network. An unavailable feed is never counted as a clean or a dirty result, and it says nothing about the operator.", 0, "independent")],
       summary: "Threat feeds unavailable — not scored."
     };
   }
@@ -1167,19 +1234,49 @@ export const transliterate = (value: string) => value
 /** Looks a brand up in the catalogue snapshot by slug or display name. */
 export function findCatalogEntry(dataset: CatalogDataset | undefined, root: string, brandHints: string[] = []): CatalogEntry | undefined {
   if (!dataset?.entries?.length) return undefined;
-  const core = root.split(".")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (core.length < 4 || GENERIC_DOMAIN_WORDS.has(core)) return undefined;
+  const brandToken = root.split(".")[0].toLowerCase();
+  // "7k.com" is a real brand, so short-but-unambiguous tokens must be matchable;
+  // generic words ("bet", "casino") still never reach the catalogue.
+  const core = brandToken.replace(/[^a-z0-9]/g, "");
+  if (core.length < 2 || GENERIC_DOMAIN_WORDS.has(core)) return undefined;
+  // A domain may drop or join the word "casino": 7k.com ↔ casino-7k, catcasino.com ↔ casino-cat.
+  // English "money", "play", "star", "win"… versus how a Russian catalogue spells
+  // them: "mani", "pley", "star", "vin". Comparing both spellings is what lets
+  // dragon-money.com meet the catalogue entry "Драгон Мани".
+  const SPELLING_PAIRS: Array<[RegExp, string]> = [[/money/g, "mani"], [/play/g, "pley"], [/star/g, "star"], [/win/g, "vin"], [/lucky/g, "laki"], [/club/g, "klub"]];
+  const respell = (value: string) => {
+    let out = value;
+    for (const [pattern, replacement] of SPELLING_PAIRS) out = out.replace(pattern, replacement);
+    return out;
+  };
+  const variants = [core, core.replace(/^casino/, ""), core.replace(/casino$/, ""), core.replace(/casino/g, "")]
+    .flatMap((value) => [value, respell(value)])
+    .filter((value, index, all) => value.length >= 2 && all.indexOf(value) === index);
   const normalise = (value: string) => transliterate(value);
   const hints = brandHints.map(normalise).filter((hint) => hint.length >= 4);
   const exact = dataset.entries.find((entry) => {
     const slug = normalise(entry.slug);
-    return slug === core || slug === `casino${core}` || normalise(entry.name) === core;
+    if (slug === core || slug === `casino${core}` || normalise(entry.name) === core) return true;
+    // Cyrillic catalogue names transliterate to a Latin alias ("Драгон Мани" →
+    // "dragonmani"); accept an alias only on an exact match, never a prefix.
+    // Compare every alias against every variant: "catcasino.com" matches the alias
+    // "cat" once the "casino" suffix is dropped from the domain.
+    return (entry.aliases ?? []).some((alias) => {
+      const key = normalise(alias).replace(/-/g, "");
+      return variants.includes(key) || variants.includes(respell(key));
+    });
   });
   if (exact) return exact;
   // A catalogue name may carry a suffix ("Riobet casino"); only accept a strong prefix match.
+  // Hyphenated names are matched on their joined form ("dragon-money.com" → "dragonmoney").
   return dataset.entries.find((entry) => {
     const name = normalise(entry.name);
-    return name.startsWith(core) && name.length - core.length <= 12;
+    const joined = name.replace(/^casino/, "");
+    const slugJoined = normalise(entry.slug).replace(/^casino/, "").replace(/casino$/, "");
+    return variants.some((variant) =>
+      (name.startsWith(variant) && name.length - variant.length <= 12)
+      || (joined.startsWith(variant) && joined.length - variant.length <= 12)
+      || (slugJoined.startsWith(variant) && slugJoined.length - variant.length <= 12));
   }) ?? (hints.length
     ? dataset.entries.find((entry) => hints.includes(normalise(entry.name)))
     : undefined);

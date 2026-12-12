@@ -67,6 +67,8 @@ export interface ScanReport {
   confidence: number;
   checks: CheckResult[];
   evidence: EvidenceItem[];
+  /** Plain-language explanation of how the score was built, for the report UI. */
+  explanation: ScoreExplanation;
   licenceMatches: LicenceRecord[];
   page?: PageRead;
   registryGeneratedAt?: string;
@@ -121,6 +123,84 @@ export function scoreEvidence(evidence: EvidenceItem[]): number {
   // active licence plus its domain) lands clearly in the licensed band.
   const positiveScore = 100 * (1 - Math.exp(-positive / 62));
   return Math.max(0, Math.min(100, Math.round(positiveScore + negative)));
+}
+
+/**
+ * Why the number is what it is.
+ *
+ * A score alone invites the fair question "25 out of 100 — so is it a scam?".
+ * This turns the same evidence into three readable lists: what lifted the score,
+ * what could not be checked (and therefore neither helped nor hurt), and what a
+ * higher score would require. The UI shows it under the score, so a cautious
+ * result explains itself instead of looking like a defect.
+ */
+export interface ScoreExplanation {
+  /** Sum of positive weights before the diminishing-returns curve. */
+  positiveWeight: number;
+  negativeWeight: number;
+  lifted: Array<{ label: string; weight: number; checkId: string }>;
+  unresolved: Array<{ label: string; reason: string; checkId: string }>;
+  /** Checks that could not run at all, by display label. */
+  missing: string[];
+  /** The single most valuable thing that would raise the score. */
+  nextStep?: string;
+}
+
+/** One short, honest reason per unresolved item — "nothing usable" repeated five times is noise. */
+function reasonFor(item: EvidenceItem): string {
+  if (item.id.startsWith("catalog.none")) return "Not in the review catalogue";
+  if (item.id.startsWith("licence")) return "No register lists this exact domain";
+  if (item.id.startsWith("claim.number")) return item.label.includes("do not sync") ? "Licence register not published" : "Licence number not in a synced register";
+  if (item.id.startsWith("claim")) return "Page did not state a licence";
+  if (item.id.startsWith("entity")) return "No company name found on the page";
+  if (item.id.startsWith("archive")) return "No web-archive history";
+  if (item.id.startsWith("reputation")) return "Review sites unreachable from this network";
+  if (item.id.startsWith("threat")) return "Abuse feeds unreachable from this network";
+  if (item.id.startsWith("archive")) return "No web-archive history";
+  if (item.id.startsWith("popularity")) return "No popularity ranking entry";
+  if (item.id.startsWith("game")) return "No slot page was submitted";
+  if (item.id.startsWith("publisher")) return "Page had no licence claim to verify";
+  return "No usable answer from this source";
+}
+
+export function explainScore(evidence: EvidenceItem[], checks: CheckResult[]): ScoreExplanation {
+  const positiveWeight = evidence.filter((item) => item.weight > 0).reduce((sum, item) => sum + item.weight, 0);
+  const negativeWeight = evidence.filter((item) => item.weight < 0).reduce((sum, item) => sum + item.weight, 0);
+  const lifted = evidence
+    .filter((item) => item.weight > 0)
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, 5)
+    .map((item) => ({ label: item.label, weight: item.weight, checkId: item.checkId }));
+  // Zero-weight items that are really "we have no data", not "nothing to report".
+  // Only reasons that genuinely explain a missing signal. A page with no slot URL
+  // submitted, or no licence claim to check, is not a gap in the evidence — the
+  // user simply did not ask that question — so those rows would be noise.
+  const NOISY_GAPS = /^(game|claim|entity)$/;
+  const seenReasons = new Set<string>();
+  const unresolved = evidence
+    .filter((item) => item.weight === 0 && !NOISY_GAPS.test(item.checkId))
+    .filter((item) => item.id !== "claim.number")
+    .map((item) => ({ label: item.label, reason: reasonFor(item), checkId: item.checkId }))
+    .filter((item) => {
+      if (item.reason === "No usable answer from this source") return false;
+      if (seenReasons.has(item.reason)) return false;
+      seenReasons.add(item.reason);
+      return true;
+    })
+    .slice(0, 4);
+  const missing = checks
+    .filter((check) => check.status === "skipped" || check.status === "error")
+    .map((check) => check.label);
+  const hasLicence = evidence.some((item) => item.checkId === "licence" && item.weight > 0);
+  const hasCatalog = evidence.some((item) => item.checkId === "catalog" && item.state === "ok");
+  const hasReviews = evidence.some((item) => item.checkId === "reputation" && item.weight > 0);
+  const nextStep = hasLicence
+    ? hasReviews ? undefined : "A public review profile (Trustpilot, Casino Guru or the review catalogue) would add the strongest remaining evidence."
+    : hasCatalog
+      ? "A regulator record for the exact domain is the one thing that lifts this from “known brand” to “licensed”."
+      : "A regulator record, a catalogue review, or any independent review profile would move this out of the low-evidence band.";
+
+  return { positiveWeight, negativeWeight, lifted, unresolved, missing, nextStep };
 }
 
 interface DecideInput {
@@ -349,7 +429,7 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     Math.min(10, recordsChecked > 0 ? 10 : 0) +
     Math.max(0, successful - 6)
   ));
-  return { ...base, verdict, headline: HEADLINES[verdict], summary: SUMMARIES[verdict], score, confidence };
+  return { ...base, verdict, headline: HEADLINES[verdict], summary: SUMMARIES[verdict], score, confidence, explanation: explainScore(evidence, completed) };
 }
 
 export { regulatorTier };

@@ -212,6 +212,25 @@ async function main() {
   const deduped = dedupeRecords(licences);
   licences.length = 0;
   licences.push(...deduped);
+
+  // Regulator cards must describe the snapshot that ships, not the raw row count.
+  // Dedupe folds repeated paginated views (and UKGC rows that repeat one licence
+  // number across several activities), so a card left on its pre-dedupe count
+  // advertised 4,513 UKGC records while the shipped file held 3,402 — which made
+  // the header and the report disagree and made "records in scope" meaningless.
+  for (const regulator of regulators) {
+    const actual = licences.filter((record) => record.regulator === regulator.code).length;
+    if (regulator.status === "synced" && actual !== regulator.licenceCount) {
+      const rowsRead = regulator.licenceCount;
+      regulator.licenceCount = actual;
+      regulator.note = [regulator.note, `${rowsRead.toLocaleString("en")} register rows read; ${actual.toLocaleString("en")} unique licence records after merge.`]
+        .filter(Boolean).join(" ");
+    }
+  }
+  const declared = regulators.filter((regulator) => regulator.status === "synced").reduce((sum, regulator) => sum + regulator.licenceCount, 0);
+  if (declared !== licences.length) {
+    console.warn(`[sync] coverage mismatch: regulators declare ${declared}, snapshot holds ${licences.length}`);
+  }
   if (!regulators.some((regulator) => regulator.code === "CERTIFIED")) {
     regulators.push({
       code: "CERTIFIED",

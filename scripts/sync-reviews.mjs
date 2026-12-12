@@ -158,11 +158,27 @@ async function loadBrands() {
       brands.set(core, domain);
     }
   }
+  // The review catalogue covers the big Russian-facing brands (Pokerdom, 1win,
+  // Vavada…) that the register domains never include, because those brands run on
+  // offshore licences no register publishes. Without this, "reviews unavailable"
+  // was the normal answer for exactly the operators players ask about.
+  let catalog;
+  try { catalog = JSON.parse(await readFile(resolve(ROOT, "public", "data", "catalog.json"), "utf8")); } catch { catalog = undefined; }
+  for (const entry of catalog?.entries ?? []) {
+    const core = String(entry.slug ?? "").replace(/^casino-/, "").replace(/-casino$/, "").replace(/-/g, "");
+    const display = String(entry.name ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (const candidate of [core, display]) {
+      if (candidate.length < 4 || GENERIC.has(candidate) || brands.has(candidate)) continue;
+      // The review sites slug a brand by its Latin name; the catalogue doesn't
+      // publish a domain, so the curated ".com" guess is the only lookup key.
+      brands.set(candidate, `${candidate}.com`);
+    }
+  }
   return brands;
 }
 
 async function main() {
-  const limit = Number(process.env.REVIEW_BRAND_LIMIT ?? 400);
+  const limit = Number(process.env.REVIEW_BRAND_LIMIT ?? 1100);
   const concurrency = Number(process.env.REVIEW_CONCURRENCY ?? 5);
   const budgetMs = Number(process.env.REVIEW_BUDGET_MS ?? 12 * 60_000);
   const deadline = Date.now() + budgetMs;
