@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:17:09.834Z",
+  "generatedAt": "2026-12-12T11:24:54.137Z",
   "domain": "sneket.net",
   "direct": {
     "status": 200,
@@ -46,14 +46,16 @@
     "sample": " Sneket - Progressive Crypto Casino "
   },
   "reader": {
-    "status": 401,
+    "status": 200,
     "finalUrl": "https://r.jina.ai/https://sneket.net/",
-    "bytes": 343,
-    "textBytes": 343,
+    "bytes": 30217,
+    "textBytes": 29719,
     "title": null,
     "ogSiteName": null,
     "licenceNumbers": [],
-    "regulators": [],
+    "regulators": [
+      "curaçao"
+    ],
     "brandMentions": [
       {
         "word": "stake",
@@ -61,15 +63,15 @@
       },
       {
         "word": "sneket",
-        "count": 0
+        "count": 249
       }
     ],
     "outboundBrands": [],
-    "sample": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.\",\"readableMessage\":\"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.\"}"
+    "sample": "Title: Sneket - Progressive Crypto Casino URL Source: https://sneket.net/ Final URL: https://sneket.net/main Published Time: Mon, 07 Dec 2026 20:31:38 GMT Markdown Content: Find games [Home](https://sneket.net/main)[Bonuses](https://sneket.net/bonus)[VIP](https://sneket.net/vip)[Tournaments](https://sneket.net/tournaments)[Partnership](https://sneket.net/partners) ### Casino [Slots](https://sneket.net/casino/slots)[Quick Games](https://sneket.net/casino/quick-games)[New](https://sneket.net/casino/new)[Hot](https://sneket.net/casino/hot)[Popular](https://sneket.net/casino/popular) ### Live Casino [Live games](https://sneket.net/live-casino/live) ![Image 2](https://cdnjs.cloudflare.com/ajax/li"
   },
   "registry": {
     "domainHits": [],
     "nameHits": [],
-    "totalRecords": 4837
+    "totalRecords": 4834
   }
 }

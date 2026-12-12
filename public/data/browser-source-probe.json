@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T11:16:54.677Z",
+  "generatedAt": "2026-12-12T11:24:12.433Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "casino-guru": {
       "status": 403,
       "ok": false,
-      "ms": 102,
-      "bytes": 5559,
+      "ms": 113,
+      "bytes": 5560,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
@@ -17,8 +17,8 @@
     "casino-guru-alt": {
       "status": 403,
       "ok": false,
-      "ms": 29,
-      "bytes": 5549,
+      "ms": 30,
+      "bytes": 5559,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" "
@@ -26,17 +26,17 @@
     "bing-news-rss": {
       "status": 200,
       "ok": true,
-      "ms": 251,
-      "bytes": 11069,
+      "ms": 210,
+      "bytes": 10431,
       "cors": null,
       "type": "application/xml; charset=utf-8",
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com/news/search?q=%22stake%22%20casino&amp;format=rss\"><channel><title>&quot;stake&quot; casino - BingNews</title><link>https://www.bing.com/news/search?q=%22stake%22%20casi",
-      "items": 12
+      "items": 11
     },
     "wayback": {
       "status": 200,
       "ok": true,
-      "ms": 6774,
+      "ms": 6464,
       "bytes": 195,
       "cors": "*",
       "type": "application/json",
@@ -46,8 +46,8 @@
     "scamadviser": {
       "status": 200,
       "ok": true,
-      "ms": 8507,
-      "bytes": 130369,
+      "ms": 6273,
+      "bytes": 130370,
       "cors": null,
       "type": "text/html; charset=utf-8",
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0\"> <meta property=\"fb:app_id\" content=\"380732709336812\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"ht"
@@ -55,7 +55,7 @@
     "tranco": {
       "status": 200,
       "ok": true,
-      "ms": 1098,
+      "ms": 1131,
       "bytes": 1554,
       "cors": "*",
       "type": "application/json; charset=utf-8",
@@ -64,7 +64,7 @@
     "rdap": {
       "status": 200,
       "ok": true,
-      "ms": 195,
+      "ms": 1320,
       "bytes": 2710,
       "cors": "*",
       "type": "application/rdap+json",
