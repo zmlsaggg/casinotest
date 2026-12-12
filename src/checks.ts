@@ -135,7 +135,9 @@ export function structuralEvidence(id: string, label: string, detail: string, we
 /* 1. Regulator registry coverage and exact-domain licence matching    */
 /* ------------------------------------------------------------------ */
 
-const SKIP_COUNTRIES = new Set(["US", "AU", "CA", "NZ"]);
+// Countries whose gambling-law copy is informational only: they run a federal/fragmented
+// regime rather than one national online-gambling regulator, so the text is not scored.
+const SKIP_COUNTRIES = new Set(["US", "AU", "NZ"]);
 const COUNTRY_NAMES: Record<string, string> = {
   GB: "the United Kingdom", SE: "Sweden", MT: "Malta", NL: "the Netherlands", DE: "Germany",
   CW: "Curaçao", GI: "Gibraltar", GG: "Alderney", IM: "the Isle of Man", IE: "Ireland", DK: "Denmark",
@@ -1075,6 +1077,23 @@ export function checkCatalog(context: CheckContext, entry: CatalogEntry | undefi
     label: rating ? `Reviewed catalogue entry · rated ${rating}/100` : "Listed in the public casino catalogue",
     detail: `${entry.name} has a published review in the catalogue with ${crowd}${entry.userRating !== undefined ? ` (players: ${entry.userRating}/100)` : ""}${entry.bonusHint ? `; advertised offer: ${entry.bonusHint}` : ""}. A maintained, rated review page implies an operator with real traffic, support and a track record — it does not imply licensing.`
   });
+
+  // Onshore catalogue: casino.ru curates Russian-facing operators, and brands listed
+  // there with an offshore licence (Curaçao, Anjouan) are exactly the ones players
+  // report payment problems against. Presence is discovery only.
+  if (entry.country && /^(CV|CW|AN|KZ|UA|RU|BY)$/i.test(entry.country)) {
+    evidence.push({
+      id: "catalog.onshore",
+      checkId: "catalog",
+      state: "info",
+      source: "independent",
+      weight: 0,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: "Russian-language market listing",
+      detail: "The catalogue lists this operator for the Russian-speaking market, a jurisdiction with no onshore online-gambling licensing. The review is evidence the brand is known to players, not that it may legally serve them."
+    });
+  }
 
   if (entry.licenceHint) {
     evidence.push({
