@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-12T13:14:03.784Z",
+  "page": {
+    "status": 200,
+    "bytes": 79229,
+    "iframes": [
+      "https://www.googletagmanager.com/ns.html?id=GTM-PQQXJG5",
+      "https://mgalicenseeregister.mga.org.mt",
+      "https://mgaurlchecker.mga.org.mt"
+    ],
+    "tableCount": 0,
+    "jsonHints": [
+      "https://www.mga.org.mt/licensee-hub/licensee-register/",
+      "https://www.mga.org.mt/licensee-hub/licensee-register/#breadcrumb",
+      "https://www.mga.org.mt/licensee-hub/",
+      "https://www.mga.org.mt/licensee-hub/licensee-register/#webpage",
+      "https://www.mga.org.mt/licensee-hub/licensee-register/#richSnippet",
+      "https://www.mga.org.mt/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mga.org.mt%2Flicensee-hub%2Flicensee-register%2F",
+      "https://www.mga.org.mt/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mga.org.mt%2Flicensee-hub%2Flicensee-register%2F&#038;format=xml",
+      "https://api.w.org/",
+      "https://www.mga.org.mt/wp-json/",
+      "https://www.mga.org.mt/wp-json/wp/v2/pages/2778",
+      "https://mgalicenseeregister.mga.org.mt",
+      "https://www.mga.org.mt/licensee-hub/applications/"
+    ],
+    "scripts": [
+      "https://www.mga.org.mt/wp/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+      "https://www.mga.org.mt/wp/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+      "https://www.mga.org.mt/app/plugins/pojo-accessibility/modules/legacy/assets/js/app.min.js?ver=1.0.0",
+      "https://www.mga.org.mt/app/themes/niu-theme/public/js/app.4195a2.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "inlineDataSample": null
+  },
+  "candidates": {
+    "https://www.googletagmanager.com/ns.html?id=GTM-PQQXJG5": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 266,
+      "sample": "<!DOCTYPE html> <html lang=en> <head> <meta charset=utf-8> <title>ns</title> </head> <body> </body></html> "
+    },
+    "https://mgalicenseeregister.mga.org.mt": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 72302,
+      "sample": "<!doctype html> <html lang=\"en\" data-beasties-container> <head> <meta charset=\"utf-8\"> <title>LicenseeRegisterFrontEnd</title> <base href=\"/\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\"> <style>@font-face{font-family:'Roboto';font-style:normal;font-weight:300;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2')"
+    },
+    "https://mgaurlchecker.mga.org.mt": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 68200,
+      "sample": "<!doctype html> <html lang=\"en\" data-beasties-container> <head> <meta charset=\"utf-8\"> <title>UrlChecker</title> <base href=\"/\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\"> <style type=\"text/css\">@font-face {font-family:'Roboto';font-style:normal;font-weight:300;src:url(/cf-fonts/v/roboto/5.2.10/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Roboto';fo"
+    },
+    "https://www.mga.org.mt/licensee-hub/licensee-register/": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 79229,
+      "sample": "<!doctype html> <html lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\" class=\"scroll-smooth\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --> <title>Licensee Register - Malta Gaming Authority</title> <meta name=\"description\" content=\"Interested parties can search by licensee name, authorisation status, URL or Gaming Service. Each heading holds a comprehensive list of"
+    },
+    "https://www.mga.org.mt/licensee-hub/licensee-register/#breadcrumb": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 79229,
+      "sample": "<!doctype html> <html lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\" class=\"scroll-smooth\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --> <title>Licensee Register - Malta Gaming Authority</title> <meta name=\"description\" content=\"Interested parties can search by licensee name, authorisation status, URL or Gaming Service. Each heading holds a comprehensive list of"
+    },
+    "https://www.mga.org.mt/licensee-hub/": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 89118,
+      "sample": "<!doctype html> <html lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\" class=\"scroll-smooth\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --> <title>Licensee Hub - Malta Gaming Authority</title> <meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/> <link rel=\"canonical\" href=\"https://www.mga.org.mt/licensee-hub/\""
+    },
+    "https://www.mga.org.mt/licensee-hub/licensee-register/#webpage": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 79229,
+      "sample": "<!doctype html> <html lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\" class=\"scroll-smooth\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --> <title>Licensee Register - Malta Gaming Authority</title> <meta name=\"description\" content=\"Interested parties can search by licensee name, authorisation status, URL or Gaming Service. Each heading holds a comprehensive list of"
+    },
+    "https://www.mga.org.mt/licensee-hub/licensee-register/#richSnippet": {
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 79229,
+      "sample": "<!doctype html> <html lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\" class=\"scroll-smooth\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --> <title>Licensee Register - Malta Gaming Authority</title> <meta name=\"description\" content=\"Interested parties can search by licensee name, authorisation status, URL or Gaming Service. Each heading holds a comprehensive list of"
+    }
+  },
+  "api": {
+    "https://mgalicenseeregister.mga.org.mt": {
+      "bytes": 71941,
+      "mains": [
+        "https://mgalicenseeregister.mga.org.mt/main.b85c405b5edb9554.js"
+      ],
+      "inlineUrls": [],
+      "hits": [
+        {
+          "main": "https://mgalicenseeregister.mga.org.mt/main.b85c405b5edb9554.js",
+          "bytes": 2522802,
+          "endpoints": []
+        }
+      ]
+    },
+    "https://mgaurlchecker.mga.org.mt": {
+      "bytes": 67839,
+      "mains": [
+        "https://mgaurlchecker.mga.org.mt/main.4a26237cf8988fe3.js"
+      ],
+      "inlineUrls": [
+        "https://fonts.googleapis.com/icon?family=Material+Icons"
+      ],
+      "hits": [
+        {
+          "main": "https://mgaurlchecker.mga.org.mt/main.4a26237cf8988fe3.js",
+          "bytes": 2263431,
+          "endpoints": []
+        }
+      ]
+    }
+  },
+  "round3": {
+    "https://mgalicenseeregister.mga.org.mt": {
+      "apiLike": [],
+      "urlLike": [],
+      "responses": {}
+    },
+    "https://mgaurlchecker.mga.org.mt": {
+      "apiLike": [],
+      "urlLike": [],
+      "responses": {}
+    }
+  }
+}

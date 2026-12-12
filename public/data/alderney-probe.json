@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-12T13:14:09.065Z",
+  "rows": 19,
+  "samples": [
+    {
+      "cells": [
+        "Company Name (Licence Category) Bayroc (Alderney) Limited (1) Website N/A"
+      ],
+      "company": null,
+      "siteLink": null,
+      "bareText": null,
+      "links": []
+    },
+    {
+      "cells": [
+        "Company Name (Licence Category) Baytree (Alderney) Limited (1) Website www.platinumplaycasino.com www.royalvegascasino.com www.alljackpotscasino.com www.jackpotcity.com www.gamingclub.com www.jackpotcitycasino.com www.riverbellecasino.com www.spinpalacecasino.com www.europalace.com www.vegaspalmscasino.com www.allslotscasino.com www.7sultanscasino.com www.mummysgold.com www.spincasin o.com www.rubyfortune.com www.spinpalace.com www.luckynuggetcasino.com www.kiwistreasure.com www.grizzlysquest.com"
+      ],
+      "company": null,
+      "siteLink": [
+        "http://www.platinumplaycasino.com",
+        "www.platinumplaycasino.com"
+      ],
+      "bareText": null,
+      "links": [
+        "http://www.platinumplaycasino.com",
+        "http://www.royalvegascasino.com",
+        "http://www.alljackpotscasino.com",
+        "http://www.jackpotcity.com",
+        "http://www.gamingclub.com",
+        "http://www.jackpotcitycasino.com",
+        "http://www.riverbellecasino.com/",
+        "http://www.spinpalacecasino.com/"
+      ]
+    },
+    {
+      "cells": [
+        "Company Name (Licence Category) Betway Alderney Limited (1) Website N/A"
+      ],
+      "company": null,
+      "siteLink": null,
+      "bareText": null,
+      "links": []
+    },
+    {
+      "cells": [
+        "Company Name (Licence Category) Cadtree Limited (1) Website www.royalvegas.ca www.spincasino.ca www.rubyfortune.ca www.jackpotcity.ca"
+      ],
+      "company": null,
+      "siteLink": null,
+      "bareText": "www.royalvegas.ca",
+      "links": [
+        "https://www.royalvegas.ca",
+        "http://www.spincasino.ca",
+        "http://www.rubyfortune.ca",
+        "http://www.jackpotcity.ca"
+      ]
+    }
+  ]
+}

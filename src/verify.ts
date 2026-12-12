@@ -14,6 +14,7 @@ import {
 } from "./registry";
 import {
   checkArchive,
+  checkCatalog,
   checkClaimedEntity,
   checkClaimedLicenceNumber,
   checkCoverage,
@@ -32,7 +33,9 @@ import {
   checkWarnings,
   analyseArchive,
   collectThreats,
+  findCatalogEntry,
   type ArchiveSummary,
+  type CatalogDataset,
   type ThreatSummary,
   type WaybackResponse,
   type CheckContext,
@@ -82,7 +85,19 @@ export interface ScanOptions {
   readPage?: boolean;
   /** CI-collected review snapshot, loaded by the app alongside the registry. */
   reviews?: ReviewDataset;
+  /** Public casino catalogue snapshot (casino.ru and friends), discovery only. */
+  catalog?: CatalogDataset;
 }
+
+/**
+ * The exact check ids a scan will publish, in order. The UI uses this list to
+ * size its single-line progress indicator: a counter without a known total is
+ * what makes a scan feel slow, so the total is announced before the first result.
+ */
+const EARLY_CHECKS = ["structure", "licence", "warnings", "coverage", "infra"];
+const PAGE_CHECKS = ["catalog", "claim", "entity", "publisher", "game"];
+const NETWORK_CHECKS = ["dns", "rdap", "transport", "popularity", "reputation", "archive", "threat"];
+export const SCAN_CHECK_IDS = [...EARLY_CHECKS, ...PAGE_CHECKS, ...NETWORK_CHECKS];
 
 const HEADLINES: Record<ScanVerdict, string> = {
   real: "Real operator — licensed and corroborated",
@@ -175,6 +190,7 @@ function decide(base: DecideInput): DecideOutput {
     // A live, reachable casino page at this domain is its own family: the operator
     // demonstrably serves a product here, which a parked or dead domain does not.
     evidence.some((item) => item.id === "publisher.live"),
+    evidence.some((item) => item.checkId === "catalog" && item.state === "ok"),
     evidence.some((item) => item.checkId === "claim" && item.state === "ok")
   ];
   const signals = families.filter(Boolean).length;
@@ -247,6 +263,18 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
   const threatPromise = collectThreats(context.fetcher, root, options.signal).catch((): ThreatSummary => ({ checked: 0, listed: [], error: "threat feeds unreachable" }));
   const reputationPromise = collectReputation(context.fetcher, root, options.signal, options.reviews);
 
+  // Registry-backed checks do not need the page, so they run while it is still loading.
+  // That removes a full network round-trip from the critical path.
+  options.onCheckStart?.(EARLY_CHECKS);
+  const earlySync: CheckResult[] = [
+    checkStructure(context),
+    checkLicence(context),
+    checkWarnings(context),
+    checkCoverage(context),
+    checkInfrastructure(context)
+  ];
+  for (const result of earlySync) await run(result);
+
   const page = await pagePromise;
   if (page) {
     context.page = page.data;
@@ -255,20 +283,17 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     context.pageTitle = page.title;
   }
 
-  const syncResults: CheckResult[] = [
-    checkStructure(context),
-    checkLicence(context),
-    checkWarnings(context),
-    checkCoverage(context),
+  const catalogEntry = findCatalogEntry(options.catalog, root, page?.operatorName ? [page.operatorName] : []);
+  const pageSync: CheckResult[] = [
+    checkCatalog(context, catalogEntry),
     checkClaimedLicenceNumber(url, context, page?.licenceNumber),
     checkClaimedEntity(context, page?.legalEntity),
-    checkInfrastructure(context),
     checkPublisherClaims(context),
     checkGame(context, { title: page?.gameTitle, provider: page?.providerName })
   ];
-  for (const result of syncResults) await run(result);
+  for (const result of pageSync) await run(result);
 
-  options.onCheckStart?.(["dns", "rdap", "transport", "popularity", "reputation", "archive", "threat"]);
+  options.onCheckStart?.([...PAGE_CHECKS, ...NETWORK_CHECKS]);
   const networkChecks: Array<Promise<CheckResult>> = [
     checkDns(context),
     checkRdap(context),

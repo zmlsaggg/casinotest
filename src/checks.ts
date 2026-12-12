@@ -84,6 +84,8 @@ export interface CheckContext {
   archive?: ArchiveSummary;
   /** Public threat/blocklist matches. */
   threat?: ThreatSummary;
+  /** Public catalogue entry for this brand, when one exists. */
+  catalog?: CatalogEntry;
 }
 
 export interface ArchiveSummary {
@@ -92,6 +94,29 @@ export interface ArchiveSummary {
   latestCapture?: string;
   captures?: number;
   error?: string;
+}
+
+export interface CatalogEntry {
+  slug: string;
+  name: string;
+  url: string;
+  /** 0-100 scale, the portal's own rating where it exists, else the crowd rating. */
+  rating?: number;
+  portalRating?: number;
+  userRating?: number;
+  reviews?: number;
+  /** The licence the review page mentions ("Кюрасао", "Анжуана"). A claim by the catalogue, not a register hit. */
+  licenceHint?: string | null;
+  bonusHint?: string;
+  licensedBy?: string | null;
+  licenceNumber?: string;
+  country?: string;
+}
+
+export interface CatalogDataset {
+  generatedAt?: string;
+  source?: string;
+  entries: CatalogEntry[];
 }
 
 export interface ThreatSummary {
@@ -110,10 +135,12 @@ export function structuralEvidence(id: string, label: string, detail: string, we
 /* 1. Regulator registry coverage and exact-domain licence matching    */
 /* ------------------------------------------------------------------ */
 
-const SKIP_COUNTRIES = new Set(["US", "AU", "CA", "NZ"]);
+// Countries whose gambling-law copy is informational only: they run a federal/fragmented
+// regime rather than one national online-gambling regulator, so the text is not scored.
+const SKIP_COUNTRIES = new Set(["US", "AU", "NZ"]);
 const COUNTRY_NAMES: Record<string, string> = {
   GB: "the United Kingdom", SE: "Sweden", MT: "Malta", NL: "the Netherlands", DE: "Germany",
-  CW: "Curaçao", GI: "Gibraltar", IM: "the Isle of Man", IE: "Ireland", DK: "Denmark",
+  CW: "Curaçao", GI: "Gibraltar", GG: "Alderney", IM: "the Isle of Man", IE: "Ireland", DK: "Denmark",
   ES: "Spain", IT: "Italy", PT: "Portugal", RO: "Romania", GR: "Greece", BR: "Brazil",
   BG: "Bulgaria", CA: "Canada", EE: "Estonia", LV: "Latvia", LT: "Lithuania", CO: "Colombia",
   MX: "Mexico", AR: "Argentina", CL: "Chile", PE: "Peru", NG: "Nigeria", KE: "Kenya",
@@ -1005,4 +1032,155 @@ export function checkThreats(threat: ThreatSummary | undefined): CheckResult {
     evidence,
     summary: threat.listed.length ? `Listed on ${threat.listed.length} threat feed${threat.listed.length === 1 ? "" : "s"}.` : `Clean on ${threat.checked} abuse feed${threat.checked === 1 ? "" : "s"}.`
   };
+}
+
+
+/* ------------------------------------------------------------------ */
+/* 12. Public casino catalogue                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Discovery check. Large review catalogues (casino.ru publishes ~750 operator
+ * reviews) answer a different question than a register: "is this a known, reviewed
+ * brand at all?" A catalogue listing is evidence the operator is real and long-lived.
+ * It is deliberately weighted below licensing and can never make a site look licensed.
+ */
+export function checkCatalog(context: CheckContext, entry: CatalogEntry | undefined): CheckResult {
+  const label = "Public casino catalogue";
+  const evidence: EvidenceItem[] = [];
+  if (!entry) {
+    return {
+      id: "catalog",
+      label,
+      status: "info",
+      evidence: [structuralEvidence(
+        "catalog.none",
+        "Not listed in the public review catalogue",
+        "The brand is absent from the catalogue this snapshot indexes. Many perfectly legitimate operators are missing from it, especially in newer markets, so this carries no penalty.",
+        0,
+        "independent"
+      )],
+      summary: "No catalogue entry for this brand."
+    };
+  }
+
+  const rating = entry.rating;
+  const crowd = entry.reviews ? `${entry.reviews} player reviews` : "a maintained review page";
+  evidence.push({
+    id: "catalog.listed",
+    checkId: "catalog",
+    state: "ok",
+    source: "independent",
+    weight: rating && rating >= 80 ? 14 : 10,
+    sourceUrl: entry.url,
+    checkedAt: now(),
+    label: rating ? `Reviewed catalogue entry · rated ${rating}/100` : "Listed in the public casino catalogue",
+    detail: `${entry.name} has a published review in the catalogue with ${crowd}${entry.userRating !== undefined ? ` (players: ${entry.userRating}/100)` : ""}${entry.bonusHint ? `; advertised offer: ${entry.bonusHint}` : ""}. A maintained, rated review page implies an operator with real traffic, support and a track record — it does not imply licensing.`
+  });
+
+  // Onshore catalogue: casino.ru curates Russian-facing operators, and brands listed
+  // there with an offshore licence (Curaçao, Anjouan) are exactly the ones players
+  // report payment problems against. Presence is discovery only.
+  if (entry.country && /^(CV|CW|AN|KZ|UA|RU|BY)$/i.test(entry.country)) {
+    evidence.push({
+      id: "catalog.onshore",
+      checkId: "catalog",
+      state: "info",
+      source: "independent",
+      weight: 0,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: "Russian-language market listing",
+      detail: "The catalogue lists this operator for the Russian-speaking market, a jurisdiction with no onshore online-gambling licensing. The review is evidence the brand is known to players, not that it may legally serve them."
+    });
+  }
+
+  if (entry.licenceHint) {
+    evidence.push({
+      id: "catalog.licence-claim",
+      checkId: "catalog",
+      state: "info",
+      source: "independent",
+      weight: 0,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: `Review page cites a ${entry.licenceHint} licence (catalogue claim)`,
+      detail: "The review portal says this operator holds a licence issued by that regulator. It is a claim by a third-party catalogue, not a register lookup, so it never counts as licence evidence on its own — the register check above decides that."
+    });
+  }
+
+  if (entry.licensedBy) {
+    evidence.push({
+      id: "catalog.licensed",
+      checkId: "catalog",
+      state: "info",
+      source: "registry",
+      weight: 6,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: `Catalogue brand also appears in a register (${entry.licensedBy})`,
+      detail: `The same brand name appears in the ${entry.licensedBy} register snapshot, which lets the licence check above weigh the match instead of treating the site as unknown.`
+    });
+  }
+
+  if (rating !== undefined && rating < 50) {
+    evidence.push({
+      id: "catalog.low",
+      checkId: "catalog",
+      state: "warn",
+      source: "independent",
+      weight: -8,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: `Catalogue rating is low (${rating}/100)`,
+      detail: "The catalogue rates this operator poorly. Player-facing ratings are subjective and can be gamed in both directions, so the weight is modest."
+    });
+  }
+
+  return {
+    id: "catalog",
+    label,
+    status: "ok",
+    evidence,
+    summary: rating ? `Reviewed in the public catalogue (${rating}/100).` : "Reviewed in the public catalogue."
+  };
+}
+
+/**
+ * Cyrillic catalogue names transliterated to Latin, so a Russian-facing brand
+ * ("Покердом") still matches its domain ("pokerdom.com"). Not a full standard —
+ * only the mapping that changes the Latin skeleton of common casino names.
+ */
+const CYRILLIC: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "i",
+  к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f",
+  х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
+  і: "i", ї: "i", є: "e", ґ: "g"
+};
+export const transliterate = (value: string) => value
+  .toLowerCase()
+  .split("")
+  .map((character) => CYRILLIC[character] ?? character)
+  .join("")
+  .replace(/[^a-z0-9]/g, "");
+
+/** Looks a brand up in the catalogue snapshot by slug or display name. */
+export function findCatalogEntry(dataset: CatalogDataset | undefined, root: string, brandHints: string[] = []): CatalogEntry | undefined {
+  if (!dataset?.entries?.length) return undefined;
+  const core = root.split(".")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (core.length < 4 || GENERIC_DOMAIN_WORDS.has(core)) return undefined;
+  const normalise = (value: string) => transliterate(value);
+  const hints = brandHints.map(normalise).filter((hint) => hint.length >= 4);
+  const exact = dataset.entries.find((entry) => {
+    const slug = normalise(entry.slug);
+    return slug === core || slug === `casino${core}` || normalise(entry.name) === core;
+  });
+  if (exact) return exact;
+  // A catalogue name may carry a suffix ("Riobet casino"); only accept a strong prefix match.
+  return dataset.entries.find((entry) => {
+    const name = normalise(entry.name);
+    return name.startsWith(core) && name.length - core.length <= 12;
+  }) ?? (hints.length
+    ? dataset.entries.find((entry) => hints.includes(normalise(entry.name)))
+    : undefined);
 }

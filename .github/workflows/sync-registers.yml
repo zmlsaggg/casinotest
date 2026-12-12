@@ -41,11 +41,28 @@ jobs:
         run: node scripts/probe-domain.mjs || true
       - name: Probe threat feeds
         run: node scripts/probe-threats.mjs || true
+      - name: Probe casino catalogues
+        run: node scripts/probe-catalogs.mjs || true
+      - name: Probe casino.ru structure
+        run: node scripts/probe-casinoru.mjs || true
+      - name: Probe licence registers
+        run: node scripts/probe-licences.mjs || true
+      - name: Probe MGA licensee register
+        run: node scripts/probe-mga.mjs || true
+      - name: Probe register structure
+        run: node scripts/probe-registers2.mjs || true
+      - name: Probe Kahnawake rows
+        run: node scripts/probe-kahnawake.mjs || true
+      - name: Probe Alderney blocks
+        run: node scripts/probe-alderney.mjs || true
       - name: Refresh regulator registry snapshot
         run: node scripts/sync-registers.mjs
       - name: Collect public review ratings
         continue-on-error: true
         run: node scripts/sync-reviews.mjs
+      - name: Collect public casino catalogue
+        continue-on-error: true
+        run: node scripts/sync-catalog.mjs; echo "--- report ---"; cat public/data/catalog-report.json || true
       - name: Validate snapshot
         continue-on-error: true
         run: node scripts/validate-registry.mjs

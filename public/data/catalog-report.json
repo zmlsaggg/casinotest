@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-12-12T13:17:56.306Z",
+  "pages": 19,
+  "cards": 744,
+  "rated": 744,
+  "withLicence": 205,
+  "matched": 60,
+  "sample": [
+    {
+      "slug": "pokerdom-casino",
+      "name": "Покердом",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-pinco",
+      "name": "Pinco Casino",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "stake-casino",
+      "name": "Stake",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-norm",
+      "name": "Norm Casino",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "casino-dragon-mani",
+      "name": "Драгон Мани",
+      "rating": 100,
+      "licenceHint": "Curaçao"
+    },
+    {
+      "slug": "casino-volk",
+      "name": "Volk",
+      "rating": 100,
+      "licenceHint": "Anjouan"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-12T13:18:01.996Z"
+}

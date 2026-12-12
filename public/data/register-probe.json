@@ -1,0 +1,264 @@
+{
+  "generatedAt": "2026-12-12T13:14:07.786Z",
+  "out": {
+    "kahnawake": {
+      "url": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
+      "status": 200,
+      "bytes": 151881,
+      "tableCount": 2,
+      "htmlClassHints": [
+        "active menu-item menu-permit-holders",
+        "menu-item menu-licensees",
+        "wp-block-list",
+        "wp-block-table max-w-content mx-auto content-wrapper",
+        "wp-block-table"
+      ],
+      "headerRow": "<tr><th class=\"has-text-align-left\" data-align=\"left\">CASINO SOFTWARE PROVIDER AUTHORIZATION HOLDER</th></tr>",
+      "bodyRows": [
+        "<tr><td class=\"has-text-align-left\" data-align=\"left\">VSTechnology Limited</td></tr>",
+        "<tr><td class=\"has-text-align-left\" data-align=\"left\">Relax Gaming International Limited</td></tr>"
+      ],
+      "anchors": [
+        {
+          "attrs": "",
+          "text": "Interactive Gaming"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/about/\"",
+          "text": "About Interactive Gaming"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/regulations/\"",
+          "text": "Regulations"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/permit-holders/\" aria-current=\"page\"",
+          "text": "Permit Holders"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/approved-agents/\"",
+          "text": "Approved Agents"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/logo-certificate-program/\"",
+          "text": "Logo Certificate Program"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/application-process-and-forms/\"",
+          "text": "Application Process and Forms"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/interactive-gaming-file-submission/\"",
+          "text": "Submit Interactive Gaming Files"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/players/\"",
+          "text": "Player Protection"
+        },
+        {
+          "attrs": " href=\"https://gamingcommission.ca/interactive-gaming/complaints/\"",
+          "text": "Dispute Resolution"
+        }
+      ],
+      "domainCount": 199,
+      "domainSample": [
+        "typekit.net",
+        "gstatic.com",
+        "b7casino.com",
+        "brunocasino.com",
+        "nomaspin.com",
+        "zumospin.com",
+        "21bets.io",
+        "frenzino.io",
+        "froggybet.io",
+        "nalucasino.io",
+        "sombrerospins.io",
+        "spinbookie.io"
+      ]
+    },
+    "alderney": {
+      "url": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
+      "status": 200,
+      "bytes": 619809,
+      "tableCount": 0,
+      "htmlClassHints": [],
+      "headerRow": "",
+      "bodyRows": [],
+      "anchors": [
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/an-egambling-licence\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "eGambling Licence"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/a-core-service-provider-associate-certificate\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Core Service Provider Associate Certific"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/associate-certificate\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Associate Certificate"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/a-hosting-certificate\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Hosting Certificate"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/copy-of-hosting-certificate\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Temporary eGambling Licence"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/a-key-individual-certificate\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Key Individual Certificate"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" data-anchor=\"anchors-lopv8bro4\" href=\"https://www.gamblingcontrol.org/regulation-framework/legislation\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Legislation"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/amlcft-resources\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "AML/CFT Resources"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/fees\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Fees"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/applications-guidance/forms\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Forms"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/applications-guidance/ics-guidelines\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "ICS Guidelines"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" data-anchor=\"anchors-lopvzzu04\" href=\"https://www.gamblingcontrol.org/regulation-framework/fees\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Fees"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/applications-guidance/current-applicants\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Current Applicants"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/applications-guidance/egambling-licensees\" target=\"_self\" class=\"\" aria-current=\"page\" tabindex=\"-1\"",
+          "text": "eGambling Licensees"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/core-service-provider-associates\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Core Service Provider Associates"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/category-1-and-2-associate-certificates\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Category 1 &amp; 2 Associate Certificates"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/hosting-providers\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Hosting Providers"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/temporary-egambling-licensees\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Temporary eGambling Licensees"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" href=\"https://www.gamblingcontrol.org/regulation-framework/recently-licensed\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "Recently Licensed"
+        },
+        {
+          "attrs": " data-testid=\"linkElement\" data-anchor=\"anchors-lopvc8w64\" href=\"https://www.gamblingcontrol.org/regulation-framework/amlcft-resources\" target=\"_self\" class=\"\" tabindex=\"-1\"",
+          "text": "AML/CFT Resources"
+        }
+      ],
+      "domainCount": 74,
+      "domainSample": [
+        "wix.com",
+        "wixstatic.com",
+        "parastorage.com",
+        "platinumplaycasino.com",
+        "royalvegascasino.com",
+        "alljackpotscasino.com",
+        "jackpotcity.com",
+        "gamingclub.com",
+        "jackpotcitycasino.com",
+        "riverbellecasino.com",
+        "spinpalacecasino.com",
+        "europalace.com"
+      ]
+    },
+    "denmark": {
+      "url": "https://www.spillemyndigheden.dk/en/licence-holders",
+      "status": 200,
+      "bytes": 111957,
+      "tableCount": 0,
+      "htmlClassHints": [
+        "Navigation_Navigation_list__bbEcS",
+        "Breadcrumb_Breadcrumb_list__gWiKg",
+        "PermitHoldersPage_PermitHoldersPage_currentDate__gsH8Y",
+        "Heading_Heading___xl__jbmhi PermitHoldersPage_DocumentCatalogPage_heading__i49Ve",
+        "PermitHoldersPage_PermitHoldersPage_filters__3KNcV",
+        "ListFilters_ListFilters__kTAus",
+        "ListFilters_ListFilters_wrapper__E_eqF listFilters_wrapper--global",
+        "ListFilters_ListFilters_inputs__Yn8NU",
+        "ListFilters_ListFilters_search__9OXtq",
+        "LinkLists_LinkLists__9YBmf",
+        "LinkLists_LinkLists_wrapper__DAUzc",
+        "LinkList_LinkList__tMONa LinkLists_LinkLists_list__jxkYW"
+      ],
+      "headerRow": "",
+      "bodyRows": [],
+      "anchors": [
+        {
+          "attrs": " href=\"#main\" title=\"Click to skip navigations and go directly to content section\" class=\"SkipToMain_SkipToMain__CNLpy\"",
+          "text": "Go to content"
+        },
+        {
+          "attrs": " href=\"/en-us/public-and-players\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
+          "text": "Public and players"
+        },
+        {
+          "attrs": " href=\"/en-us/statistics\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
+          "text": "Statistics"
+        },
+        {
+          "attrs": " href=\"/en-us/publications\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
+          "text": "Publications"
+        },
+        {
+          "attrs": " href=\"/en-us/contact\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
+          "text": "Contact"
+        },
+        {
+          "attrs": " href=\"/en-us/about-us\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
+          "text": "About us"
+        },
+        {
+          "attrs": " href=\"/en-us\" class=\"Link_Link__QpTno Breadcrumb_Breadcrumb_link__7hFG1\"",
+          "text": "The Danish Gambling Authority"
+        },
+        {
+          "attrs": " href=\"/en-us/businesses-and-associations/games-which-require-a-licence/slot-machines/list-of-licence-holders\" title=\"List of licence holders\" data-destination-id=\"f79c2631-ee06-48ce-90d1-d06a50b81df1",
+          "text": "See the list of licensed operators of slot machines"
+        },
+        {
+          "attrs": " href=\"/en-us/businesses-and-associations/game-supplier/list-of-licensed-game-suppliers\" title=\"List of licensed game suppliers\" data-destination-id=\"b7686e64-be2d-4966-a390-fc91d566fb43\" data-destina",
+          "text": "See the list of licensed game suppliers"
+        },
+        {
+          "attrs": " href=\"/en-us/contact/contact\" class=\"Link_Link__QpTno Link_Link___arrow__HeVA1 LinkList_LinkList_link__9lljo LinkList_LinkList_linkLight__8Zk2T\"",
+          "text": "Contact"
+        }
+      ],
+      "domainCount": 11,
+      "domainSample": [
+        "instagram.com",
+        "linkedin.com",
+        "cookieinformation.com",
+        "digst.dk",
+        "skat.dk",
+        "stopspillet.dk",
+        "styrpaaspillet.dk",
+        "spillet.dk",
+        "lotteriregler.dk",
+        "azure.com",
+        "ccta.dk"
+      ]
+    }
+  }
+}
