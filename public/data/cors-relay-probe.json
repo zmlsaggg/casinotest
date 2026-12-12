@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-12T13:12:56.880Z",
+  "generatedAt": "2026-12-12T14:59:06.472Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
     "corsproxy": {
       "status": 403,
-      "ms": 75,
+      "ms": 493,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -12,52 +12,52 @@
     },
     "thingproxy": {
       "error": "TypeError: fetch failed",
-      "ms": 187
+      "ms": 506
     },
     "codetabs": {
       "status": 521,
-      "ms": 227,
-      "bytes": 6994,
+      "ms": 649,
+      "bytes": 6996,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "jina": {
-      "status": 200,
-      "ms": 312,
-      "bytes": 326,
-      "cors": null,
-      "usable": false,
-      "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
-    },
-    "whateverorigin": {
-      "status": 200,
-      "ms": 380,
-      "bytes": 10815,
-      "cors": "*",
-      "usable": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
-    },
     "cors-anywhere": {
       "status": 403,
-      "ms": 531,
+      "ms": 851,
       "bytes": 550,
       "cors": null,
       "usable": false,
       "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
     },
+    "whateverorigin": {
+      "status": 200,
+      "ms": 868,
+      "bytes": 10815,
+      "cors": "*",
+      "usable": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
+    },
+    "jina": {
+      "status": 200,
+      "ms": 3019,
+      "bytes": 326,
+      "cors": null,
+      "usable": false,
+      "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
+    },
     "allorigins-raw": {
-      "status": 522,
-      "ms": 19706,
-      "bytes": 7257,
+      "status": 520,
+      "ms": 11148,
+      "bytes": 7363,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "allorigins-get": {
       "status": 522,
-      "ms": 19671,
-      "bytes": 7257,
+      "ms": 19907,
+      "bytes": 7259,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
