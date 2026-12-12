@@ -19,7 +19,8 @@ describe("application shell", () => {
       const url = String(input);
       if (url.includes("registry.json")) return new Response(JSON.stringify(registry), { status: 200 });
       if (url.includes("sync-report.json")) return new Response(JSON.stringify({ sources: [] }), { status: 200 });
-      throw new Error(`unexpected fetch ${url}`);
+      // Page reads, RDAP and reputation search are offline in unit tests.
+      throw new TypeError(`offline: ${url}`);
     }));
   });
 
@@ -41,4 +42,16 @@ describe("application shell", () => {
     const input = document.querySelector<HTMLInputElement>("#slot-url")!;
     await vi.waitFor(() => expect(input.value).toContain("stake.com"), { timeout: 2000 });
   });
+
+  it("produces a licensed verdict for stake.com end to end", async () => {
+    window.history.replaceState(null, "", "/?url=stake.com");
+    await mount();
+    await vi.waitFor(() => {
+      expect(document.querySelector(".verdict.licensed")?.textContent ?? "").toMatch(/licen[cs]ed/i);
+    }, { timeout: 8000 });
+    const report = document.querySelector("#result")?.textContent ?? document.body.textContent ?? "";
+    expect(report).toMatch(/stake\.com/);
+    expect(report).not.toMatch(/not enough info/i);
+    expect(report).toMatch(/Curaçao|CGA/);
+  }, 20000);
 });
