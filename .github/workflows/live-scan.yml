@@ -9,7 +9,7 @@ on:
     - cron: "41 6 * * 1"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   live:
