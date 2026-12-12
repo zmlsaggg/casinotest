@@ -28,8 +28,13 @@ jobs:
       - name: Which sources work without a relay (informational)
         continue-on-error: true
         run: node scripts/probe-direct-cors.mjs
+      # The deployed site ships no relay, so there is nothing to probe by default.
+      # Set the RELAY_URL repo variable to check an attached relay.
       - name: Relay probe (informational)
+        if: vars.RELAY_URL != ''
         continue-on-error: true
+        env:
+          SLOTVERIFIER_RELAY: ${{ vars.RELAY_URL }}
         run: node scripts/probe-relay.mjs stake.com
       - name: Sync script syntax
         run: node --check scripts/sync-registers.mjs

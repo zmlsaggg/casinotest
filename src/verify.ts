@@ -381,7 +381,10 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     : await fetchRelay(parsed.toString(), {
         signal: options.signal,
         fetcher: options.relayFetcher,
-        relayUrl: options.relayUrl ?? (options.relayFetcher ? DEFAULT_RELAY_URL : undefined)
+        // An injected fetcher ignores the URL, but `fetchRelay` still needs a
+        // non-empty endpoint to know a relay is configured, so it gets a
+        // placeholder when the build has no real relay.
+        relayUrl: options.relayUrl ?? (options.relayFetcher ? DEFAULT_RELAY_URL || "https://relay.injected/probe" : undefined)
       }).then((payload) => payload as RelayData | undefined).catch(() => undefined);
   if (relay) context.relay = relay;
   if (relay?.page?.ok && relay.page.body && relay.page.body.length > 200) {
