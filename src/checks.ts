@@ -138,7 +138,7 @@ export function structuralEvidence(id: string, label: string, detail: string, we
 const SKIP_COUNTRIES = new Set(["US", "AU", "CA", "NZ"]);
 const COUNTRY_NAMES: Record<string, string> = {
   GB: "the United Kingdom", SE: "Sweden", MT: "Malta", NL: "the Netherlands", DE: "Germany",
-  CW: "Curaçao", GI: "Gibraltar", IM: "the Isle of Man", IE: "Ireland", DK: "Denmark",
+  CW: "Curaçao", GI: "Gibraltar", GG: "Alderney", IM: "the Isle of Man", IE: "Ireland", DK: "Denmark",
   ES: "Spain", IT: "Italy", PT: "Portugal", RO: "Romania", GR: "Greece", BR: "Brazil",
   BG: "Bulgaria", CA: "Canada", EE: "Estonia", LV: "Latvia", LT: "Lithuania", CO: "Colombia",
   MX: "Mexico", AR: "Argentina", CL: "Chile", PE: "Peru", NG: "Nigeria", KE: "Kenya",

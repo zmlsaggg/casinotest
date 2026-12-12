@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error — plain ESM sync script
 import { parseKahnawake } from "../scripts/sources/kahnawake.mjs";
 import fixture from "../scripts/fixtures/kahnawake-table.html?raw";
+// @ts-expect-error — plain ESM sync script
+import { parseAlderney } from "../scripts/sources/alderney.mjs";
+import alderneyFixture from "../scripts/fixtures/alderney-block.html?raw";
 import { findLicencesForDomain, buildIndex, EMPTY_REGISTRY, regulatorTier } from "./registry";
 
 type Row = { regulator: string; licensee: string; domains: string[]; status: "active" };
@@ -31,5 +34,27 @@ describe("Kahnawake permit register", () => {
 
   it("is a tier-two regulator: a real match, at less weight than a national register", () => {
     expect(regulatorTier("KGC")).toBe(2);
+  });
+});
+
+describe("Alderney eGambling directory", () => {
+  const alderney = parseAlderney(alderneyFixture) as Array<{ licensee: string; domains: string[]; licenceType: string; id: string }>;
+
+  it("splits a company's website list into one record per approved domain", () => {
+    const baytree = alderney.filter((row) => row.licensee === "Baytree (Alderney) Limited");
+    expect(baytree.map((row) => row.domains[0])).toEqual(["platinumplaycasino.com", "royalvegascasino.com", "alljackpotscasino.com"]);
+  });
+
+  it("keeps a company whose website is N/A without inventing a domain", () => {
+    const bayroc = alderney.find((row) => row.licensee === "Bayroc (Alderney) Limited")!;
+    expect(bayroc.domains).toEqual([]);
+  });
+
+  it("records the licence category", () => {
+    expect(alderney[0].licenceType).toBe("eGambling licence category 1");
+  });
+
+  it("counts as a tier-one regulator", () => {
+    expect(regulatorTier("AGCC")).toBe(1);
   });
 });
