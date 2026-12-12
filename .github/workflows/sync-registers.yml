@@ -43,6 +43,8 @@ jobs:
         run: node scripts/probe-threats.mjs || true
       - name: Probe casino catalogues
         run: node scripts/probe-catalogs.mjs || true
+      - name: Probe casino.ru structure
+        run: node scripts/probe-casinoru.mjs || true
       - name: Refresh regulator registry snapshot
         run: node scripts/sync-registers.mjs
       - name: Collect public review ratings
