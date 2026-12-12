@@ -16,7 +16,7 @@
  */
 
 export interface ReviewSource {
-  id: "casino-guru" | "scamadviser" | "news";
+  id: "casino-guru" | "trustpilot" | "scamadviser" | "news";
   name: string;
   url?: string;
   ok: boolean;
@@ -28,6 +28,9 @@ export interface ReviewSource {
   sentiment?: "positive" | "mixed" | "negative";
   headlines?: string[];
   listingUrl?: string;
+  /** Negative themes parsed from the platform page itself. */
+  themes?: string[];
+  positiveThemes?: string[];
 }
 
 export interface ReputationSummary {
@@ -104,70 +107,123 @@ async function getText(fetcher: typeof fetch, url: string, accept: string, signa
 }
 
 /* ------------------------------------------------------------------ */
-/* Casino Guru                                                        */
+/* Review platforms (multi-provider, keyless)                          */
 /* ------------------------------------------------------------------ */
 
-export async function fetchCasinoGuru(fetcher: typeof fetch, brand: string, signal?: AbortSignal): Promise<ReviewSource> {
-  const slug = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const base: ReviewSource = { id: "casino-guru", name: "Casino Guru", ok: false };
-  if (slug.length < 3) return { ...base, error: "brand too short" };
-  for (const path of [`/en/online-casinos/${slug}/`, `/en/casino-reviews/${slug}/`, `/online-casinos/${slug}/`]) {
-    const url = `https://casino.guru${path}`;
-    const result = await getText(fetcher, url, "text/html", signal);
-    if (!result.ok || result.body.length < 1500) {
-      if (result.status === 404) continue;
-      return { ...base, url, error: result.status ? `HTTP ${result.status}` : "request failed" };
-    }
-    const text = toText(result.body);
-    if (/page not found|404|we couldn't find/i.test(text.slice(0, 600))) continue;
-    // JSON-LD aggregateRating is the most reliable published number.
-    let rating: number | undefined;
-    let reviewCount: number | undefined;
-    for (const block of result.body.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
-      try {
-        const parsed = JSON.parse(block[1]) as unknown;
-        const nodes = Array.isArray(parsed) ? parsed : [parsed];
-        for (const node of nodes as Array<Record<string, unknown>>) {
-          const aggregate = (node.aggregateRating ?? (node["@graph"] ? undefined : undefined)) as Record<string, unknown> | undefined;
-          const value = Number(aggregate?.ratingValue);
-          const count = Number(aggregate?.reviewCount ?? aggregate?.ratingCount);
-          if (Number.isFinite(value) && value > 0 && value <= 10) {
-            rating = Math.round(value);
-            if (Number.isFinite(count)) reviewCount = count;
-          }
-        }
-      } catch { /* malformed JSON-LD is ignored */ }
-    }
-    const starMatch = text.match(/(\d(?:[.,]\d)?)\s*(?:\/\s*10|out of 10)/i);
-    if (rating === undefined && starMatch) {
-      const value = Number(starMatch[1].replace(",", "."));
-      if (value > 0 && value <= 10) rating = Math.round(value);
-    }
-    const complaints = Number(text.match(/(\d{1,4})\s+(?:complaints?|resolved complaints?)/i)?.[1] ?? Number.NaN);
-    const negative = NEGATIVE_THEMES.filter(([pattern]) => pattern.test(text)).map(([, theme]) => theme);
-    const positive = POSITIVE_THEMES.filter(([pattern]) => pattern.test(text)).map(([, theme]) => theme);
-    const blocked = /access denied|cloudflare|attention required|captcha/i.test(text.slice(0, 800));
-    if (blocked) return { ...base, url, error: "blocked by Casino Guru" };
-    const found = rating !== undefined || complaintSignal(text);
-    if (!found) continue;
-    const sentiment = negative.length && !positive.length ? "negative" : negative.length && positive.length ? "mixed" : "positive";
-    return {
-      id: "casino-guru",
-      name: "Casino Guru",
-      url: `https://casino.guru${path}`,
-      listingUrl: `https://casino.guru${path}`,
-      ok: true,
-      rating,
-      reviewCount,
-      complaints: Number.isFinite(complaints) ? complaints : undefined,
-      sentiment
-    };
+const REVIEW_PLATFORMS: Array<{ id: ReviewSource["id"]; name: string; build: (slug: string) => string[] }> = [
+  {
+    id: "casino-guru",
+    name: "Casino Guru",
+    build: (slug) => [`https://casino.guru/en/online-casinos/${slug}/`, `https://casino.guru/en/casino-reviews/${slug}/`]
+  },
+  {
+    id: "trustpilot",
+    name: "Trustpilot",
+    build: (slug) => [
+      `https://www.trustpilot.com/review/${slug}.com`,
+      `https://www.trustpilot.com/review/${slug}.com?languages=all`,
+      `https://uk.trustpilot.com/review/${slug}.com`
+    ]
   }
-  return base;
+];
+
+/** Extracts a 0-100 rating plus review volume from a platform page, if published. */
+function parsePlatformRating(html: string, text: string): { rating?: number; reviewCount?: number; complaints?: number; themes: string[]; positiveThemes: string[] } {
+  let rating: number | undefined;
+  let reviewCount: number | undefined;
+
+  for (const block of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const parsed = JSON.parse(block[1]) as unknown;
+      const nodes = Array.isArray(parsed) ? parsed : [parsed];
+      for (const node of nodes as Array<Record<string, unknown>>) {
+        const aggregate = node.aggregateRating as Record<string, unknown> | undefined;
+        const value = Number(aggregate?.ratingValue);
+        const count = Number(aggregate?.reviewCount ?? aggregate?.ratingCount);
+        if (Number.isFinite(value) && value > 0) {
+          // Normalise both 1-5 star and 0-10 scales to 0-100.
+          const scale = value <= 5 ? 20 : value <= 10 ? 10 : 1;
+          rating = Math.round(Math.min(100, value * scale));
+          if (Number.isFinite(count)) reviewCount = count;
+        }
+      }
+    } catch { /* ignore malformed JSON-LD */ }
+  }
+
+  if (rating === undefined) {
+    const outOfTen = text.match(/(\d(?:\.\d)?)\s*(?:\/|out of)\s*10/i);
+    const outOfFive = text.match(/(\d(?:\.\d)?)\s*(?:\/|out of)\s*5\b/i);
+    const trustscore = text.match(/trustscore\s*[:\s](\d(?:\.\d)?)/i);
+    const percent = text.match(/(\d{2,3})\s*%/);
+    if (outOfTen) rating = Math.round(Number(outOfTen[1]) * 10);
+    else if (trustscore) rating = Math.round(Number(trustscore[1]) * 20);
+    else if (outOfFive) rating = Math.round(Number(outOfFive[1]) * 20);
+    else if (percent && Number(percent[1]) <= 100) rating = Number(percent[1]);
+  }
+  if (reviewCount === undefined) {
+    const count = text.match(/([\d,.]+)\s+(?:total\s+)?reviews?/i)?.[1]?.replace(/[.,]/g, "");
+    if (count && Number(count) > 0) reviewCount = Number(count);
+  }
+  const complaints = Number(text.match(/(\d{1,4})\s+(?:complaints?|resolved complaints?)/i)?.[1] ?? Number.NaN);
+  return {
+    rating: rating && rating > 0 ? Math.min(100, rating) : undefined,
+    reviewCount,
+    complaints: Number.isFinite(complaints) ? complaints : undefined,
+    themes: NEGATIVE_THEMES.filter(([pattern]) => pattern.test(text)).map(([, theme]) => theme),
+    positiveThemes: POSITIVE_THEMES.filter(([pattern]) => pattern.test(text)).map(([, theme]) => theme)
+  };
 }
 
-function complaintSignal(text: string): boolean {
-  return /\bcomplaints?\b/i.test(text) && (NEGATIVE_THEMES.some(([pattern]) => pattern.test(text)) || /\b\d{1,4}\b/.test(text));
+async function fetchPlatform(fetcher: typeof fetch, platform: typeof REVIEW_PLATFORMS[number], slug: string, signal?: AbortSignal): Promise<ReviewSource> {
+  const base: ReviewSource = { id: platform.id, name: platform.name, ok: false };
+  let lastError = "no page found";
+  for (const url of platform.build(slug)) {
+    const result = await getText(fetcher, url, "text/html", signal);
+    if (!result.ok) {
+      lastError = result.status ? `HTTP ${result.status}` : "request failed";
+      // A 403 on one path is worth trying the next variant; a 404 is not.
+      if (result.status === 403 || result.status === 429) continue;
+      if (result.status === 404) continue;
+      continue;
+    }
+    const text = toText(result.body);
+    if (/page not found|couldn't find|we can't find|404 not found/i.test(text.slice(0, 500))) continue;
+    if (/access denied|attention required|captcha|just a moment/i.test(text.slice(0, 900))) {
+      lastError = "blocked by bot protection";
+      continue;
+    }
+    const parsed = parsePlatformRating(result.body, text);
+    if (parsed.rating === undefined && parsed.reviewCount === undefined && !parsed.themes.length) {
+      lastError = "no rating published";
+      continue;
+    }
+    const sentiment = parsed.themes.length && !parsed.positiveThemes.length
+      ? "negative"
+      : parsed.themes.length
+        ? "mixed"
+        : "positive";
+    return {
+      id: platform.id,
+      name: platform.name,
+      ok: true,
+      url,
+      listingUrl: url,
+      rating: parsed.rating,
+      reviewCount: parsed.reviewCount,
+      complaints: parsed.complaints,
+      sentiment,
+      themes: parsed.themes,
+      positiveThemes: parsed.positiveThemes
+    } as ReviewSource;
+  }
+  return { ...base, error: lastError };
+}
+
+/** Backwards-compatible single-platform helper used by tests and diagnostics. */
+export async function fetchCasinoGuru(fetcher: typeof fetch, brand: string, signal?: AbortSignal): Promise<ReviewSource> {
+  const slug = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (slug.length < 3) return { id: "casino-guru", name: "Casino Guru", ok: false, error: "brand too short" };
+  return fetchPlatform(fetcher, REVIEW_PLATFORMS[0], slug, signal);
 }
 
 /* ------------------------------------------------------------------ */
@@ -215,13 +271,17 @@ export async function fetchScamAdviser(fetcher: typeof fetch, root: string, sign
 
 export async function collectReputation(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ReputationSummary> {
   const brand = root.split(".")[0];
-  const [guru, news, scamadviser] = await Promise.all([
-    fetchCasinoGuru(fetcher, brand, signal).catch((error): ReviewSource => ({ id: "casino-guru", name: "Casino Guru", ok: false, error: String(error).slice(0, 120) })),
-    fetchNews(fetcher, brand, root, signal).catch((error): ReviewSource => ({ id: "news", name: "News coverage", ok: false, error: String(error).slice(0, 120) })),
-    fetchScamAdviser(fetcher, root, signal).catch((error): ReviewSource => ({ id: "scamadviser", name: "ScamAdviser", ok: false, error: String(error).slice(0, 120) }))
+  const slug = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const failed = (id: ReviewSource["id"], name: string) => (error: unknown): ReviewSource =>
+    ({ id, name, ok: false, error: String(error).slice(0, 120) });
+
+  const [guru, trustpilot, news, scamadviser] = await Promise.all([
+    fetchPlatform(fetcher, REVIEW_PLATFORMS[0], slug, signal).catch(failed("casino-guru", "Casino Guru")),
+    fetchPlatform(fetcher, REVIEW_PLATFORMS[1], slug, signal).catch(failed("trustpilot", "Trustpilot")),
+    fetchNews(fetcher, brand, root, signal).catch(failed("news", "News coverage")),
+    fetchScamAdviser(fetcher, root, signal).catch(failed("scamadviser", "ScamAdviser"))
   ]);
-  const sources = [guru, news, scamadviser];
-  return summariseReputation(sources, root);
+  return summariseReputation([guru, trustpilot, news, scamadviser], root);
 }
 
 /** Pure aggregation so the sentiment model is unit-testable without the network. */
@@ -238,6 +298,8 @@ export function summariseReputation(sources: ReviewSource[], root: string): Repu
       if (source.rating >= 70) positiveThemes.push(`${source.name} rating ${source.rating}/100`);
       else if (source.rating < 45) negativeThemes.push(`${source.name} rating ${source.rating}/100`);
     }
+    for (const theme of source.themes ?? []) negativeThemes.push(theme === "regulatory action" ? `${theme} (${source.name})` : `${theme} (${source.name})`);
+    for (const theme of source.positiveThemes ?? []) positiveThemes.push(`${source.name}: ${theme}`);
     for (const headline of source.headlines ?? []) {
       for (const [pattern, theme] of NEGATIVE_THEMES) if (pattern.test(headline)) negativeThemes.push(`${theme} (${source.name})`);
       for (const [pattern] of POSITIVE_THEMES) if (pattern.test(headline)) positiveThemes.push(`${source.name} press`);
