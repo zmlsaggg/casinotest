@@ -1,66 +1,66 @@
 {
-  "generatedAt": "2026-12-12T16:31:42.679Z",
+  "generatedAt": "2026-12-12T16:47:08.850Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "allorigins-raw": {
-      "status": 500,
-      "ms": 126,
-      "bytes": 579,
-      "cors": null,
-      "usable": false,
-      "sample": "<html> <head><title>500 Internal Server Error</title></head> <body> <center><h1>500 Internal Server Error</h1></center> <hr><center>nginx/1."
-    },
     "corsproxy": {
       "status": 403,
-      "ms": 149,
+      "ms": 76,
       "bytes": 322,
       "cors": "*",
       "usable": false,
       "sample": "{\"success\":false,\"status\":403,\"error\":\"keyless_legacy_url\",\"message\":\"Anonymous legacy proxy URLs are no longer supported. Use the CORSPROXY"
     },
-    "codetabs": {
-      "status": 521,
-      "ms": 211,
-      "bytes": 6993,
-      "cors": null,
-      "usable": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
-    },
     "thingproxy": {
       "error": "TypeError: fetch failed",
-      "ms": 251
-    },
-    "cors-anywhere": {
-      "status": 403,
-      "ms": 304,
-      "bytes": 550,
-      "cors": null,
-      "usable": false,
-      "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
+      "ms": 184
     },
     "whateverorigin": {
       "status": 200,
-      "ms": 427,
+      "ms": 193,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
+    "codetabs": {
+      "status": 521,
+      "ms": 245,
+      "bytes": 6997,
+      "cors": null,
+      "usable": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
+    },
+    "cors-anywhere": {
+      "status": 403,
+      "ms": 488,
+      "bytes": 550,
+      "cors": null,
+      "usable": false,
+      "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
+    },
     "jina": {
       "status": 200,
-      "ms": 2904,
-      "bytes": 339,
+      "ms": 3108,
+      "bytes": 315,
       "cors": null,
       "usable": false,
-      "sample": "Title: https://match.adsrvr.org/track/cmf/google URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/track"
+      "sample": "Title: https://match.adsrvr.org/track/cmf/rubicon URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
     "allorigins-get": {
-      "status": 500,
-      "ms": 14689,
-      "bytes": 579,
+      "status": 522,
+      "ms": 19486,
+      "bytes": 7260,
       "cors": null,
       "usable": false,
-      "sample": "<html> <head><title>500 Internal Server Error</title></head> <body> <center><h1>500 Internal Server Error</h1></center> <hr><center>nginx/1."
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
+    },
+    "allorigins-raw": {
+      "status": 522,
+      "ms": 19792,
+      "bytes": 7260,
+      "cors": null,
+      "usable": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     }
   }
 }

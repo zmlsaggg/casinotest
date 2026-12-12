@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-12T16:39:18.867Z",
+  "generatedAt": "2026-12-12T16:55:23.554Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-cloudflare": {
       "status": 400,
-      "ms": 51,
+      "ms": 40,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
@@ -12,39 +12,23 @@
     },
     "doh-google": {
       "status": 200,
-      "ms": 76,
-      "bytes": 250,
+      "ms": 107,
+      "bytes": 293,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
-    "rdap-verisign": {
-      "status": 200,
-      "ms": 79,
-      "bytes": 2710,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
-    },
-    "casino-guru": {
-      "status": 403,
-      "ms": 301,
-      "bytes": 5416,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "urlhaus": {
       "status": 410,
-      "ms": 304,
+      "ms": 113,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "rdap-org": {
+    "rdap-verisign": {
       "status": 200,
-      "ms": 371,
+      "ms": 127,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
@@ -52,55 +36,71 @@
     },
     "trustpilot": {
       "status": 403,
-      "ms": 372,
+      "ms": 124,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "tranco": {
+    "casino-guru": {
+      "status": 403,
+      "ms": 125,
+      "bytes": 5428,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
+    "rdap-org": {
       "status": 200,
-      "ms": 450,
-      "bytes": 1554,
+      "ms": 281,
+      "bytes": 2710,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\", \"rank\": 5300}, {\"d"
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
     "bing-news": {
       "status": 200,
-      "ms": 512,
-      "bytes": 8272,
+      "ms": 343,
+      "bytes": 7438,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
-    "openphish": {
-      "status": 200,
-      "ms": 655,
-      "bytes": 14164,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "https://www.instagramfollowers7894.blogspot.com/ http://teuku.gamerstored.com/ http://id32"
-    },
-    "crt-sh": {
-      "status": 200,
-      "ms": 878,
-      "bytes": 522908,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
-    },
     "wayback": {
       "status": 200,
-      "ms": 3299,
+      "ms": 585,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
     },
+    "openphish": {
+      "status": 200,
+      "ms": 744,
+      "bytes": 14164,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "https://www.instagramfollowers7894.blogspot.com/ http://teuku.gamerstored.com/ http://id32"
+    },
+    "tranco": {
+      "status": 200,
+      "ms": 936,
+      "bytes": 1554,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\", \"rank\": 5300}, {\"d"
+    },
+    "crt-sh": {
+      "status": 200,
+      "ms": 2364,
+      "bytes": 517912,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
+    },
     "scamadviser": {
       "status": 200,
-      "ms": 3897,
+      "ms": 4793,
       "bytes": 130008,
       "cors": null,
       "browserOk": false,
