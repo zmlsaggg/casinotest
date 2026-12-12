@@ -45,3 +45,23 @@ console.log("status", out.index?.status ?? out.index?.error, "bytes", out.index?
 console.log("repeated:", (out.index?.repeated ?? []).map(([name, count]) => `${name}×${count}`).join(" "));
 console.log("ratings:", (out.index?.ratingMarkers ?? []).join(" | ").slice(0, 300));
 console.log("SLICE:", out.index?.slice?.slice(0, 3000));
+
+// --- v4: exact container tag + a rating-star window -------------------------
+{
+  const { readFile } = await import("node:fs/promises");
+  const html = await (await fetch(URL_INDEX, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(25_000) })).text();
+  const container = html.match(/<[a-z]+[^>]*class="[^"]*\bcasinos-item\b[^"]*"[^>]*>/i)?.[0] ?? null;
+  const starIndex = html.indexOf("casinos-item__rating-star");
+  const starWindow = starIndex > 0 ? html.slice(Math.max(0, starIndex - 2600), starIndex + 700).replace(/\s+/g, " ") : null;
+  const dataNames = (html.match(/data-casinoname="[^"]+"/gi) ?? []).length;
+  const portalRatings = (html.match(/Оценка портала/g) ?? []).length;
+  const userRatings = (html.match(/Рейтинг пользователей/g) ?? []).length;
+  const licenceNotes = (html.match(/лицензи/gi) ?? []).length;
+  const probe = JSON.parse(await readFile("public/data/casinoru-probe.json", "utf8"));
+  probe.results.structure = { container, dataNames, portalRatings, userRatings, licenceNotes, starWindow };
+  const { writeFile } = await import("node:fs/promises");
+  await writeFile("public/data/casinoru-probe.json", JSON.stringify(probe, null, 2));
+  console.log("CONTAINER:", container);
+  console.log("counts: dataNames", dataNames, "portal", portalRatings, "users", userRatings, "licence", licenceNotes);
+  console.log("STAR:", (starWindow ?? "").slice(0, 2600));
+}

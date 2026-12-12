@@ -8,10 +8,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
 const targets = [
-  ["gibraltar", "https://www.gibraltar.gov.gi/gambling/licensing"],
-  ["alderney", "https://www.alderneygambling.com/licensees/"],
-  ["kahnawake", "https://www.kahnawakegamingcommission.com/licensees"],
-  ["iom", "https://www.iomgambling.com/registers/"],
+  ["gibraltar", "https://gamblingdivision.gov.gi/licence-holders"],
+  ["alderney", "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees"],
+  ["kahnawake", "https://gamingcommission.ca/interactive-gaming/permit-holders/"],
+  ["iom", "https://www.isleofmangsc.com/gambling/general-supervision/online-gambling-licensee-register/"],
+  ["denmark", "https://www.spillemyndigheden.dk/en/licence-holders"],
   ["jersey", "https://www.jerseygamblingcommission.co.uk/licensees/"],
   ["ontario-agco", "https://www.agco.ca/iGaming/igaming-ontario-operators"],
   ["ontario-igo", "https://igamingontario.ca/en/operators"],
