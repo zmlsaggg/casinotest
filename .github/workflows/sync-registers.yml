@@ -35,8 +35,13 @@ jobs:
         run: node scripts/probe-cors-relays.mjs || true
       - name: Probe review sources
         run: node scripts/probe-review-sources.mjs || true
+      - name: Probe casino.org structure
+        run: node scripts/probe-casinoorg.mjs || true
       - name: Refresh regulator registry snapshot
         run: node scripts/sync-registers.mjs
+      - name: Collect public review ratings
+        continue-on-error: true
+        run: node scripts/sync-reviews.mjs
       - name: Validate snapshot
         continue-on-error: true
         run: node scripts/validate-registry.mjs
@@ -55,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/registry.json public/data/sync-report.json public/data/regulator-probe.json public/data/browser-source-probe.json public/data/review-api-probe.json public/data/cors-relay-probe.json public/data/review-source-probe.json
+          git add public/data
           if git diff --cached --quiet; then
             echo "Registry snapshot has no changes."
           else
