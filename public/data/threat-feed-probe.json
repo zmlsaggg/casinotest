@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T11:33:43.034Z",
+  "generatedAt": "2026-12-12T11:45:18.417Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 286,
+      "ms": 115,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 155,
+      "ms": 28,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,7 +19,7 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 593,
+      "ms": 686,
       "bytes": 14343,
       "cors": "*",
       "lines": 301,
@@ -27,7 +27,7 @@
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 17,
+      "ms": 10,
       "bytes": 14343,
       "cors": "*",
       "lines": 301,
