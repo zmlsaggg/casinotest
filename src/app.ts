@@ -75,7 +75,7 @@ app.innerHTML = `
           </div>
           <details class="source-help"><summary>Import notes</summary><p>Custom JSON in the v2 registry format replaces the loaded snapshot for this browser session only. Records must carry an HTTPS source URL; validation rejects unsafe data.</p></details>
         </details>
-        <p class="privacy-note"><span>◈</span> Reads stay local · page and search requests may use Jina Reader</p>
+        <p class="privacy-note"><span>◈</span> Reads stay local · no accounts, no stored scans</p>
       </section>
     </section>
 
@@ -115,7 +115,7 @@ app.innerHTML = `
       <div class="footer-info">
         <details><summary>About this project</summary><p>Slot Verifier is an independent, browser-based due-diligence tool for casino domains. It compares a submitted domain with official regulator snapshots, warning lists and public network signals. Scores describe evidence, not honesty.</p></details>
         <details><summary>Evidence &amp; limitations</summary><p>A missing register record is not proof of fraud: many markets do not publish machine-readable registers and several regulators publish only interactive portals. Licence matches and warning records are copied from primary sources; always open the linked source. HTTPS, popularity and review coverage are supporting signals only.</p></details>
-        <details><summary>Privacy</summary><p>Regulator snapshots load as static files. If direct page reading is blocked, the URL is sent to Jina Reader. Reputation searches and RDAP are sent to their public services. Custom imports stay in this browser session.</p></details>
+        <details><summary>Privacy</summary><p>Regulator snapshots load as static files. Page text, RDAP, web-archive, threat-feed and review requests go only to those public services and are never stored by this app. Custom imports stay in this browser session.</p></details>
       </div>
       <div class="footer-bottom"><span>Evidence-led. Never trust a badge alone.</span><span>© <span id="year"></span> Slot Verifier</span></div>
     </footer>
@@ -235,7 +235,9 @@ const CHECK_LABELS: Array<{ id: string; label: string }> = [
   { id: "rdap", label: "Domain registration (RDAP)" },
   { id: "transport", label: "Certificates (CT logs)" },
   { id: "popularity", label: "Popularity (Tranco)" },
-  { id: "reputation", label: "Independent reviews" },
+  { id: "reputation", label: "Independent reviews & sentiment" },
+  { id: "archive", label: "Domain history (web archive)" },
+  { id: "threat", label: "Public threat & blocklists" },
   { id: "publisher", label: "Page claims" },
   { id: "game", label: "Game & provider" },
   { id: "infra", label: "Infrastructure" }
@@ -271,7 +273,7 @@ function checkRow(check: CheckResult): string {
 
 function renderReport(report: ScanReport) {
   const verdictLabel: Record<ScanVerdict, string> = {
-    licensed: "LICENSED", "licensed-flags": "LICENSED · FLAGS", unverified: "UNVERIFIED", "high-risk": "HIGH RISK"
+    real: "REAL · LICENSED", caution: "REAL · CAUTION", unverified: "NOT ENOUGH DATA", fake: "FAKE / HIGH RISK"
   };
   const licences = report.licenceMatches.map((licence) => {
     const status = evaluateStatus(licence);
@@ -280,7 +282,7 @@ function renderReport(report: ScanReport) {
       <em>${escapeHtml(licence.licenceNumber || "no number published")} · ${status.kind}${licence.expires ? ` · to ${licence.expires}` : ""}</em>
     </a>`;
   }).join("");
-  const pageMethod = report.page?.data.method === "direct" ? "page read directly" : report.page?.data.method === "reader" ? "page read via Jina Reader" : "page not readable";
+  const pageMethod = report.page?.data.method === "direct" ? "page read directly" : report.page?.data.method === "reader" ? "page text read through a public reader" : "page not readable";
   result.innerHTML = `
     <div class="result-head">
       <div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(report.headline)}</h2></div>

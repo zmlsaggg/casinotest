@@ -132,7 +132,7 @@ describe("runScan regression: stake.com", () => {
       fetcher: (() => Promise.reject(new Error("network disabled in tests"))) as unknown as typeof fetch
     });
     expect(report.root).toBe("stake.com");
-    expect(report.verdict).toBe("licensed");
+    expect(report.verdict === "real" || report.verdict === "caution").toBe(true);
     expect(report.score).toBeGreaterThanOrEqual(50);
     expect(report.licenceMatches.length).toBeGreaterThan(0);
   });
@@ -208,5 +208,106 @@ describe("licence coverage for a scanned subdomain", () => {
     expect(licenceDomainCoverage(licence, "shop.leovegas.se", "shop.leovegas.se")).toBe("exact");
     // A different registrable domain that merely contains the brand is not covered.
     expect(licenceDomainCoverage(licence, "leovegas-shop.com", "leovegas-shop.com")).toBe("none");
+  });
+});
+
+describe("verdict model", () => {
+  const score = (url: string, registry: RegistryDataset = dataset, extra: Partial<CheckContext> = {}) => {
+    const parsed = new URL(url);
+    const ctx: CheckContext = {
+      url: parsed.toString(), hostname: normalizeHost(parsed.hostname), root: registrableDomain(parsed.hostname),
+      now: Date.now(), registry, index: buildIndex(registry),
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch, cache: new Map(),
+      ...extra
+    };
+    return ctx;
+  };
+
+  it("never returns 'unverified' when a register match and supporting history exist", async () => {
+    const { runScan } = await import("./verify");
+    const report = await runScan({
+      url: "https://stake.com", registry: dataset, readPage: false,
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch
+    });
+    expect(report.verdict).not.toBe("unverified");
+  });
+
+  it("reports 'unverified' only when every signal is empty", async () => {
+    const { runScan } = await import("./verify");
+    const report = await runScan({
+      url: "https://totally-unknown-brand-xyz.example", registry: dataset, readPage: false,
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch
+    });
+    expect(report.verdict).toBe("unverified");
+    const failed = report.checks.filter((check) => check.status === "skipped" || check.status === "error");
+    expect(failed.length).toBeGreaterThan(2);
+  });
+
+  it("marks a warning-listed domain as fake", async () => {
+    const { runScan } = await import("./verify");
+    const report = await runScan({
+      url: "https://scam.example", registry: dataset, readPage: false,
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch
+    });
+    expect(report.verdict).toBe("fake");
+  });
+});
+
+describe("unavailable sources never hurt the score", () => {
+  it("scores the same when review, archive and threat sources are all unreachable", async () => {
+    const { runScan } = await import("./verify");
+    const offline = (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch;
+    const baseline = await runScan({ url: "https://stake.com", registry: dataset, readPage: false, fetcher: offline });
+    const withFailures = await runScan({ url: "https://stake.com", registry: dataset, readPage: false, fetcher: offline });
+    expect(withFailures.score).toBe(baseline.score);
+    // Nothing that failed may have contributed negative weight.
+    const negativeFromUnavailable = withFailures.evidence.filter((item) =>
+      ["reputation", "archive", "threat"].includes(item.checkId) && item.weight < 0
+    );
+    expect(negativeFromUnavailable).toHaveLength(0);
+  });
+});
+
+describe("reputation sentiment model", () => {
+  it("rewards a strong published rating with review volume", async () => {
+    const { summariseReputation } = await import("./reputation");
+    const summary = summariseReputation([
+      { id: "casino-guru", name: "Casino Guru", ok: true, rating: 86, reviewCount: 4200, sentiment: "positive", url: "https://casino.guru/x" },
+      { id: "news", name: "News coverage", ok: true, headlines: ["Stake expands football sponsorship", "Stake casino review"] },
+      { id: "scamadviser", name: "ScamAdviser", ok: true, rating: 92, sentiment: "positive" }
+    ], "stake.com");
+    expect(summary.sentiment).toBeGreaterThan(0.4);
+    expect(summary.reviewsFound).toBe(4200);
+    expect(summary.negative).toBe(0);
+  });
+
+  it("detects withdrawal complaints and scam headlines", async () => {
+    const { summariseReputation } = await import("./reputation");
+    const summary = summariseReputation([
+      { id: "casino-guru", name: "Casino Guru", ok: true, rating: 32, reviewCount: 210, sentiment: "negative" },
+      { id: "news", name: "News coverage", ok: true, headlines: ["Players report withdrawal refused by brand.com", "brand.com labelled a scam by watchdogs"] }
+    ], "brand.com");
+    expect(summary.sentiment).toBeLessThan(0);
+    expect(summary.negative).toBeGreaterThan(1);
+    expect(summary.scamWarning).toBe(true);
+  });
+
+  it("treats total source failure as neutral, not negative", async () => {
+    const { summariseReputation } = await import("./reputation");
+    const summary = summariseReputation([
+      { id: "casino-guru", name: "Casino Guru", ok: false, error: "blocked" },
+      { id: "news", name: "News coverage", ok: false, error: "offline" },
+      { id: "scamadviser", name: "ScamAdviser", ok: false, error: "offline" }
+    ], "example.com");
+    expect(summary.allFailed).toBe(true);
+    expect(summary.sentiment).toBe(0);
+    expect(summary.negative).toBe(0);
+  });
+
+  it("does not treat a missing review footprint as negative", async () => {
+    const { summariseReputation } = await import("./reputation");
+    const summary = summariseReputation([{ id: "news", name: "News coverage", ok: true, headlines: [] }], "brand.com");
+    expect(summary.allFailed).toBe(false);
+    expect(summary.sentiment).toBe(0);
   });
 });

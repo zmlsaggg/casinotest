@@ -157,10 +157,10 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
 .score-meta{flex:1;display:flex;flex-direction:column;gap:8px}.score-meta p{margin:0;color:#b1a9c5;font-size:10px;line-height:1.6}.score-meta strong{color:var(--mint)}
 .score-track{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.score-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a99aff,#c6ff6b);transition:width .6s}
 .result-domain em{color:#a29ab8;font:10px "DM Mono",monospace;letter-spacing:0}
-.verdict.licensed{border-color:rgba(198,255,107,.3);background:rgba(198,255,107,.08);color:var(--mint)}
-.verdict.licensed-flags{border-color:rgba(255,213,122,.3);background:rgba(255,213,122,.08);color:#ffd57a}
+.verdict.real{border-color:rgba(198,255,107,.35);background:rgba(198,255,107,.1);color:var(--mint)}
+.verdict.caution{border-color:rgba(255,213,122,.35);background:rgba(255,213,122,.09);color:#ffd57a}
 .verdict.unverified{border-color:rgba(169,154,255,.35);background:rgba(169,154,255,.08);color:#c3b8ff}
-.verdict.high-risk{border-color:rgba(255,126,143,.3);background:rgba(255,126,143,.08);color:#ff9baa}
+.verdict.fake{border-color:rgba(255,126,143,.35);background:rgba(255,126,143,.09);color:#ff9baa}
 .verdict.running{border-color:rgba(169,154,255,.3);background:rgba(169,154,255,.07);color:#c3b8ff}
 .licence-list{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
 .licence-chip{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:10px;text-decoration:none;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-left:3px solid #a99aff;transition:border-color .2s}

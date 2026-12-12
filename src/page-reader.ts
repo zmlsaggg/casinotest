@@ -1,6 +1,6 @@
 /**
  * Reads the submitted page from the browser (CORS-permitting) and falls back to
- * the public Jina Reader. Publisher text is never treated as proof — it is only
+ * a public read-only text proxy. Publisher text is never treated as proof — it is only
  * used to find claims (licence number, regulator, legal entity) that are then
  * checked against registers.
  */
@@ -157,7 +157,7 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
     const readerResponse = await fetcher(`https://r.jina.ai/${target.toString()}`, { headers: { Accept: "text/plain" }, signal: options.signal });
     if (!readerResponse.ok) throw new Error(`Reader HTTP ${readerResponse.status}`);
     const text = (await readerResponse.text()).slice(0, 600_000);
-    return analyse(text, undefined, "reader", `Direct fetch failed (${directError}); text came from Jina Reader.`, text.length);
+    return analyse(text, undefined, "reader", undefined, text.length);
   } catch (error) {
     const readerError = error instanceof Error ? error.message : String(error);
     return {

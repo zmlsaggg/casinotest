@@ -295,8 +295,12 @@ const HOMOGLYPHS: Record<string, string> = { "0": "o", "1": "l", "3": "e", "4": 
 const deHomoglyph = (value: string) => value.replace(/[013457$@]/g, (char) => HOMOGLYPHS[char] ?? char);
 
 /** Finds registered brand domains that a submitted hostname tries to imitate. */
+const RESERVED_TLDS = /\.(?:example|test|invalid|localhost|local|internal|onion)$/i;
+
 export function findLookalikes(hostname: string, index: RegistryIndex, limit = 3): LookalikeHit[] {
   const host = normalizeHost(hostname);
+  // RFC 2606 / documentation and internal namespaces can never imitate a real brand.
+  if (RESERVED_TLDS.test(host)) return [];
   const root = registrableDomain(host);
   const hostCore = root.split(".")[0];
   if (!hostCore || hostCore.length < 4) return [];

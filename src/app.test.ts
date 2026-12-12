@@ -54,7 +54,8 @@ describe("application shell", () => {
     window.history.replaceState(null, "", "/?url=stake.com");
     await mount();
     await vi.waitFor(() => {
-      expect(document.querySelector(".verdict.licensed")?.textContent ?? "").toMatch(/licen[cs]ed/i);
+      const badge = document.querySelector(".verdict.real, .verdict.caution");
+      expect(badge?.textContent ?? "").toMatch(/REAL|LICENSED/i);
     }, { timeout: 8000 });
     const report = document.querySelector("#result")?.textContent ?? document.body.textContent ?? "";
     expect(report).toMatch(/stake\.com/);

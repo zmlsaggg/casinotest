@@ -22,6 +22,7 @@ import {
   type RegistryDataset,
   type RegistryIndex
 } from "./registry";
+import { collectReputation, SCAM_WORDS, summariseReputation, type ReputationSummary, type ReviewSource } from "./reputation";
 
 export type CheckState = "running" | "ok" | "warn" | "fail" | "info" | "error" | "skipped";
 export type EvidenceSource = "registry" | "network" | "publisher" | "independent" | "structural";
@@ -73,6 +74,26 @@ export interface CheckContext {
   page?: PagePublisherData;
   /** Legal entity read from the scanned page, when the reader found one. */
   pageEntity?: string;
+  /** Pre-computed reputation result, so scans and tests share one network pass. */
+  reputation?: ReputationSummary;
+  /** Wayback Machine capture summary. */
+  archive?: ArchiveSummary;
+  /** Public threat/blocklist matches. */
+  threat?: ThreatSummary;
+}
+
+export interface ArchiveSummary {
+  available: boolean;
+  firstCapture?: string;
+  latestCapture?: string;
+  captures?: number;
+  error?: string;
+}
+
+export interface ThreatSummary {
+  checked: number;
+  listed: Array<{ list: string; detail: string; url: string; weight: number }>;
+  error?: string;
 }
 
 export const now = () => new Date().toISOString();
@@ -378,7 +399,7 @@ const TIMEOUT = (milliseconds: number, parent?: AbortSignal) => {
   return { signal: controller.signal, clear: () => clearTimeout(timer) };
 };
 
-async function getJson<T>(context: CheckContext, url: string, timeout: number): Promise<T> {
+export async function getJson<T>(context: CheckContext, url: string, timeout: number): Promise<T> {
   if (context.cache.has(url)) return context.cache.get(url) as T;
   const { signal, clear } = TIMEOUT(timeout, context.signal);
   try {
@@ -529,7 +550,8 @@ export async function checkPopularity(context: CheckContext): Promise<CheckResul
 /* 6. Independent third-party assessments                             */
 /* ------------------------------------------------------------------ */
 
-const REVIEW_HINTS: Array<{ domain: string; name: string }> = [
+/** Legend of independent review sites shown as source links, not as a score. */
+export const REVIEW_HINTS: Array<{ domain: string; name: string }> = [
   { domain: "casino.guru", name: "Casino Guru" },
   { domain: "askgamblers.com", name: "AskGamblers" },
   { domain: "trustpilot.com", name: "Trustpilot" },
@@ -537,34 +559,187 @@ const REVIEW_HINTS: Array<{ domain: string; name: string }> = [
   { domain: "lcb.org", name: "LCB" },
   { domain: "wizardofodds.com", name: "Wizard of Odds" },
   { domain: "reddit.com", name: "Reddit" },
-  { domain: "casino.org", name: "Casino.org" }
+  { domain: "casino.org", name: "Casino.org" },
+  { domain: "scamadviser.com", name: "ScamAdviser" }
 ];
 
+/**
+ * Independent reviews and public sentiment.
+ *
+ * Real review and news endpoints are queried directly (no reader proxy), and the
+ * result is scored by *what the reviews say*: a strong published rating plus
+ * positive coverage lifts the score, documented withdrawal complaints and scam
+ * headlines pull it down. Sources that cannot be reached contribute nothing —
+ * an unavailable review site never lowers the score and never blocks a verdict.
+ */
 export async function checkReputation(context: CheckContext): Promise<CheckResult> {
   const evidence: EvidenceItem[] = [];
-  const label = "Independent reputation";
-  const searchUrl = `https://www.bing.com/search?q=${encodeURIComponent(`"${context.root}" casino reviews`)}`;
+  const label = "Independent reviews & public sentiment";
+  const brand = context.root.split(".")[0];
+  let summary: ReputationSummary;
   try {
-    const response = await context.fetcher(`https://r.jina.ai/http://www.bing.com/search?q=${encodeURIComponent(`"${context.root}" casino reviews`)}`, { signal: context.signal, headers: { Accept: "text/plain" } });
-    if (!response.ok) throw new Error(`Search reader HTTP ${response.status}`);
-    const text = (await response.text()).slice(0, 200_000).toLowerCase();
-    const found = REVIEW_HINTS.filter((source) => text.includes(source.domain));
-    const mentions = (text.match(new RegExp(context.root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).length;
-    if (found.length) {
-      evidence.push({
-        id: "reputation.found", checkId: "reputation", state: "info", source: "independent", weight: Math.min(4, found.length) * 3, sourceUrl: searchUrl, checkedAt: now(),
-        label: "Recognised independent review coverage",
-        detail: `Search results for the exact domain reference ${found.length} recognised independent source${found.length === 1 ? "" : "s"}: ${found.map((source) => source.name).join(", ")}. Coverage is supporting evidence; review sites can be gamed and do not verify licensing.`
-      });
-    } else if (mentions > 0) {
-      evidence.push({ id: "reputation.thin", checkId: "reputation", state: "info", source: "independent", weight: 1, sourceUrl: searchUrl, checkedAt: now(), label: "Thin independent review footprint", detail: `The domain is mentioned in search results, but none of the recognised independent review sources appeared on the first page. This is weak negative context only.` });
-    } else {
-      evidence.push({ id: "reputation.none", checkId: "reputation", state: "info", source: "independent", weight: -1, sourceUrl: searchUrl, checkedAt: now(), label: "No independent review footprint found", detail: "Search coverage varies heavily by market and language; absence is not evidence of fraud." });
-    }
+    summary = context.reputation ?? await collectReputation(context.fetcher, context.root, context.signal);
   } catch (error) {
-    evidence.push({ id: "reputation.error", checkId: "reputation", state: "error", source: "independent", weight: 0, checkedAt: now(), label: "Reputation search unavailable", detail: error instanceof Error ? error.message : "The public search reader could not be reached." });
+    return {
+      id: "reputation",
+      label,
+      status: "skipped",
+      evidence: [structuralEvidence("reputation.unavailable", "Review sources unavailable", "Review and news endpoints could not be reached from this network. No sentiment was inferred either way.", 0, "independent")],
+      summary: "Review endpoints unreachable — not scored."
+    };
   }
-  return { id: "reputation", label, status: "info", evidence, summary: "Independent reputation context collected." };
+
+  const reviewsUrl = summary.sources.find((source) => source.listingUrl)?.listingUrl;
+
+  if (summary.allFailed) {
+    return {
+      id: "reputation",
+      label,
+      status: "skipped",
+      evidence: [structuralEvidence(
+        "reputation.offline",
+        "Review sources unavailable — no impact on the score",
+        `Casino Guru, ScamAdviser and news search could not be reached from this browser (${summary.sources.map((source) => source.name).join(", ")}). Unavailable sources are excluded from scoring, so this scan neither rewards nor penalises the operator for missing review data.`,
+        0,
+        "independent"
+      )],
+      summary: "Reviews unavailable — excluded from scoring."
+    };
+  }
+
+  // Published ratings.
+  for (const source of summary.sources.filter((item) => item.ok && item.rating !== undefined)) {
+    const rating = source.rating as number;
+    const weight = rating >= 80 ? 12 : rating >= 70 ? 9 : rating >= 55 ? 4 : rating >= 45 ? 0 : -10;
+    evidence.push({
+      id: `review.${source.id}`,
+      checkId: "reputation",
+      state: weight < 0 ? "warn" : "ok",
+      source: "independent",
+      weight,
+      sourceUrl: source.url,
+      checkedAt: now(),
+      label: `${source.name} published rating ${rating}/100`,
+      detail: `Independent reviewers publish a ${rating}/100 rating for ${brand}${source.reviewCount ? ` across ${source.reviewCount.toLocaleString("en")} player reviews` : ""}${source.complaints ? `, with ${source.complaints} documented complaint${source.complaints === 1 ? "" : "s"}` : ""}. Review platforms can be gamed, so this is supporting evidence, not a licence check.`
+    });
+  }
+
+  // Documented complaints.
+  if (summary.negative > 0) {
+    const weight = summary.negative >= 3 ? -22 : summary.negative === 2 ? -14 : -8;
+    evidence.push({
+      id: "review.negative",
+      checkId: "reputation",
+      state: summary.negative >= 2 ? "warn" : "info",
+      source: "independent",
+      weight,
+      sourceUrl: reviewsUrl,
+      checkedAt: now(),
+      label: `Negative review themes (${summary.negative})`,
+      detail: `Review and news sources document: ${summary.negativeThemes.join("; ")}. Some complaints exist for every large operator, so this is weighted below regulator records.`
+    });
+  }
+
+  // Positive coverage.
+  if (summary.positive > 0 && summary.negative === 0) {
+    evidence.push({
+      id: "review.positive",
+      checkId: "reputation",
+      state: "ok",
+      source: "independent",
+      weight: Math.min(10, 4 + summary.positive * 2),
+      sourceUrl: reviewsUrl,
+      checkedAt: now(),
+      label: `Positive independent coverage (${summary.positive})`,
+      detail: `Review sources report ${summary.positiveThemes.join("; ")}. Praise is easy to manufacture at scale, so it is supporting evidence only.`
+    });
+  }
+
+  // Coverage footprint: real operators show up in review indexes.
+  if (summary.reviewsFound >= 100) {
+    evidence.push({
+      id: "review.volume",
+      checkId: "reputation",
+      state: "ok",
+      source: "independent",
+      weight: summary.reviewsFound >= 1000 ? 8 : 5,
+      sourceUrl: reviewsUrl,
+      checkedAt: now(),
+      label: `${summary.reviewsFound.toLocaleString("en")} player reviews indexed`,
+      detail: "A long, public review trail is hard to fake and indicates an operator with real customers. Volume alone does not prove fair dealing."
+    });
+  } else if (summary.reviewsFound > 0) {
+    evidence.push({
+      id: "review.small",
+      checkId: "reputation",
+      state: "info",
+      source: "independent",
+      weight: 1,
+      sourceUrl: reviewsUrl,
+      checkedAt: now(),
+      label: `${summary.reviewsFound.toLocaleString("en")} player reviews indexed`,
+      detail: "Only a small number of independent reviews are indexed. That is normal for a new or niche brand and is not evidence of fraud."
+    });
+  }
+
+  // News coverage.
+  for (const source of summary.sources.filter((item) => item.ok && item.headlines?.length)) {
+    const headlines = source.headlines ?? [];
+    const relevant = headlines.filter((headline) => new RegExp(brand, "i").test(headline));
+    if (relevant.length) {
+      const scammy = relevant.filter((headline) => SCAM_WORDS.test(headline));
+      evidence.push({
+        id: `review.news.${source.id}`,
+        checkId: "reputation",
+        state: scammy.length ? "warn" : "info",
+        source: "independent",
+        weight: scammy.length ? -12 : 3,
+        sourceUrl: source.url,
+        checkedAt: now(),
+        label: scammy.length ? "Negative press mentions" : "Press coverage found",
+        detail: `${relevant.length} recent news item${relevant.length === 1 ? "" : "s"} mention the brand${scammy.length ? `, including: ${scammy.slice(0, 2).join(" | ")}`.replace("|", "—") : ""}.`
+      });
+    }
+  }
+
+  // Explicit scam warning from a domain-specific headline.
+  if (summary.scamWarning) {
+    evidence.push({
+      id: "review.scamwarning",
+      checkId: "reputation",
+      state: "fail",
+      source: "independent",
+      weight: -35,
+      sourceUrl: reviewsUrl,
+      checkedAt: now(),
+      label: "Scam warning naming this domain",
+      detail: "A news or review source explicitly names this domain alongside scam, fraud or blacklist wording. Treat as a strong negative signal and verify on the primary source."
+    });
+  }
+
+  // Nothing found at all: neutral, and explicitly not scored.
+  if (!evidence.some((item) => item.weight !== 0)) {
+    evidence.push({
+      ...structuralEvidence(
+        "review.none",
+        "No indexed reviews or complaints",
+        "Casino Guru, ScamAdviser and news search answered but publish nothing about this brand. A missing review footprint is common for new or local operators and is not evidence of fraud, so it is not scored.",
+        0,
+        "independent"
+      )
+    });
+  }
+
+  const failed = summary.sources.filter((source) => !source.ok);
+  return {
+    id: "reputation",
+    label,
+    status: evidence.some((item) => item.state === "fail") ? "fail" : evidence.some((item) => item.state === "warn") ? "warn" : "ok",
+    evidence,
+    summary: summary.reviewsFound
+      ? `${summary.reviewsFound.toLocaleString("en")} reviews indexed · ${summary.negative ? `${summary.negative} negative theme${summary.negative === 1 ? "" : "s"}` : "no negative themes"}${failed.length ? ` · ${failed.length} source${failed.length === 1 ? "" : "s"} unavailable` : ""}.`
+      : `Checked ${summary.sources.filter((item) => item.ok).length} review source${summary.sources.filter((item) => item.ok).length === 1 ? "" : "s"}; no coverage indexed yet.`
+  };
 }
 
 /* ------------------------------------------------------------------ */
@@ -654,3 +829,145 @@ export function emptyRegistry(): RegistryDataset { return EMPTY_REGISTRY; }
 export function registryIndex(dataset: RegistryDataset): RegistryIndex { return buildIndex(dataset); }
 export type { LicenceRecord, LicenceStatusKind, RegistryDataset, RegistryIndex };
 export { registrableDomain };
+
+/* ------------------------------------------------------------------ */
+/* 10. Domain history (Wayback Machine)                                */
+/* ------------------------------------------------------------------ */
+
+export interface WaybackResponse {
+  archived_snapshots?: { closest?: { url?: string; timestamp?: string; status?: string } };
+  url?: string;
+}
+
+/**
+ * Wayback availability API: no key, CORS-enabled, and a genuinely useful signal.
+ * A casino brand that has been online for years has captures; a domain registered
+ * last week and dressed as an established casino usually does not.
+ */
+export function analyseArchive(data: WaybackResponse): ArchiveSummary {
+  const closest = data.archived_snapshots?.closest;
+  if (!closest?.timestamp) return { available: false };
+  const stamp = closest.timestamp;
+  return {
+    available: true,
+    firstCapture: `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}`,
+    latestCapture: `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}`,
+    captures: 1
+  };
+}
+
+export function checkArchive(context: CheckContext, archive: ArchiveSummary | undefined): CheckResult {
+  const label = "Domain history (web archive)";
+  const evidence: EvidenceItem[] = [];
+  if (!archive) {
+    return { id: "archive", label, status: "skipped", evidence: [structuralEvidence("archive.unavailable", "Archive lookup unavailable", "The public web archive could not be reached. No history was inferred either way.", 0, "independent")], summary: "Archive unavailable — not scored." };
+  }
+  if (!archive.available) {
+    return {
+      id: "archive", label, status: "info",
+      evidence: [structuralEvidence(
+        "archive.none",
+        "No web-archive captures found",
+        "The Internet Archive holds no snapshot of this domain. New brands legitimately launch all the time, so this is a weak negative signal with a small weight, never proof of fraud.",
+        -4,
+        "independent"
+      )],
+      summary: "No archive captures found."
+    };
+  }
+  const firstCapture = archive.firstCapture as string;
+  const ageYears = (context.now - Date.parse(`${firstCapture}T00:00:00Z`)) / (365.25 * 86_400_000);
+  const weight = ageYears >= 7 ? 10 : ageYears >= 3 ? 7 : ageYears >= 1 ? 4 : 1;
+  evidence.push({
+    id: "archive.history",
+    checkId: "archive",
+    state: "ok",
+    source: "independent",
+    weight,
+    sourceUrl: `https://web.archive.org/web/*/${context.root}/*`,
+    checkedAt: now(),
+    label: `Public web history since ${firstCapture}`,
+    detail: `The Internet Archive has captured this domain since ${firstCapture.slice(0, 4)} (${ageYears.toFixed(1)} years). A long public history is meaningful supporting evidence — it is hard to fake and expensive to wait out, though scammers also take over old domains.`
+  });
+  return { id: "archive", label, status: "ok", evidence, summary: `Indexed in the web archive since ${firstCapture}.` };
+}
+
+/* ------------------------------------------------------------------ */
+/* 11. Public threat / blocklists                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Keyless public threat feeds. A phishing/malware hit next to a gambling brand is a
+ * serious signal; a clean result is only weak positive evidence because none of these
+ * lists claim to enumerate fraudulent casinos.
+ */
+export async function collectThreats(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ThreatSummary> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9_000);
+  const onAbort = () => controller.abort();
+  signal?.addEventListener("abort", onAbort, { once: true });
+  const listed: ThreatSummary["listed"] = [];
+  let checked = 0;
+  try {
+    const response = await fetcher(`https://urlhaus-api.abuse.ch/v1/host/`, {
+      method: "POST",
+      signal: controller.signal,
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+      body: `host=${encodeURIComponent(root)}`
+    });
+    if (response.ok) {
+      checked++;
+      const data = await response.json() as { query_status?: string; urlhaus_reference?: string; urls?: unknown[] };
+      if (data.query_status === "is_host" || (data.urls?.length ?? 0) > 0) {
+        listed.push({
+          list: "URLhaus (abuse.ch)",
+          detail: `This host appears in the abuse.ch URLhaus malware/phishing feed${data.urlhaus_reference ? ` (reference ${data.urlhaus_reference})` : ""}.`,
+          url: "https://urlhaus.abuse.ch/browse/",
+          weight: -60
+        });
+      }
+    }
+  } catch { /* feed unavailable: no score impact */ }
+  finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
+  }
+  return { checked, listed, error: checked === 0 ? "threat feeds unreachable" : undefined };
+}
+
+export function checkThreats(threat: ThreatSummary | undefined): CheckResult {
+  const label = "Public threat & blocklists";
+  const evidence: EvidenceItem[] = [];
+  if (!threat || threat.checked === 0) {
+    return {
+      id: "threat", label, status: "skipped",
+      evidence: [structuralEvidence("threat.unavailable", "Threat feeds unavailable", "Public abuse feeds could not be reached from this browser. An unavailable feed is never counted as a clean or a dirty result.", 0, "independent")],
+      summary: "Threat feeds unavailable — not scored."
+    };
+  }
+  for (const hit of threat.listed) {
+    evidence.push({
+      id: `threat.${hit.list.replace(/\W+/g, "").toLowerCase()}`,
+      checkId: "threat",
+      state: "fail",
+      source: "independent",
+      weight: hit.weight,
+      sourceUrl: hit.url,
+      checkedAt: now(),
+      label: `Listed by ${hit.list}`,
+      detail: hit.detail
+    });
+  }
+  if (!threat.listed.length) {
+    evidence.push({
+      ...structuralEvidence("threat.clean", "No malware or phishing listing", `Checked ${threat.checked} public abuse feed${threat.checked === 1 ? "" : "s"} and found no listing. This rules out known malware hosting; it does not vouch for fairness or licensing.`, 3, "independent")
+    });
+  }
+  return {
+    id: "threat",
+    label,
+    status: threat.listed.length ? "fail" : "ok",
+    evidence,
+    summary: threat.listed.length ? `Listed on ${threat.listed.length} threat feed${threat.listed.length === 1 ? "" : "s"}.` : `Clean on ${threat.checked} abuse feed${threat.checked === 1 ? "" : "s"}.`
+  };
+}
