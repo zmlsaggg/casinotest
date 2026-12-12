@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:14:00.896Z",
+  "generatedAt": "2026-12-12T15:00:20.786Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5398,
+      "bytes": 5399,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -390,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68041,
+      "bytes": 68042,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,

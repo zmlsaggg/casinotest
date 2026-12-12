@@ -1,6 +1,7 @@
 import "./style.css";
 import { EMPTY_REGISTRY, normalizeHost, registrableDomain, validateRegistry, type RegistryDataset, type RegistryIndex, buildIndex, type LicenceRecord, evaluateStatus } from "./registry";
 import { runScan, SCAN_CHECK_IDS, type ScanReport, type ScanVerdict } from "./verify";
+import { gameTitle } from "./slots";
 import type { CheckResult, CheckState } from "./checks";
 
 const app = document.querySelector<HTMLDivElement>("#app");
@@ -351,21 +352,44 @@ function signalRow(item: ScanReport["evidence"][number]): string {
 }
 
 function renderReport(report: ScanReport) {
+  const slotCheck = report.checks.find((check) => check.id === "game");
+  const gameEvidence = slotCheck?.evidence ?? [];
+  const isSlotScan = Boolean(gameEvidence.length);
+  const knownStudio = gameEvidence.find((item) => item.id === "game.studio")?.label.replace("Known game studio: ", "");
+  const gameFlag = gameEvidence.find((item) => item.state === "fail");
   const verdictLabel: Record<ScanVerdict, string> = {
-    real: "REAL · LICENSED", caution: "REAL · CAUTION", unverified: "NOT ENOUGH DATA", fake: "FAKE / HIGH RISK"
+    real: isSlotScan && knownStudio ? "REAL GAME · STUDIO VERIFIED" : "REAL · LICENSED",
+    caution: isSlotScan ? "GAME CAUTION" : "REAL · CAUTION",
+    unverified: "NOT ENOUGH DATA",
+    fake: isSlotScan && gameFlag ? "FAKE / RE-SKINNED GAME" : "FAKE / HIGH RISK"
   };
   const verdictHeadline: Record<ScanVerdict, string> = {
-    real: "This operator checks out",
-    caution: "Real brand — read the flags",
+    real: isSlotScan ? (knownStudio ? `${knownStudio} game on a licensed operator` : "Game page on a licensed operator") : "This operator checks out",
+    caution: isSlotScan ? "Game real enough — read the flags" : "Real brand — read the flags",
     unverified: "Too little public data",
-    fake: "Fake or unsafe signals"
+    fake: isSlotScan && gameFlag ? "This slot is not what it claims" : "Fake or unsafe signals"
   };
 
   // Compact signal chips: what actually moved the score, positive and negative.
   const positives = report.evidence.filter((item) => item.weight >= 6).sort((a, b) => b.weight - a.weight).slice(0, 4);
   const negatives = report.evidence.filter((item) => item.weight < 0).sort((a, b) => a.weight - b.weight).slice(0, 3);
   const chip = (item: typeof report.evidence[number], tone: "good" | "bad") =>
-    `<span class="signal-chip ${tone}">${tone === "good" ? "+" : "−"}${Math.abs(item.weight)} · ${escapeHtml(shortLabel(item.label))}</span>`;
+    `<span class="signal-chip ${tone}" title="${escapeHtml(item.detail)}">${tone === "good" ? "+" : "−"}${Math.abs(item.weight)} · ${escapeHtml(item.label)}</span>`;
+
+  // Always show what the URL was understood to be. The previous build only said
+  // "slot" when a game was flagged, so a user pasting a game link saw an operator
+  // report with no mention of the game at all.
+  const slot = report.slot;
+  const slotDescriptor = slot?.isGame
+    ? `Game page${slot.game ? ` · ${gameTitle(slot.game)}` : ""}${slot.provider ? ` · studio route “${slot.provider}”` : ""}`
+    : slot && slot.role === "page"
+      ? `Sub-page of ${report.root}`
+      : `Operator home page`;
+  const gameItem = gameEvidence.find((item) => /^game\.(studio|studio\.unknown|mismatch|clone|route)$/.test(item.id))
+    ?? gameEvidence.find((item) => item.state === "fail");
+  const slotPill = gameItem?.state === "fail" ? "fail" : gameItem?.state === "warn" ? "warn" : "ok";
+  const slotLine = `<span class="slot-pill ${slotPill}">${slot?.isGame ? "SLOT" : "URL"}</span>${escapeHtml(slotDescriptor)}`;
+  void isSlotScan;
 
   const licences = report.licenceMatches.slice(0, 3).map((licence) => {
     const status = evaluateStatus(licence);
@@ -386,6 +410,7 @@ function renderReport(report: ScanReport) {
       <div class="score-meta">
         <div class="score-track" role="img" aria-label="Trust score ${report.score} out of 100"><i style="width:${report.score}%"></i><b class="score-band ${report.verdict}">${bandLabel(report.score)}</b></div>
         <p><strong>${escapeHtml(report.root)}</strong> · confidence ${report.confidence}% · ${report.recordsChecked.toLocaleString("en")} licence records from ${report.regulatorsChecked} registers</p>
+        ${slotLine ? `<p class="score-slot">${slotLine}</p>` : ""}
       </div>
     </div>
     <div class="score-explainer">
@@ -496,7 +521,8 @@ function bandLabel(score: number): string {
   if (score >= 60) return "good evidence";
   if (score >= 40) return "mixed evidence";
   if (score >= 20) return "thin evidence";
-  return "very thin evidence";
+  if (score > 0) return "very thin evidence";
+  return "no traceable evidence";
 }
 
 /**

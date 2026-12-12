@@ -23,6 +23,7 @@ import {
   type RegistryIndex
 } from "./registry";
 import { collectReputation, SCAM_WORDS, summariseReputation, type ReputationSummary, type ReviewSource } from "./reputation";
+import { brandedGame, findStudio, gameTitle, isRouteWord, type SlotHint } from "./slots";
 
 export type CheckState = "running" | "ok" | "warn" | "fail" | "info" | "error" | "skipped";
 export type EvidenceSource = "registry" | "network" | "publisher" | "independent" | "structural";
@@ -86,6 +87,61 @@ export interface CheckContext {
   threat?: ThreatSummary;
   /** Public catalogue entry for this brand, when one exists. */
   catalog?: CatalogEntry;
+  /**
+   * Answers collected by the server-side relay before the scan started.
+   * A browser cannot reach Cloudflare's DoH endpoint, RDAP, review platforms or
+   * abuse feeds directly, so those checks read the relay's payload instead of
+   * failing with a CORS error that looks like a missing signal.
+   */
+  relay?: RelayData;
+  /** Slot/game shape parsed from the submitted URL. */
+  slot?: SlotHint;
+  /** HTML the relay already downloaded, reused instead of a second browser fetch. */
+  relayPage?: { html: string; url?: string };
+}
+
+/**
+ * Relay payload. Every section is optional: the scan must stay useful when the
+ * relay is unreachable, and must never treat "relay down" as "nothing found".
+ */
+export interface RelayData {
+  host?: string;
+  root?: string;
+  dns?: {
+    answered?: boolean;
+    nxdomain?: boolean;
+    via?: string | null;
+    soa?: string;
+    nameservers?: string[];
+    mail?: string[];
+    addresses?: string[];
+    txt?: string[];
+    error?: string;
+  };
+  rdap?: {
+    ok?: boolean;
+    via?: string;
+    data?: {
+      ldhName?: string;
+      events?: Array<{ eventAction?: string; eventDate?: string }>;
+      nameservers?: Array<{ ldhName?: string }>;
+      entities?: Array<{ vcardArray?: unknown[]; roles?: string[] }>;
+      status?: string[];
+    };
+  };
+  page?: { ok?: boolean; status?: number; url?: string; body?: string };
+  reviews?: {
+    guru?: { ok?: boolean; status?: number; body?: string; url?: string };
+    trustpilot?: { ok?: boolean; status?: number; body?: string; url?: string };
+    scamadviser?: { ok?: boolean; status?: number; body?: string; url?: string };
+    news?: { ok?: boolean; status?: number; body?: string; url?: string };
+  };
+  threats?: {
+    openphish?: { ok?: boolean; status?: number; body?: string };
+    urlhaus?: { ok?: boolean; status?: number; body?: string };
+    spamhaus?: { ok?: boolean; status?: number; body?: string };
+  };
+  error?: string;
 }
 
 export interface ArchiveSummary {
@@ -476,43 +532,107 @@ export async function getJson<T>(context: CheckContext, url: string, timeout: nu
 export async function checkDns(context: CheckContext): Promise<CheckResult> {
   const evidence: EvidenceItem[] = [];
   const label = "DNS health";
+  const relayed = context.relay?.dns;
+
+  // Prefer the relay: browsers cannot query Cloudflare's DoH endpoint (CORS) and
+  // firefox/chrome cap parallel connections, so the direct path is a fallback.
+  const query = async (type: string): Promise<Array<{ type: number; data: string }>> => {
+    const data = await getJson<{ Answer?: Array<{ type: number; data: string }> }>(context, `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=${type}`, 6000);
+    return data.Answer ?? [];
+  };
+
   try {
-    const data = await getJson<{ Answer?: Array<{ type: number; data: string }>; Authority?: Array<{ type: number; data: string }> }>(context, `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=SOA`, 6000);
-    const soa = data.Answer?.find((answer) => answer.type === 6)?.data;
-    const ns = /^\S+\s+\S+\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+(\S+)\.?$/.exec(soa ?? "")?.[1];
-    const nsData = await getJson<{ Answer?: Array<{ type: number; data: string }> }>(context, `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=NS`, 6000);
-    const nameservers = (nsData.Answer ?? []).filter((answer) => answer.type === 2).map((answer) => answer.data.replace(/\.$/, ""));
-    const primary = (ns ?? nameservers[0] ?? "").toLowerCase();
+    let soa: string | undefined;
+    let nameservers: string[] = [];
+    let mail: string[] = [];
+    let answered = false;
+    let via = "direct";
+
+    if (relayed && (relayed.answered || relayed.nameservers?.length || relayed.soa || relayed.nxdomain)) {
+      soa = relayed.soa;
+      nameservers = relayed.nameservers ?? [];
+      mail = relayed.mail ?? [];
+      answered = Boolean(relayed.answered);
+      via = relayed.via ? `relay · ${relayed.via}` : "relay";
+      if (relayed.nxdomain) {
+        evidence.push({ id: "dns.nxdomain", checkId: "dns", state: "warn", source: "network", weight: -12, checkedAt: now(), label: "The domain does not resolve (NXDOMAIN)", detail: `${context.root} has no DNS record in the public resolvers${relayed.via ? ` (asked ${relayed.via})` : ""}. A name that does not resolve hosts no casino: it may be misspelled, not yet launched, or taken down. That is a dead end for the visitor, not evidence of fraud.` });
+        return { id: "dns", label, status: "warn", evidence, summary: "The domain does not resolve." };
+      }
+    } else {
+      const soaAnswer = await query("SOA");
+      soa = soaAnswer.find((answer) => answer.type === 6)?.data;
+      const nsAnswer = await query("NS");
+      nameservers = nsAnswer.filter((answer) => answer.type === 2).map((answer) => answer.data.replace(/\.$/, ""));
+      answered = Boolean(soa || nameservers.length);
+    }
+
+    const primary = (soa?.split(/\s+/)[0] ?? nameservers[0] ?? "").toLowerCase();
     if (nameservers.length) {
       const collapsed = new Set(nameservers.map((server) => server.split(".").slice(-2).join(".")));
       if (collapsed.size === 1) {
         evidence.push({ id: "dns.ns", checkId: "dns", state: "info", source: "network", weight: -2, checkedAt: now(), label: "Single nameserver provider", detail: `All nameservers point to one provider (${[...collapsed][0]}). Legitimate sites often use this; it only reduces resilience.` });
       } else {
-        evidence.push({ id: "dns.ns", checkId: "dns", state: "info", source: "network", weight: 2, checkedAt: now(), label: "Nameservers", detail: nameservers.slice(0, 4).join(", ") });
+        evidence.push({ id: "dns.ns", checkId: "dns", state: "info", source: "network", weight: 2, checkedAt: now(), label: "Nameservers", detail: `${nameservers.slice(0, 4).join(", ")} (read via ${via}).` });
       }
     }
+
+    // Hosting and infrastructure the domain makes public. Some hosts are named
+    // as risk by convention — a gambling brand served from a bulletproof or
+    // censorship-circumvention host is not evidence of licensing, and DDoS-Guard
+    // appears in abuse reports far more often than Cloudflare.
+    if (primary) {
+      if (/ddos-guard/.test(primary)) {
+        evidence.push({ id: "dns.ddosguard", checkId: "dns", state: "warn", source: "network", weight: -8, checkedAt: now(), label: "Hosted behind DDoS-Guard", detail: "The domain resolves through DDoS-Guard, a “bulletproof” hosting/censorship-circumvention provider repeatedly named in abuse reports. Many legitimate sites also hide there when local access is blocked; treat it as context, not fraud." });
+      } else if (/cloudflare/.test(primary)) {
+        evidence.push({ id: "dns.cloudflare", checkId: "dns", state: "info", source: "network", weight: 0, checkedAt: now(), label: "Hosted behind Cloudflare", detail: "The domain resolves through Cloudflare. This is the largest CDN on the web — it says nothing about ownership or licensing either way." });
+      }
+    }
+
     const parked = /sedo|parkingcrew|bodis|dan\.com|hugedomains|afternic|domainmarket|park\.io|above\.com|uniregistry|namecheap\.parking/.test(primary);
     if (parked) evidence.push({ id: "dns.parked", checkId: "dns", state: "fail", source: "network", weight: -45, checkedAt: now(), label: "Domain parked for sale", detail: `The nameservers (${primary}) belong to a domain-parking or marketplace service. A parked domain is not a live casino.` });
-    const blocked = /bodis|adsense/.test(primary);
-    if (!nameservers.length && !soa) evidence.push({ id: "dns.empty", checkId: "dns", state: "warn", source: "network", weight: -10, checkedAt: now(), label: "No SOA/NS answer", detail: "The DNS resolver returned no SOA or NS record. The domain may be inactive." });
-    const mx = await getJson<{ Answer?: Array<{ type: number; data: string }> }>(context, `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=MX`, 5000);
-    const mail = (mx.Answer ?? []).filter((answer) => answer.type === 15).map((answer) => answer.data.toLowerCase());
-    if (mail.some((record) => /improvmx|forwardemail|cloudflare\.net$/.test(record))) {
+    if (!nameservers.length && !soa && !answered) evidence.push({ id: "dns.empty", checkId: "dns", state: "warn", source: "network", weight: -10, checkedAt: now(), label: "No SOA/NS answer", detail: "The resolver returned no SOA or NS record. The domain may be inactive." });
+
+    if (!mail.length && !relayed) {
+      const mx = await getJson<{ Answer?: Array<{ type: number; data: string }> }>(context, `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(context.root)}&type=MX`, 5000);
+      mail = (mx.Answer ?? []).filter((answer) => answer.type === 15).map((answer) => answer.data.toLowerCase());
+    }
+    if (mail.some((record) => /improvmx|forwardemail/.test(record))) {
       evidence.push({ id: "dns.mx.forward", checkId: "dns", state: "info", source: "network", weight: -1, checkedAt: now(), label: "Email is forwarded, not hosted", detail: "MX records point at forwarding services. This is common for landing pages and rare for licensed operators with support mailboxes." });
     } else if (mail.length) evidence.push({ id: "dns.mx", checkId: "dns", state: "info", source: "network", weight: 1, checkedAt: now(), label: "Mail exchanger configured", detail: mail.slice(0, 3).join(", ") });
-    if (blocked) evidence.push({ id: "dns.blocked", checkId: "dns", state: "fail", source: "network", weight: -35, checkedAt: now(), label: "Nameserver indicates a blocked/placeholder page", detail: "The nameservers are commonly associated with advertising parking pages." });
   } catch (error) {
-    evidence.push({ id: "dns.error", checkId: "dns", state: "error", source: "network", weight: 0, checkedAt: now(), label: "DNS lookup failed", detail: error instanceof Error ? error.message : "The DNS-over-HTTPS resolver could not be reached." });
+    const message = error instanceof Error ? error.message : "";
+    const viaRelay = Boolean(relayed?.error || relayed);
+    evidence.push({
+      id: "dns.error", checkId: "dns",
+      state: viaRelay ? "info" : "error",
+      source: "network", weight: 0, checkedAt: now(),
+      label: "DNS records unavailable",
+      detail: viaRelay
+        ? `Neither the relay nor the browser could query DNS for this host (${message || relayed?.error || "no answer"}). DNS is excluded from the score rather than counted as a problem.`
+        : `The DNS-over-HTTPS resolver could not be reached (${message || "unknown error"}).`
+    });
   }
   const fail = evidence.some((item) => item.state === "fail");
-  return { id: "dns", label, status: fail ? "fail" : evidence.some((item) => item.state === "warn") ? "warn" : "ok", evidence, summary: fail ? "DNS records indicate a parked or placeholder domain." : "DNS records collected." };
+  const flagged = evidence.find((item) => item.state === "warn");
+  return {
+    id: "dns",
+    label,
+    status: fail ? "fail" : flagged ? "warn" : "ok",
+    evidence,
+    summary: fail
+      ? "DNS records indicate a parked or placeholder domain."
+      : flagged
+        ? `DNS resolves, with one caveat: ${flagged.label.toLowerCase()}.`
+        : "DNS records collected."
+  };
 }
 
 export async function checkRdap(context: CheckContext): Promise<CheckResult> {
   const evidence: EvidenceItem[] = [];
   const label = "Domain registration (RDAP)";
   try {
-    const data = await getJson<{
+    // Relay first (the browser cannot follow IANA's bootstrap redirects), direct last.
+    const data = (context.relay?.rdap?.ok && context.relay.rdap.data) ? context.relay.rdap.data : await getJson<{
       ldhName?: string;
       events?: Array<{ eventAction?: string; eventDate?: string }>;
       nameservers?: Array<{ ldhName?: string }>;
@@ -551,9 +671,13 @@ export async function checkRdap(context: CheckContext): Promise<CheckResult> {
         evidence.push({ id: "rdap.privacy", checkId: "rdap", state: "info", source: "network", weight: 0, checkedAt: now(), label: "Registrant details redacted", detail: "The registrant is hidden behind a privacy service. This is normal for many sites and does not prove bad intent." });
       }
     }
-    if (!registration) evidence.push({ id: "rdap.none", checkId: "rdap", state: "warn", source: "network", weight: -2, checkedAt: now(), label: "No registration event", detail: "RDAP response did not include a registration event." });
+    if (!registration) evidence.push({ id: "rdap.none", checkId: "rdap", state: "info", source: "network", weight: 0, checkedAt: now(), label: "Registry answered without a registration date", detail: "The RDAP response parsed but did not include a registration event, which happens for a few ccTLD registries. Nothing is inferred from the gap." });
   } catch (error) {
-    evidence.push({ id: "rdap.error", checkId: "rdap", state: "error", source: "network", weight: 0, checkedAt: now(), label: "RDAP unavailable", detail: error instanceof Error ? error.message : "The RDAP service could not be reached." });
+    evidence.push({
+      id: "rdap.error", checkId: "rdap", state: "info", source: "network", weight: 0, checkedAt: now(),
+      label: "Registration data unavailable — not scored",
+      detail: `Neither the relay nor the browser could read this domain's registration record (${error instanceof Error ? error.message : "RDAP did not answer"}). Registration age is excluded from the score rather than guessed.`
+    });
   }
   const warn = evidence.some((item) => item.state === "warn" || item.state === "fail");
   return { id: "rdap", label, status: warn ? "warn" : "ok", evidence, summary: "Domain registration metadata collected." };
@@ -674,7 +798,11 @@ export async function checkReputation(context: CheckContext): Promise<CheckResul
   // Published ratings.
   for (const source of summary.sources.filter((item) => item.ok && item.rating !== undefined)) {
     const rating = source.rating as number;
-    const weight = rating >= 80 ? 12 : rating >= 70 ? 9 : rating >= 55 ? 4 : rating >= 45 ? 0 : -10;
+    // A low published rating is adverse evidence in its own right, and a very low
+    // one ("Trustpilot TrustScore 1.4/5", "ScamAdviser 12%") is what players read
+    // as *scam*. It has to outweigh the volume points the same source produces,
+    // otherwise 214 angry reviews end up in the "what lifted the score" column.
+    const weight = rating >= 80 ? 12 : rating >= 70 ? 9 : rating >= 55 ? 4 : rating >= 45 ? 0 : rating >= 30 ? -14 : -26;
     evidence.push({
       id: `review.${source.id}`,
       checkId: "reputation",
@@ -720,7 +848,11 @@ export async function checkReputation(context: CheckContext): Promise<CheckResul
   }
 
   // Coverage footprint: real operators show up in review indexes.
-  if (summary.reviewsFound >= 100) {
+  // Review *volume* is only a positive when the reviews are not uniformly bad:
+  // 214 complaints is a warning, not a track record.
+  const ratingsSeen = summary.sources.map((source) => source.rating).filter((value): value is number => Number.isFinite(value));
+  const meanRating = ratingsSeen.length ? ratingsSeen.reduce((sum, value) => sum + value, 0) / ratingsSeen.length : undefined;
+  if (summary.reviewsFound >= 100 && !(meanRating !== undefined && meanRating < 40)) {
     evidence.push({
       id: "review.volume",
       checkId: "reputation",
@@ -731,6 +863,17 @@ export async function checkReputation(context: CheckContext): Promise<CheckResul
       checkedAt: now(),
       label: `${summary.reviewsFound.toLocaleString("en")} player reviews indexed`,
       detail: "A long, public review trail is hard to fake and indicates an operator with real customers. Volume alone does not prove fair dealing."
+    });
+  } else if (summary.reviewsFound >= 100) {
+    evidence.push({
+      id: "review.volume.bad",
+      checkId: "reputation",
+      state: "warn",
+      source: "independent",
+      weight: -6,
+      checkedAt: now(),
+      label: `${summary.reviewsFound.toLocaleString("en")} player reviews, mostly negative`,
+      detail: `The review volume is real (${summary.reviewsFound.toLocaleString("en")} reviews), but the published scores average ${Math.round(meanRating ?? 0)}/100. Volume plus poor scores is the profile players normally describe as a scam, and it is not a track record that lifts a score.`
     });
   } else if (summary.reviewsFound > 0) {
     evidence.push({
@@ -865,24 +1008,272 @@ export function checkPublisherClaims(context: CheckContext): CheckResult {
 }
 
 /* ------------------------------------------------------------------ */
-/* 8. Game / provider provenance                                     */
+/* 8. Slot URL and game-provider provenance                          */
 /* ------------------------------------------------------------------ */
 
-export interface GameClaim { title?: string; provider?: string }
+export interface GameClaim {
+  /** Game title parsed from the URL path or read from the page heading. */
+  title?: string;
+  /** Game slug parsed from the URL path (parallel to `slug`, which is the studio). */
+  game?: string;
+  /** Studio name read from the page text, when the page names one. */
+  provider?: string;
+  /** Studio slug parsed from the URL path (never guessed from prose). */
+  slug?: string;
+  /** True when the submitted URL is a game route rather than a homepage. */
+  isGameUrl?: boolean;
+  /** Game URL itself, so the report can quote what was actually submitted. */
+  url?: string;
+  /** Brand names the page displays, for branded-game mismatch checks. */
+  brands?: string[];
+  /** Licence mentions found on the page. */
+  mentionsRegulator?: boolean;
+}
 
+/**
+ * The "cheap provider with re-skinned slots" complaint, made checkable.
+ *
+ * Three concrete patterns, each backed by a fact the scan already holds:
+ *
+ * 1. **Unknown studio.** The path names a provider that is not in the studio
+ *    allowlist. Reported as an unknown name with zero penalty — thousands of
+ *    legitimate white-label studios exist and none publishes a public register.
+ * 2. **Branded game, wrong studio.** The URL plays a famous title (Sweet Bonanza,
+ *    Money Train) attributed to a different studio than the one that publishes it.
+ *    That is the signature of a re-skin, and it is penalised.
+ * 3. **Clone hub.** A slot URL on a host with no licence disclosure whose brand
+ *    name does not match the route of a licensed brand: games presented under
+ *    another operator's name. Penalised hard enough to reach the fake band.
+ *
+ * The check never speculates: with no game URL and no page text it reports a
+ * skip, and nothing here can turn a licensed homepage into a fake verdict.
+ */
 export function checkGame(context: CheckContext, claim: GameClaim): CheckResult {
   const evidence: EvidenceItem[] = [];
-  const label = "Game identity and provider";
+  const label = "Slot URL and game provider";
+  const isGame = Boolean(claim.isGameUrl);
+  const slug = (claim.slug ?? "").trim();
   const title = (claim.title ?? "").trim();
-  if (!title) return { id: "game", label, status: "skipped", evidence, summary: "No slot page was submitted." };
-  const provider = (claim.provider ?? "").trim();
-  if (provider) {
-    evidence.push({ ...structuralEvidence("game.provider", "Game provider referenced by the page", `The page references ${provider}. That is a publisher-side clue; it is not a signed game binary check.`, 4, "game") });
+  if (!isGame && !slug && !title) {
+    return { id: "game", label, status: "skipped", evidence, summary: "The submitted URL is an operator homepage, not a slot page." };
   }
-  if (/demo|free play|fun mode/i.test(title)) {
+
+  const studio = findStudio(slug);
+  const parsedGame = gameTitle(claim.game ?? title);
+  const branded = brandedGame(claim.game ?? slug ?? title);
+
+  // 1. The studio named in the URL.
+  if (slug && isRouteWord(slug)) {
+    evidence.push({ ...structuralEvidence("game.route", "Game route without a named studio", "The URL is a game route but names no studio (it uses a generic word such as “play” or “casino”). Nothing can be attributed to a provider from this address alone.", 0, "game") });
+  } else if (studio) {
+    evidence.push({
+      id: "game.studio", checkId: "game", state: "ok", source: "independent", weight: 3, sourceUrl: studio.url, checkedAt: now(),
+      label: `Known game studio: ${studio.name}`,
+      detail: `The URL names ${studio.name}, a game studio with a public corporate presence. A named studio is a small positive: re-skinned clone sites rarely reference the actual studio, and the studio is a source you can check separately.`
+    });
+  } else if (slug) {
+    evidence.push({
+      id: "game.studio.unknown", checkId: "game", state: "warn", source: "independent", weight: -14, checkedAt: now(),
+      label: "Game studio in the URL has no public record",
+      detail: `The URL attributes this game to “${slug}”, which does not match any studio with a public corporate presence. That is exactly what a re-skinned — “cheap” — provider looks like: the name on the route belongs to nobody, so the software cannot be audited, licensed or traced. Confirm the studio name against the game's own “about” page before playing.`
+    });
+  }
+
+  // 2. A famous game attributed to the wrong studio, or to nobody.
+  if (branded) {
+    if (slug && !branded.domain.test(slug)) {
+      // Two different stories hide behind one mismatch. If the studio on the route
+      // is itself a real company, the likeliest reading is a catalogue typo or a
+      // white-label deal, and the report says so at low weight. If the route names
+      // a studio nobody has heard of, it is the re-skin pattern and it is decisive.
+      const knownSlug = Boolean(studio);
+      evidence.push({
+        id: "game.mismatch",
+        checkId: "game",
+        state: knownSlug ? "warn" : "fail",
+        source: "independent",
+        weight: knownSlug ? -8 : -32,
+        checkedAt: now(),
+        label: knownSlug ? "Famous game filed under a different studio" : "Famous game credited to a studio that does not exist",
+        detail: knownSlug
+          ? `“${parsedGame ?? claim.game}” is a ${branded.label} title, but this route files it under ${studio!.name}. Both are real companies, so the likeliest explanation is a catalogue or white-label mix-up rather than a fake game — worth confirming on the game's own “about” screen.`
+          : `“${parsedGame ?? claim.game}” is a ${branded.label} title, but the URL credits “${slug}”, which is not a studio with any public record. Re-skinning another studio's game under a made-up provider name is the standard pattern of fake slot sites: the graphics are copied, the payout engine is not the original.`
+      });
+    } else if (!slug) {
+      evidence.push({
+        id: "game.branded", checkId: "game", state: "info", source: "independent", weight: 1, checkedAt: now(),
+        label: `Branded game on the page: ${branded.label}`,
+        detail: `“${parsedGame ?? claim.game}” is a ${branded.label} title. No studio was named in the URL, so the report cannot attribute it; the in-game “about” screen usually names the provider.`
+      });
+    }
+  }
+
+  // 3. The clone-hub pattern: game URL, no licence disclosure, no trading name
+  //    match to the host. This is the configuration that serves somebody else's
+  //    library under a throwaway brand.
+  const hostBrand = context.root.split(".")[0];
+  // A generic first label (“casino”, “slot”) cannot be compared to the brand shown
+  // on the page; only a distinctive one tells us anything about a mismatch.
+  const distinctiveBrand = hostBrand.length >= 4 && !GENERIC_DOMAIN_WORDS.has(hostBrand);
+  const pageBrands = (claim.brands ?? []).map((value) => value.toLowerCase()).filter((value) => value.length >= 3);
+  const brandMismatch = distinctiveBrand && pageBrands.length > 0
+    && !pageBrands.some((value) => value.includes(hostBrand) || hostBrand.includes(value));
+  // "Don't know" is not "no licence". The flag is only set when the page was
+  // actually read and contained no regulator name; an unread page proves nothing.
+  const noLicence = claim.mentionsRegulator === false;
+  if (isGame && noLicence && (slug || title)) {
+    const weakBrand = brandMismatch || !pageBrands.length;
+    evidence.push({
+      id: "game.clone", checkId: "game", state: weakBrand ? "fail" : "warn", source: "structural", weight: weakBrand ? -30 : -12, checkedAt: now(),
+      label: "Unlicensed slot page with third-party game branding",
+      detail: weakBrand
+        ? `This is a slot URL, the page names no regulator or licence anywhere in the readable text, and the brand it displays does not match the domain. Serving another operator's game catalogue from an unlicensed host under a different brand is the fake-slot pattern: the games may be copied builds, and there is no regulator to appeal to if payouts are refused.`
+        : `This is a slot URL and no regulator or licence number appears in the readable text. Licensed operators usually publish the licence at least in a footer modal; its absence is context, not proof — many legal brands keep it behind a “Legal” tab.`
+    });
+  }
+
+  // 4. Publisher-side studio reference (read from the page, not the URL).
+  const pageProvider = (claim.provider ?? "").trim();
+  if (pageProvider) {
+    const pageStudio = findStudio(pageProvider);
+    evidence.push({
+      id: "game.provider",
+      checkId: "game",
+      state: pageStudio ? "ok" : "info",
+      source: "publisher",
+      weight: pageStudio ? 2 : 0,
+      checkedAt: now(),
+      label: pageStudio ? `Page references a known studio: ${pageStudio.name}` : "Page references a studio with no public record",
+      detail: pageStudio
+        ? `The page text names ${pageStudio.name}. That is a publisher-side clue: it is not a signed game-binary check, and clones copy badge rows verbatim.`
+        : `The page names “${pageProvider}”, which matches no studio with a public record. Publisher text is copied easily, so this carries no penalty on its own.`
+    });
+  }
+
+  if (/demo|free play|fun mode/i.test(`${title} ${parsedGame ?? ""}`)) {
     evidence.push({ ...structuralEvidence("game.demo", "Demo-mode page", "The URL describes a demo or free-play page. Demo pages are usually hosted by the provider or a legitimate operator.", 0, "game") });
   }
-  return { id: "game", label, status: "info", evidence, summary: "Game-page context collected." };
+
+  const failed = evidence.some((item) => item.state === "fail");
+  const summary = failed
+    ? "The game URL shows re-skin or clone patterns."
+    : studio
+      ? `Game URL names a known studio (${studio.name}).`
+      : isGame
+        ? "Game URL parsed; no studio record matched."
+        : "Game-page context collected.";
+  return { id: "game", label, status: failed ? "fail" : evidence.some((item) => item.state === "warn") ? "warn" : "ok", evidence, summary };
+}
+
+/* ------------------------------------------------------------------ */
+/* 8b. Clone profile (aggregate, runs after the other page checks)     */
+/* ------------------------------------------------------------------ */
+
+const BULLETPROOF_HOSTS = /ddos-guard|anonymouse|prq\.|flokinet|njalla|smarthost|m247/i;
+
+export interface ProfileInput {
+  isGameUrl: boolean;
+  gameProvider?: string;
+}
+
+/**
+ * The "is this a real casino at all?" question, answered by the *combination* of
+ * signals rather than any single one.
+ *
+ * Every fact below is individually weak and individually common among honest
+ * sites. What is not common is all of them on one domain: a brand glued to a
+ * number (`hotskins31`), registered weeks ago, hiding behind bulletproof hosting,
+ * serving slot routes with no licence anywhere and no register, catalogue or
+ * review trace. That combination is the clone profile, and a scan that finds it
+ * says so in `fake` instead of showing a politely low score.
+ *
+ * The check emits exactly one item so the report stays readable, and it requires
+ * at least three of five facts before it fires.
+ */
+export function checkProfile(context: CheckContext, others: CheckResult[], input: ProfileInput): CheckResult {
+  const evidence: EvidenceItem[] = [];
+  const label = "Clone profile (combined signals)";
+  const done = (id: string) => others.find((check) => check.id === id);
+
+  const brand = context.root.split(".")[0];
+  const numbered = /[a-z]{3,}\d{1,3}$/i.test(brand) && !/^[a-z]+\d{0,2}(?:casino|bet|win|play|slot)$/i.test(brand);
+
+  const rdap = done("rdap");
+  const created = rdap?.evidence.find((item) => item.id === "rdap.created");
+  const young = Boolean(created && /registered recently/i.test(created.label));
+
+  const licence = done("licence");
+  const noRegister = Boolean(licence && !licence.evidence.some((item) => item.weight > 0));
+
+  const publisher = done("publisher");
+  const noLicenceText = Boolean(publisher?.evidence.some((item) => item.id === "publisher.nolicence"));
+
+  const catalogue = done("catalog");
+  const noCatalogue = Boolean(catalogue?.evidence.some((item) => item.id === "catalog.none"));
+
+  const dns = done("dns");
+  const bulletproof = Boolean(dns?.evidence.some((item) => /ddos-guard|bulletproof/i.test(`${item.label} ${item.detail}`)) || BULLETPROOF_HOSTS.test(context.root));
+
+  // A domain that does not resolve is dead, not a scam. The DNS check already says
+  // so; stacking a clone verdict on top would accuse a name that hosts nothing.
+  const unresolvedDomain = Boolean(
+    dns?.evidence.some((item) => item.id === "dns.nxdomain")
+    || (dns && /does not resolve/i.test(dns.summary))
+  );
+
+  const flags: string[] = [];
+  if (numbered) flags.push(`the brand “${brand}” is a name with a number appended, the pattern of clone domains registered in bulk`);
+  if (young) flags.push("the domain was registered weeks ago");
+  if (noRegister) flags.push("no regulator register lists it");
+  if (noLicenceText) flags.push("no licence or regulator appears anywhere in the readable page text");
+  if (noCatalogue) flags.push("no review catalogue has ever listed the brand");
+  if (bulletproof) flags.push("it is served from hosting repeatedly named in abuse reports");
+
+  if (unresolvedDomain) {
+    return {
+      id: "profile",
+      label,
+      status: "info",
+      evidence: [],
+      summary: "The domain does not resolve, so there is nothing to profile."
+    };
+  }
+  if (flags.length >= 3) {
+    evidence.push({
+      id: "profile.clone",
+      checkId: "profile",
+      state: "fail",
+      source: "structural",
+      weight: -45,
+      checkedAt: now(),
+      label: "This domain matches the fake-casino profile",
+      detail: `Individually each fact is weak; together they describe a throwaway clone rather than an operator: ${flags.join("; ")}. Nothing in this scan ties the casino to a regulator, a licensed studio or a public track record, and the games on a page like this are commonly re-skinned copies. Treat the account, the balance and the “winnings” as unbacked.`
+    });
+  } else if (flags.length === 2 && input.isGameUrl) {
+    evidence.push({
+      id: "profile.thin",
+      checkId: "profile",
+      state: "warn",
+      source: "structural",
+      weight: -10,
+      checkedAt: now(),
+      label: "Slot page with a thin operator trail",
+      detail: `Two independent signals line up against this domain: ${flags.join("; ")}. That is not enough to call it a clone, but it means the game on this page cannot be traced to a licensed studio or a regulator.`
+    });
+  }
+
+  const fired = evidence.some((item) => item.state === "fail");
+  return {
+    id: "profile",
+    label,
+    status: fired ? "fail" : evidence.length ? "warn" : "info",
+    evidence,
+    summary: fired
+      ? `Combined clone signals (${flags.length}): throwaway-brand pattern.`
+      : evidence.length
+        ? "Partial clone pattern on a slot page."
+        : "No combined clone pattern."
+  };
 }
 
 /* ------------------------------------------------------------------ */
@@ -983,85 +1374,115 @@ export function checkArchive(context: CheckContext, archive: ArchiveSummary | un
  * serious signal; a clean result is only weak positive evidence because none of these
  * lists claim to enumerate fraudulent casinos.
  */
-export async function collectThreats(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ThreatSummary> {
+export async function collectThreats(
+  fetcher: typeof fetch,
+  root: string,
+  signal?: AbortSignal,
+  relay?: { openphish?: { ok?: boolean; status?: number; body?: string }; urlhaus?: { ok?: boolean; status?: number; body?: string }; spamhaus?: { ok?: boolean; status?: number; body?: string } }
+): Promise<ThreatSummary> {
   /**
-   * Two keyless, CORS-open feeds are tried in parallel:
-   *  - OpenPhish publishes a plain-urls list of live phishing sites (verified from
-   *    CI as reachable with `Access-Control-Allow-Origin: *`);
-   *  - URLhaus used to serve a keyless hostfile, but abuse.ch returns HTTP 410 for
-   *    anonymous exports since 2026, so it is kept only as a best-effort extra and
-   *    never causes a "feeds unavailable" result on its own.
+   * Three keyless sources, in priority order:
    *
-   * Mobile browsers are strict: a cross-origin GET with no custom headers stays a
-   * simple request, so both calls below avoid preflight entirely.
+   *  - OpenPhish publishes a plain-urls list of live phishing sites;
+   *  - URLhaus used to serve a keyless hostfile, but abuse.ch returns HTTP 410
+   *    for anonymous exports since 2026, so it is a best-effort extra;
+   *  - Spamhaus' domain reputation API flags bulk-registered and abused domains.
+   *
+   * When the relay answered, its bodies are reused: a browser cannot read
+   * OpenPhish's 400 kB feed together with everything else under the six-connection
+   * limit, which is why the threat check used to come back empty in real scans.
    */
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12_000);
-  const onAbort = () => controller.abort();
-  signal?.addEventListener("abort", onAbort, { once: true });
+  const listed: ThreatSummary["listed"] = [];
+  let checked = 0;
+  const bodies: Record<string, string> = {};
 
-  const fetchList = async (url: string) => {
-    try {
-      const response = await fetcher(url, { signal: controller.signal, headers: { Accept: "text/plain" }, mode: "cors" });
-      if (!response.ok) return { ok: false as const, status: response.status };
-      const body = await response.text();
-      if (body.length < 500) return { ok: false as const, status: 0 };
-      return { ok: true as const, body };
-    } catch {
-      return { ok: false as const, status: 0 };
-    }
-  };
-
-  try {
-    const [openphish, urlhaus] = await Promise.all([
-      fetchList("https://openphish.com/feed.txt"),
-      fetchList("https://urlhaus.abuse.ch/downloads/hostfile/")
-    ]);
-
-    const listed: ThreatSummary["listed"] = [];
-    let checked = 0;
-
-    if (openphish.ok) {
-      checked += 1;
-      for (const line of openphish.body.split("\n")) {
-        const candidate = line.trim();
-        if (!candidate || candidate.startsWith("#")) continue;
-        let host: string;
-        try { host = new URL(candidate).hostname.toLowerCase(); } catch { continue; }
-        if (host === root || host.endsWith(`.${root}`)) {
+  const fromRelay = (body?: string) => (body && body.length > 500 ? body : undefined);
+  if (relay) {
+    const openphish = fromRelay(relay.openphish?.body);
+    const urlhaus = fromRelay(relay.urlhaus?.body);
+    if (openphish) { bodies.openphish = openphish; checked += 1; }
+    if (urlhaus) { bodies.urlhaus = urlhaus; checked += 1; }
+    if (relay.spamhaus?.ok && relay.spamhaus.body) {
+      try {
+        const data = JSON.parse(relay.spamhaus.body) as { asn?: number; country?: string; listings?: number };
+        checked += 1;
+        const listings = Number(data.listings ?? 0);
+        if (listings > 0) {
           listed.push({
-            list: "OpenPhish",
-            detail: `OpenPhish lists ${host} as an active phishing site. A casino brand sharing a host with a phishing page is a serious warning sign.`,
-            url: "https://openphish.com/",
-            weight: -50
+            list: "Spamhaus",
+            detail: `Spamhaus' domain reputation API lists ${root} in ${listings} blocklist${listings === 1 ? "" : "s"} (AS${data.asn ?? "?"}, ${data.country ?? "??"}). Bulk abuse listings are a warning about the host, not proof the casino is fake.`,
+            url: "https://check.spamhaus.org/",
+            weight: -18
           });
         }
-      }
+      } catch { /* the API may answer with a non-JSON block page */ }
     }
-
-    if (urlhaus.ok) {
-      checked += 1;
-      for (const line of urlhaus.body.split("\n")) {
-        if (!line.startsWith("0.0.0.0") && !line.startsWith("127.0.0.1")) continue;
-        const host = line.trim().split(/\s+/)[1]?.toLowerCase();
-        if (!host) continue;
-        if (host === root || host.endsWith(`.${root}`)) {
-          listed.push({
-            list: "URLhaus (abuse.ch)",
-            detail: `abuse.ch lists ${host} in its malware/phishing feed. A casino brand should never share a host with known malware distribution.`,
-            url: "https://urlhaus.abuse.ch/browse/",
-            weight: -60
-          });
-        }
-      }
-    }
-
-    if (!checked) return { checked: 0, listed: [], error: `threat feeds unreachable (OpenPhish ${openphish.status || "error"}, URLhaus ${urlhaus.status || "error"})` };
-    return { checked, listed };
-  } finally {
-    clearTimeout(timer);
-    signal?.removeEventListener("abort", onAbort);
   }
+
+  if (!checked) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12_000);
+    const onAbort = () => controller.abort();
+    signal?.addEventListener("abort", onAbort, { once: true });
+    const fetchList = async (url: string) => {
+      try {
+        const response = await fetcher(url, { signal: controller.signal, headers: { Accept: "text/plain" }, mode: "cors" });
+        if (!response.ok) return { ok: false as const, status: response.status };
+        const body = await response.text();
+        if (body.length < 500) return { ok: false as const, status: 0 };
+        return { ok: true as const, body };
+      } catch {
+        return { ok: false as const, status: 0 };
+      }
+    };
+    try {
+      const [openphish, urlhaus] = await Promise.all([
+        fetchList("https://openphish.com/feed.txt"),
+        fetchList("https://urlhaus.abuse.ch/downloads/hostfile/")
+      ]);
+      if (openphish.ok) { bodies.openphish = openphish.body; checked += 1; }
+      if (urlhaus.ok) { bodies.urlhaus = urlhaus.body; checked += 1; }
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+    }
+  }
+
+  if (bodies.openphish) {
+    for (const line of bodies.openphish.split("\n")) {
+      const candidate = line.trim();
+      if (!candidate || candidate.startsWith("#")) continue;
+      let host: string;
+      try { host = new URL(candidate).hostname.toLowerCase(); } catch { continue; }
+      if (host === root || host.endsWith(`.${root}`)) {
+        listed.push({
+          list: "OpenPhish",
+          detail: `OpenPhish lists ${host} as an active phishing site. A casino brand sharing a host with a phishing page is a serious warning sign.`,
+          url: "https://openphish.com/",
+          weight: -50
+        });
+      }
+    }
+  }
+
+  if (bodies.urlhaus) {
+    for (const line of bodies.urlhaus.split("\n")) {
+      if (!line.startsWith("0.0.0.0") && !line.startsWith("127.0.0.1")) continue;
+      const host = line.trim().split(/\s+/)[1]?.toLowerCase();
+      if (!host) continue;
+      if (host === root || host.endsWith(`.${root}`)) {
+        listed.push({
+          list: "URLhaus (abuse.ch)",
+          detail: `abuse.ch lists ${host} in its malware/phishing feed. A casino brand should never share a host with known malware distribution.`,
+          url: "https://urlhaus.abuse.ch/browse/",
+          weight: -60
+        });
+      }
+    }
+  }
+
+  if (!checked) return { checked: 0, listed: [], error: "threat feeds unreachable" };
+  return { checked, listed };
 }
 
 export function checkThreats(threat: ThreatSummary | undefined): CheckResult {

@@ -307,6 +307,55 @@ export async function fetchScamAdviser(fetcher: typeof fetch, root: string, sign
  * fetches to review platforms are blocked by CORS. Live checks are still attempted
  * for brands the snapshot does not cover yet.
  */
+/**
+ * Parses review pages that a server-side relay already fetched. Each section is
+ * the same HTML the direct path would have downloaded, so the parsing rules are
+ * identical — only the transport differs.
+ */
+export function reputationFromRelay(
+  root: string,
+  payload: { guru?: { ok?: boolean; status?: number; body?: string; url?: string }; trustpilot?: { ok?: boolean; status?: number; body?: string; url?: string }; scamadviser?: { ok?: boolean; status?: number; body?: string; url?: string }; news?: { ok?: boolean; status?: number; body?: string; url?: string } }
+): ReviewSource[] {
+  const fromHtml = (id: ReviewSource["id"], name: string, section?: { ok?: boolean; status?: number; body?: string; url?: string }): ReviewSource => {
+    if (!section?.ok || !section.body) return { id, name, ok: false, error: section?.status ? `HTTP ${section.status}` : "request failed" };
+    const text = toText(section.body);
+    if (/access denied|attention required|captcha|just a moment|are you a robot/i.test(text.slice(0, 1200))) {
+      return { id, name, ok: false, error: "blocked by bot protection" };
+    }
+    if (/page not found|404 not found|couldn't find|we can't find/i.test(text.slice(0, 400))) {
+      return { id, name, ok: false, error: "no listing for this brand" };
+    }
+    const parsed = parsePlatformRating(section.body, text);
+    // A platform page with no rating but real complaints text is still usable:
+    // "documented withdrawal complaints" is negative evidence on its own.
+    if (parsed.rating === undefined && parsed.reviewCount === undefined && !parsed.themes.length) {
+      return { id, name, ok: false, error: "no rating published" };
+    }
+    return {
+      id, name, ok: true, url: section.url, listingUrl: section.url,
+      rating: parsed.rating, reviewCount: parsed.reviewCount, complaints: parsed.complaints,
+      sentiment: parsed.themes.length && !parsed.positiveThemes.length ? "negative" : parsed.themes.length ? "mixed" : "positive",
+      themes: parsed.themes, positiveThemes: parsed.positiveThemes
+    };
+  };
+
+  const news: ReviewSource = (() => {
+    const section = payload.news;
+    const base: ReviewSource = { id: "news", name: "News coverage", ok: false };
+    if (!section?.ok || !section.body) return { ...base, error: section?.status ? `HTTP ${section.status}` : "request failed" };
+    const items = [...section.body.matchAll(/<item\b[\s\S]*?<\/item>/gi)].map((match) => match[0]);
+    const headlines = items.map((item) => decodeXml(item.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").trim()).filter(Boolean);
+    return { ...base, ok: true, headlines: headlines.slice(0, 8) };
+  })();
+
+  return [
+    fromHtml("casino-guru", "Casino Guru", payload.guru),
+    fromHtml("trustpilot", "Trustpilot", payload.trustpilot),
+    fromHtml("scamadviser", "ScamAdviser", payload.scamadviser),
+    news
+  ];
+}
+
 export async function collectReputation(
   fetcher: typeof fetch,
   root: string,

@@ -24,6 +24,7 @@ import {
   checkLicence,
   checkPopularity,
   checkPublisherClaims,
+  checkProfile,
   checkRdap,
   checkReputation,
   checkStructure,
@@ -44,7 +45,10 @@ import {
   type EvidenceItem
 } from "./checks";
 import { readPage, type PageRead } from "./page-reader";
-import { collectReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
+import { parseSlotUrl, type SlotHint } from "./slots";
+import { collectReputation, reputationFromRelay, summariseReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
+import { fetchRelay } from "./network";
+import type { RelayData } from "./checks";
 
 /**
  * User-facing verdicts answer one question: is this the real casino or not?
@@ -70,6 +74,8 @@ export interface ScanReport {
   /** Plain-language explanation of how the score was built, for the report UI. */
   explanation: ScoreExplanation;
   licenceMatches: LicenceRecord[];
+  /** Shape parsed from the submitted URL: home page, slot page, or sub-page. */
+  slot: SlotHint;
   page?: PageRead;
   registryGeneratedAt?: string;
   regulatorsChecked: number;
@@ -89,6 +95,11 @@ export interface ScanOptions {
   reviews?: ReviewDataset;
   /** Public casino catalogue snapshot (casino.ru and friends), discovery only. */
   catalog?: CatalogDataset;
+  /**
+   * Set false to skip the server-side relay and run browser-only checks (tests,
+   * offline use, and the fallback path when the relay is unavailable).
+   */
+  useRelay?: boolean;
 }
 
 /**
@@ -97,7 +108,7 @@ export interface ScanOptions {
  * what makes a scan feel slow, so the total is announced before the first result.
  */
 const EARLY_CHECKS = ["structure", "licence", "warnings", "coverage", "infra"];
-const PAGE_CHECKS = ["catalog", "claim", "entity", "publisher", "game"];
+const PAGE_CHECKS = ["catalog", "claim", "entity", "publisher", "game", "profile"];
 const NETWORK_CHECKS = ["dns", "rdap", "transport", "popularity", "reputation", "archive", "threat"];
 export const SCAN_CHECK_IDS = [...EARLY_CHECKS, ...PAGE_CHECKS, ...NETWORK_CHECKS];
 
@@ -112,7 +123,7 @@ const SUMMARIES: Record<ScanVerdict, string> = {
   real: "Several independent sources agree: a regulator lists this brand, its history is consistent with a real business, and nothing adverse was found. Licensing is evidence of authorisation, not a guarantee of fair payouts.",
   caution: "The brand exists, but at least one check needs a human look: a licence with an unusual status, mixed review sentiment, or supporting signals that do not fully agree. Open the flagged evidence and the linked primary sources.",
   unverified: "Most of the checks returned nothing usable — no register record, no review or news footprint, no archive history, and the network checks were blocked or unavailable. That is a gap in public data, not proof that the casino is fake. Re-run from a different network or check the regulator portal directly.",
-  fake: "Strong adverse evidence was found — an enforcement or warning record, a threat-feed listing, scam coverage naming this domain, or a lookalike pattern imitating a licensed brand. Open the linked primary sources before submitting any personal data."
+  fake: "Strong adverse evidence was found — an enforcement or warning record, a threat-feed listing, scam coverage naming this domain, a game URL that attributes a famous title to a studio that does not exist, or a lookalike pattern imitating a licensed brand. Open the linked primary sources before submitting any personal data."
 };
 
 export function scoreEvidence(evidence: EvidenceItem[]): number {
@@ -192,13 +203,21 @@ export function explainScore(evidence: EvidenceItem[], checks: CheckResult[]): S
     .filter((check) => check.status === "skipped" || check.status === "error")
     .map((check) => check.label);
   const hasLicence = evidence.some((item) => item.checkId === "licence" && item.weight > 0);
+  // Once the scan has found adverse evidence, "get a licence record" is not the
+  // useful next step — the user needs to know how to check the claim themselves.
+  const adverse = evidence.some((item) => item.checkId === "warnings" && item.state === "fail")
+    || evidence.some((item) => item.checkId === "threat" && item.state === "fail")
+    || evidence.some((item) => item.id === "profile.clone")
+    || evidence.some((item) => item.checkId === "reputation" && item.weight <= -20);
   const hasCatalog = evidence.some((item) => item.checkId === "catalog" && item.state === "ok");
   const hasReviews = evidence.some((item) => item.checkId === "reputation" && item.weight > 0);
-  const nextStep = hasLicence
-    ? hasReviews ? undefined : "A public review profile (Trustpilot, Casino Guru or the review catalogue) would add the strongest remaining evidence."
-    : hasCatalog
-      ? "A regulator record for the exact domain is the one thing that lifts this from “known brand” to “licensed”."
-      : "A regulator record, a catalogue review, or any independent review profile would move this out of the low-evidence band.";
+  const nextStep = adverse
+    ? "Open the flagged sources above before depositing anything: if a regulator or the studio behind the game does not list this operator, the “winnings” are only numbers on someone else's server."
+    : hasLicence
+      ? hasReviews ? undefined : "A public review profile (Trustpilot, Casino Guru or the review catalogue) would add the strongest remaining evidence."
+      : hasCatalog
+        ? "A regulator record for the exact domain is the one thing that lifts this from “known brand” to “licensed”."
+        : "A regulator record, a catalogue review, or any independent review profile would move this out of the low-evidence band.";
 
   return { positiveWeight, negativeWeight, lifted, unresolved, missing, nextStep };
 }
@@ -246,7 +265,20 @@ function decide(base: DecideInput): DecideOutput {
   const scamWarning = evidence.some((item) => item.id === "review.scamwarning");
   const lookalike = findLookalikes(hostname, index).length > 0 && !matches.length;
 
-  const adverse = warningListed || adverseStatus || decisiveNegative || threatListed || scamWarning || (lookalike && score < 45);
+  // A slot URL with no studio record and no licence is the clone shape. It is
+  // decisive on its own: the user explicitly asked "is this game real?", and the
+  // answer is "nobody can vouch for it".
+  const unvouchedGame = evidence.some((item) => item.id === "game.studio.unknown" || item.id === "game.mismatch")
+    && !matches.length
+    && !active;
+  // Documented scam coverage is named evidence, not a low score. When review or
+  // news sources name this exact brand as a scam, the verdict follows the sources.
+  const namedScam = evidence.some((item) => item.checkId === "reputation" && item.state === "warn" && item.weight <= -12);
+  // The clone profile: aggregated, not a single fact. checkProfile only emits it
+  // when several independent signals agree, so it is safe to treat as decisive.
+  const cloneProfile = evidence.some((item) => item.id === "profile.clone" && item.state === "fail");
+
+  const adverse = warningListed || adverseStatus || decisiveNegative || threatListed || scamWarning || namedScam || cloneProfile || (lookalike && score < 45);
 
   // Brand-level licensing: the same brand appears licensed in several jurisdictions even
   // though no register publishes this exact domain. Counting one family per jurisdiction
@@ -271,7 +303,10 @@ function decide(base: DecideInput): DecideOutput {
     // demonstrably serves a product here, which a parked or dead domain does not.
     evidence.some((item) => item.id === "publisher.live"),
     evidence.some((item) => item.checkId === "catalog" && item.state === "ok"),
-    evidence.some((item) => item.checkId === "claim" && item.state === "ok")
+    evidence.some((item) => item.checkId === "claim" && item.state === "ok"),
+    // A game URL that names a studio with a public corporate presence is its own
+    // family: the software on the page can be traced to a licenced vendor.
+    evidence.some((item) => item.id === "game.studio" && item.state === "ok")
   ];
   const signals = families.filter(Boolean).length;
   // A brand licensed in several jurisdictions is strongly corroborated even when the
@@ -279,6 +314,7 @@ function decide(base: DecideInput): DecideOutput {
   const multiJurisdictionBrand = licensedJurisdictions >= 2;
 
   if (adverse) return { verdict: "fake", score, signals, adverse };
+  if (unvouchedGame) return { verdict: "fake", score, signals, adverse };
 
   // Licensed and consistent with its own claims: real.
   if (active && exactDomain && score >= 50) return { verdict: "real", score, signals, adverse };
@@ -321,6 +357,19 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     signal: options.signal, fetcher: (options.fetcher ?? fetch).bind(globalThis), cache
   };
 
+  // One relay call fetches everything the browser cannot: DNS through a real
+  // resolver, RDAP, the page HTML, review platforms and abuse feeds. It runs
+  // before the page read so the page check can reuse the bytes.
+  const relay: RelayData | undefined = options.useRelay === false
+    ? undefined
+    : await fetchRelay(parsed.toString(), { signal: options.signal }).then((payload) => payload as RelayData | undefined).catch(() => undefined);
+  if (relay) context.relay = relay;
+  if (relay?.page?.ok && relay.page.body && relay.page.body.length > 200) {
+    // The relay page read is authoritative when it succeeded: it saw the same
+    // HTML the browser would have downloaded, without CORS or bot-wall variance.
+    context.relayPage = { html: relay.page.body, url: relay.page.url };
+  }
+
   const completed: CheckResult[] = [];
   const run = async (result: Promise<CheckResult> | CheckResult) => {
     const resolved = await result;
@@ -331,7 +380,12 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
 
   const pagePromise = options.readPage === false
     ? Promise.resolve<PageRead | undefined>(undefined)
-    : readPage(parsed.toString(), { fetcher: context.fetcher, signal: options.signal });
+    : readPage(parsed.toString(), {
+        fetcher: context.fetcher,
+        signal: options.signal,
+        html: context.relayPage?.html,
+        htmlUrl: context.relayPage?.url
+      });
 
   // Every network source is fetched in parallel and independently: one slow or
   // blocked third party must never delay or poison the rest of the report.
@@ -340,8 +394,12 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     `https://archive.org/wayback/available?url=${encodeURIComponent(root)}`,
     8_000
   ).catch(() => undefined);
-  const threatPromise = collectThreats(context.fetcher, root, options.signal).catch((): ThreatSummary => ({ checked: 0, listed: [], error: "threat feeds unreachable" }));
-  const reputationPromise = collectReputation(context.fetcher, root, options.signal, options.reviews);
+  const threatPromise = collectThreats(context.fetcher, root, options.signal, relay?.threats).catch((): ThreatSummary => ({ checked: 0, listed: [], error: "threat feeds unreachable" }));
+  const reputationPromise = (options.reviews?.brands?.[root] || !relay?.reviews)
+    ? collectReputation(context.fetcher, root, options.signal, options.reviews)
+    // The CI-collected snapshot beats live parsing when it covers this brand; the
+    // relay fills the gap for everything the snapshot has never seen.
+    : Promise.resolve(summariseReputation(reputationFromRelay(root, relay.reviews), root));
 
   // Registry-backed checks do not need the page, so they run while it is still loading.
   // That removes a full network round-trip from the critical path.
@@ -364,15 +422,26 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
   }
 
   const catalogEntry = findCatalogEntry(options.catalog, root, page?.operatorName ? [page.operatorName] : []);
+  // The URL itself is parsed, not just the page: a slot route is the only reliable
+  // way to know a game (and possibly a re-skin) is what the user asked about.
+  const slot = parseSlotUrl(parsed.toString());
   const pageSync: CheckResult[] = [
     checkCatalog(context, catalogEntry),
     checkClaimedLicenceNumber(url, context, page?.licenceNumber),
     checkClaimedEntity(context, page?.legalEntity),
     checkPublisherClaims(context),
-    checkGame(context, { title: page?.gameTitle, provider: page?.providerName })
+    checkGame(context, {
+      url: parsed.toString(),
+      isGameUrl: slot.isGame,
+      slug: slot.provider,
+      game: slot.game,
+      title: page?.gameTitle,
+      provider: page?.providerName,
+      brands: [page?.operatorName, page?.title].filter((value): value is string => Boolean(value)),
+      mentionsRegulator: page ? (page.data.licenceMentions?.length ?? 0) > 0 : undefined
+    }),
   ];
   for (const result of pageSync) await run(result);
-
   options.onCheckStart?.([...PAGE_CHECKS, ...NETWORK_CHECKS]);
   const networkChecks: Array<Promise<CheckResult>> = [
     checkDns(context),
@@ -404,8 +473,15 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     });
   }
 
+  // Runs last on purpose: it reads every other finding. A single young domain is
+  // not fraud, and a single numbered brand is not fraud — the combination of a
+  // brand-plus-number domain, a young registration, a slot URL, no licence
+  // disclosure and no register record is the clone profile, and it belongs in
+  // `fake`. It also needs the network checks (NXDOMAIN, hosting) to be present.
+  await run(checkProfile(context, completed, { isGameUrl: slot.isGame, gameProvider: slot.provider }));
+
   completed.sort((a, b) => {
-    const order = ["licence", "warnings", "claim", "entity", "structure", "dns", "rdap", "popularity", "reputation", "archive", "threat", "publisher", "game", "infra", "coverage", "transport"];
+    const order = ["licence", "warnings", "claim", "entity", "structure", "profile", "dns", "rdap", "popularity", "reputation", "archive", "threat", "publisher", "game", "infra", "coverage", "transport"];
     return order.indexOf(a.id) - order.indexOf(b.id);
   });
   const evidence = completed.flatMap((result) => result.evidence);
@@ -413,7 +489,7 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
   const regulators = registry.regulators.filter((regulator) => regulator.status === "synced");
   const recordsChecked = regulators.reduce((sum, regulator) => sum + regulator.licenceCount, 0);
   const base = {
-    url: parsed.toString(), hostname, root, checks: completed, evidence, licenceMatches,
+    url: parsed.toString(), hostname, root, checks: completed, evidence, licenceMatches, slot,
     page: page ?? undefined, registryGeneratedAt: registry.generatedAt,
     regulatorsChecked: regulators.length, recordsChecked, finishedAt: new Date().toISOString()
   };

@@ -1,0 +1,74 @@
+/**
+ * Network access for the scan.
+ *
+ * The tool runs entirely in the browser, which has two hard limits the earlier
+ * build kept hitting:
+ *
+ *  - **CORS.** Cloudflare's DoH endpoint, RDAP registries, review platforms and
+ *    abuse feeds do not all send `Access-Control-Allow-Origin`. From a browser
+ *    those requests fail, and the failure looked like "nothing found" — the
+ *    exact bug the report was silently suffering from.
+ *  - **Connection cap.** ~150 register rows, 8 cross-origin sources and a page
+ *    read in parallel trip the per-host connection limit, so checks that do
+ *    reach the network still time out.
+ *
+ * The relay is a small server-side function that answers one request with DNS,
+ * RDAP, page HTML, review pages and threat feeds already fetched. It is used
+ * first, with every direct request as a fallback, so the app keeps working when
+ * the relay is unreachable (offline, blocked, or its free quota exhausted).
+ */
+
+/**
+ * Hosted relay. In development the same contract is served by
+ * `scripts/relay-dev.mjs` behind Vite's `/relay` proxy, so local scans exercise
+ * every check even when the browser cannot reach supabase.co.
+ */
+const HOSTED_RELAY = "https://tpvurfuzsemfjbzhtsep.supabase.co/functions/v1/probe";
+// Node (tests) has no `location`; the value is only used by the browser build.
+const DEV_RELAY = import.meta.env.DEV && typeof location !== "undefined"
+  ? new URL("relay/probe", location.href.replace(/[?#].*$/, "")).toString()
+  : "";
+export const RELAY_URL = import.meta.env.DEV ? DEV_RELAY : HOSTED_RELAY;
+
+export type RelaySection = "dns" | "rdap" | "page" | "reviews" | "threats";
+
+/**
+ * Fetches the relay payload for a URL. Returns `undefined` — never throws — so a
+ * relay outage degrades to the browser-only checks instead of failing the scan.
+ */
+export async function fetchRelay(
+  target: string,
+  options: { signal?: AbortSignal; timeout?: number; section?: RelaySection } = {}
+): Promise<Record<string, unknown> | undefined> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error("relay timeout")), options.timeout ?? 30_000);
+  const onAbort = () => controller.abort(options.signal?.reason);
+  options.signal?.addEventListener("abort", onAbort, { once: true });
+  try {
+    const url = new URL(RELAY_URL);
+    url.searchParams.set("host", target);
+    if (options.section) url.searchParams.set("kind", options.section);
+    const response = await fetch(url.toString(), {
+      signal: controller.signal,
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) return undefined;
+    const data = await response.json() as Record<string, unknown>;
+    return data && typeof data === "object" ? data : undefined;
+  } catch {
+    return undefined;
+  } finally {
+    clearTimeout(timer);
+    options.signal?.removeEventListener("abort", onAbort);
+  }
+}
+
+/**
+ * Decides whether a failure is worth showing. A blocked or unreachable source is
+ * reported as *unavailable* and excluded from scoring; only a source that
+ * answered but returned nothing usable is "missing".
+ */
+export function isUnavailable(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  return /timeout|aborted|network|failed to fetch|load failed|cors|econn|enotfound/i.test(message);
+}

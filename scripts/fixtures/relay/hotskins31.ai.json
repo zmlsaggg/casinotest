@@ -1,0 +1,21 @@
+{
+  "host": "hotskins31.ai",
+  "root": "hotskins31.ai",
+  "page": {
+    "ok": true,
+    "status": 200,
+    "url": "https://hotskins31.ai/play/lucky-spins",
+    "body": "<!doctype html><html><head><title>HOTSKINS – the best winnings are only here!</title></head><body><div id=app></div><h1>Lucky Spins Deluxe</h1><p>Play hundreds of the best slots. Welcome bonus 100% up to 500 EUR. No deposit free spins.</p><p>Powered by SuperWin Games</p><p>18+ Play responsibly</p><footer>© 2026</footer><script src=/app.js></script></body></html>"
+  },
+  "reviews": {
+    "guru": { "ok": false, "status": 404, "body": "" },
+    "trustpilot": { "ok": true, "status": 200, "url": "https://www.trustpilot.com/review/hotskins31.ai", "body": "<html><body><h1>Hotskins is rated \"Bad\"</h1><p>TrustScore 1.4 out of 5, 214 reviews</p><p>Players report withdrawal problems, account blocked, no payout for 3 weeks, support does not reply. Scam warnings posted daily.</p></body></html>" },
+    "scamadviser": { "ok": true, "status": 200, "url": "https://www.scamadviser.com/check-website/hotskins31.ai", "body": "<html><body><p>Trust Score: 12% - this website may be a scam</p><p>Several negative reviews and complaints. Domain registered 4 months ago.</p></body></html>" },
+    "news": { "ok": true, "status": 200, "body": "<rss><channel><item><title>Hotskins casino scam warning issued by players</title></item></channel></rss>" }
+  },
+  "threats": {
+    "openphish": { "ok": true, "status": 200, "body": "# placeholder OpenPhish feed used by the local relay fixture\nhttps://example-phish.test/login\nhttps://hotskins31.ai/secure-login/verify\nhttps://another-phish.test/x\n# padding padding padding padding padding padding padding padding padding padding padding padding padding padding padding padding" },
+    "urlhaus": { "ok": false, "status": 410, "body": "" },
+    "spamhaus": { "ok": true, "status": 200, "body": "{\"asn\":209588,\"country\":\"DE\",\"listings\":1}" }
+  }
+}

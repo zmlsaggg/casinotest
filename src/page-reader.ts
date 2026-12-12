@@ -1,8 +1,12 @@
 /**
- * Reads the submitted page from the browser (CORS-permitting) and falls back to
- * a public read-only text proxy. Publisher text is never treated as proof — it is only
- * used to find claims (licence number, regulator, legal entity) that are then
- * checked against registers.
+ * Reads the submitted page. Three sources, tried in order of reliability:
+ *
+ *  1. HTML already fetched by the relay (no CORS, full headers, follows redirects);
+ *  2. a direct browser fetch, for sites that send `Access-Control-Allow-Origin`;
+ *  3. the public read-only text reader, for client-rendered shells.
+ *
+ * Publisher text is never treated as proof — it is only used to find claims
+ * (licence number, regulator, legal entity) that are then checked against registers.
  */
 import { normalizeHost } from "./registry";
 import type { PagePublisherData } from "./checks";
@@ -152,7 +156,7 @@ function withTimeout<T>(task: (signal: AbortSignal) => Promise<T>, ms: number, p
   });
 }
 
-export async function readPage(url: string, options: { fetcher?: typeof fetch; signal?: AbortSignal } = {}): Promise<PageRead> {
+export async function readPage(url: string, options: { fetcher?: typeof fetch; signal?: AbortSignal; html?: string; htmlUrl?: string } = {}): Promise<PageRead> {
   const fetcher = options.fetcher ?? fetch.bind(globalThis);
   let target: URL;
   try { target = new URL(url); } catch { return { data: { copyrightYears: [], licenceMentions: [], brandHints: [], advertisedBonus: false, blocked: false, method: "none", detail: "The URL could not be parsed." } }; }
@@ -161,6 +165,16 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
   }
   let directError = "";
   let direct: PageRead | undefined;
+
+  // Relay-supplied HTML: the same analysis path as a direct fetch, but the bytes
+  // came from the server so CORS, bot walls and redirects are not a factor.
+  if (options.html && options.html.length > 200) {
+    const relayed = analyse(visibleText(options.html), options.html, "direct", options.htmlUrl ? `via relay (${options.htmlUrl})` : "via relay", options.html.length);
+    const rich = relayed.data.licenceMentions.length > 0 || relayed.legalEntity || (relayed.data.bytes ?? 0) > 40_000;
+    if (rich) return { ...relayed, data: { ...relayed.data, method: "direct" } };
+    direct = relayed;
+  }
+
   try {
     const response = await withTimeout(
       (signal) => fetcher(target.toString(), { headers: { Accept: "text/html,application/xhtml+xml" }, signal, redirect: "follow" }),

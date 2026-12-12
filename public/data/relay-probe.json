@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-12T15:07:33.216Z",
+  "base": "https://tpvurfuzsemfjbzhtsep.supabase.co/functions/v1/probe",
+  "host": "stake.com",
+  "sections": {
+    "dns": {
+      "ms": 377,
+      "cors": "*",
+      "via": "dns.google",
+      "nameservers": 2,
+      "passed": true,
+      "detail": "via=dns.google ns=2 soa=yes 377ms"
+    },
+    "dns.cors": {
+      "passed": true,
+      "detail": "access-control-allow-origin=*"
+    },
+    "rdap": {
+      "ok": true,
+      "via": "https://rdap.verisign.com/com/v1/domain/stake.com",
+      "events": [
+        "registration",
+        "expiration",
+        "last changed",
+        "last update of RDAP database"
+      ],
+      "passed": true,
+      "detail": "events=registration,expiration,last changed,last update of RDAP database registrar=1 235ms"
+    },
+    "page": {
+      "status": 200,
+      "passed": true,
+      "detail": "status=200 role=- bytes=839196"
+    },
+    "reviews": {
+      "reached": [
+        "guru",
+        "news"
+      ],
+      "passed": true,
+      "detail": "reached=guru,news 9203ms"
+    },
+    "threats": {
+      "feeds": {
+        "openphish": {
+          "ok": true,
+          "status": 200
+        },
+        "urlhaus": {
+          "ok": false,
+          "status": 410
+        },
+        "spamhaus": {
+          "ok": false,
+          "status": 401
+        }
+      },
+      "passed": true,
+      "detail": "feeds answering=1"
+    }
+  }
+}
