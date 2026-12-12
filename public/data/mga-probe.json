@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:48:19.065Z",
+  "generatedAt": "2026-12-12T12:55:15.946Z",
   "page": {
     "status": 200,
     "bytes": 79229,
@@ -49,7 +49,7 @@
       "status": 200,
       "contentType": "text/html; charset=UTF-8",
       "bytes": 68200,
-      "sample": "<!doctype html> <html lang=\"en\" data-beasties-container> <head> <meta charset=\"utf-8\"> <title>UrlChecker</title> <base href=\"/\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\"> <style type=\"text/css\">@font-face {font-family:'Roboto';font-style:normal;font-weight:300;src:url(/cf-fonts/v/roboto/5.2.10/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;fon"
+      "sample": "<!doctype html> <html lang=\"en\" data-beasties-container> <head> <meta charset=\"utf-8\"> <title>UrlChecker</title> <base href=\"/\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\"> <style type=\"text/css\">@font-face {font-family:'Roboto';font-style:normal;font-weight:300;src:url(/cf-fonts/v/roboto/5.2.10/math/wght/normal.woff2);unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,"
     },
     "https://www.mga.org.mt/licensee-hub/licensee-register/": {
       "status": 200,

@@ -1,14 +1,10 @@
 {
-  "generatedAt": "2026-12-12T12:47:19.131Z",
+  "generatedAt": "2026-12-12T12:54:16.333Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 57
-    },
     "corsproxy": {
       "status": 403,
-      "ms": 61,
+      "ms": 271,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -16,7 +12,7 @@
     },
     "codetabs": {
       "status": 521,
-      "ms": 157,
+      "ms": 338,
       "bytes": 6994,
       "cors": null,
       "usable": false,
@@ -24,7 +20,7 @@
     },
     "cors-anywhere": {
       "status": 403,
-      "ms": 188,
+      "ms": 341,
       "bytes": 550,
       "cors": null,
       "usable": false,
@@ -32,31 +28,39 @@
     },
     "whateverorigin": {
       "status": 200,
-      "ms": 307,
+      "ms": 392,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 405
+    },
     "jina": {
       "status": 200,
-      "ms": 398,
+      "ms": 447,
       "bytes": 326,
       "cors": null,
       "usable": false,
       "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
     "allorigins-raw": {
-      "status": 408,
-      "ms": 9770,
-      "bytes": 24,
-      "cors": "*",
+      "status": 522,
+      "ms": 19636,
+      "bytes": 7257,
+      "cors": null,
       "usable": false,
-      "sample": "Oops... Request Timeout."
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "allorigins-get": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 25001
+      "status": 522,
+      "ms": 19901,
+      "bytes": 7257,
+      "cors": null,
+      "usable": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     }
   }
 }

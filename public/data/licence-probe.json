@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:48:17.105Z",
+  "generatedAt": "2026-12-12T12:55:13.960Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5416,
+      "bytes": 5394,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77538,
+      "bytes": 77537,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
