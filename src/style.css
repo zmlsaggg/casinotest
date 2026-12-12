@@ -430,3 +430,12 @@ result-head .verdict { flex-shrink: 0; }
 .recent-chip.real b { color: #9fe3c2; }
 .recent-chip.caution b { color: #ffd08a; }
 .recent-chip.fake b { color: #ff9baa; }
+
+/* Slot context: which game/studio the verdict describes. */
+.score-slot { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12.5px; color: #b9b3c9; }
+.slot-pill { font: 500 9px "DM Mono", monospace; letter-spacing: .12em; padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,.14); color: #cfc9dd; white-space: nowrap; }
+.slot-pill.ok { color: #9fe3c2; border-color: rgba(159,227,194,.35); background: rgba(159,227,194,.08); }
+.slot-pill.warn { color: #ffd08a; border-color: rgba(255,208,138,.35); background: rgba(255,208,138,.08); }
+.slot-pill.fail { color: #ff9baa; border-color: rgba(255,155,170,.4); background: rgba(255,155,170,.1); animation: slotPillPulse 2.4s ease-in-out infinite; }
+@keyframes slotPillPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,155,170,0); } 50% { box-shadow: 0 0 0 4px rgba(255,155,170,.08); } }
+@media (prefers-reduced-motion: reduce) { .slot-pill.fail { animation: none; } }

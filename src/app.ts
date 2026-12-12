@@ -351,14 +351,22 @@ function signalRow(item: ScanReport["evidence"][number]): string {
 }
 
 function renderReport(report: ScanReport) {
+  const slotCheck = report.checks.find((check) => check.id === "game");
+  const gameEvidence = slotCheck?.evidence ?? [];
+  const isSlotScan = Boolean(gameEvidence.length);
+  const knownStudio = gameEvidence.find((item) => item.id === "game.studio")?.label.replace("Known game studio: ", "");
+  const gameFlag = gameEvidence.find((item) => item.state === "fail");
   const verdictLabel: Record<ScanVerdict, string> = {
-    real: "REAL · LICENSED", caution: "REAL · CAUTION", unverified: "NOT ENOUGH DATA", fake: "FAKE / HIGH RISK"
+    real: isSlotScan && knownStudio ? "REAL GAME · STUDIO VERIFIED" : "REAL · LICENSED",
+    caution: isSlotScan ? "GAME CAUTION" : "REAL · CAUTION",
+    unverified: "NOT ENOUGH DATA",
+    fake: isSlotScan && gameFlag ? "FAKE / RE-SKINNED GAME" : "FAKE / HIGH RISK"
   };
   const verdictHeadline: Record<ScanVerdict, string> = {
-    real: "This operator checks out",
-    caution: "Real brand — read the flags",
+    real: isSlotScan ? (knownStudio ? `${knownStudio} game on a licensed operator` : "Game page on a licensed operator") : "This operator checks out",
+    caution: isSlotScan ? "Game real enough — read the flags" : "Real brand — read the flags",
     unverified: "Too little public data",
-    fake: "Fake or unsafe signals"
+    fake: isSlotScan && gameFlag ? "This slot is not what it claims" : "Fake or unsafe signals"
   };
 
   // Compact signal chips: what actually moved the score, positive and negative.
@@ -366,6 +374,11 @@ function renderReport(report: ScanReport) {
   const negatives = report.evidence.filter((item) => item.weight < 0).sort((a, b) => a.weight - b.weight).slice(0, 3);
   const chip = (item: typeof report.evidence[number], tone: "good" | "bad") =>
     `<span class="signal-chip ${tone}">${tone === "good" ? "+" : "−"}${Math.abs(item.weight)} · ${escapeHtml(shortLabel(item.label))}</span>`;
+
+  const gameItem = gameEvidence.find((item) => /^game\.(studio|studio\.unknown|mismatch|clone|route)$/.test(item.id));
+  const slotLine = isSlotScan && gameItem
+    ? `<span class="slot-pill ${gameItem.state}">${gameItem.state === "fail" ? "SLOT FLAG" : gameItem.state === "warn" ? "SLOT CHECK" : "SLOT"}</span>${escapeHtml(gameItem.label)}`
+    : "";
 
   const licences = report.licenceMatches.slice(0, 3).map((licence) => {
     const status = evaluateStatus(licence);
@@ -386,6 +399,7 @@ function renderReport(report: ScanReport) {
       <div class="score-meta">
         <div class="score-track" role="img" aria-label="Trust score ${report.score} out of 100"><i style="width:${report.score}%"></i><b class="score-band ${report.verdict}">${bandLabel(report.score)}</b></div>
         <p><strong>${escapeHtml(report.root)}</strong> · confidence ${report.confidence}% · ${report.recordsChecked.toLocaleString("en")} licence records from ${report.regulatorsChecked} registers</p>
+        ${slotLine ? `<p class="score-slot">${slotLine}</p>` : ""}
       </div>
     </div>
     <div class="score-explainer">
