@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:59:40.129Z",
+  "generatedAt": "2026-12-12T12:07:21.567Z",
   "page": {
     "status": 200,
     "bytes": 79229,
@@ -80,6 +80,38 @@
       "contentType": "text/html; charset=UTF-8",
       "bytes": 79229,
       "sample": "<!doctype html> <html lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\" class=\"scroll-smooth\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --> <title>Licensee Register - Malta Gaming Authority</title> <meta name=\"description\" content=\"Interested parties can search by licensee name, authorisation status, URL or Gaming Service. Each heading holds a comprehensive list of"
+    }
+  },
+  "api": {
+    "https://mgalicenseeregister.mga.org.mt": {
+      "bytes": 71941,
+      "mains": [
+        "https://mgalicenseeregister.mga.org.mt/main.b85c405b5edb9554.js"
+      ],
+      "inlineUrls": [],
+      "hits": [
+        {
+          "main": "https://mgalicenseeregister.mga.org.mt/main.b85c405b5edb9554.js",
+          "bytes": 2522802,
+          "endpoints": []
+        }
+      ]
+    },
+    "https://mgaurlchecker.mga.org.mt": {
+      "bytes": 67839,
+      "mains": [
+        "https://mgaurlchecker.mga.org.mt/main.4a26237cf8988fe3.js"
+      ],
+      "inlineUrls": [
+        "https://fonts.googleapis.com/icon?family=Material+Icons"
+      ],
+      "hits": [
+        {
+          "main": "https://mgaurlchecker.mga.org.mt/main.4a26237cf8988fe3.js",
+          "bytes": 2263431,
+          "endpoints": []
+        }
+      ]
     }
   }
 }

@@ -1,18 +1,14 @@
 {
-  "generatedAt": "2026-12-12T11:58:42.171Z",
+  "generatedAt": "2026-12-12T12:06:15.272Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "allorigins-raw": {
-      "status": 500,
-      "ms": 229,
-      "bytes": 579,
-      "cors": null,
-      "usable": false,
-      "sample": "<html> <head><title>500 Internal Server Error</title></head> <body> <center><h1>500 Internal Server Error</h1></center> <hr><center>nginx/1."
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 124
     },
     "corsproxy": {
       "status": 403,
-      "ms": 217,
+      "ms": 132,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -20,47 +16,51 @@
     },
     "codetabs": {
       "status": 521,
-      "ms": 274,
-      "bytes": 6996,
+      "ms": 238,
+      "bytes": 6994,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "cors-anywhere": {
-      "status": 403,
-      "ms": 285,
-      "bytes": 550,
-      "cors": null,
-      "usable": false,
-      "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
-    },
     "whateverorigin": {
       "status": 200,
-      "ms": 328,
+      "ms": 239,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 359
-    },
     "jina": {
-      "status": 200,
-      "ms": 492,
-      "bytes": 326,
+      "status": 401,
+      "ms": 254,
+      "bytes": 343,
       "cors": null,
       "usable": false,
-      "sample": "Title: https://match.adsrvr.org/track/cmf/generic URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
+      "sample": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from performing anonymous queri"
+    },
+    "cors-anywhere": {
+      "status": 403,
+      "ms": 585,
+      "bytes": 550,
+      "cors": null,
+      "usable": false,
+      "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
+    },
+    "allorigins-raw": {
+      "status": 522,
+      "ms": 19419,
+      "bytes": 7257,
+      "cors": null,
+      "usable": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "allorigins-get": {
-      "status": 408,
-      "ms": 21121,
-      "bytes": 24,
-      "cors": "*",
+      "status": 522,
+      "ms": 19676,
+      "bytes": 7257,
+      "cors": null,
       "usable": false,
-      "sample": "Oops... Request Timeout."
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     }
   }
 }
