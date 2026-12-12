@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T14:58:45.496Z",
+  "generatedAt": "2026-12-12T15:28:47.513Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "casino-guru": {
       "status": 403,
       "ok": false,
-      "ms": 322,
-      "bytes": 5549,
+      "ms": 128,
+      "bytes": 5552,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
@@ -17,8 +17,8 @@
     "casino-guru-alt": {
       "status": 403,
       "ok": false,
-      "ms": 41,
-      "bytes": 5552,
+      "ms": 29,
+      "bytes": 5550,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" "
@@ -26,8 +26,8 @@
     "bing-news-rss": {
       "status": 200,
       "ok": true,
-      "ms": 334,
-      "bytes": 10845,
+      "ms": 255,
+      "bytes": 10819,
       "cors": null,
       "type": "application/xml; charset=utf-8",
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com/news/search?q=%22stake%22%20casino&amp;format=rss\"><channel><title>&quot;stake&quot; casino - BingNews</title><link>https://www.bing.com/news/search?q=%22stake%22%20casi",
@@ -36,7 +36,7 @@
     "wayback": {
       "status": 200,
       "ok": true,
-      "ms": 6427,
+      "ms": 123,
       "bytes": 195,
       "cors": "*",
       "type": "application/json",
@@ -46,7 +46,7 @@
     "scamadviser": {
       "status": 200,
       "ok": true,
-      "ms": 4881,
+      "ms": 11307,
       "bytes": 130370,
       "cors": null,
       "type": "text/html; charset=utf-8",
@@ -55,7 +55,7 @@
     "tranco": {
       "status": 200,
       "ok": true,
-      "ms": 1368,
+      "ms": 1115,
       "bytes": 1554,
       "cors": "*",
       "type": "application/json; charset=utf-8",
@@ -64,7 +64,7 @@
     "rdap": {
       "status": 200,
       "ok": true,
-      "ms": 166,
+      "ms": 90,
       "bytes": 2710,
       "cors": "*",
       "type": "application/rdap+json",
