@@ -49,6 +49,8 @@ jobs:
         run: node scripts/probe-licences.mjs || true
       - name: Probe MGA licensee register
         run: node scripts/probe-mga.mjs || true
+      - name: Probe register structure
+        run: node scripts/probe-registers2.mjs || true
       - name: Refresh regulator registry snapshot
         run: node scripts/sync-registers.mjs
       - name: Collect public review ratings
