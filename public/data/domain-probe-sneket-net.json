@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:29:19.211Z",
+  "generatedAt": "2026-12-12T16:01:20.946Z",
   "domain": "sneket.net",
   "direct": {
     "status": 200,
@@ -48,8 +48,8 @@
   "reader": {
     "status": 200,
     "finalUrl": "https://r.jina.ai/https://sneket.net/",
-    "bytes": 29508,
-    "textBytes": 29023,
+    "bytes": 29676,
+    "textBytes": 29180,
     "title": null,
     "ogSiteName": null,
     "licenceNumbers": [],
@@ -67,7 +67,7 @@
       }
     ],
     "outboundBrands": [],
-    "sample": "Title: Sneket - Progressive Crypto Casino URL Source: https://sneket.net/ Final URL: https://sneket.net/main Markdown Content: Find games [Home](https://sneket.net/main)[Bonuses](https://sneket.net/bonus)[VIP](https://sneket.net/vip)[Tournaments](https://sneket.net/tournaments)[Partnership](https://sneket.net/partners) ### Casino [Slots](https://sneket.net/casino/slots)[Quick Games](https://sneket.net/casino/quick-games)[New](https://sneket.net/casino/new)[Hot](https://sneket.net/casino/hot)[Popular](https://sneket.net/casino/popular) ### Live Casino [Live games](https://sneket.net/live-casino/live) ![Image 2](https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/1x1/gb.svg) EN UA"
+    "sample": "Title: Sneket - Progressive Crypto Casino URL Source: https://sneket.net/ Final URL: https://sneket.net/main Published Time: Wed, 09 Dec 2026 08:30:57 GMT Markdown Content: Find games [Home](https://sneket.net/main)[Bonuses](https://sneket.net/bonus)[VIP](https://sneket.net/vip)[Tournaments](https://sneket.net/tournaments)[Partnership](https://sneket.net/partners) ### Casino [Slots](https://sneket.net/casino/slots)[Quick Games](https://sneket.net/casino/quick-games)[New](https://sneket.net/casino/new)[Hot](https://sneket.net/casino/hot)[Popular](https://sneket.net/casino/popular) ### Live Casino [Live games](https://sneket.net/live-casino/live) ![Image 2](https://cdnjs.cloudflare.com/ajax/li"
   },
   "registry": {
     "domainHits": [],

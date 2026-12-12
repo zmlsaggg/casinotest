@@ -1,22 +1,13 @@
 {
-  "generatedAt": "2026-12-12T15:30:10.255Z",
+  "generatedAt": "2026-12-12T16:02:10.899Z",
   "results": {
     "gibraltar": {
-      "status": 202,
-      "finalUrl": "https://gamblingdivision.gov.gi/licence-holders",
-      "bytes": 182,
-      "title": null,
-      "kind": "other",
-      "licenceMentions": 0,
-      "tableRows": 0,
-      "anchorCount": 0,
-      "domainSample": [],
-      "textSample": " "
+      "error": "UND_ERR_SOCKET"
     },
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 619809,
+      "bytes": 619679,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -187,7 +178,7 @@
     "nj-dge": {
       "status": 404,
       "finalUrl": "https://www.nj.gov/oag/ge/onlinegambling.htm",
-      "bytes": 11706,
+      "bytes": 11707,
       "title": "404 - Page Not Found | The Official Web Site for The State of New Jersey",
       "kind": "links",
       "licenceMentions": 0,
@@ -204,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5400,
+      "bytes": 5411,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -218,7 +209,7 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 540811,
+      "bytes": 540805,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
@@ -340,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77538,
+      "bytes": 77533,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
@@ -399,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68042,
+      "bytes": 68041,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,

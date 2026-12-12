@@ -1,71 +1,110 @@
 {
-  "generatedAt": "2026-12-12T15:54:18.911Z",
+  "generatedAt": "2026-12-12T16:10:55.121Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-google": {
-      "error": "TypeError: fetch failed",
-      "ms": 67,
-      "browserOk": false
+      "status": 200,
+      "ms": 105,
+      "bytes": 291,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
     "doh-cloudflare": {
-      "error": "TypeError: fetch failed",
-      "ms": 19,
-      "browserOk": false
+      "status": 400,
+      "ms": 119,
+      "bytes": 0,
+      "cors": "*",
+      "browserOk": false,
+      "sample": ""
     },
     "rdap-verisign": {
-      "error": "TypeError: fetch failed",
-      "ms": 16,
-      "browserOk": false
-    },
-    "crt-sh": {
-      "error": "TypeError: fetch failed",
-      "ms": 16,
-      "browserOk": false
-    },
-    "rdap-org": {
-      "error": "TypeError: fetch failed",
-      "ms": 19,
-      "browserOk": false
-    },
-    "wayback": {
-      "error": "TypeError: fetch failed",
-      "ms": 15,
-      "browserOk": false
-    },
-    "tranco": {
-      "error": "TypeError: fetch failed",
-      "ms": 21,
-      "browserOk": false
+      "status": 200,
+      "ms": 175,
+      "bytes": 2710,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
     "urlhaus": {
-      "error": "TypeError: fetch failed",
-      "ms": 29,
-      "browserOk": false
-    },
-    "openphish": {
-      "error": "TypeError: fetch failed",
-      "ms": 31,
-      "browserOk": false
-    },
-    "casino-guru": {
-      "error": "TypeError: fetch failed",
-      "ms": 38,
-      "browserOk": false
+      "status": 410,
+      "ms": 312,
+      "bytes": 283,
+      "cors": null,
+      "browserOk": false,
+      "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
     "trustpilot": {
-      "error": "TypeError: fetch failed",
-      "ms": 42,
-      "browserOk": false
+      "status": 403,
+      "ms": 406,
+      "bytes": 991,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "scamadviser": {
-      "error": "TypeError: fetch failed",
-      "ms": 48,
-      "browserOk": false
+    "rdap-org": {
+      "status": 200,
+      "ms": 478,
+      "bytes": 2710,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
+    },
+    "tranco": {
+      "status": 200,
+      "ms": 520,
+      "bytes": 1554,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\", \"rank\": 5300}, {\"d"
     },
     "bing-news": {
-      "error": "TypeError: fetch failed",
-      "ms": 61,
-      "browserOk": false
+      "status": 200,
+      "ms": 611,
+      "bytes": 7438,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
+    },
+    "casino-guru": {
+      "status": 403,
+      "ms": 642,
+      "bytes": 5423,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
+    "crt-sh": {
+      "status": 502,
+      "ms": 673,
+      "bytes": 552,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
+    },
+    "openphish": {
+      "status": 200,
+      "ms": 772,
+      "bytes": 14164,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "https://www.instagramfollowers7894.blogspot.com/ http://teuku.gamerstored.com/ http://id32"
+    },
+    "wayback": {
+      "status": 200,
+      "ms": 4901,
+      "bytes": 195,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+    },
+    "scamadviser": {
+      "status": 200,
+      "ms": 8567,
+      "bytes": 130009,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
     }
   }
 }
