@@ -1,13 +1,21 @@
 /**
  * Public casino catalogue.
  *
- * casino.ru publishes the largest Russian-language review index: several hundred
- * operator reviews with ratings, bonus sizes and complaint notes. Its robots.txt
- * only blocks /wp-admin, so a respectful read of the public index is allowed.
+ * casino.ru publishes the largest Russian-language operator review index:
+ * ~19 paginated pages of reviews with a portal rating, a user rating, a bonus
+ * headline, a licence note and an outbound review link. Its robots.txt only
+ * blocks /wp-admin, so a respectful read of the public index is allowed.
  *
- * The output is a *discovery* index, not regulator evidence: a catalogue listing
- * tells us that a brand is a known, reviewed operator, never that it is licensed.
- * Those claims stay in the registry files.
+ * The output is a *discovery* index, not regulator evidence: a catalogue
+ * listing tells us that a brand is a known, reviewed operator, never that it
+ * is licensed. Licence claims stay in the registry files.
+ *
+ * Parser contract (verified against the live markup, 2026-12):
+ *   <div class="casinos-item ...">            one card
+ *     data-casinoname="Покердом"              operator name
+ *     href="https://casino.ru/casino-<slug>/" review page
+ *     casinos-item__rating-list               portal + user ratings (x/5)
+ *     "лицензия Кюрасао" / "лицензией Анжуана" licence note in the card text
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -16,7 +24,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "public", "data", "catalog.json");
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
-const SOURCE = "https://casino.ru/";
+const INDEX = "https://casino.ru/onlinecasino/";
+const MAX_PAGES = 8;
 
 const strip = (html) => html
   .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
@@ -25,96 +34,140 @@ const strip = (html) => html
   .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#8217;|&rsquo;/g, "'")
   .replace(/\s+/g, " ");
 
-/** "4.7 из 5" / "4,7/5" / "рейтинг 4.7" */
-const parseRating = (text) => {
-  const match = text.match(/(\d(?:[.,]\d)?)\s*(?:\/|из)\s*5/i) ?? text.match(/рейтинг[^0-9]{0,12}(\d(?:[.,]\d)?)/i);
-  if (!match) return undefined;
-  const value = Number(match[1].replace(",", "."));
-  return value >= 1 && value <= 5 ? Math.round(value * 20) : undefined;
+const decode = (value) => String(value ?? "")
+  .replace(/&quot;/g, '"').replace(/&#039;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").trim();
+
+/** "4,9 / 5" → 98 (a 0-100 scale, the app's native rating unit). */
+const toHundred = (value) => {
+  const number = Number(String(value).replace(",", "."));
+  if (!Number.isFinite(number) || number < 1 || number > 5) return undefined;
+  return Math.round(number * 20);
 };
 
-async function fetchIndex() {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30_000);
-  try {
-    const response = await fetch(SOURCE, { headers: { "User-Agent": UA, Accept: "text/html" }, signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.text();
-  } finally {
-    clearTimeout(timer);
-  }
+/** The licence note a review page carries: "лицензия Кюрасао", "лицензией Анжуана". */
+const LICENCE_RE = /лицензи\w*\s+(?:регулятора\s+)?([А-ЯЁA-Z][А-ЯЁа-яёA-Za-z-]+(?:\s+[А-ЯЁA-Z][А-ЯЁа-яёA-Za-z-]+)?)/;
+
+async function fetchPage(page) {
+  const url = page === 1 ? INDEX : `${INDEX}page/${page}/`;
+  const response = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status} on ${url}`);
+  return { url, html: await response.text() };
 }
 
 /**
- * The index links reviews as /<slug>/ or /casino-<slug>/. Each card carries the
- * operator name and often a rating plus the advertised bonus.
+ * Cards are siblings, so splitting on the container class is far more robust
+ * than anchoring on anchors: every card starts a new chunk.
  */
 function parseCards(html) {
-  const cards = new Map();
-  const anchors = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]{0,400}?)<\/a>/gi)];
-  for (const [, href, inner] of anchors) {
-    if (!href || /^\/(?:wp-|tag|category|author|page|assets|feed|forums|vse-bonusy|onlinecasino|litsenzionnye|nadezhnye)/i.test(href)) continue;
-    const slugMatch = href.match(/^\/([a-z0-9-]{3,40})\/$/i) ?? href.match(/^\/casino-([a-z0-9-]{3,40})\/$/i);
-    if (!slugMatch) continue;
-    const name = strip(inner).trim();
-    if (name.length < 3 || name.length > 60) continue;
-    if (/^(читать|подробнее|обзор|все казино|ещё|еще|перейти|играть)$/i.test(name)) continue;
-    const slug = slugMatch[1];
-    if (cards.has(slug)) continue;
-    // Grab a little surrounding context for rating and bonus text.
-    const position = html.indexOf(href);
-    const context = strip(html.slice(Math.max(0, position - 300), position + 1200));
-    cards.set(slug, {
+  const cards = [];
+  const chunks = html.split(/<div[^>]+class="[^"]*\bcasinos-item\b[^"]*"/i).slice(1);
+  for (const chunk of chunks) {
+    const body = chunk.slice(0, 20_000);
+    const text = strip(body);
+    const name = decode(
+      body.match(/data-casinoname="([^"]{2,60})"/)?.[1]
+      ?? body.match(/<a[^>]+href="https:\/\/casino\.ru\/casino-[a-z0-9-]+\/"[^>]*class="[^"]*item-title[^"]*"[^>]*>([^<]{2,60})</i)?.[1]
+      ?? body.match(/<a[^>]+href="https:\/\/casino\.ru\/casino-[a-z0-9-]+\/"[^>]*>([^<]{2,60})<\/a>/i)?.[1]
+    );
+    const slug = body.match(/https:\/\/casino\.ru\/(casino-[a-z0-9-]{2,60})\//i)?.[1];
+    if (!name || !slug) continue;
+    if (/^(обзор|подробнее|играть|получить|бонус)$/i.test(name)) continue;
+    // Portal rating sits next to "Оценка портала", the crowd rating next to "Рейтинг пользователей".
+    const portal = toHundred(text.match(/Оценка портала\s*(\d(?:[.,]\d)?)/i)?.[1]);
+    const users = toHundred(text.match(/Рейтинг пользователей\s*(\d(?:[.,]\d)?)/i)?.[1]);
+    const reviews = Number(text.match(/Отзывы\s*(\d{1,6})/i)?.[1]) || undefined;
+    const licenceHint = text.match(LICENCE_RE)?.[1]?.replace(/\s+/g, " ").trim();
+    const bonusHint = text.match(/(?:Промокод на |Бонус )([^•|]{3,70})/i)?.[1]?.trim();
+    const country = body.match(/data-casino-country="([^"]+)"/i)?.[1] ?? body.match(/country\/([a-z]{2})\.(?:svg|png)/i)?.[1];
+    cards.push({
       slug,
       name,
-      url: new URL(href, SOURCE).toString(),
-      rating: parseRating(context),
-      bonusHint: context.match(/(\d[\d\s]{0,7}(?:₽|руб|\$|€)|бонус[^.]{0,60})/i)?.[0]?.slice(0, 80)
+      url: `https://casino.ru/${slug}/`,
+      rating: portal ?? users,
+      portalRating: portal,
+      userRating: users,
+      reviews,
+      licenceHint: licenceHint ?? null,
+      bonusHint: bonusHint ? decode(bonusHint).slice(0, 80) : undefined,
+      country: country ? String(country).toUpperCase() : undefined
     });
   }
-  return [...cards.values()];
+  return cards;
+}
+
+/** How many index pages exist? Read the highest /page/N/ link, bounded by MAX_PAGES. */
+function lastPage(html) {
+  const pages = [...html.matchAll(/onlinecasino\/page\/(\d+)\//g)].map((match) => Number(match[1]));
+  return Math.min(MAX_PAGES, Math.max(1, ...pages));
 }
 
 async function main() {
-  let html;
-  try {
-    html = await fetchIndex();
-  } catch (error) {
+  const first = await fetchPage(1).catch((error) => {
     console.error("catalogue unavailable:", error.message);
+    return undefined;
+  });
+  if (!first) {
     process.exitCode = 1;
     return;
   }
-  const cards = parseCards(html);
-  if (cards.length < 20) {
-    console.error(`catalogue parse produced only ${cards.length} entries — keeping the previous file`);
+  const pages = lastPage(first.html);
+  const bySlug = new Map();
+  for (const card of parseCards(first.html)) bySlug.set(card.slug, card);
+  for (let page = 2; page <= pages; page += 1) {
+    try {
+      const { html } = await fetchPage(page);
+      for (const card of parseCards(html)) if (!bySlug.has(card.slug)) bySlug.set(card.slug, card);
+    } catch (error) {
+      console.warn(`page ${page} skipped:`, error.message);
+    }
+  }
+  const cards = [...bySlug.values()];
+
+  // A correct parse has names with letters, ratings and licence notes. A wrong
+  // parse (blog anchors, menus) does not: refuse to overwrite a good file then.
+  const rated = cards.filter((card) => card.rating).length;
+  const withLicence = cards.filter((card) => card.licenceHint).length;
+  if (cards.length < 40 || rated < cards.length * 0.5 || withLicence < 10) {
+    console.error(`catalogue parse looks wrong: ${cards.length} cards, ${rated} rated, ${withLicence} with licence note — keeping the previous file`);
     process.exitCode = 1;
     return;
   }
 
-  // Enrich with registry brand matches so the client can jump straight to licences.
+  // Cross-match against the regulator registers so a consumer can jump straight
+  // from "reviewed brand" to "licence record".
   let registry;
   try { registry = JSON.parse(await readFile(resolve(ROOT, "public", "data", "registry.json"), "utf8")); } catch { /* optional */ }
-  const licensed = new Map();
+  const byCore = new Map();
+  const core = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
   for (const licence of registry?.licences ?? []) {
-    for (const domain of licence.domains ?? []) licensed.set(String(domain).split(".")[0].toLowerCase(), licence.regulator);
-    for (const trading of licence.tradingNames ?? []) licensed.set(String(trading).toLowerCase().replace(/[^a-z0-9]/g, ""), licence.regulator);
+    for (const domain of licence.domains ?? []) {
+      const key = core(String(domain).split(".")[0]);
+      if (key.length >= 4 && !byCore.has(key)) byCore.set(key, licence);
+    }
+    for (const trading of licence.tradingNames ?? []) {
+      const key = core(trading);
+      if (key.length >= 4 && !byCore.has(key)) byCore.set(key, licence);
+    }
   }
   for (const card of cards) {
-    const key = card.slug.replace(/^casino-/, "").replace(/-/g, "");
-    card.licensedBy = licensed.get(key) ?? licensed.get(card.slug) ?? null;
+    const key = core(card.slug.replace(/^casino-/, ""));
+    const licence = byCore.get(key)
+      ?? (core(card.name).length >= 4 ? byCore.get(core(card.name)) : undefined)
+      ?? (key.startsWith("casino") && key.length > 4 ? byCore.get(key.slice(6)) : undefined);
+    card.licensedBy = licence?.regulator ?? null;
+    if (licence) card.licenceNumber = licence.licenceNumber || undefined;
   }
 
   const payload = {
     generatedAt: new Date().toISOString(),
-    source: SOURCE,
-    note: "Discovery index of publicly reviewed casino brands. A listing means the brand is widely known and reviewed — not that it is licensed. Licence evidence lives in registry.json.",
+    source: INDEX,
+    note: "Discovery index of publicly reviewed casino brands with the review portal's own ratings. A listing means the brand is widely known and reviewed — never that it is licensed. Licence evidence lives in registry.json.",
     entries: cards.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
   };
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(payload, null, 0));
-  const rated = cards.filter((card) => card.rating).length;
   const matched = cards.filter((card) => card.licensedBy).length;
-  console.log(`catalogue: ${cards.length} brands (${rated} rated, ${matched} matched to a register)`);
+  console.log(`catalogue: ${cards.length} brands from ${pages} pages (${rated} rated, ${withLicence} with licence note, ${matched} matched to a register)`);
 }
 
 main().catch((error) => {

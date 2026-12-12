@@ -100,9 +100,17 @@ export interface CatalogEntry {
   slug: string;
   name: string;
   url: string;
+  /** 0-100 scale, the portal's own rating where it exists, else the crowd rating. */
   rating?: number;
+  portalRating?: number;
+  userRating?: number;
+  reviews?: number;
+  /** The licence the review page mentions ("Кюрасао", "Анжуана"). A claim by the catalogue, not a register hit. */
+  licenceHint?: string | null;
   bonusHint?: string;
   licensedBy?: string | null;
+  licenceNumber?: string;
+  country?: string;
 }
 
 export interface CatalogDataset {
@@ -1055,6 +1063,7 @@ export function checkCatalog(context: CheckContext, entry: CatalogEntry | undefi
   }
 
   const rating = entry.rating;
+  const crowd = entry.reviews ? `${entry.reviews} player reviews` : "a maintained review page";
   evidence.push({
     id: "catalog.listed",
     checkId: "catalog",
@@ -1064,8 +1073,22 @@ export function checkCatalog(context: CheckContext, entry: CatalogEntry | undefi
     sourceUrl: entry.url,
     checkedAt: now(),
     label: rating ? `Reviewed catalogue entry · rated ${rating}/100` : "Listed in the public casino catalogue",
-    detail: `${entry.name} has a published review in the catalogue${entry.bonusHint ? ` (advertised: ${entry.bonusHint})` : ""}. A maintained review page implies an operator with real traffic, support and a track record — it does not imply licensing.`
+    detail: `${entry.name} has a published review in the catalogue with ${crowd}${entry.userRating !== undefined ? ` (players: ${entry.userRating}/100)` : ""}${entry.bonusHint ? `; advertised offer: ${entry.bonusHint}` : ""}. A maintained, rated review page implies an operator with real traffic, support and a track record — it does not imply licensing.`
   });
+
+  if (entry.licenceHint) {
+    evidence.push({
+      id: "catalog.licence-claim",
+      checkId: "catalog",
+      state: "info",
+      source: "independent",
+      weight: 0,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: `Review page cites a ${entry.licenceHint} licence (catalogue claim)`,
+      detail: "The review portal says this operator holds a licence issued by that regulator. It is a claim by a third-party catalogue, not a register lookup, so it never counts as licence evidence on its own — the register check above decides that."
+    });
+  }
 
   if (entry.licensedBy) {
     evidence.push({

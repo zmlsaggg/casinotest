@@ -47,6 +47,8 @@ jobs:
         run: node scripts/probe-casinoru.mjs || true
       - name: Probe licence registers
         run: node scripts/probe-licences.mjs || true
+      - name: Probe MGA licensee register
+        run: node scripts/probe-mga.mjs || true
       - name: Refresh regulator registry snapshot
         run: node scripts/sync-registers.mjs
       - name: Collect public review ratings
