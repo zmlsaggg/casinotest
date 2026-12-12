@@ -24,6 +24,7 @@ import {
   checkLicence,
   checkPopularity,
   checkPublisherClaims,
+  checkProfile,
   checkRdap,
   checkReputation,
   checkStructure,
@@ -44,7 +45,7 @@ import {
   type EvidenceItem
 } from "./checks";
 import { readPage, type PageRead } from "./page-reader";
-import { brandedGame, parseSlotUrl } from "./slots";
+import { parseSlotUrl, type SlotHint } from "./slots";
 import { collectReputation, reputationFromRelay, summariseReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
 import { fetchRelay } from "./network";
 import type { RelayData } from "./checks";
@@ -73,6 +74,8 @@ export interface ScanReport {
   /** Plain-language explanation of how the score was built, for the report UI. */
   explanation: ScoreExplanation;
   licenceMatches: LicenceRecord[];
+  /** Shape parsed from the submitted URL: home page, slot page, or sub-page. */
+  slot: SlotHint;
   page?: PageRead;
   registryGeneratedAt?: string;
   regulatorsChecked: number;
@@ -105,7 +108,7 @@ export interface ScanOptions {
  * what makes a scan feel slow, so the total is announced before the first result.
  */
 const EARLY_CHECKS = ["structure", "licence", "warnings", "coverage", "infra"];
-const PAGE_CHECKS = ["catalog", "claim", "entity", "publisher", "game"];
+const PAGE_CHECKS = ["catalog", "claim", "entity", "publisher", "game", "profile"];
 const NETWORK_CHECKS = ["dns", "rdap", "transport", "popularity", "reputation", "archive", "threat"];
 export const SCAN_CHECK_IDS = [...EARLY_CHECKS, ...PAGE_CHECKS, ...NETWORK_CHECKS];
 
@@ -200,13 +203,21 @@ export function explainScore(evidence: EvidenceItem[], checks: CheckResult[]): S
     .filter((check) => check.status === "skipped" || check.status === "error")
     .map((check) => check.label);
   const hasLicence = evidence.some((item) => item.checkId === "licence" && item.weight > 0);
+  // Once the scan has found adverse evidence, "get a licence record" is not the
+  // useful next step — the user needs to know how to check the claim themselves.
+  const adverse = evidence.some((item) => item.checkId === "warnings" && item.state === "fail")
+    || evidence.some((item) => item.checkId === "threat" && item.state === "fail")
+    || evidence.some((item) => item.id === "profile.clone")
+    || evidence.some((item) => item.checkId === "reputation" && item.weight <= -20);
   const hasCatalog = evidence.some((item) => item.checkId === "catalog" && item.state === "ok");
   const hasReviews = evidence.some((item) => item.checkId === "reputation" && item.weight > 0);
-  const nextStep = hasLicence
-    ? hasReviews ? undefined : "A public review profile (Trustpilot, Casino Guru or the review catalogue) would add the strongest remaining evidence."
-    : hasCatalog
-      ? "A regulator record for the exact domain is the one thing that lifts this from “known brand” to “licensed”."
-      : "A regulator record, a catalogue review, or any independent review profile would move this out of the low-evidence band.";
+  const nextStep = adverse
+    ? "Open the flagged sources above before depositing anything: if a regulator or the studio behind the game does not list this operator, the “winnings” are only numbers on someone else's server."
+    : hasLicence
+      ? hasReviews ? undefined : "A public review profile (Trustpilot, Casino Guru or the review catalogue) would add the strongest remaining evidence."
+      : hasCatalog
+        ? "A regulator record for the exact domain is the one thing that lifts this from “known brand” to “licensed”."
+        : "A regulator record, a catalogue review, or any independent review profile would move this out of the low-evidence band.";
 
   return { positiveWeight, negativeWeight, lifted, unresolved, missing, nextStep };
 }
@@ -263,8 +274,11 @@ function decide(base: DecideInput): DecideOutput {
   // Documented scam coverage is named evidence, not a low score. When review or
   // news sources name this exact brand as a scam, the verdict follows the sources.
   const namedScam = evidence.some((item) => item.checkId === "reputation" && item.state === "warn" && item.weight <= -12);
+  // The clone profile: aggregated, not a single fact. checkProfile only emits it
+  // when several independent signals agree, so it is safe to treat as decisive.
+  const cloneProfile = evidence.some((item) => item.id === "profile.clone" && item.state === "fail");
 
-  const adverse = warningListed || adverseStatus || decisiveNegative || threatListed || scamWarning || namedScam || (lookalike && score < 45);
+  const adverse = warningListed || adverseStatus || decisiveNegative || threatListed || scamWarning || namedScam || cloneProfile || (lookalike && score < 45);
 
   // Brand-level licensing: the same brand appears licensed in several jurisdictions even
   // though no register publishes this exact domain. Counting one family per jurisdiction
@@ -425,10 +439,9 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
       provider: page?.providerName,
       brands: [page?.operatorName, page?.title].filter((value): value is string => Boolean(value)),
       mentionsRegulator: page ? (page.data.licenceMentions?.length ?? 0) > 0 : undefined
-    })
+    }),
   ];
   for (const result of pageSync) await run(result);
-
   options.onCheckStart?.([...PAGE_CHECKS, ...NETWORK_CHECKS]);
   const networkChecks: Array<Promise<CheckResult>> = [
     checkDns(context),
@@ -460,8 +473,15 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     });
   }
 
+  // Runs last on purpose: it reads every other finding. A single young domain is
+  // not fraud, and a single numbered brand is not fraud — the combination of a
+  // brand-plus-number domain, a young registration, a slot URL, no licence
+  // disclosure and no register record is the clone profile, and it belongs in
+  // `fake`. It also needs the network checks (NXDOMAIN, hosting) to be present.
+  await run(checkProfile(context, completed, { isGameUrl: slot.isGame, gameProvider: slot.provider }));
+
   completed.sort((a, b) => {
-    const order = ["licence", "warnings", "claim", "entity", "structure", "dns", "rdap", "popularity", "reputation", "archive", "threat", "publisher", "game", "infra", "coverage", "transport"];
+    const order = ["licence", "warnings", "claim", "entity", "structure", "profile", "dns", "rdap", "popularity", "reputation", "archive", "threat", "publisher", "game", "infra", "coverage", "transport"];
     return order.indexOf(a.id) - order.indexOf(b.id);
   });
   const evidence = completed.flatMap((result) => result.evidence);
@@ -469,7 +489,7 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
   const regulators = registry.regulators.filter((regulator) => regulator.status === "synced");
   const recordsChecked = regulators.reduce((sum, regulator) => sum + regulator.licenceCount, 0);
   const base = {
-    url: parsed.toString(), hostname, root, checks: completed, evidence, licenceMatches,
+    url: parsed.toString(), hostname, root, checks: completed, evidence, licenceMatches, slot,
     page: page ?? undefined, registryGeneratedAt: registry.generatedAt,
     regulatorsChecked: regulators.length, recordsChecked, finishedAt: new Date().toISOString()
   };

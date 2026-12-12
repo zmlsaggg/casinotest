@@ -18,7 +18,17 @@
  * the relay is unreachable (offline, blocked, or its free quota exhausted).
  */
 
-export const RELAY_URL = "https://tpvurfuzsemfjbzhtsep.supabase.co/functions/v1/probe";
+/**
+ * Hosted relay. In development the same contract is served by
+ * `scripts/relay-dev.mjs` behind Vite's `/relay` proxy, so local scans exercise
+ * every check even when the browser cannot reach supabase.co.
+ */
+const HOSTED_RELAY = "https://tpvurfuzsemfjbzhtsep.supabase.co/functions/v1/probe";
+// Node (tests) has no `location`; the value is only used by the browser build.
+const DEV_RELAY = import.meta.env.DEV && typeof location !== "undefined"
+  ? new URL("relay/probe", location.href.replace(/[?#].*$/, "")).toString()
+  : "";
+export const RELAY_URL = import.meta.env.DEV ? DEV_RELAY : HOSTED_RELAY;
 
 export type RelaySection = "dns" | "rdap" | "page" | "reviews" | "threats";
 

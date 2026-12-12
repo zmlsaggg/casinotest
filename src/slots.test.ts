@@ -100,3 +100,50 @@ describe("game check: real vs re-skin", () => {
     expect(result.evidence.some((item) => item.id === "game.clone")).toBe(false);
   });
 });
+
+describe("clone profile", () => {
+  const base = { id: "rdap", label: "Domain registration (RDAP)", status: "warn" as const, summary: "", evidence: [{ id: "rdap.created", checkId: "rdap", state: "warn" as const, source: "network" as const, weight: -12, checkedAt: "", label: "Domain registered recently", detail: "" }] };
+  const licenceNone = { id: "licence", label: "Licence", status: "info" as const, summary: "", evidence: [] };
+  const publisherNone = { id: "publisher", label: "Publisher", status: "ok" as const, summary: "", evidence: [{ id: "publisher.nolicence", checkId: "publisher", state: "info" as const, source: "structural" as const, weight: 0, checkedAt: "", label: "", detail: "" }] };
+  const catalogNone = { id: "catalog", label: "Catalogue", status: "info" as const, summary: "", evidence: [{ id: "catalog.none", checkId: "catalog", state: "info" as const, source: "independent" as const, weight: 0, checkedAt: "", label: "", detail: "" }] };
+
+  it("names the clone pattern when several weak signals agree", async () => {
+    const { checkProfile } = await import("./checks");
+    const result = checkProfile(context("https://hotskins31.ai/play/lucky-spins"), [base, licenceNone, publisherNone, catalogNone], { isGameUrl: true });
+    const item = result.evidence.find((entry) => entry.id === "profile.clone");
+    expect(result.status).toBe("fail");
+    expect(item?.detail).toMatch(/name with a number/);
+    expect(item?.detail).toMatch(/registered weeks ago/);
+  });
+
+  it("stays quiet for an established operator with a licence", async () => {
+    const { checkProfile } = await import("./checks");
+    const withLicence = { ...licenceNone, evidence: [{ id: "licence.A", checkId: "licence", state: "ok" as const, source: "registry" as const, weight: 52, checkedAt: "", label: "", detail: "" }] };
+    const result = checkProfile(context("https://stake.com/"), [withLicence], { isGameUrl: false });
+    expect(result.status).toBe("info");
+    expect(result.evidence).toHaveLength(0);
+  });
+});
+
+describe("the sneket.net complaint, encoded as tests", () => {
+  it("does not let an unread page count as 'no licence'", async () => {
+    const { checkGame } = await import("./checks");
+    const unread = checkGame(context("https://example-clone.ai/slots/superwin/sweet-bonanza"), {
+      isGameUrl: true, slug: "superwin", game: "sweet-bonanza", mentionsRegulator: undefined
+    });
+    // A famous title under an invented studio is still decisive…
+    expect(unread.status).toBe("fail");
+    // …but the softer clone rule must not fire on "unknown".
+    expect(unread.evidence.some((item) => item.id === "game.clone")).toBe(false);
+  });
+
+  it("puts poor published ratings below the three independent-family floor", async () => {
+    const { summariseReputation } = await import("./reputation");
+    const summary = summariseReputation([
+      { id: "trustpilot", name: "Trustpilot", ok: true, rating: 28, reviewCount: 214, themes: ["withdrawal / payout complaints"], positiveThemes: [] },
+      { id: "scamadviser", name: "ScamAdviser", ok: true, rating: 12, themes: ["fraud allegations"], positiveThemes: [] }
+    ], "hotskins31.ai");
+    expect(summary.negative).toBeGreaterThan(0);
+    expect(summary.sentiment).toBeLessThan(0);
+  });
+});

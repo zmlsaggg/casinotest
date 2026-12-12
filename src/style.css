@@ -118,8 +118,8 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
 .score-panel>div:first-child span{font:10px "DM Mono",monospace;letter-spacing:.1em;color:#aaa4c1}
 .score-panel strong{font:700 29px "DM Mono",monospace;color:#e8f4ff}
 .score-panel strong small{font-size:11px;color:#aaa4c1}
-.score-track{height:7px;margin:12px 0 9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.score-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff9e74,#ffd66f 48%,#9eff9c);transition:width .5s ease}
+.score-track{height:7px;margin:12px 0 9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:visible;position:relative}
+.score-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff9e74,#ffd66f 48%,#9eff9c);transition:width .5s ease;min-width:0}
 .score-panel p{margin:0;color:#a9a4bb;font-size:9px;line-height:1.55}
 @media(max-width:700px){
   .ambient{display:none}
@@ -161,7 +161,7 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
 .score-main{display:flex;flex-direction:column;gap:4px}.score-main span{font:500 9px "DM Mono",monospace;letter-spacing:.1em;color:#aaa2bd}
 .score-main strong{font-size:40px;line-height:1;letter-spacing:-.05em}.score-main small{font-size:13px;color:#aaa2bd}
 .score-meta{flex:1;display:flex;flex-direction:column;gap:8px}.score-meta p{margin:0;color:#b1a9c5;font-size:10px;line-height:1.6}.score-meta strong{color:var(--mint)}
-.score-track{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.score-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a99aff,#c6ff6b);transition:width .6s}
+.score-track{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:visible;position:relative}.score-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a99aff,#c6ff6b);transition:width .6s;min-width:0}
 .result-domain em{color:#a29ab8;font:10px "DM Mono",monospace;letter-spacing:0}
 .verdict.real{border-color:rgba(198,255,107,.35);background:rgba(198,255,107,.1);color:var(--mint)}
 .verdict.caution{border-color:rgba(255,213,122,.35);background:rgba(255,213,122,.09);color:#ffd57a}
@@ -251,8 +251,9 @@ h1{font-size:clamp(58px,7.3vw,94px);line-height:.93;letter-spacing:-.09em;margin
 
 .signal-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .signal-chip {
-  font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent;
-  font-variant-numeric: tabular-nums;
+  font-size: 11.5px; padding: 4px 10px; border-radius: 10px; border: 1px solid transparent;
+  font-variant-numeric: tabular-nums; max-width: 100%; line-height: 1.45;
+  white-space: normal; cursor: help;
 }
 .signal-chip.good { background: rgba(120,220,180,.09); border-color: rgba(120,220,180,.22); color: #a9e8cc; }
 .signal-chip.bad { background: rgba(255,126,143,.09); border-color: rgba(255,126,143,.24); color: #ffa8b4; }
@@ -416,7 +417,7 @@ result-head .verdict { flex-shrink: 0; }
 
 /* Score band label on the track */
 .score-track { position: relative; }
-.score-band { position: absolute; right: 0; bottom: calc(100% + 7px); white-space: nowrap; font: 500 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #8f88a6; }
+.score-band { position: absolute; right: 0; bottom: calc(100% + 10px); padding-right: 2px; white-space: nowrap; font: 500 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #8f88a6; }
 .score-band.real { color: #9fe3c2; }
 .score-band.caution { color: #ffd08a; }
 .score-band.fake { color: #ff9baa; }
@@ -433,9 +434,23 @@ result-head .verdict { flex-shrink: 0; }
 
 /* Slot context: which game/studio the verdict describes. */
 .score-slot { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12.5px; color: #b9b3c9; }
-.slot-pill { font: 500 9px "DM Mono", monospace; letter-spacing: .12em; padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,.14); color: #cfc9dd; white-space: nowrap; }
+.slot-pill { display: inline-block; margin-right: 8px; vertical-align: 1px; font: 500 9px "DM Mono", monospace; letter-spacing: .12em; padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,.14); color: #cfc9dd; white-space: nowrap; }
 .slot-pill.ok { color: #9fe3c2; border-color: rgba(159,227,194,.35); background: rgba(159,227,194,.08); }
 .slot-pill.warn { color: #ffd08a; border-color: rgba(255,208,138,.35); background: rgba(255,208,138,.08); }
 .slot-pill.fail { color: #ff9baa; border-color: rgba(255,155,170,.4); background: rgba(255,155,170,.1); animation: slotPillPulse 2.4s ease-in-out infinite; }
 @keyframes slotPillPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,155,170,0); } 50% { box-shadow: 0 0 0 4px rgba(255,155,170,.08); } }
 @media (prefers-reduced-motion: reduce) { .slot-pill.fail { animation: none; } }
+
+/* The score, its label, the band and the domain all live inside one bordered card.
+   A long domain used to push past the border, so the meta column wraps text and
+   the band sits under the number instead of hanging off the track on phones. */
+.score-meta { min-width: 0; }
+.score-meta p { overflow-wrap: anywhere; word-break: break-word; }
+.score-meta p strong { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .score-panel { gap: 12px; align-items: flex-start; }
+  .score-main { flex: 0 0 auto; }
+  .score-main strong { font-size: 32px; }
+  .score-track { margin-top: 2px; }
+  .score-band { position: static; display: block; margin: 6px 0 0; bottom: auto; text-align: right; }
+}

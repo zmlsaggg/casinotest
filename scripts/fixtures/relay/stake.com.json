@@ -1,0 +1,21 @@
+{
+  "host": "stake.com",
+  "root": "stake.com",
+  "page": {
+    "ok": true,
+    "status": 200,
+    "url": "https://stake.com/casino/games/sweet-bonanza",
+    "body": "<!doctype html><html><head><title>Sweet Bonanza | Stake</title></head><body><h1>Sweet Bonanza</h1><p>Powered by Pragmatic Play</p><p>Stake is operated by Medium Rare N.V., licensed by the Curaçao Gaming Authority under licence OGL/2024/1451/0918.</p><footer>© 2026 Stake</footer></body></html>"
+  },
+  "reviews": {
+    "guru": { "ok": true, "status": 200, "url": "https://casino.guru/en/online-casinos/stake/", "body": "<html><body><h1>Stake Casino review</h1><script type=\"application/ld+json\">{\"aggregateRating\":{\"ratingValue\":9.1,\"reviewCount\":1400,\"bestRating\":10}}</script><p>Players praise fast withdrawals and good support.</p></body></html>" },
+    "trustpilot": { "ok": true, "status": 200, "url": "https://www.trustpilot.com/review/stake.com", "body": "<html><body><h1>Stake is rated Excellent</h1><p>TrustScore 4.6 out of 5, 32000 reviews</p><p>Fast payout, trusted, reliable.</p></body></html>" },
+    "scamadviser": { "ok": true, "status": 200, "url": "https://www.scamadviser.com/check-website/stake.com", "body": "<html><body><p>Trust Score: 86%</p><p>The domain has been registered for years and is popular.</p></body></html>" },
+    "news": { "ok": true, "status": 200, "body": "<rss><channel><item><title>Stake expands into a new regulated market</title></item></channel></rss>" }
+  },
+  "threats": {
+    "openphish": { "ok": true, "status": 200, "body": "# placeholder OpenPhish feed for the local relay fixture\nhttps://example-phish.test/login\nhttps://other-phish.test/x\n# padding padding padding padding padding padding padding padding padding padding padding padding padding padding padding padding" },
+    "urlhaus": { "ok": false, "status": 410, "body": "" },
+    "spamhaus": { "ok": false, "status": 404, "body": "" }
+  }
+}

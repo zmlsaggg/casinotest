@@ -555,7 +555,7 @@ export async function checkDns(context: CheckContext): Promise<CheckResult> {
       answered = Boolean(relayed.answered);
       via = relayed.via ? `relay · ${relayed.via}` : "relay";
       if (relayed.nxdomain) {
-        evidence.push({ id: "dns.nxdomain", checkId: "dns", state: "warn", source: "network", weight: -40, checkedAt: now(), label: "The domain does not resolve (NXDOMAIN)", detail: `${context.root} has no DNS record in the public resolvers${relayed.via ? ` (asked ${relayed.via})` : ""}. A casino domain that does not resolve is either dead, not yet launched, or blocked at the DNS level — none of which supports a claim that it is a working casino.` });
+        evidence.push({ id: "dns.nxdomain", checkId: "dns", state: "warn", source: "network", weight: -12, checkedAt: now(), label: "The domain does not resolve (NXDOMAIN)", detail: `${context.root} has no DNS record in the public resolvers${relayed.via ? ` (asked ${relayed.via})` : ""}. A name that does not resolve hosts no casino: it may be misspelled, not yet launched, or taken down. That is a dead end for the visitor, not evidence of fraud.` });
         return { id: "dns", label, status: "warn", evidence, summary: "The domain does not resolve." };
       }
     } else {
@@ -613,7 +613,18 @@ export async function checkDns(context: CheckContext): Promise<CheckResult> {
     });
   }
   const fail = evidence.some((item) => item.state === "fail");
-  return { id: "dns", label, status: fail ? "fail" : evidence.some((item) => item.state === "warn") ? "warn" : "ok", evidence, summary: fail ? "DNS records indicate a parked or placeholder domain." : "DNS records collected." };
+  const flagged = evidence.find((item) => item.state === "warn");
+  return {
+    id: "dns",
+    label,
+    status: fail ? "fail" : flagged ? "warn" : "ok",
+    evidence,
+    summary: fail
+      ? "DNS records indicate a parked or placeholder domain."
+      : flagged
+        ? `DNS resolves, with one caveat: ${flagged.label.toLowerCase()}.`
+        : "DNS records collected."
+  };
 }
 
 export async function checkRdap(context: CheckContext): Promise<CheckResult> {
@@ -787,7 +798,11 @@ export async function checkReputation(context: CheckContext): Promise<CheckResul
   // Published ratings.
   for (const source of summary.sources.filter((item) => item.ok && item.rating !== undefined)) {
     const rating = source.rating as number;
-    const weight = rating >= 80 ? 12 : rating >= 70 ? 9 : rating >= 55 ? 4 : rating >= 45 ? 0 : -10;
+    // A low published rating is adverse evidence in its own right, and a very low
+    // one ("Trustpilot TrustScore 1.4/5", "ScamAdviser 12%") is what players read
+    // as *scam*. It has to outweigh the volume points the same source produces,
+    // otherwise 214 angry reviews end up in the "what lifted the score" column.
+    const weight = rating >= 80 ? 12 : rating >= 70 ? 9 : rating >= 55 ? 4 : rating >= 45 ? 0 : rating >= 30 ? -14 : -26;
     evidence.push({
       id: `review.${source.id}`,
       checkId: "reputation",
@@ -833,7 +848,11 @@ export async function checkReputation(context: CheckContext): Promise<CheckResul
   }
 
   // Coverage footprint: real operators show up in review indexes.
-  if (summary.reviewsFound >= 100) {
+  // Review *volume* is only a positive when the reviews are not uniformly bad:
+  // 214 complaints is a warning, not a track record.
+  const ratingsSeen = summary.sources.map((source) => source.rating).filter((value): value is number => Number.isFinite(value));
+  const meanRating = ratingsSeen.length ? ratingsSeen.reduce((sum, value) => sum + value, 0) / ratingsSeen.length : undefined;
+  if (summary.reviewsFound >= 100 && !(meanRating !== undefined && meanRating < 40)) {
     evidence.push({
       id: "review.volume",
       checkId: "reputation",
@@ -844,6 +863,17 @@ export async function checkReputation(context: CheckContext): Promise<CheckResul
       checkedAt: now(),
       label: `${summary.reviewsFound.toLocaleString("en")} player reviews indexed`,
       detail: "A long, public review trail is hard to fake and indicates an operator with real customers. Volume alone does not prove fair dealing."
+    });
+  } else if (summary.reviewsFound >= 100) {
+    evidence.push({
+      id: "review.volume.bad",
+      checkId: "reputation",
+      state: "warn",
+      source: "independent",
+      weight: -6,
+      checkedAt: now(),
+      label: `${summary.reviewsFound.toLocaleString("en")} player reviews, mostly negative`,
+      detail: `The review volume is real (${summary.reviewsFound.toLocaleString("en")} reviews), but the published scores average ${Math.round(meanRating ?? 0)}/100. Volume plus poor scores is the profile players normally describe as a scam, and it is not a track record that lifts a score.`
     });
   } else if (summary.reviewsFound > 0) {
     evidence.push({
@@ -1082,8 +1112,14 @@ export function checkGame(context: CheckContext, claim: GameClaim): CheckResult 
   //    match to the host. This is the configuration that serves somebody else's
   //    library under a throwaway brand.
   const hostBrand = context.root.split(".")[0];
+  // A generic first label (“casino”, “slot”) cannot be compared to the brand shown
+  // on the page; only a distinctive one tells us anything about a mismatch.
+  const distinctiveBrand = hostBrand.length >= 4 && !GENERIC_DOMAIN_WORDS.has(hostBrand);
   const pageBrands = (claim.brands ?? []).map((value) => value.toLowerCase()).filter((value) => value.length >= 3);
-  const brandMismatch = pageBrands.length > 0 && !pageBrands.some((value) => value.includes(hostBrand) || hostBrand.includes(value));
+  const brandMismatch = distinctiveBrand && pageBrands.length > 0
+    && !pageBrands.some((value) => value.includes(hostBrand) || hostBrand.includes(value));
+  // "Don't know" is not "no licence". The flag is only set when the page was
+  // actually read and contained no regulator name; an unread page proves nothing.
   const noLicence = claim.mentionsRegulator === false;
   if (isGame && noLicence && (slug || title)) {
     const weakBrand = brandMismatch || !pageBrands.length;
@@ -1127,6 +1163,117 @@ export function checkGame(context: CheckContext, claim: GameClaim): CheckResult 
         ? "Game URL parsed; no studio record matched."
         : "Game-page context collected.";
   return { id: "game", label, status: failed ? "fail" : evidence.some((item) => item.state === "warn") ? "warn" : "ok", evidence, summary };
+}
+
+/* ------------------------------------------------------------------ */
+/* 8b. Clone profile (aggregate, runs after the other page checks)     */
+/* ------------------------------------------------------------------ */
+
+const BULLETPROOF_HOSTS = /ddos-guard|anonymouse|prq\.|flokinet|njalla|smarthost|m247/i;
+
+export interface ProfileInput {
+  isGameUrl: boolean;
+  gameProvider?: string;
+}
+
+/**
+ * The "is this a real casino at all?" question, answered by the *combination* of
+ * signals rather than any single one.
+ *
+ * Every fact below is individually weak and individually common among honest
+ * sites. What is not common is all of them on one domain: a brand glued to a
+ * number (`hotskins31`), registered weeks ago, hiding behind bulletproof hosting,
+ * serving slot routes with no licence anywhere and no register, catalogue or
+ * review trace. That combination is the clone profile, and a scan that finds it
+ * says so in `fake` instead of showing a politely low score.
+ *
+ * The check emits exactly one item so the report stays readable, and it requires
+ * at least three of five facts before it fires.
+ */
+export function checkProfile(context: CheckContext, others: CheckResult[], input: ProfileInput): CheckResult {
+  const evidence: EvidenceItem[] = [];
+  const label = "Clone profile (combined signals)";
+  const done = (id: string) => others.find((check) => check.id === id);
+
+  const brand = context.root.split(".")[0];
+  const numbered = /[a-z]{3,}\d{1,3}$/i.test(brand) && !/^[a-z]+\d{0,2}(?:casino|bet|win|play|slot)$/i.test(brand);
+
+  const rdap = done("rdap");
+  const created = rdap?.evidence.find((item) => item.id === "rdap.created");
+  const young = Boolean(created && /registered recently/i.test(created.label));
+
+  const licence = done("licence");
+  const noRegister = Boolean(licence && !licence.evidence.some((item) => item.weight > 0));
+
+  const publisher = done("publisher");
+  const noLicenceText = Boolean(publisher?.evidence.some((item) => item.id === "publisher.nolicence"));
+
+  const catalogue = done("catalog");
+  const noCatalogue = Boolean(catalogue?.evidence.some((item) => item.id === "catalog.none"));
+
+  const dns = done("dns");
+  const bulletproof = Boolean(dns?.evidence.some((item) => /ddos-guard|bulletproof/i.test(`${item.label} ${item.detail}`)) || BULLETPROOF_HOSTS.test(context.root));
+
+  // A domain that does not resolve is dead, not a scam. The DNS check already says
+  // so; stacking a clone verdict on top would accuse a name that hosts nothing.
+  const unresolvedDomain = Boolean(
+    dns?.evidence.some((item) => item.id === "dns.nxdomain")
+    || (dns && /does not resolve/i.test(dns.summary))
+  );
+
+  const flags: string[] = [];
+  if (numbered) flags.push(`the brand “${brand}” is a name with a number appended, the pattern of clone domains registered in bulk`);
+  if (young) flags.push("the domain was registered weeks ago");
+  if (noRegister) flags.push("no regulator register lists it");
+  if (noLicenceText) flags.push("no licence or regulator appears anywhere in the readable page text");
+  if (noCatalogue) flags.push("no review catalogue has ever listed the brand");
+  if (bulletproof) flags.push("it is served from hosting repeatedly named in abuse reports");
+
+  if (unresolvedDomain) {
+    return {
+      id: "profile",
+      label,
+      status: "info",
+      evidence: [],
+      summary: "The domain does not resolve, so there is nothing to profile."
+    };
+  }
+  if (flags.length >= 3) {
+    evidence.push({
+      id: "profile.clone",
+      checkId: "profile",
+      state: "fail",
+      source: "structural",
+      weight: -45,
+      checkedAt: now(),
+      label: "This domain matches the fake-casino profile",
+      detail: `Individually each fact is weak; together they describe a throwaway clone rather than an operator: ${flags.join("; ")}. Nothing in this scan ties the casino to a regulator, a licensed studio or a public track record, and the games on a page like this are commonly re-skinned copies. Treat the account, the balance and the “winnings” as unbacked.`
+    });
+  } else if (flags.length === 2 && input.isGameUrl) {
+    evidence.push({
+      id: "profile.thin",
+      checkId: "profile",
+      state: "warn",
+      source: "structural",
+      weight: -10,
+      checkedAt: now(),
+      label: "Slot page with a thin operator trail",
+      detail: `Two independent signals line up against this domain: ${flags.join("; ")}. That is not enough to call it a clone, but it means the game on this page cannot be traced to a licensed studio or a regulator.`
+    });
+  }
+
+  const fired = evidence.some((item) => item.state === "fail");
+  return {
+    id: "profile",
+    label,
+    status: fired ? "fail" : evidence.length ? "warn" : "info",
+    evidence,
+    summary: fired
+      ? `Combined clone signals (${flags.length}): throwaway-brand pattern.`
+      : evidence.length
+        ? "Partial clone pattern on a slot page."
+        : "No combined clone pattern."
+  };
 }
 
 /* ------------------------------------------------------------------ */
