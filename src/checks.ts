@@ -635,7 +635,7 @@ export async function checkDns(context: CheckContext): Promise<CheckResult> {
       source: "network", weight: 0, checkedAt: now(),
       label: "DNS records unavailable",
       detail: viaRelay
-        ? `Neither the relay nor the browser could query DNS for this host (${message || relayed?.error || "no answer"}). DNS is excluded from the score rather than counted as a problem.`
+        ? `The DNS resolvers could not be queried from the browser for this host (${message || relayed?.error || "no answer"}). DNS is excluded from the score rather than counted as a problem.`
         : `The DNS-over-HTTPS resolver could not be reached (${message || "unknown error"}).`
     });
   }
@@ -752,7 +752,7 @@ export async function checkRdap(context: CheckContext): Promise<CheckResult> {
     evidence.push({
       id: "rdap.error", checkId: "rdap", state: "info", source: "network", weight: 0, checkedAt: now(),
       label: "Registration data unavailable — not scored",
-      detail: `Neither the relay nor the browser could read this domain's registration record (${error instanceof Error ? error.message : "RDAP did not answer"}). Registration age is excluded from the score rather than guessed.`
+      detail: `The registry could not be read from the browser for this domain (${error instanceof Error ? error.message : "RDAP did not answer"}). Registration age is excluded from the score rather than guessed.`
     });
   }
   const warn = evidence.some((item) => item.state === "warn" || item.state === "fail");
