@@ -1,14 +1,26 @@
 {
-  "startedAt": "2026-12-12T12:24:41.613Z",
+  "startedAt": "2026-12-12T12:34:43.820Z",
   "pages": 19,
-  "cards": 725,
-  "rated": 725,
-  "withLicence": 0,
-  "matched": 0,
+  "cards": 744,
+  "rated": 744,
+  "withLicence": 205,
+  "matched": 50,
   "sample": [
+    {
+      "slug": "pokerdom-casino",
+      "name": "Покердом",
+      "rating": 100,
+      "licenceHint": null
+    },
     {
       "slug": "casino-pinco",
       "name": "Pinco Casino",
+      "rating": 100,
+      "licenceHint": null
+    },
+    {
+      "slug": "stake-casino",
+      "name": "Stake",
       "rating": 100,
       "licenceHint": null
     },
@@ -22,28 +34,15 @@
       "slug": "casino-dragon-mani",
       "name": "Драгон Мани",
       "rating": 100,
-      "licenceHint": null
+      "licenceHint": "Curaçao"
     },
     {
       "slug": "casino-volk",
       "name": "Volk",
       "rating": 100,
-      "licenceHint": null
-    },
-    {
-      "slug": "casino-7k",
-      "name": "7K Casino",
-      "rating": 100,
-      "licenceHint": null
-    },
-    {
-      "slug": "casino-la",
-      "name": "La Casino",
-      "rating": 100,
-      "licenceHint": null
+      "licenceHint": "Anjouan"
     }
   ],
-  "errors": [
-    "parse looks wrong: 725 cards, 725 rated, 0 with licence note"
-  ]
+  "errors": [],
+  "finishedAt": "2026-12-12T12:35:00.516Z"
 }

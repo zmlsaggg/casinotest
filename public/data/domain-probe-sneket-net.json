@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:21:52.669Z",
+  "generatedAt": "2026-12-12T12:29:38.202Z",
   "domain": "sneket.net",
   "direct": {
     "status": 200,
@@ -48,8 +48,8 @@
   "reader": {
     "status": 200,
     "finalUrl": "https://r.jina.ai/https://sneket.net/",
-    "bytes": 30479,
-    "textBytes": 29967,
+    "bytes": 29067,
+    "textBytes": 28595,
     "title": null,
     "ogSiteName": null,
     "licenceNumbers": [],
@@ -63,11 +63,11 @@
       },
       {
         "word": "sneket",
-        "count": 250
+        "count": 243
       }
     ],
     "outboundBrands": [],
-    "sample": "Title: Sneket - Progressive Crypto Casino URL Source: https://sneket.net/ Final URL: https://sneket.net/main Published Time: Thu, 10 Dec 2026 15:38:04 GMT Markdown Content: Find games [Home](https://sneket.net/main)[Bonuses](https://sneket.net/bonus)[VIP](https://sneket.net/vip)[Tournaments](https://sneket.net/tournaments)[Partnership](https://sneket.net/partners) ### Casino [Slots](https://sneket.net/casino/slots)[Quick Games](https://sneket.net/casino/quick-games)[New](https://sneket.net/casino/new)[Hot](https://sneket.net/casino/hot)[Popular](https://sneket.net/casino/popular) ### Live Casino [Live games](https://sneket.net/live-casino/live) ![Image 2](https://cdnjs.cloudflare.com/ajax/li"
+    "sample": "Title: Sneket - Progressive Crypto Casino URL Source: https://sneket.net/ Final URL: https://sneket.net/main Published Time: Mon, 07 Dec 2026 20:31:38 GMT Markdown Content: Find games [Home](https://sneket.net/main)[Bonuses](https://sneket.net/bonus)[VIP](https://sneket.net/vip)[Tournaments](https://sneket.net/tournaments)[Partnership](https://sneket.net/partners) ### Casino [Slots](https://sneket.net/casino/slots)[Quick Games](https://sneket.net/casino/quick-games)[New](https://sneket.net/casino/new)[Hot](https://sneket.net/casino/hot)[Popular](https://sneket.net/casino/popular) ### Live Casino [Live games](https://sneket.net/live-casino/live) ![Image 2](https://cdnjs.cloudflare.com/ajax/li"
   },
   "registry": {
     "domainHits": [],

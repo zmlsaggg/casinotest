@@ -1,13 +1,9 @@
 {
-  "generatedAt": "2026-12-12T12:21:24.016Z",
+  "generatedAt": "2026-12-12T12:29:11.492Z",
   "results": {
-    "itchy-top100": {
-      "error": "TypeError: fetch failed",
-      "ms": 14
-    },
     "trustpilot-www": {
       "status": 403,
-      "ms": 59,
+      "ms": 68,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
@@ -15,7 +11,7 @@
     },
     "trustpilot-uk": {
       "status": 403,
-      "ms": 33,
+      "ms": 42,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
@@ -23,31 +19,43 @@
     },
     "casino-guru-api": {
       "status": 403,
-      "ms": 41,
-      "bytes": 5368,
+      "ms": 70,
+      "bytes": 5370,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
     "askgamblers": {
       "status": 403,
-      "ms": 40,
-      "bytes": 5395,
+      "ms": 111,
+      "bytes": 5398,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
+    "itchy-top100": {
+      "error": "TypeError: fetch failed",
+      "ms": 182
+    },
     "casinoorg": {
       "status": 200,
-      "ms": 67,
-      "bytes": 597569,
+      "ms": 253,
+      "bytes": 598025,
       "cors": null,
       "hasRatingPattern": true,
       "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:none\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"view"
     },
+    "brave-search-html": {
+      "status": 429,
+      "ms": 475,
+      "bytes": 82852,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
+    },
     "reddit-search": {
       "status": 403,
-      "ms": 92,
+      "ms": 549,
       "bytes": 190238,
       "cors": null,
       "hasRatingPattern": false,
@@ -55,15 +63,15 @@
     },
     "casinomeister": {
       "status": 403,
-      "ms": 117,
-      "bytes": 5396,
+      "ms": 577,
+      "bytes": 4551,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
     },
     "yandex-suggest": {
       "status": 200,
-      "ms": 118,
+      "ms": 578,
       "bytes": 311,
       "cors": null,
       "hasRatingPattern": false,
@@ -71,23 +79,31 @@
     },
     "startpage": {
       "status": 200,
-      "ms": 140,
-      "bytes": 22083,
+      "ms": 612,
+      "bytes": 22084,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"anubis_version\" type=\"application/json\">\"v1.26.4\" </script><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"fast\",\"diffi"
     },
-    "brave-search-html": {
-      "status": 429,
-      "ms": 169,
-      "bytes": 82851,
+    "lcb": {
+      "status": 404,
+      "ms": 658,
+      "bytes": 82431,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
+      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
+    },
+    "wildjackpots": {
+      "status": 404,
+      "ms": 692,
+      "bytes": 159671,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
     },
     "searx": {
       "status": 200,
-      "ms": 281,
+      "ms": 704,
       "bytes": 11324,
       "cors": null,
       "hasRatingPattern": false,
@@ -95,42 +111,26 @@
     },
     "mojeek": {
       "status": 403,
-      "ms": 351,
+      "ms": 720,
       "bytes": 344,
       "cors": "*",
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html><head><title>403 - Forbidden</title></head><body><h1>403 - Forbidden</h1><h2>Sorry your network appears to be sending automated queries so we can't process your search at this tim"
     },
-    "wildjackpots": {
-      "status": 404,
-      "ms": 489,
-      "bytes": 159673,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
-    },
-    "lcb": {
-      "status": 404,
-      "ms": 511,
-      "bytes": 82436,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
-    },
     "duckduckgo-html": {
       "status": 200,
-      "ms": 521,
-      "bytes": 32320,
+      "ms": 877,
+      "bytes": 32417,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
     },
     "duckduckgo-lite": {
       "status": 200,
-      "ms": 550,
-      "bytes": 23059,
+      "ms": 1114,
+      "bytes": 23296,
       "cors": null,
-      "hasRatingPattern": true,
+      "hasRatingPattern": false,
       "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta name=\"vie"
     }
   }

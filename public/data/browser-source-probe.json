@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T12:21:23.396Z",
+  "generatedAt": "2026-12-12T12:29:10.301Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "casino-guru": {
       "status": 403,
       "ok": false,
-      "ms": 82,
-      "bytes": 5554,
+      "ms": 461,
+      "bytes": 5557,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
@@ -17,8 +17,8 @@
     "casino-guru-alt": {
       "status": 403,
       "ok": false,
-      "ms": 20,
-      "bytes": 5547,
+      "ms": 60,
+      "bytes": 5552,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" "
@@ -26,8 +26,8 @@
     "bing-news-rss": {
       "status": 200,
       "ok": true,
-      "ms": 254,
-      "bytes": 11069,
+      "ms": 271,
+      "bytes": 10966,
       "cors": null,
       "type": "application/xml; charset=utf-8",
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com/news/search?q=%22stake%22%20casino&amp;format=rss\"><channel><title>&quot;stake&quot; casino - BingNews</title><link>https://www.bing.com/news/search?q=%22stake%22%20casi",
@@ -36,7 +36,7 @@
     "wayback": {
       "status": 200,
       "ok": true,
-      "ms": 1176,
+      "ms": 578,
       "bytes": 195,
       "cors": "*",
       "type": "application/json",
@@ -44,18 +44,18 @@
       "snapshot": true
     },
     "scamadviser": {
-      "status": 500,
-      "ok": false,
-      "ms": 204,
-      "bytes": 8442,
+      "status": 200,
+      "ok": true,
+      "ms": 6875,
+      "bytes": 130369,
       "cors": null,
       "type": "text/html; charset=utf-8",
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title>Server Error</title> <style> /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height"
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0\"> <meta property=\"fb:app_id\" content=\"380732709336812\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"ht"
     },
     "tranco": {
       "status": 200,
       "ok": true,
-      "ms": 521,
+      "ms": 429,
       "bytes": 1554,
       "cors": "*",
       "type": "application/json; charset=utf-8",
@@ -64,7 +64,7 @@
     "rdap": {
       "status": 200,
       "ok": true,
-      "ms": 44,
+      "ms": 273,
       "bytes": 2710,
       "cors": "*",
       "type": "application/rdap+json",
