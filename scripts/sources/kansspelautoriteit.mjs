@@ -98,7 +98,9 @@ export async function syncKansspelautoriteit() {
       const parsed = parseProvider(html);
       // The register also lists land-based arcades (speelautomaten). Only online
       // licences carry brands, websites and a Remote gambling licence type.
-      const online = /online/i.test(parsed.gameType ?? "") || parsed.domains.length > 0;
+      // Dutch labels: "Online gokspel" (online) vs "Speelautomaat of speelcasino" (land-based).
+      // Some online licences only publish websites, so either signal qualifies.
+      const online = /gokspel|online/i.test(parsed.gameType ?? "") || parsed.domains.length > 0;
       const looksReal = Boolean(parsed.name) && online && (parsed.licenceNumbers.length > 0 || parsed.domains.length > 0);
       return { id, url, parsed, looksReal };
     } catch {
