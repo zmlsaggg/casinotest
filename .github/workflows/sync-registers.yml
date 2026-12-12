@@ -29,6 +29,8 @@ jobs:
         run: node scripts/probe-sources.mjs || true
       - name: Probe browser review sources
         run: node scripts/probe-browser-sources.mjs || true
+      - name: Probe review APIs
+        run: node scripts/probe-review-apis.mjs || true
       - name: Refresh regulator registry snapshot
         run: node scripts/sync-registers.mjs
       - name: Validate snapshot
@@ -49,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/registry.json public/data/sync-report.json public/data/regulator-probe.json public/data/browser-source-probe.json
+          git add public/data/registry.json public/data/sync-report.json public/data/regulator-probe.json public/data/browser-source-probe.json public/data/review-api-probe.json
           if git diff --cached --quiet; then
             echo "Registry snapshot has no changes."
           else
