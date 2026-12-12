@@ -46,7 +46,7 @@ import {
 } from "./checks";
 import { readPage, type PageRead } from "./page-reader";
 import { parseSlotUrl, type SlotHint } from "./slots";
-import { collectReputation, reputationFromRelay, summariseReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
+import { collectReputation, collectReputationViaReader, reputationFromRelay, summariseReputation, type ReputationSummary, type ReviewDataset } from "./reputation";
 import { fetchRelay, DEFAULT_RELAY_URL } from "./network";
 import type { RelayData } from "./checks";
 
@@ -405,11 +405,21 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
     8_000
   ).catch(() => undefined);
   const threatPromise = collectThreats(context.fetcher, root, options.signal, relay?.threats).catch((): ThreatSummary => ({ checked: 0, listed: [], error: "threat feeds unreachable" }));
-  const reputationPromise = (options.reviews?.brands?.[root] || !relay?.reviews)
+  /**
+   * Three review paths, best available first:
+   *  1. the CI snapshot — authoritative, but only for brands it has seen;
+   *  2. the relay, when one is configured;
+   *  3. the public text reader, which needs no backend and is the only path that
+   *     covers a brand-new clone (the snapshot has never heard of it).
+   */
+  const snapshotBrand = options.reviews?.brands?.[root];
+  const reputationPromise = snapshotBrand
     ? collectReputation(context.fetcher, root, options.signal, options.reviews)
-    // The CI-collected snapshot beats live parsing when it covers this brand; the
-    // relay fills the gap for everything the snapshot has never seen.
-    : Promise.resolve(summariseReputation(reputationFromRelay(root, relay.reviews), root));
+    : relay?.reviews
+      ? Promise.resolve(summariseReputation(reputationFromRelay(root, relay.reviews), root))
+      : collectReputationViaReader(context.fetcher, root, options.signal)
+          .then((sources) => summariseReputation(sources, root))
+          .catch(() => collectReputation(context.fetcher, root, options.signal, options.reviews));
 
   // Registry-backed checks do not need the page, so they run while it is still loading.
   // That removes a full network round-trip from the critical path.

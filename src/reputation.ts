@@ -356,6 +356,105 @@ export function reputationFromRelay(
   ];
 }
 
+/**
+ * Reviews with no backend at all.
+ *
+ * Review platforms send no CORS headers, so a browser cannot read them directly.
+ * The public text reader does send them and returns rendered page text, which is
+ * all the rating parser needs: Trustpilot's `3.9 / 5`, ScamAdviser's trust score
+ * and Casino Guru's rating all survive as text.
+ *
+ * Order matters: the CI snapshot stays authoritative for brands it covers, and
+ * this path fills the gap for every other domain — including clones, which are
+ * exactly the ones the snapshot never saw.
+ */
+const READER = (url: string) => `https://r.jina.ai/${url}`;
+
+async function readViaReader(fetcher: typeof fetch, url: string, signal?: AbortSignal): Promise<string | undefined> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25_000);
+    const onAbort = () => controller.abort();
+    signal?.addEventListener("abort", onAbort, { once: true });
+    try {
+      const response = await fetcher(READER(url), {
+        signal: controller.signal,
+        headers: { Accept: "text/plain", "X-Return-Format": "markdown" }
+      });
+      if (!response.ok) return undefined;
+      return (await response.text()).slice(0, 400_000);
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+    }
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Parses a review page that arrived as plain text (reader output) instead of HTML.
+ * Trustpilot publishes the score in its own title, which is the most reliable
+ * place on the page.
+ */
+export function reviewFromText(id: ReviewSource["id"], name: string, url: string, text: string): ReviewSource {
+  const base: ReviewSource = { id, name, ok: false, url };
+  const title = text.match(/^Title:\s*(.+)$/m)?.[1] ?? "";
+  const haystack = `${title}\n${text}`;
+
+  let rating: number | undefined;
+  const titleScore = title.match(/(\d(?:\.\d)?)\s*\/\s*5/);
+  const tenScore = haystack.match(/(\d(?:\.\d)?)\s*(?:\/|out of)\s*10\b/);
+  const trustScore = haystack.match(/trust\s*score[^0-9]{0,40}(\d{1,3})\s*(?:%|\/\s*100)/i)
+    ?? haystack.match(/(\d{1,3})\s*(?:%|\/\s*100)[^.\n]{0,40}trust\s*score/i);
+  if (titleScore) rating = Math.round(Number(titleScore[1]) * 20);
+  else if (tenScore) rating = Math.round(Number(tenScore[1]) * 10);
+  else if (trustScore && Number(trustScore[1]) <= 100) rating = Number(trustScore[1]);
+
+  const reviewCount = (() => {
+    const raw = haystack.match(/([\d.,]+)\s*(?:total\s+)?reviews?/i)?.[1] ?? haystack.match(/based on ([\d.,]+)/i)?.[1];
+    const value = raw ? Number(raw.replace(/[.,]/g, "")) : Number.NaN;
+    return Number.isFinite(value) && value > 0 ? value : undefined;
+  })();
+
+  const themes = NEGATIVE_THEMES.filter(([pattern]) => pattern.test(haystack)).map(([, theme]) => theme);
+  const positiveThemes = POSITIVE_THEMES.filter(([pattern]) => pattern.test(haystack)).map(([, theme]) => theme);
+
+  if (rating === undefined && !themes.length) return { ...base, error: "no rating in reader output" };
+  return {
+    ...base,
+    ok: true,
+    rating,
+    reviewCount,
+    themes,
+    positiveThemes,
+    sentiment: themes.length && !positiveThemes.length ? "negative" : themes.length ? "mixed" : "positive"
+  };
+}
+
+/** Two review platforms through the reader, in parallel. */
+export async function collectReputationViaReader(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ReviewSource[]> {
+  const brand = root.split(".")[0];
+  const slug = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const sources: Array<[ReviewSource["id"], string, string]> = [
+    ["trustpilot", "Trustpilot", `https://www.trustpilot.com/review/${root}`],
+    ["trustpilot", "Trustpilot", `https://www.trustpilot.com/review/${slug}.com`],
+    ["scamadviser", "ScamAdviser", `https://www.scamadviser.com/check-website/${root}`],
+    ["casino-guru", "Casino Guru", `https://casino.guru/en/online-casinos/${slug}/`]
+  ];
+  const settled = await Promise.all(sources.map(async ([id, name, url]) => {
+    const text = await readViaReader(fetcher, url, signal);
+    return text ? reviewFromText(id, name, url, text) : ({ id, name, ok: false, error: "reader failed" } as ReviewSource);
+  }));
+  // Keep the first successful source per platform, so one brand does not get two
+  // Trustpilot rows for .com and the bare domain.
+  const byId = new Map<ReviewSource["id"], ReviewSource>();
+  for (const source of settled) {
+    if (!byId.get(source.id)?.ok) byId.set(source.id, source);
+  }
+  return [...byId.values()];
+}
+
 export async function collectReputation(
   fetcher: typeof fetch,
   root: string,

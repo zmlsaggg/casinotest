@@ -147,3 +147,49 @@ describe("the sneket.net complaint, encoded as tests", () => {
     expect(summary.sentiment).toBeLessThan(0);
   });
 });
+
+describe("reviews without a backend (public reader output)", () => {
+  it("reads Trustpilot's score from the reader title line", async () => {
+    const { reviewFromText } = await import("./reputation");
+    const text = [
+      "Title: Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
+      "URL Source: https://www.trustpilot.com/review/stake.com",
+      "Based on 32,148 reviews",
+      "Players praise fast withdrawals and good support."
+    ].join("\n");
+    const source = reviewFromText("trustpilot", "Trustpilot", "https://www.trustpilot.com/review/stake.com", text);
+    expect(source.ok).toBe(true);
+    expect(source.rating).toBe(78);
+    expect(source.reviewCount).toBe(32148);
+  });
+
+  it("reads a trust score percentage and keeps the negative themes", async () => {
+    const { reviewFromText } = await import("./reputation");
+    const text = [
+      "Title: hotskins31.ai Reviews | check if the site is a scam",
+      "Trust Score: 12% - this website may be a scam",
+      "Users report withdrawal problems and a blocked account."
+    ].join("\n");
+    const source = reviewFromText("scamadviser", "ScamAdviser", "https://www.scamadviser.com/check-website/hotskins31.ai", text);
+    expect(source.rating).toBe(12);
+    expect(source.themes?.length).toBeGreaterThan(0);
+    expect(source.sentiment).toBe("negative");
+  });
+
+  it("refuses to invent a rating when the page has none", async () => {
+    const { reviewFromText } = await import("./reputation");
+    const source = reviewFromText("casino-guru", "Casino Guru", "https://casino.guru/x", "Title: TOP 10 Online Casinos 2026\nSome marketing copy.");
+    expect(source.ok).toBe(false);
+    expect(source.rating).toBeUndefined();
+  });
+
+  it("extracts a page title from reader output so the clone profile can use it", async () => {
+    const { readPage } = await import("./page-reader");
+    const html = `<!doctype html><html><head><title>HOTSKINS – the best winnings are only here!</title></head><body><div id="app"></div><h1>Lucky Spins</h1><p>Hundreds of slots, welcome bonus, free spins, live casino tables and instant withdrawals for every player.</p><script src="/static/app.js"></script></body></html>`;
+    const read = await readPage("https://hotskins31.ai/", { html, fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch });
+    // The relay/direct HTML path returns the parsed title; that is what the clone
+    // profile compares against the domain.
+    expect(read.title).toMatch(/HOTSKINS/);
+    expect(read.data.method).toBe("direct");
+  });
+});

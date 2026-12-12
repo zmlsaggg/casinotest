@@ -143,7 +143,7 @@ export function isPublicHost(hostname: string): boolean {
 
 /** Per-request ceiling: a hanging host must never stall a scan. */
 const DIRECT_TIMEOUT_MS = 7_000;
-const READER_TIMEOUT_MS = 9_000;
+const READER_TIMEOUT_MS = 22_000;
 
 function withTimeout<T>(task: (signal: AbortSignal) => Promise<T>, ms: number, parent?: AbortSignal): Promise<T> {
   const controller = new AbortController();
@@ -170,7 +170,9 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
   // came from the server so CORS, bot walls and redirects are not a factor.
   if (options.html && options.html.length > 200) {
     const relayed = analyse(visibleText(options.html), options.html, "direct", options.htmlUrl ? `via relay (${options.htmlUrl})` : "via relay", options.html.length);
-    const rich = relayed.data.licenceMentions.length > 0 || relayed.legalEntity || (relayed.data.bytes ?? 0) > 40_000;
+    // Any real title is enough to use this read: the clone profile and the
+    // publisher check both depend on it, and a second fetch would add nothing.
+    const rich = relayed.data.licenceMentions.length > 0 || relayed.legalEntity || Boolean(relayed.title) || (relayed.data.bytes ?? 0) > 40_000;
     if (rich) return { ...relayed, data: { ...relayed.data, method: "direct" } };
     direct = relayed;
   }
@@ -207,8 +209,18 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
       options.signal
     );
     if (!readerResponse.ok) throw new Error(`Reader HTTP ${readerResponse.status}`);
-    const text = (await readerResponse.text()).slice(0, 600_000);
+    const raw = await readerResponse.text();
+    const text = raw.slice(0, 600_000);
+    // The reader returns a "Title:" line before the body; without it a text-only
+    // read looks untitled and the clone profile loses its brand comparison.
     const fromReader = analyse(text, undefined, "reader", undefined, text.length);
+    if (!fromReader.title) {
+      const readerTitle = raw.match(/^Title:\s*(.+)$/m)?.[1]?.trim();
+      if (readerTitle) fromReader.title = readerTitle.slice(0, 200);
+    }
+    if (!fromReader.operatorName && fromReader.title) {
+      fromReader.operatorName = fromReader.title.split(/[|–—·:]/)[0]?.trim().slice(0, 120);
+    }
     // Merge: the reader sees rendered client-side content the direct fetch cannot.
     if (direct) {
       return {
