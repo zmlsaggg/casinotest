@@ -1,6 +1,6 @@
 import "./style.css";
 import { EMPTY_REGISTRY, normalizeHost, registrableDomain, validateRegistry, type RegistryDataset, type RegistryIndex, buildIndex, type LicenceRecord, evaluateStatus } from "./registry";
-import { runScan, type ScanReport, type ScanVerdict } from "./verify";
+import { runScan, SCAN_CHECK_IDS, type ScanReport, type ScanVerdict } from "./verify";
 import type { CheckResult, CheckState } from "./checks";
 
 const app = document.querySelector<HTMLDivElement>("#app");
@@ -352,7 +352,7 @@ const shortLabel = (text: string) => {
 
 function renderSkeleton(host: string) {
   liveDone = 0;
-  liveTotal = CHECK_LABELS.length;
+  liveTotal = SCAN_CHECK_IDS.length;
   result.classList.remove("hidden");
   result.classList.add("live");
   result.innerHTML = `
@@ -365,13 +365,13 @@ function renderSkeleton(host: string) {
         <b class="live-focus-state" id="live-state"></b>
       </div>
       <div class="live-progress"><i id="live-progress" style="width:0%"></i></div>
-      <p class="live-focus-meta"><span id="live-counter">0</span> of ${CHECK_LABELS.length} checks</p>
+      <p class="live-focus-meta"><span id="live-counter">0</span> of ${liveTotal} checks complete</p>
     </div>`;
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 let liveDone = 0;
-let liveTotal = CHECK_LABELS.length;
+let liveTotal = SCAN_CHECK_IDS.length;
 
 /**
  * The scan shows exactly one check at a time: the label swaps as each stage
@@ -423,7 +423,8 @@ form.addEventListener("submit", async (event) => {
       reviews,
       catalog,
       fetcher: fetch.bind(globalThis),
-      onCheckStart: (ids) => { if (ids.length) liveTotal = Math.max(liveTotal, ids.length + 9); },
+      // The total comes from the scan plan, so the counter never jumps mid-run.
+      onCheckStart: () => undefined,
       onCheck: (check) => updateLiveFocus(check)
     });
     renderReport(report);

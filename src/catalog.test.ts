@@ -78,3 +78,13 @@ describe("catalogue lookup across alphabets", () => {
     expect(result.evidence.some((item) => item.id === "catalog.licensed")).toBe(false);
   });
 });
+
+import { SCAN_CHECK_IDS } from "./verify";
+
+describe("scan plan", () => {
+  it("announces every check it will run, with no duplicates", () => {
+    expect(new Set(SCAN_CHECK_IDS).size).toBe(SCAN_CHECK_IDS.length);
+    expect(SCAN_CHECK_IDS).toEqual(expect.arrayContaining(["licence", "catalog", "warnings", "threat", "publisher"]));
+    expect(SCAN_CHECK_IDS.length).toBeGreaterThanOrEqual(12);
+  });
+});

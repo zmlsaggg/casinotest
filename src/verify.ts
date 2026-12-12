@@ -89,6 +89,16 @@ export interface ScanOptions {
   catalog?: CatalogDataset;
 }
 
+/**
+ * The exact check ids a scan will publish, in order. The UI uses this list to
+ * size its single-line progress indicator: a counter without a known total is
+ * what makes a scan feel slow, so the total is announced before the first result.
+ */
+const EARLY_CHECKS = ["structure", "licence", "warnings", "coverage", "infra"];
+const PAGE_CHECKS = ["catalog", "claim", "entity", "publisher", "game"];
+const NETWORK_CHECKS = ["dns", "rdap", "transport", "popularity", "reputation", "archive", "threat"];
+export const SCAN_CHECK_IDS = [...EARLY_CHECKS, ...PAGE_CHECKS, ...NETWORK_CHECKS];
+
 const HEADLINES: Record<ScanVerdict, string> = {
   real: "Real operator — licensed and corroborated",
   caution: "Real brand, but read the flags",
@@ -255,6 +265,7 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
 
   // Registry-backed checks do not need the page, so they run while it is still loading.
   // That removes a full network round-trip from the critical path.
+  options.onCheckStart?.(EARLY_CHECKS);
   const earlySync: CheckResult[] = [
     checkStructure(context),
     checkLicence(context),
@@ -282,7 +293,7 @@ export async function runScan(options: ScanOptions): Promise<ScanReport> {
   ];
   for (const result of pageSync) await run(result);
 
-  options.onCheckStart?.(["dns", "rdap", "transport", "popularity", "reputation", "archive", "threat"]);
+  options.onCheckStart?.([...PAGE_CHECKS, ...NETWORK_CHECKS]);
   const networkChecks: Array<Promise<CheckResult>> = [
     checkDns(context),
     checkRdap(context),
