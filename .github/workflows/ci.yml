@@ -1,5 +1,6 @@
 name: CI
 on:
+  workflow_dispatch:
   push:
     branches: [main, "feature/**", "arena/**"]
   pull_request:
@@ -24,5 +25,8 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Relay probe (informational)
+        continue-on-error: true
+        run: node scripts/probe-relay.mjs stake.com
       - name: Sync script syntax
         run: node --check scripts/sync-registers.mjs
