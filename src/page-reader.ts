@@ -137,6 +137,21 @@ export function isPublicHost(hostname: string): boolean {
   return true;
 }
 
+/** Per-request ceiling: a hanging host must never stall a scan. */
+const DIRECT_TIMEOUT_MS = 7_000;
+const READER_TIMEOUT_MS = 9_000;
+
+function withTimeout<T>(task: (signal: AbortSignal) => Promise<T>, ms: number, parent?: AbortSignal): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error("timeout")), ms);
+  const onAbort = () => controller.abort(parent?.reason);
+  parent?.addEventListener("abort", onAbort, { once: true });
+  return task(controller.signal).finally(() => {
+    clearTimeout(timer);
+    parent?.removeEventListener("abort", onAbort);
+  });
+}
+
 export async function readPage(url: string, options: { fetcher?: typeof fetch; signal?: AbortSignal } = {}): Promise<PageRead> {
   const fetcher = options.fetcher ?? fetch.bind(globalThis);
   let target: URL;
@@ -147,7 +162,11 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
   let directError = "";
   let direct: PageRead | undefined;
   try {
-    const response = await fetcher(target.toString(), { headers: { Accept: "text/html,application/xhtml+xml" }, signal: options.signal, redirect: "follow" });
+    const response = await withTimeout(
+      (signal) => fetcher(target.toString(), { headers: { Accept: "text/html,application/xhtml+xml" }, signal, redirect: "follow" }),
+      DIRECT_TIMEOUT_MS,
+      options.signal
+    );
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const type = response.headers.get("content-type") ?? "";
     if (!/text\/html|application\/xhtml/i.test(type)) throw new Error(`not HTML (${type || "unknown type"})`);
@@ -161,8 +180,18 @@ export async function readPage(url: string, options: { fetcher?: typeof fetch; s
   } catch (error) {
     directError = error instanceof Error ? error.message : String(error);
   }
+  // A page that already returned rich static HTML does not need the reader round-trip.
+  if (direct && (direct.data.bytes ?? 0) > 40_000 && direct.data.licenceMentions.length > 0) {
+    return { ...direct, data: { ...direct.data, method: "direct" } };
+  }
   try {
-    const readerResponse = await fetcher(`https://r.jina.ai/${target.toString()}`, { headers: { Accept: "text/plain" }, signal: options.signal });
+    // Only fall back to the reader when the direct page was genuinely thin; a page
+    // that already answered keeps the scan fast.
+    const readerResponse = await withTimeout(
+      (signal) => fetcher(`https://r.jina.ai/${target.toString()}`, { headers: { Accept: "text/plain" }, signal }),
+      READER_TIMEOUT_MS,
+      options.signal
+    );
     if (!readerResponse.ok) throw new Error(`Reader HTTP ${readerResponse.status}`);
     const text = (await readerResponse.text()).slice(0, 600_000);
     const fromReader = analyse(text, undefined, "reader", undefined, text.length);

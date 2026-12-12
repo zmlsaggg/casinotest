@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_REGISTRY, buildIndex, findLicencesForDomain, findLicenceByNumber, findLookalikes, evaluateStatus, licenceDomainCoverage, registrableDomain, normalizeHost, validateRegistry, type RegistryDataset } from "./registry";
-import { checkLicence, checkWarnings, checkStructure, type CheckContext } from "./checks";
+import { checkCatalog, checkLicence, checkWarnings, checkStructure, findCatalogEntry, type CheckContext } from "./checks";
 import { scoreEvidence } from "./verify";
 
 const CGA_ACTIVE = {
@@ -382,5 +382,60 @@ describe("live page on an unregistered brand", () => {
     expect(live).toBeTruthy();
     expect(live?.weight).toBeGreaterThan(0);
     expect(report.verdict).not.toBe("unverified");
+  });
+});
+
+describe("public casino catalogue", () => {
+  const catalog = {
+    generatedAt: new Date().toISOString(),
+    entries: [
+      { slug: "sneket", name: "Sneket", url: "https://casino.ru/sneket/", rating: 84, licensedBy: "CGA" },
+      { slug: "crazytime", name: "Crazytime", url: "https://casino.ru/crazytime/", rating: 92 }
+    ]
+  };
+
+  it("lifts a known, reviewed brand above 'not enough data'", async () => {
+    const { runScan } = await import("./verify");
+    const report = await runScan({
+      url: "https://sneket.net", registry: dataset, catalog, readPage: false,
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch
+    });
+    const catalogEvidence = report.evidence.filter((item) => item.checkId === "catalog");
+    expect(catalogEvidence.some((item) => item.weight > 0)).toBe(true);
+    expect(report.verdict).not.toBe("unverified");
+  });
+
+  it("never treats a catalogue listing as a licence", async () => {
+    const { runScan } = await import("./verify");
+    const report = await runScan({
+      url: "https://crazytime.com", registry: dataset, catalog, readPage: false,
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch
+    });
+    expect(report.verdict).not.toBe("real");
+  });
+
+  it("scores an unknown brand with no penalty", () => {
+    const ctx: CheckContext = {
+      url: "https://nobody.example", hostname: "nobody.example", root: "nobody.example",
+      now: Date.now(), registry: dataset, index: buildIndex(dataset),
+      fetcher: (() => Promise.reject(new Error("offline"))) as unknown as typeof fetch, cache: new Map()
+    };
+    const result = checkCatalog(ctx, undefined);
+    expect(result.evidence.every((item) => item.weight === 0)).toBe(true);
+  });
+});
+
+describe("catalogue brand lookup", () => {
+  it("matches a domain core against catalogue slugs and names", async () => {
+    const { findCatalogEntry } = await import("./checks");
+    const dataset = {
+      entries: [
+        { slug: "casino-riobet", name: "Riobet casino", url: "https://casino.ru/casino-riobet/" },
+        { slug: "pinco", name: "Pinco", url: "https://casino.ru/pinco/" }
+      ]
+    };
+    expect(findCatalogEntry(dataset, "riobet.com")?.slug).toBe("casino-riobet");
+    expect(findCatalogEntry(dataset, "pinco.net")?.slug).toBe("pinco");
+    expect(findCatalogEntry(dataset, "casino.com")).toBeUndefined();
   });
 });

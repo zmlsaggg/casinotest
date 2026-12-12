@@ -84,6 +84,8 @@ export interface CheckContext {
   archive?: ArchiveSummary;
   /** Public threat/blocklist matches. */
   threat?: ThreatSummary;
+  /** Public catalogue entry for this brand, when one exists. */
+  catalog?: CatalogEntry;
 }
 
 export interface ArchiveSummary {
@@ -92,6 +94,21 @@ export interface ArchiveSummary {
   latestCapture?: string;
   captures?: number;
   error?: string;
+}
+
+export interface CatalogEntry {
+  slug: string;
+  name: string;
+  url: string;
+  rating?: number;
+  bonusHint?: string;
+  licensedBy?: string | null;
+}
+
+export interface CatalogDataset {
+  generatedAt?: string;
+  source?: string;
+  entries: CatalogEntry[];
 }
 
 export interface ThreatSummary {
@@ -1005,4 +1022,105 @@ export function checkThreats(threat: ThreatSummary | undefined): CheckResult {
     evidence,
     summary: threat.listed.length ? `Listed on ${threat.listed.length} threat feed${threat.listed.length === 1 ? "" : "s"}.` : `Clean on ${threat.checked} abuse feed${threat.checked === 1 ? "" : "s"}.`
   };
+}
+
+
+/* ------------------------------------------------------------------ */
+/* 12. Public casino catalogue                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Discovery check. Large review catalogues (casino.ru publishes ~750 operator
+ * reviews) answer a different question than a register: "is this a known, reviewed
+ * brand at all?" A catalogue listing is evidence the operator is real and long-lived.
+ * It is deliberately weighted below licensing and can never make a site look licensed.
+ */
+export function checkCatalog(context: CheckContext, entry: CatalogEntry | undefined): CheckResult {
+  const label = "Public casino catalogue";
+  const evidence: EvidenceItem[] = [];
+  if (!entry) {
+    return {
+      id: "catalog",
+      label,
+      status: "info",
+      evidence: [structuralEvidence(
+        "catalog.none",
+        "Not listed in the public review catalogue",
+        "The brand is absent from the catalogue this snapshot indexes. Many perfectly legitimate operators are missing from it, especially in newer markets, so this carries no penalty.",
+        0,
+        "independent"
+      )],
+      summary: "No catalogue entry for this brand."
+    };
+  }
+
+  const rating = entry.rating;
+  evidence.push({
+    id: "catalog.listed",
+    checkId: "catalog",
+    state: "ok",
+    source: "independent",
+    weight: rating && rating >= 80 ? 14 : 10,
+    sourceUrl: entry.url,
+    checkedAt: now(),
+    label: rating ? `Reviewed catalogue entry · rated ${rating}/100` : "Listed in the public casino catalogue",
+    detail: `${entry.name} has a published review in the catalogue${entry.bonusHint ? ` (advertised: ${entry.bonusHint})` : ""}. A maintained review page implies an operator with real traffic, support and a track record — it does not imply licensing.`
+  });
+
+  if (entry.licensedBy) {
+    evidence.push({
+      id: "catalog.licensed",
+      checkId: "catalog",
+      state: "info",
+      source: "registry",
+      weight: 6,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: `Catalogue brand also appears in a register (${entry.licensedBy})`,
+      detail: `The same brand name appears in the ${entry.licensedBy} register snapshot, which lets the licence check above weigh the match instead of treating the site as unknown.`
+    });
+  }
+
+  if (rating !== undefined && rating < 50) {
+    evidence.push({
+      id: "catalog.low",
+      checkId: "catalog",
+      state: "warn",
+      source: "independent",
+      weight: -8,
+      sourceUrl: entry.url,
+      checkedAt: now(),
+      label: `Catalogue rating is low (${rating}/100)`,
+      detail: "The catalogue rates this operator poorly. Player-facing ratings are subjective and can be gamed in both directions, so the weight is modest."
+    });
+  }
+
+  return {
+    id: "catalog",
+    label,
+    status: "ok",
+    evidence,
+    summary: rating ? `Reviewed in the public catalogue (${rating}/100).` : "Reviewed in the public catalogue."
+  };
+}
+
+/** Looks a brand up in the catalogue snapshot by slug or display name. */
+export function findCatalogEntry(dataset: CatalogDataset | undefined, root: string, brandHints: string[] = []): CatalogEntry | undefined {
+  if (!dataset?.entries?.length) return undefined;
+  const core = root.split(".")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (core.length < 4 || GENERIC_DOMAIN_WORDS.has(core)) return undefined;
+  const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9а-я]/gi, "");
+  const hints = brandHints.map(normalise).filter((hint) => hint.length >= 4);
+  const exact = dataset.entries.find((entry) => {
+    const slug = normalise(entry.slug);
+    return slug === core || slug === `casino${core}` || normalise(entry.name) === core;
+  });
+  if (exact) return exact;
+  // A catalogue name may carry a suffix ("Riobet casino"); only accept a strong prefix match.
+  return dataset.entries.find((entry) => {
+    const name = normalise(entry.name);
+    return name.startsWith(core) && name.length - core.length <= 12;
+  }) ?? (hints.length
+    ? dataset.entries.find((entry) => hints.includes(normalise(entry.name)))
+    : undefined);
 }

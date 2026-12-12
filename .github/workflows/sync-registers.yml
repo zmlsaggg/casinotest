@@ -48,6 +48,9 @@ jobs:
       - name: Collect public review ratings
         continue-on-error: true
         run: node scripts/sync-reviews.mjs
+      - name: Collect public casino catalogue
+        continue-on-error: true
+        run: node scripts/sync-catalog.mjs
       - name: Validate snapshot
         continue-on-error: true
         run: node scripts/validate-registry.mjs
