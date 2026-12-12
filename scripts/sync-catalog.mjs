@@ -54,8 +54,34 @@ const toHundred = (value) => {
   return Math.round(number * 20);
 };
 
-/** The licence note a review page carries: "лицензия Кюрасао", "лицензией Анжуана". */
-const LICENCE_RE = /лицензи\w*\s+(?:регулятора\s+)?([А-ЯЁA-Z][А-ЯЁа-яёA-Za-z-]+(?:\s+[А-ЯЁA-Z][А-ЯЁа-яёA-Za-z-]+)?)/;
+/**
+ * Licence note in a card. casino.ru writes it as a bullet in the pros/cons
+ * list: "есть лицензия Кюрасао", "казино работает по лицензии регулятора из
+ * Анжуана", "подтвержденная лицензия Анжуана". It is a catalogue *claim*; the
+ * register check stays authoritative.
+ */
+const LICENCE_PATTERNS = [
+  /лицензи\w*\s+(?:регулятор\w*\s+(?:из|в)\s+)?([А-ЯЁA-Z][А-ЯЁа-яёA-Za-z-]+)/i,
+  /(Кюрасао|Анжуан\w*|Мальт\w*|Гибралтар\w*|Канза\w*|Олдерни|Мэн\w*)/i
+];
+const REGULATOR_ALIASES = [
+  [/кюрасао/i, "Curaçao"],
+  [/анжуан/i, "Anjouan"],
+  [/мальт/i, "Malta"],
+  [/гибралтар/i, "Gibraltar"],
+  [/канза/i, "Kahnawake"],
+  [/олдерни/i, "Alderney"],
+  [/мэн/i, "Isle of Man"]
+];
+function licenceFrom(body, text) {
+  const items = [...body.matchAll(/<li\b[^>]*>([\s\S]{0,220}?)<\/li>/gi)].map((match) => strip(match[1]));
+  const bullets = items.filter((item) => /лицензи/i.test(item) && item.length < 200);
+  const source = bullets[0] ?? (text.match(/[^.]{0,80}лицензи[^.]{0,80}/i)?.[0] ?? "");
+  if (!source || !/лицензи/i.test(source)) return null;
+  for (const [pattern, label] of REGULATOR_ALIASES) if (pattern.test(source)) return label;
+  const named = source.match(LICENCE_PATTERNS[0])?.[1];
+  return named ? named.replace(/\s+/g, " ").trim() : null;
+}
 
 async function fetchPage(page) {
   const url = page === 1 ? INDEX : `${INDEX}page/${page}/`;
@@ -74,12 +100,16 @@ function parseCards(html) {
   for (const chunk of chunks) {
     const body = chunk.slice(0, 20_000);
     const text = strip(body);
+    // Review URLs come in two shapes: /casino-<name>/ and /<name>-casino/.
+    // Anything else on the domain (otzyvy-, bonusy-, go/, onlinecasino/) is not a review.
     const anchors = [...body.matchAll(/<a\b([^>]*)>([\s\S]{0,200}?)<\/a>/gi)]
       .map((match) => ({ attrs: match[1], inner: match[2] }))
-      .filter((anchor) => /href="https:\/\/casino\.ru\/casino-[a-z0-9-]{2,60}\//i.test(anchor.attrs));
+      .filter((anchor) => /href="https:\/\/casino\.ru\/[a-z0-9-]{3,60}\//i.test(anchor.attrs))
+      .map((anchor) => ({ ...anchor, slug: (anchor.attrs.match(/href="https:\/\/casino\.ru\/([a-z0-9-]{3,60})\//i)?.[1] ?? "") }))
+      .filter((anchor) => anchor.slug && !/^(?:go|otzyvy|bonusy|onlinecasino|vse|rejting|onlajn|wp-|tag|category|author|page|assets|feed|forums|litsenzionnye|nadezhnye)/i.test(anchor.slug))
+      .filter((anchor) => /(?:^casino-[a-z0-9-]{2,}|^[a-z0-9-]{2,}-casino)$/i.test(anchor.slug));
     if (!anchors.length) continue;
-    const slug = anchors[0].attrs.match(/https:\/\/casino\.ru\/(casino-[a-z0-9-]{2,60})\//i)?.[1];
-    if (!slug) continue;
+    const slug = anchors[0].slug;
     const titled = anchors.find((anchor) => /casinos-item__title|item-title/i.test(anchor.attrs) && strip(anchor.inner).length >= 2);
     const imgAlt = body.match(/<img\b[^>]*\balt="([^"]{2,60})"[^>]*>/i)?.[1];
     const name = decode(
@@ -92,10 +122,11 @@ function parseCards(html) {
     if (!name || name.length < 2 || name.length > 60) continue;
     if (/^(обзор|подробнее|играть|получить|бонус|отзывы)$/i.test(name)) continue;
     // Portal rating sits next to "Оценка портала", the crowd rating next to "Рейтинг пользователей".
-    const portal = toHundred(text.match(/Оценка портала\s*(\d(?:[.,]\d)?)/i)?.[1]);
-    const users = toHundred(text.match(/Рейтинг пользователей\s*(\d(?:[.,]\d)?)/i)?.[1]);
-    const reviews = Number(text.match(/Отзывы\s*(\d{1,6})/i)?.[1]) || undefined;
-    const licenceHint = text.match(LICENCE_RE)?.[1]?.replace(/\s+/g, " ").trim();
+    const portal = toHundred(text.match(/Оценка портала\s*(\d(?:[.,]\d)?)\s*\/\s*5/i)?.[1]);
+    const users = toHundred(text.match(/Рейтинг пользователей\s*(\d(?:[.,]\d)?)\s*\/\s*5/i)?.[1]);
+    const reviewsCount = body.match(/count-comments[^>]*>\s*(\d{1,6})/i)?.[1] ?? text.match(/Отзывы\s*(\d{1,6})/i)?.[1];
+    const reviews = Number(reviewsCount) || undefined;
+    const licenceHint = licenceFrom(body, text);
     const bonusHint = text.match(/(?:Промокод на |Бонус )([^•|]{3,70})/i)?.[1]?.trim();
     const country = body.match(/data-casino-country="([^"]+)"/i)?.[1] ?? body.match(/country\/([a-z]{2})\.(?:svg|png)/i)?.[1];
     cards.push({
@@ -107,7 +138,10 @@ function parseCards(html) {
       userRating: users,
       reviews,
       licenceHint: licenceHint ?? null,
-      bonusHint: bonusHint ? decode(bonusHint).slice(0, 80) : undefined,
+      bonusHint: (() => {
+        const clean = decode(String(bonusHint ?? "").split("<")[0]).replace(/\bCAS1?INORU\b/gi, "").replace(/\s+/g, " ").trim().slice(0, 80);
+        return clean || undefined;
+      })(),
       country: country ? String(country).toUpperCase() : undefined
     });
   }
@@ -201,7 +235,11 @@ async function main() {
   console.log(`catalogue: ${cards.length} brands from ${pages} pages (${rated} rated, ${withLicence} with licence note, ${matched} matched to a register)`);
 }
 
-main().catch((error) => {
-  console.error("catalogue sync failed:", error.message);
-  process.exitCode = 1;
-});
+export { parseCards, lastPage };
+
+if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    console.error("catalogue sync failed:", error.message);
+    process.exitCode = 1;
+  });
+}

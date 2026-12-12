@@ -1127,12 +1127,30 @@ export function checkCatalog(context: CheckContext, entry: CatalogEntry | undefi
   };
 }
 
+/**
+ * Cyrillic catalogue names transliterated to Latin, so a Russian-facing brand
+ * ("Покердом") still matches its domain ("pokerdom.com"). Not a full standard —
+ * only the mapping that changes the Latin skeleton of common casino names.
+ */
+const CYRILLIC: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "i",
+  к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f",
+  х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
+  і: "i", ї: "i", є: "e", ґ: "g"
+};
+export const transliterate = (value: string) => value
+  .toLowerCase()
+  .split("")
+  .map((character) => CYRILLIC[character] ?? character)
+  .join("")
+  .replace(/[^a-z0-9]/g, "");
+
 /** Looks a brand up in the catalogue snapshot by slug or display name. */
 export function findCatalogEntry(dataset: CatalogDataset | undefined, root: string, brandHints: string[] = []): CatalogEntry | undefined {
   if (!dataset?.entries?.length) return undefined;
   const core = root.split(".")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
   if (core.length < 4 || GENERIC_DOMAIN_WORDS.has(core)) return undefined;
-  const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9а-я]/gi, "");
+  const normalise = (value: string) => transliterate(value);
   const hints = brandHints.map(normalise).filter((hint) => hint.length >= 4);
   const exact = dataset.entries.find((entry) => {
     const slug = normalise(entry.slug);
