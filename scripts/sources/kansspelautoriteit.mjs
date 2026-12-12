@@ -100,7 +100,9 @@ export async function syncKansspelautoriteit() {
       // licences carry brands, websites and a Remote gambling licence type.
       // Dutch labels: "Online gokspel" (online) vs "Speelautomaat of speelcasino" (land-based).
       // Some online licences only publish websites, so either signal qualifies.
-      const online = /gokspel|online/i.test(parsed.gameType ?? "") || parsed.domains.length > 0;
+      const isCasino = /gokspel|speelcasino/i.test(parsed.gameType ?? "");
+      const isLottery = /loterij/i.test(parsed.gameType ?? "");
+      const online = (isCasino || parsed.domains.length > 0) && !isLottery;
       const looksReal = Boolean(parsed.name) && online && (parsed.licenceNumbers.length > 0 || parsed.domains.length > 0);
       return { id, url, parsed, looksReal };
     } catch {
