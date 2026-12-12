@@ -58,6 +58,7 @@ describe.skipIf(!live)("live scan with no relay", () => {
   it("still resolves a licensed operator to a licensed verdict", async () => {
     const report = await runScan({ url: "https://stake.com", registry, useRelay: false });
     record("verdict:stake", true, `${report.verdict} ${report.score} licences=${report.licenceMatches.length}`);
+    record("checks:stake", true, JSON.stringify(report.checks.map((c) => ({ id: c.id, status: c.status, ev: c.evidence.map((e) => e.label) }))));
     flush();
     expect(report.verdict === "real" || report.verdict === "caution").toBe(true);
     expect(report.licenceMatches.length).toBeGreaterThan(0);
