@@ -76,11 +76,10 @@ app.innerHTML = `
           </div>
           <details class="source-help"><summary>Import notes</summary><p>Custom JSON in the v2 registry format replaces the loaded snapshot for this browser session only. Records must carry an HTTPS source URL; validation rejects unsafe data.</p></details>
         </details>
+        <section id="result" class="result hidden" aria-live="polite"></section>
         <p class="privacy-note"><span>◈</span> Reads stay local · no accounts, no stored scans</p>
       </section>
     </section>
-
-    <section id="result" class="result glass hidden" aria-live="polite"></section>
 
     <section id="coverage" class="coverage glass reveal">
       <div class="section-heading">
@@ -258,27 +257,20 @@ const STATE_BADGE: Record<CheckState, string> = {
   ok: "MATCH", info: "INFO", warn: "FLAG", fail: "FAIL", error: "N/A", skipped: "SKIP", running: "RUNNING"
 };
 
-function checkRow(check: CheckResult): string {
-  const evidence = check.evidence.map((item) => `
-    <li class="signal-row ${item.state === "fail" ? "danger" : item.state === "warn" ? "warning" : "info"}">
+/** One evidence item inside an expanded check row. */
+function signalRow(item: ScanReport["evidence"][number]): string {
+  const tone = item.state === "fail" ? "danger" : item.state === "warn" ? "warning" : "info";
+  return `
+    <li class="signal-row ${tone}">
       <span class="signal-dot"></span>
       <div class="signal-content">
-        <div class="signal-title"><strong>${escapeHtml(item.label)}</strong><span class="weight ${item.weight > 0 ? "pos" : item.weight < 0 ? "neg" : "zero"}">${item.weight > 0 ? "+" : ""}${item.weight}</span></div>
+        <div class="signal-title">
+          <strong>${escapeHtml(item.label)}</strong>
+          <span class="weight ${item.weight > 0 ? "pos" : item.weight < 0 ? "neg" : "zero"}">${item.weight > 0 ? "+" : ""}${item.weight}</span>
+        </div>
         <p>${escapeHtml(item.detail)}</p>
         ${item.sourceUrl && safeUrl(item.sourceUrl) ? `<a href="${safeUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open primary source ↗</a>` : ""}
       </div>
-    </li>`).join("");
-  return `
-    <li class="check-row">
-      <details>
-        <summary>
-          <span class="check-state ${check.status}">${STATE_BADGE[check.status] ?? check.status.toUpperCase()}</span>
-          <span class="check-label">${escapeHtml(check.label)}</span>
-          <span class="check-summary">${escapeHtml(check.summary)}</span>
-          <b class="check-chevron">›</b>
-        </summary>
-        <ul class="signals-list">${evidence || '<li class="empty-signal">No evidence collected for this check.</li>'}</ul>
-      </details>
     </li>`;
 }
 
@@ -286,43 +278,92 @@ function renderReport(report: ScanReport) {
   const verdictLabel: Record<ScanVerdict, string> = {
     real: "REAL · LICENSED", caution: "REAL · CAUTION", unverified: "NOT ENOUGH DATA", fake: "FAKE / HIGH RISK"
   };
-  const licences = report.licenceMatches.map((licence) => {
+  const verdictHeadline: Record<ScanVerdict, string> = {
+    real: "This operator checks out",
+    caution: "Real brand — read the flags",
+    unverified: "Too little public data",
+    fake: "Fake or unsafe signals"
+  };
+
+  // Compact signal chips: what actually moved the score, positive and negative.
+  const positives = report.evidence.filter((item) => item.weight >= 6).sort((a, b) => b.weight - a.weight).slice(0, 4);
+  const negatives = report.evidence.filter((item) => item.weight < 0).sort((a, b) => a.weight - b.weight).slice(0, 3);
+  const chip = (item: typeof report.evidence[number], tone: "good" | "bad") =>
+    `<span class="signal-chip ${tone}">${tone === "good" ? "+" : "−"}${Math.abs(item.weight)} · ${escapeHtml(shortLabel(item.label))}</span>`;
+
+  const licences = report.licenceMatches.slice(0, 3).map((licence) => {
     const status = evaluateStatus(licence);
     return `<a class="licence-chip ${status.kind}" href="${safeUrl(licence.sourceUrl) ?? "#"}" target="_blank" rel="noopener noreferrer">
       <span>${escapeHtml(licence.regulator)}</span><strong>${escapeHtml(licence.licensee)}</strong>
-      <em>${escapeHtml(licence.licenceNumber || "no number published")} · ${status.kind}${licence.expires ? ` · to ${licence.expires}` : ""}</em>
+      <em>${escapeHtml(licence.licenceNumber || "no number published")} · ${status.kind}</em>
     </a>`;
   }).join("");
-  const pageMethod = report.page?.data.method === "direct" ? "page read directly" : report.page?.data.method === "reader" ? "page text read through a public reader" : "page not readable";
+
+  result.classList.remove("live");
   result.innerHTML = `
     <div class="result-head">
-      <div><span class="card-kicker">EVIDENCE REPORT</span><h2>${escapeHtml(report.headline)}</h2></div>
+      <div><span class="card-kicker">VERDICT</span><h2>${verdictHeadline[report.verdict]}</h2></div>
       <span class="verdict ${report.verdict}">${verdictLabel[report.verdict]}</span>
     </div>
     <div class="score-panel">
-      <div class="score-main"><span>EVIDENCE SCORE</span><strong>${report.score}<small>/100</small></strong></div>
+      <div class="score-main"><span>TRUST SCORE</span><strong>${report.score}<small>/100</small></strong></div>
       <div class="score-meta">
         <div class="score-track"><i style="width:${report.score}%"></i></div>
-        <p>Confidence <strong>${report.confidence}%</strong> · ${report.recordsChecked.toLocaleString("en")} licence records checked across ${report.regulatorsChecked} registers · ${report.evidence.length} evidence items · ${pageMethod}.</p>
+        <p><strong>${escapeHtml(report.root)}</strong> · confidence ${report.confidence}% · ${report.recordsChecked.toLocaleString("en")} licence records from ${report.regulatorsChecked} registers</p>
       </div>
     </div>
     <p class="result-summary">${escapeHtml(report.summary)}</p>
-    <div class="result-domain"><span>ROOT DOMAIN CHECKED</span><strong>${escapeHtml(report.root)}</strong><em>${escapeHtml(report.hostname)}</em></div>
-    ${report.licenceMatches.length ? `<div class="licence-list"><span class="card-kicker">REGISTER RECORDS FOR THIS DOMAIN</span>${licences}</div>` : `<div class="licence-list empty"><span class="card-kicker">REGISTER RECORDS FOR THIS DOMAIN</span><p class="empty-note">No register in this snapshot lists the exact domain. Coverage above shows which registers were checked.</p></div>`}
-    <ol class="checks-list">${report.checks.map(checkRow).join("")}</ol>
-    <p class="disclaimer">A register match proves that a regulator lists this domain; it does not certify fair play, payout reliability or the live game binary. A missing record does not prove fraud. Snapshot ${escapeHtml(registry.generatedAt?.slice(0, 10) ?? "unknown")} · scan ${new Date(report.finishedAt).toLocaleString()}.</p>`;
+    ${positives.length || negatives.length ? `<div class="signal-chips">${positives.map((item) => chip(item, "good")).join("")}${negatives.map((item) => chip(item, "bad")).join("")}</div>` : ""}
+    ${licences ? `<div class="licence-list">${licences}</div>` : ""}
+
+    <details class="details-toggle">
+      <summary>All ${report.checks.length} checks <span>· ${report.evidence.length} evidence items</span></summary>
+      <ul class="live-list done">${report.checks.map((check) => `
+        <li class="live-row ${check.status}">
+          <span class="live-badge ${check.status}">${STATE_BADGE[check.status] ?? check.status.toUpperCase()}</span>
+          <span class="live-label">${escapeHtml(check.label)}</span>
+          <b class="live-state">${escapeHtml(shortSummary(check.summary))}</b>
+          <details class="row-detail"><summary aria-label="Show evidence"></summary>
+            <ul class="signals-list">${check.evidence.length ? check.evidence.map(signalRow).join("") : '<li class="empty-signal">No evidence collected for this check.</li>'}</ul>
+          </details>
+        </li>`).join("")}</ul>
+    </details>
+
+    <p class="disclaimer">Register matches prove a regulator lists the domain — not fair play, payouts or the live game binary. A missing record does not prove fraud. Snapshot ${escapeHtml(registry.generatedAt?.slice(0, 10) ?? "unknown")}.</p>`;
   result.classList.remove("hidden");
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+const shortLabel = (text: string) => {
+  const clean = text.replace(/\s+/g, " ").trim();
+  return clean.length > 34 ? `${clean.slice(0, 31)}…` : clean;
+};
+
 function renderSkeleton(host: string) {
   result.classList.remove("hidden");
+  result.classList.add("live");
   result.innerHTML = `
-    <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Collecting evidence</h2></div><span class="verdict running">SCANNING</span></div>
-    <p class="result-summary">Checks are running against <strong>${escapeHtml(host)}</strong>. Registers, warning lists, DNS, RDAP, certificates, popularity and independent coverage are collected in parallel.</p>
-    <ol class="checks-list skeleton">${CHECK_LABELS.map((check) => `<li class="check-row"><div class="pending-row"><span class="spinner"></span><span>${escapeHtml(check.label)}</span><b>WAITING</b></div></li>`).join("")}</ol>`;
+    <div class="result-head"><div><span class="card-kicker">LIVE VERIFICATION</span><h2>Checking ${escapeHtml(host)}</h2></div><span class="verdict running">SCANNING</span></div>
+    <p class="result-summary">Registers, warning lists, DNS, RDAP, certificates, reviews and archive history are collected in parallel. Each check appears here as it answers.</p>
+    <ul class="live-list">${CHECK_LABELS.map((check) => `<li class="live-row" data-check="${check.id}"><span class="spinner"></span><span class="live-label">${escapeHtml(check.label)}</span><b class="live-state">WAITING</b></li>`).join("")}</ul>`;
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+
+/** Updates one row in place while the scan runs, so nothing jumps around. */
+function updateLiveRow(check: CheckResult) {
+  const row = result.querySelector<HTMLElement>(`.live-row[data-check="${check.id}"]`);
+  if (!row) return;
+  row.classList.remove("pending");
+  row.classList.add(check.status);
+  row.innerHTML = `<span class="live-badge ${check.status}">${STATE_BADGE[check.status] ?? check.status.toUpperCase()}</span>
+    <span class="live-label">${escapeHtml(row.dataset.label ?? row.querySelector(".live-label")?.textContent ?? check.id)}</span>
+    <b class="live-state">${escapeHtml(shortSummary(check.summary))}</b>`;
+}
+
+const shortSummary = (text: string) => {
+  const clean = text.replace(/\s+/g, " ").trim();
+  return clean.length > 64 ? `${clean.slice(0, 61)}…` : clean;
+};
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -344,13 +385,7 @@ form.addEventListener("submit", async (event) => {
       registry,
       reviews,
       fetcher: fetch.bind(globalThis),
-      onCheck: (check) => {
-        const rows = result.querySelectorAll<HTMLElement>(".check-row");
-        const position = CHECK_LABELS.findIndex((entry) => entry.id === check.id);
-        if (position >= 0 && rows[position]) {
-          rows[position].outerHTML = checkRow(check);
-        }
-      }
+      onCheck: (check) => updateLiveRow(check)
     });
     renderReport(report);
     metadataStatus.textContent = `Scan complete · ${report.evidence.length} evidence items · ${report.verdict}.`;

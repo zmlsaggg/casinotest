@@ -902,37 +902,50 @@ export function checkArchive(context: CheckContext, archive: ArchiveSummary | un
  * lists claim to enumerate fraudulent casinos.
  */
 export async function collectThreats(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ThreatSummary> {
+  /**
+   * Mobile browsers are strict here: a cross-origin POST with a JSON content type
+   * triggers a preflight that most public abuse feeds do not answer, so the check
+   * silently returned "unavailable" on every phone. URLhaus also exposes a plain
+   * GET download of the recent-hosts list, which needs no preflight at all.
+   */
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9_000);
+  const timer = setTimeout(() => controller.abort(), 12_000);
   const onAbort = () => controller.abort();
   signal?.addEventListener("abort", onAbort, { once: true });
-  const listed: ThreatSummary["listed"] = [];
-  let checked = 0;
+
   try {
-    const response = await fetcher(`https://urlhaus-api.abuse.ch/v1/host/`, {
-      method: "POST",
+    const response = await fetcher("https://urlhaus.abuse.ch/downloads/hostfile/", {
       signal: controller.signal,
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
-      body: `host=${encodeURIComponent(root)}`
+      // A simple GET with no custom headers stays a "simple request": no preflight.
+      headers: { Accept: "text/plain" },
+      mode: "cors"
     });
-    if (response.ok) {
-      checked++;
-      const data = await response.json() as { query_status?: string; urlhaus_reference?: string; urls?: unknown[] };
-      if (data.query_status === "is_host" || (data.urls?.length ?? 0) > 0) {
+    if (!response.ok) return { checked: 0, listed: [], error: `threat feed HTTP ${response.status}` };
+    const body = await response.text();
+    if (body.length < 1_000) return { checked: 0, listed: [], error: "threat feed returned no data" };
+
+    // Hosts file format: "0.0.0.0 malware.example.com # comment".
+    const listed: ThreatSummary["listed"] = [];
+    let matched = 0;
+    for (const line of body.split("\n")) {
+      if (!line.startsWith("0.0.0.0") && !line.startsWith("127.0.0.1")) continue;
+      const host = line.trim().split(/\s+/)[1]?.toLowerCase();
+      if (!host) continue;
+      if (host === root || host.endsWith(`.${root}`)) {
+        matched++;
         listed.push({
           list: "URLhaus (abuse.ch)",
-          detail: `This host appears in the abuse.ch URLhaus malware/phishing feed${data.urlhaus_reference ? ` (reference ${data.urlhaus_reference})` : ""}.`,
+          detail: `abuse.ch lists ${host} in its malware/phishing feed. A casino brand should never share a host with known malware distribution.`,
           url: "https://urlhaus.abuse.ch/browse/",
           weight: -60
         });
       }
     }
-  } catch { /* feed unavailable: no score impact */ }
-  finally {
+    return { checked: 1, listed, error: undefined };
+  } finally {
     clearTimeout(timer);
     signal?.removeEventListener("abort", onAbort);
   }
-  return { checked, listed, error: checked === 0 ? "threat feeds unreachable" : undefined };
 }
 
 export function checkThreats(threat: ThreatSummary | undefined): CheckResult {
