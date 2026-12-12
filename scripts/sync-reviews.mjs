@@ -52,6 +52,10 @@ const PLATFORMS = [
     urls: (slug) => [`https://www.casino.org/reviews/${slug}/`]
   },
   {
+    name: "Casino.org alternative path",
+    urls: (slug) => [`https://www.casino.org/reviews/${slug}-casino/`, `https://www.casino.org/reviews/${slug}-online-casino/`]
+  },
+  {
     name: "Casino Guru",
     urls: (slug) => [`https://casino.guru/en/online-casinos/${slug}/`, `https://casino.guru/ru/online-kazino/${slug}`]
   },
@@ -158,7 +162,7 @@ async function loadBrands() {
 }
 
 async function main() {
-  const limit = Number(process.env.REVIEW_BRAND_LIMIT ?? 260);
+  const limit = Number(process.env.REVIEW_BRAND_LIMIT ?? 400);
   const concurrency = Number(process.env.REVIEW_CONCURRENCY ?? 5);
   const budgetMs = Number(process.env.REVIEW_BUDGET_MS ?? 12 * 60_000);
   const deadline = Date.now() + budgetMs;
