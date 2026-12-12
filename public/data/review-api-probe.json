@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-12T13:06:18.428Z",
+  "generatedAt": "2026-12-12T13:12:37.121Z",
   "results": {
-    "trustpilot-uk": {
+    "trustpilot-www": {
       "status": 403,
-      "ms": 52,
+      "ms": 70,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>Verifying Connection</title><link rel=\"stylesheet\" href=\"/in"
     },
-    "trustpilot-www": {
+    "trustpilot-uk": {
       "status": 403,
-      "ms": 92,
+      "ms": 39,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
@@ -19,59 +19,59 @@
     },
     "casino-guru-api": {
       "status": 403,
-      "ms": 73,
-      "bytes": 5371,
+      "ms": 64,
+      "bytes": 5365,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
     "askgamblers": {
       "status": 403,
-      "ms": 116,
-      "bytes": 5408,
+      "ms": 91,
+      "bytes": 5395,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
-    "itchy-top100": {
-      "error": "TypeError: fetch failed",
-      "ms": 243
-    },
     "casinoorg": {
       "status": 200,
-      "ms": 341,
-      "bytes": 597569,
+      "ms": 153,
+      "bytes": 596519,
       "cors": null,
       "hasRatingPattern": true,
       "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:none\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"view"
     },
-    "searx": {
-      "status": 200,
-      "ms": 707,
-      "bytes": 11324,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" content=\"noindex, nofollow\" /> <title>Verify"
+    "itchy-top100": {
+      "error": "TypeError: fetch failed",
+      "ms": 165
     },
-    "casinomeister": {
-      "status": 403,
-      "ms": 738,
-      "bytes": 4552,
+    "brave-search-html": {
+      "status": 429,
+      "ms": 496,
+      "bytes": 82852,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
+      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
     },
     "reddit-search": {
       "status": 403,
-      "ms": 738,
+      "ms": 518,
       "bytes": 190238,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<body class=theme-beta><div><style>.theme-light,:root{--rem360:22.5rem;--rem320:20rem;--rem192:12rem;--rem144:9rem;--rem128:8rem;--rem96:6rem;--rem90:5.625rem;--rem88:5.5rem;--rem64:4rem;--rem56:3.5re"
     },
+    "casinomeister": {
+      "status": 403,
+      "ms": 556,
+      "bytes": 4551,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
+    },
     "yandex-suggest": {
       "status": 200,
-      "ms": 750,
+      "ms": 577,
       "bytes": 311,
       "cors": null,
       "hasRatingPattern": false,
@@ -79,56 +79,56 @@
     },
     "startpage": {
       "status": 200,
-      "ms": 788,
-      "bytes": 22085,
+      "ms": 611,
+      "bytes": 22084,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"anubis_version\" type=\"application/json\">\"v1.26.4\" </script><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"fast\",\"diffi"
     },
-    "brave-search-html": {
-      "status": 429,
-      "ms": 815,
-      "bytes": 82851,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
-    },
-    "mojeek": {
-      "status": 403,
-      "ms": 865,
-      "bytes": 344,
-      "cors": "*",
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html><html><head><title>403 - Forbidden</title></head><body><h1>403 - Forbidden</h1><h2>Sorry your network appears to be sending automated queries so we can't process your search at this tim"
-    },
-    "duckduckgo-html": {
-      "status": 200,
-      "ms": 939,
-      "bytes": 40396,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
-    },
     "lcb": {
       "status": 404,
-      "ms": 953,
-      "bytes": 82432,
+      "ms": 619,
+      "bytes": 82400,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
     },
     "wildjackpots": {
       "status": 404,
-      "ms": 987,
-      "bytes": 159673,
+      "ms": 681,
+      "bytes": 159708,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
     },
+    "searx": {
+      "status": 200,
+      "ms": 787,
+      "bytes": 11324,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" content=\"noindex, nofollow\" /> <title>Verify"
+    },
+    "duckduckgo-html": {
+      "status": 200,
+      "ms": 855,
+      "bytes": 32446,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
+    },
+    "mojeek": {
+      "status": 403,
+      "ms": 859,
+      "bytes": 344,
+      "cors": "*",
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html><html><head><title>403 - Forbidden</title></head><body><h1>403 - Forbidden</h1><h2>Sorry your network appears to be sending automated queries so we can't process your search at this tim"
+    },
     "duckduckgo-lite": {
       "status": 200,
-      "ms": 1074,
-      "bytes": 26074,
+      "ms": 951,
+      "bytes": 23385,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta name=\"vie"

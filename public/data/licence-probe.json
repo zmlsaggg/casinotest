@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:07:36.636Z",
+  "generatedAt": "2026-12-12T13:14:00.896Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 619679,
+      "bytes": 619809,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5409,
+      "bytes": 5398,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -230,7 +230,7 @@
     "estonia": {
       "status": 404,
       "finalUrl": "https://www.emta.ee/en/business-client/licences/operating-licences-games-chance",
-      "bytes": 116153,
+      "bytes": 116155,
       "title": "Page not found | Estonian Tax and Customs Board",
       "kind": "links",
       "licenceMentions": 2,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77659,
+      "bytes": 77538,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,
@@ -390,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68042,
+      "bytes": 68041,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,

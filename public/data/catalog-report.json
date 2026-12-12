@@ -1,10 +1,10 @@
 {
-  "startedAt": "2026-12-12T13:09:29.065Z",
+  "startedAt": "2026-12-12T13:17:56.306Z",
   "pages": 19,
   "cards": 744,
   "rated": 744,
   "withLicence": 205,
-  "matched": 59,
+  "matched": 60,
   "sample": [
     {
       "slug": "pokerdom-casino",
@@ -44,5 +44,5 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-12T13:09:32.960Z"
+  "finishedAt": "2026-12-12T13:18:01.996Z"
 }
