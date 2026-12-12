@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-12T11:17:16.010Z",
+  "results": {
+    "casino.ru": {
+      "status": 200,
+      "bytes": 1090145,
+      "title": "Все о казино - 756 обзоров, 5 375 бонусов, 5 748 игр, 26 904 отзыва | Casino.ru",
+      "casinoLinks": [
+        "assets",
+        "wp-content",
+        "casino-riobet",
+        "pokerdom-casino",
+        "casino-pinco",
+        "casino-norm",
+        "casino-dragon-mani",
+        "vse-bonusy-onlajn-kazino",
+        "forums",
+        "onlinecasino",
+        "litsenzionnye-kazino-onlajn",
+        "nadezhnye-kazino"
+      ],
+      "linkCount": 703,
+      "disallow": null
+    },
+    "casino.ru-robots": {
+      "status": 200,
+      "bytes": 3704,
+      "title": null,
+      "casinoLinks": null,
+      "linkCount": null,
+      "disallow": [
+        "User-agent: *",
+        "Disallow: /wp-admin",
+        "Disallow: /wp-activate.php",
+        "Disallow: /wp-app.php",
+        "Disallow: /wp-blog-header.php",
+        "Disallow: /wp-comments-post.php",
+        "Disallow: /wp-config.php",
+        "Disallow: /wp-cron.php",
+        "Disallow: /wp-links-opml.php",
+        "Disallow: /wp-load.php",
+        "Disallow: /wp-login.php",
+        "Disallow: /wp-mail.php"
+      ]
+    },
+    "vse-kazino": {
+      "error": "TypeError: fetch failed"
+    },
+    "kazino-online": {
+      "error": "TypeError: fetch failed"
+    },
+    "casinoz": {
+      "status": 200,
+      "bytes": 250846,
+      "title": "The Best Online Casino Guide ♛ Casinoz",
+      "casinoLinks": [
+        "images",
+        "content",
+        "casino",
+        "bonus",
+        "manufacture",
+        "game"
+      ],
+      "linkCount": 255,
+      "disallow": null
+    },
+    "casinoz-robots": {
+      "status": 200,
+      "bytes": 2708,
+      "title": null,
+      "casinoLinks": null,
+      "linkCount": null,
+      "disallow": [
+        "Disallow: /",
+        "Disallow:  /templates\r",
+        "Disallow:  /blogs/tag\r",
+        "Disallow:  /admin\r",
+        "Disallow:  /search\r",
+        "Disallow:  /jump\r",
+        "Disallow:  /jslib\r",
+        "Disallow:  /jsLanguage\r",
+        "Disallow:  /tmp\r",
+        "Disallow:  /tag\r",
+        "Disallow:  /gosite\r",
+        "Disallow:  /download\r"
+      ]
+    },
+    "gambling.com": {
+      "status": 200,
+      "bytes": 1884529,
+      "title": "Your Trusted Global Source For Online Gambling | Gambling.com",
+      "casinoLinks": [
+        "bonus",
+        "strategie",
+        "strategia",
+        "estrategias",
+        "gokkasten",
+        "pokies",
+        "spilleautomater",
+        "bonos-de-casino",
+        "bonuses",
+        "reviews"
+      ],
+      "linkCount": 138,
+      "disallow": null
+    },
+    "askgamblers-home": {
+      "status": 403,
+      "bytes": 5271,
+      "title": "Just a moment...",
+      "casinoLinks": [],
+      "linkCount": 0,
+      "disallow": null
+    }
+  }
+}
