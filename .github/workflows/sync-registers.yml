@@ -66,6 +66,9 @@ jobs:
       - name: Validate snapshot
         continue-on-error: true
         run: node scripts/validate-registry.mjs
+      - name: Probe the browser relay
+        continue-on-error: true
+        run: node scripts/probe-relay.mjs stake.com
       - name: Show sync report
         if: always()
         run: cat public/data/sync-report.json || true
