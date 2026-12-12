@@ -56,7 +56,7 @@ export interface PagePublisherData {
   advertisedBonus: boolean;
   internalLinksRatio?: number;
   blocked: boolean;
-  method: "direct" | "reader" | "none";
+  method: "direct" | "reader" | "direct+reader" | "none";
   detail?: string;
   bytes?: number;
 }
@@ -74,6 +74,10 @@ export interface CheckContext {
   page?: PagePublisherData;
   /** Legal entity read from the scanned page, when the reader found one. */
   pageEntity?: string;
+  /** How the page was read: direct HTML, a reader proxy, or both. */
+  pageMethod?: "direct" | "reader" | "direct+reader" | "none";
+  /** Page title, used in the "live page" evidence line. */
+  pageTitle?: string;
   /** Pre-computed reputation result, so scans and tests share one network pass. */
   reputation?: ReputationSummary;
   /** Wayback Machine capture summary. */
@@ -758,8 +762,26 @@ export function checkPublisherClaims(context: CheckContext): CheckResult {
   }
   const licenceMentions = page.licenceMentions ?? [];
   const mentionsRegulator = licenceMentions.some((mention) => /mga|malta|curaçao|curacao|ukgc|gambling commission|spelinspektionen|kansspelautoriteit|glücksspiel|gibraltar|isle of man|anjouan|kahnawake/i.test(mention.regulator));
+
+  // The domain answered with a real casino page. Even a client-rendered shell counts:
+  // the operator is serving content at this address, which separates a working casino
+  // from a dead or parked domain.
+  if (context.pageMethod && context.pageMethod !== "none") {
+    const shellNote = page.method === "direct+reader" || page.method === "reader"
+      ? " The page is client-rendered, so the static HTML is thin and the rendered text was read through a public reader."
+      : "";
+    evidence.push({
+      ...structuralEvidence(
+        "publisher.live",
+        "Live casino page served at this domain",
+        `The domain answered with a working casino page ("${context.pageTitle ?? "untitled"}").${shellNote} A reachable site is evidence the operator exists; it says nothing yet about licensing or fairness.`,
+        8,
+        "publisher"
+      )
+    });
+  }
   if (!mentionsRegulator) {
-    evidence.push({ ...structuralEvidence("publisher.nolicence", "No licence disclosure detected on the page", "A casino that does not name any regulator, licence number or legal entity on its public pages gives you nothing to verify. This is context, not proof of fraud.", -4, "publisher") });
+    evidence.push({ ...structuralEvidence("publisher.nolicence", "No licence disclosure in the readable text", "No regulator name or licence number appeared in the text this scan could read. Many licensed brands publish the licence only in a footer modal or after login, so this is context and carries no penalty.", 0, "publisher") });
   } else {
     evidence.push({ ...structuralEvidence("publisher.licence", "Licence disclosure found on the publisher's page", "The page names a regulator and/or licence number. Publisher claims are checked separately against registers above — a claim on a page is not proof.", 1, "publisher") });
   }
@@ -902,37 +924,50 @@ export function checkArchive(context: CheckContext, archive: ArchiveSummary | un
  * lists claim to enumerate fraudulent casinos.
  */
 export async function collectThreats(fetcher: typeof fetch, root: string, signal?: AbortSignal): Promise<ThreatSummary> {
+  /**
+   * Mobile browsers are strict here: a cross-origin POST with a JSON content type
+   * triggers a preflight that most public abuse feeds do not answer, so the check
+   * silently returned "unavailable" on every phone. URLhaus also exposes a plain
+   * GET download of the recent-hosts list, which needs no preflight at all.
+   */
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9_000);
+  const timer = setTimeout(() => controller.abort(), 12_000);
   const onAbort = () => controller.abort();
   signal?.addEventListener("abort", onAbort, { once: true });
-  const listed: ThreatSummary["listed"] = [];
-  let checked = 0;
+
   try {
-    const response = await fetcher(`https://urlhaus-api.abuse.ch/v1/host/`, {
-      method: "POST",
+    const response = await fetcher("https://urlhaus.abuse.ch/downloads/hostfile/", {
       signal: controller.signal,
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
-      body: `host=${encodeURIComponent(root)}`
+      // A simple GET with no custom headers stays a "simple request": no preflight.
+      headers: { Accept: "text/plain" },
+      mode: "cors"
     });
-    if (response.ok) {
-      checked++;
-      const data = await response.json() as { query_status?: string; urlhaus_reference?: string; urls?: unknown[] };
-      if (data.query_status === "is_host" || (data.urls?.length ?? 0) > 0) {
+    if (!response.ok) return { checked: 0, listed: [], error: `threat feed HTTP ${response.status}` };
+    const body = await response.text();
+    if (body.length < 1_000) return { checked: 0, listed: [], error: "threat feed returned no data" };
+
+    // Hosts file format: "0.0.0.0 malware.example.com # comment".
+    const listed: ThreatSummary["listed"] = [];
+    let matched = 0;
+    for (const line of body.split("\n")) {
+      if (!line.startsWith("0.0.0.0") && !line.startsWith("127.0.0.1")) continue;
+      const host = line.trim().split(/\s+/)[1]?.toLowerCase();
+      if (!host) continue;
+      if (host === root || host.endsWith(`.${root}`)) {
+        matched++;
         listed.push({
           list: "URLhaus (abuse.ch)",
-          detail: `This host appears in the abuse.ch URLhaus malware/phishing feed${data.urlhaus_reference ? ` (reference ${data.urlhaus_reference})` : ""}.`,
+          detail: `abuse.ch lists ${host} in its malware/phishing feed. A casino brand should never share a host with known malware distribution.`,
           url: "https://urlhaus.abuse.ch/browse/",
           weight: -60
         });
       }
     }
-  } catch { /* feed unavailable: no score impact */ }
-  finally {
+    return { checked: 1, listed, error: undefined };
+  } finally {
     clearTimeout(timer);
     signal?.removeEventListener("abort", onAbort);
   }
-  return { checked, listed, error: checked === 0 ? "threat feeds unreachable" : undefined };
 }
 
 export function checkThreats(threat: ThreatSummary | undefined): CheckResult {

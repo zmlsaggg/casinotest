@@ -357,3 +357,30 @@ describe("published review snapshot", () => {
     expect(report.verdict).not.toBe("real");
   });
 });
+
+describe("live page on an unregistered brand", () => {
+  const livePage = {
+    title: "Sneket - Progressive Crypto Casino",
+    data: {
+      copyrightYears: [], licenceMentions: [{ regulator: "Curaçao Gaming Authority", code: "CGA", year: 2026 }],
+      brandHints: [], advertisedBonus: false, blocked: false, method: "direct+reader" as const,
+      detail: undefined, bytes: 30167
+    }
+  };
+
+  it("reports caution instead of 'not enough data' when the site is reachable", async () => {
+    const { runScan } = await import("./verify");
+    // The scan reads through readPage; emulate a thin SPA whose rendered text came back.
+    const fetcher = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("r.jina.ai")) return new Response(`Title: ${livePage.title}\nMarkdown Content: Licensed by Curaçao Gaming Authority`, { status: 200, headers: { "content-type": "text/plain" } });
+      if (url.includes("sneket.net")) return new Response("<html><head><title>Sneket - Progressive Crypto Casino</title></head><body><div id=app></div></body></html>", { status: 200, headers: { "content-type": "text/html" } });
+      throw new TypeError("offline");
+    }) as unknown as typeof fetch;
+    const report = await runScan({ url: "https://sneket.net", registry: dataset, fetcher });
+    const live = report.evidence.find((item) => item.id === "publisher.live");
+    expect(live).toBeTruthy();
+    expect(live?.weight).toBeGreaterThan(0);
+    expect(report.verdict).not.toBe("unverified");
+  });
+});
