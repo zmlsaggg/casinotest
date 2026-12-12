@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T11:44:50.754Z",
+  "generatedAt": "2026-12-12T11:51:45.165Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "casino-guru": {
       "status": 403,
       "ok": false,
-      "ms": 107,
-      "bytes": 5546,
+      "ms": 140,
+      "bytes": 5555,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
@@ -17,8 +17,8 @@
     "casino-guru-alt": {
       "status": 403,
       "ok": false,
-      "ms": 30,
-      "bytes": 5546,
+      "ms": 27,
+      "bytes": 5552,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" "
@@ -26,7 +26,7 @@
     "bing-news-rss": {
       "status": 200,
       "ok": true,
-      "ms": 273,
+      "ms": 205,
       "bytes": 10431,
       "cors": null,
       "type": "application/xml; charset=utf-8",
@@ -36,7 +36,7 @@
     "wayback": {
       "status": 200,
       "ok": true,
-      "ms": 3183,
+      "ms": 5107,
       "bytes": 195,
       "cors": "*",
       "type": "application/json",
@@ -44,18 +44,13 @@
       "snapshot": true
     },
     "scamadviser": {
-      "status": 200,
-      "ok": true,
-      "ms": 2321,
-      "bytes": 130369,
-      "cors": null,
-      "type": "text/html; charset=utf-8",
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0\"> <meta property=\"fb:app_id\" content=\"380732709336812\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"ht"
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 25001
     },
     "tranco": {
       "status": 200,
       "ok": true,
-      "ms": 1081,
+      "ms": 698,
       "bytes": 1554,
       "cors": "*",
       "type": "application/json; charset=utf-8",
@@ -64,7 +59,7 @@
     "rdap": {
       "status": 200,
       "ok": true,
-      "ms": 191,
+      "ms": 263,
       "bytes": 2710,
       "cors": "*",
       "type": "application/rdap+json",

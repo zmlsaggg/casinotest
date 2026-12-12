@@ -1,142 +1,117 @@
 {
-  "generatedAt": "2026-12-12T11:45:27.611Z",
+  "generatedAt": "2026-12-12T11:52:11.228Z",
   "results": {
     "index": {
       "status": 200,
-      "finalUrl": "https://casino.ru/onlinecasino/",
       "bytes": 1837950,
-      "casinoUrlCount": 73,
-      "casinoUrls": [
-        "https://casino.ru/casino-pinco/",
-        "https://casino.ru/casino-riobet/",
-        "https://casino.ru/casino-norm/",
-        "https://casino.ru/casino-dragon-mani/",
-        "https://casino.ru/casino-live-diler/",
-        "https://casino.ru/casino-visa/",
-        "https://casino.ru/casino-s-oplatoj-cherez-sms/",
-        "https://casino.ru/casino-na-dollary/",
-        "https://casino.ru/casino-ethereum/",
-        "https://casino.ru/casino-dlya-novichkov/",
-        "https://casino.ru/casino-mastercard/",
-        "https://casino.ru/casino-webmoney/"
+      "anchorFound": true,
+      "repeated": [
+        [
+          "item",
+          737
+        ],
+        [
+          "casinos-item__rating-star",
+          200
+        ],
+        [
+          "casinos-item__bonus",
+          160
+        ],
+        [
+          "casinos-item__bonus-text",
+          160
+        ],
+        [
+          "casinos-item__bonus-code",
+          160
+        ],
+        [
+          "casinos-item__button",
+          160
+        ],
+        [
+          "menu-item",
+          139
+        ],
+        [
+          "menu-item-type-post_type",
+          132
+        ],
+        [
+          "menu-item-object-page",
+          132
+        ],
+        [
+          "list__characteristics--item",
+          120
+        ],
+        [
+          "casinos-item__prop",
+          120
+        ],
+        [
+          "casinos-item__prop-label",
+          114
+        ],
+        [
+          "casinos-item__prop-value",
+          114
+        ],
+        [
+          "casinos-item__country",
+          80
+        ],
+        [
+          "casinos-item__country-image",
+          80
+        ],
+        [
+          "casinos-item__rating-list-col",
+          80
+        ],
+        [
+          "list__characteristics--item-plus",
+          80
+        ],
+        [
+          "casinos-item__bonus--mobile",
+          80
+        ],
+        [
+          "casinos-item__bonus-code-text",
+          80
+        ],
+        [
+          "casinos-item__bonus-code--finger",
+          80
+        ],
+        [
+          "casinos-item__bonus--desktop",
+          80
+        ],
+        [
+          "casinos-item__button--main",
+          80
+        ],
+        [
+          "casinos-item__country--not-available",
+          54
+        ],
+        [
+          "item__logo",
+          45
+        ],
+        [
+          "item__description",
+          45
+        ]
       ],
-      "dryRunCount": 0,
-      "dryRunWithRating": 0,
-      "dryRunSample": [],
-      "pageLinks": [
-        "https://casino.ru/onlinecasino/page/2/",
-        "https://casino.ru/onlinecasino/page/19/"
-      ],
-      "markup": null
-    },
-    "index2": {
-      "status": 200,
-      "finalUrl": "https://casino.ru/onlinecasino/page/2/",
-      "bytes": 1797956,
-      "casinoUrlCount": 80,
-      "casinoUrls": [
-        "https://casino.ru/casino-pinco/",
-        "https://casino.ru/casino-riobet/",
-        "https://casino.ru/casino-norm/",
-        "https://casino.ru/casino-dragon-mani/",
-        "https://casino.ru/casino-live-diler/",
-        "https://casino.ru/casino-visa/",
-        "https://casino.ru/casino-s-oplatoj-cherez-sms/",
-        "https://casino.ru/casino-na-dollary/",
-        "https://casino.ru/casino-ethereum/",
-        "https://casino.ru/casino-dlya-novichkov/",
-        "https://casino.ru/casino-mastercard/",
-        "https://casino.ru/casino-webmoney/"
-      ],
-      "dryRunCount": 0,
-      "dryRunWithRating": 0,
-      "dryRunSample": [],
-      "pageLinks": [
-        "https://casino.ru/onlinecasino/page/3/",
-        "https://casino.ru/onlinecasino/page/19/"
-      ],
-      "markup": null
-    },
-    "review": {
-      "status": 200,
-      "finalUrl": "https://casino.ru/casino-volk/",
-      "bytes": 885056,
-      "casinoUrlCount": 23,
-      "casinoUrls": [
-        "https://casino.ru/casino-volk/",
-        "https://casino.ru/casino-pinco/",
-        "https://casino.ru/casino-riobet/",
-        "https://casino.ru/casino-norm/",
-        "https://casino.ru/casino-dragon-mani/",
-        "https://casino.ru/casino-live-diler/",
-        "https://casino.ru/casino-visa/",
-        "https://casino.ru/casino-s-oplatoj-cherez-sms/",
-        "https://casino.ru/casino-na-dollary/",
-        "https://casino.ru/casino-ethereum/",
-        "https://casino.ru/casino-1win/",
-        "https://casino.ru/casino-mastercard/"
-      ],
-      "dryRunCount": 0,
-      "dryRunWithRating": 0,
-      "dryRunSample": [],
-      "pageLinks": [],
-      "markup": null
-    },
-    "sitemap": {
-      "status": 200,
-      "finalUrl": "https://casino.ru/sitemap.xml",
-      "bytes": 1701,
-      "casinoUrlCount": 0,
-      "casinoUrls": [],
-      "dryRunCount": 0,
-      "dryRunWithRating": 0,
-      "dryRunSample": [],
-      "pageLinks": [],
-      "markup": null
-    },
-    "wpsitemap": {
-      "status": 404,
-      "finalUrl": "https://casino.ru/wp-sitemap.xml",
-      "bytes": 500694,
-      "casinoUrlCount": 9,
-      "casinoUrls": [
-        "https://casino.ru/casino-pinco/",
-        "https://casino.ru/casino-riobet/",
-        "https://casino.ru/casino-norm/",
-        "https://casino.ru/casino-dragon-mani/",
-        "https://casino.ru/casino-live-diler/",
-        "https://casino.ru/casino-visa/",
-        "https://casino.ru/casino-s-oplatoj-cherez-sms/",
-        "https://casino.ru/casino-na-dollary/",
-        "https://casino.ru/casino-ethereum/"
-      ],
-      "dryRunCount": 0,
-      "dryRunWithRating": 0,
-      "dryRunSample": [],
-      "pageLinks": [],
-      "markup": null
-    },
-    "sitemapindex": {
-      "status": 404,
-      "finalUrl": "https://casino.ru/sitemap_index.xml",
-      "bytes": 504216,
-      "casinoUrlCount": 9,
-      "casinoUrls": [
-        "https://casino.ru/casino-pinco/",
-        "https://casino.ru/casino-riobet/",
-        "https://casino.ru/casino-norm/",
-        "https://casino.ru/casino-dragon-mani/",
-        "https://casino.ru/casino-live-diler/",
-        "https://casino.ru/casino-visa/",
-        "https://casino.ru/casino-s-oplatoj-cherez-sms/",
-        "https://casino.ru/casino-na-dollary/",
-        "https://casino.ru/casino-ethereum/"
-      ],
-      "dryRunCount": 0,
-      "dryRunWithRating": 0,
-      "dryRunSample": [],
-      "pageLinks": [],
-      "markup": null
+      "slice": "tps://casino.ru/wp-content/uploads/casino/5756/pockerdom-new.jpg\" /> </a> <a href=\"https://casino.ru/pokerdom-casino/\" class=\"header-gift__item-title\">Покердом</a> </div> <div class=\"header-gift__item-info out_links-visible\"> <div class=\"header-gift__item-text\">600 FS и 100%</div> <a class=\"header-gift__item-button\" data-link-params=\"{&quot;link&quot;:&quot;https:\\/\\/casino.ru\\/go\\/pokerdomcasino\\/&quot;,&quot;text&quot;:&quot;&quot;}\" data-label=\"Играть\" target=\"_blank\" rel=\"nofollow\" href=\"https://casino.ru/pokerdom-casino/\">Обзор</a> </div> <div class=\"header-gift__item-info copy-code out_links-hidden\" data-small=\"https://casino.ru/wp-content/uploads/casino/5756/casr_pokerdom_casinoru-2.gif\" data-smalltime=\"14\" data-large=\"https://casino.ru/wp-content/uploads/casino/5756/casr_pokerdom_casinoru-2.gif\" data-largetime=\"14\" data-casinoname=\"Покердом\" data-casinoulr=\"\" data-promo-link-params=\"{&quot;link&quot;:&quot;https:\\/\\/casino.ru\\/go\\/pokerdomcasino\\/&quot;,&quot;text&quot;:&quot;&quot;}\" data-promocode=\"CASINORU\" data-promodesc=\"600 FS и 100%\"data-id=\"5756\"data-mode=\"steps\"yandex-url=\"\"google-url=\"\"> <div class=\"header-gift__item-text\">600 FS и 100%</div> <a class=\"header-gift__item-button header-gift__item-button--code\" href=\"#\"><span>CASINORU</span></a> </div> </div> <div class=\"header-gift__item\"> <div class=\"header-gift__item-aside\"> <a class=\"header-gift__item-poster\" href=\"https://casino.ru/casino-pinco/\"> <img width=\"400\" height=\"266\" src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\" class=\"lazy\" alt=\"Pinco\" data-src=\"https://casino.ru/wp-content/uploads/casino/196885/pinco-2-2.jpg\" /> </a> <a href=\"https://casino.ru/casino-pinco/\" class=\"header-gift__item-title\">Pinco Casino</a> </div> <div class=\"header-gift__item-info out_links-visible\"> <div class=\"header-gift__item-text\">250 FS + 180% до 450 000</div> <a class=\"header-gift__item-button\" data-link-params=\"{&quot;link&quot;:&quot;https:\\/\\/casino.ru\\/go\\/pincocasino\\/&quot;,&quot;text&quot;:&quot;&quot;}\" data-label=\"Играть\" target=\"_blank\" rel=\"nofollow\" href=\"https://casino.ru/casino-pinco/\">Обзор</a> </div> <div class=\"header-gift__item-info copy-code out_links-hidden\" data-small=\"https://casino.ru/wp-content/uploads/casino/196885/casr_pinco_casinoru-3.gif\" data-smalltime=\"14\" data-large=\"https://casino.ru/wp-content/uploads/casino/196885/casr_pinco_casinoru-3.gif\" data-largetime=\"14\" data-casinoname=\"Pinco Casino\" data-casinoulr=\"\" data-promo-link-params=\"{&quot;link&quot;:&quot;https:\\/\\/casino.ru\\/go\\/pincocasino\\/&quot;,&quot;text&quot;:&quot;&quot;}\" data-promocode=\"CASINORU\" data-promodesc=\"250 FS + 180% до 450 000\"data-id=\"196885\"data-mode=\"steps\"yandex-url=\"\"google-url=\"\"> <div class=\"header-gift__item-text\">250 FS + 180% до 450 000</div> <a class=\"header-gift__item-button header-gift__item-button--code\" href=\"#\"><span>CASINORU</span></a> </div> </div> <div class=\"header-gift__item\"> <div class=\"header-gift__item-aside\"> <a class=\"header-gift__item-poster\" href=\"https://casino.ru/casino-riobet/\"> <img width=\"400\" height=\"266\" src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\" class=\"lazy\" alt=\"\" data-src=\"https://casino.ru/wp-content/uploads/casino/3301/riobet-400h266.jpg\" /> </a> <a href=\"https://casino.ru/casino-riobet/\" class=\"header-gift__item-title\">Riobet</a> </div> <div class=\"header-gift__item-info out_links-visible\"> <div class=\"header-gift__item-text\">550 FS и 325%</div> <a class=\"header-gift__item-button\" data-link-params=\"{&quot;link&quot;:&quot;https:\\/\\/casino.ru\\/go\\/riobetcasino\\/&quot;,&quot;text&quot;:&quot;&quot;}\" data-label=\"Играть\" target=\"_blank\" rel=\"nofollow\" href=\"https://casino.ru/casino-riobet/\">Обзор</a> </div> <div class=\"header-gift__item-info copy-code out_links-hidden\" data-small=\"https://casino.ru/wp-content/uploads/casino/3301/casr_riocas_casinoru-1.gif\" data-smalltime=\"14\" data-large=\"https://casino.ru/wp-content/uploads/casino/3301/casr_riocas_casinoru-1.gif\" data-largetime=\"14\" data-casinoname=\"Riobet\" data-casinoulr=\"\" data-promo-link-params=\"{&quot;link&quot;:&quot;h",
+      "ratingMarkers": [
+        "Оценка портала",
+        "Рейтинг пользователей"
+      ]
     }
   }
 }

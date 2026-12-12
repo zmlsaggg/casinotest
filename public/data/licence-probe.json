@@ -1,0 +1,373 @@
+{
+  "generatedAt": "2026-12-12T11:52:56.763Z",
+  "results": {
+    "gibraltar": {
+      "status": 404,
+      "finalUrl": "https://www.gibraltar.gov.gi/gambling/licensing",
+      "bytes": 64304,
+      "title": "Government of Gibraltar",
+      "kind": "links",
+      "licenceMentions": 1,
+      "tableRows": 0,
+      "anchorCount": 419,
+      "domainSample": [
+        "youtube.com",
+        "instagram.com"
+      ],
+      "textSample": " Government of Gibraltar Accessibility X Font size - + Reset Filters None Grayscale Inverted Colors Without Blue Without Green Highlight None Links Titles Just text Colour Default "
+    },
+    "alderney": {
+      "status": 404,
+      "finalUrl": "https://alderneygambling.com/licensees/",
+      "bytes": 45757,
+      "title": "404 Error | Alderney Gambling",
+      "kind": "links",
+      "licenceMentions": 2,
+      "tableRows": 0,
+      "anchorCount": 33,
+      "domainSample": [
+        "alderneygambling.com",
+        "cloudfront.net",
+        "typekit.net",
+        "sharethis.com",
+        "myfonts.net",
+        "polyfill.io",
+        "soundcloud.com",
+        "iubenda.com"
+      ],
+      "textSample": " 404 Error | Alderney Gambling About us Why Alderney Licences &amp; Fees FAQs Global Guidance Alderney Expertise Apply Now Get in touch About us Why Alderney Licences &amp; Fees FA"
+    },
+    "kahnawake": {
+      "status": 200,
+      "finalUrl": "https://www.kahnawakegamingcommission.com/licensees",
+      "bytes": 114,
+      "title": null,
+      "kind": "other",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 0,
+      "domainSample": [],
+      "textSample": " "
+    },
+    "iom": {
+      "error": "ENOTFOUND"
+    },
+    "jersey": {
+      "error": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    "ontario-agco": {
+      "status": 404,
+      "finalUrl": "https://www.agco.ca/iGaming/igaming-ontario-operators",
+      "bytes": 379511,
+      "title": "Page not found | Alcohol and Gaming Commission of Ontario",
+      "kind": "links",
+      "licenceMentions": 82,
+      "tableRows": 0,
+      "anchorCount": 485,
+      "domainSample": [
+        "agco.ca",
+        "arcgis.com",
+        "linkedin.com",
+        "acquia-sites.com",
+        "addtoany.com"
+      ],
+      "textSample": " body #backtotop {background: #7A9AC0;border-color: ;color: #ffffff;}body #backtotop:hover { background: #7a1600; border-color: #7a1600; } Page not found | Alcohol and Gaming Commi"
+    },
+    "ontario-igo": {
+      "status": 404,
+      "finalUrl": "https://igamingontario.ca/en/operators",
+      "bytes": 43334,
+      "title": "Page not found | iGaming Ontario",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 50,
+      "domainSample": [
+        "igamingontario.ca",
+        "betguard.ca",
+        "instagram.com",
+        "linkedin.com",
+        "addtoany.com"
+      ],
+      "textSample": " form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; } Page not found | iGaming Ontario Skip to main content Home .st3 { fill: #fff; }"
+    },
+    "spain-dgoj": {
+      "status": 404,
+      "finalUrl": "https://www.ordenacionjuego.es/en/operadores",
+      "bytes": 46803,
+      "title": "Error 404. Page not found | Dirección General de Ordenación del Juego",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 55,
+      "domainSample": [
+        "ordenacionjuego.es",
+        "sliding-popup.eu",
+        "gob.es",
+        "outlook.com",
+        "instagram.com",
+        "40entelgy.com",
+        "youtube.com"
+      ],
+      "textSample": " div#sliding-popup, div#sliding-popup .eu-cookie-withdraw-banner, .eu-cookie-withdraw-tab {background: #154481} div#sliding-popup.eu-cookie-withdraw-wrapper { background: transpare"
+    },
+    "michigan": {
+      "status": 404,
+      "finalUrl": "https://www.michigan.gov/mgcb/404",
+      "bytes": 72338,
+      "title": "404",
+      "kind": "links",
+      "licenceMentions": 1,
+      "tableRows": 0,
+      "anchorCount": 93,
+      "domainSample": [
+        "apple.com",
+        "microsoft.com",
+        "instagram.com",
+        "linkedin.com"
+      ],
+      "textSample": " 404 Skip to main content MGCB Michigan Gaming Control Board Michigan Gaming Control Board Detroit Casinos Internet Gaming and Fantasy Contests Millionaire Party Tribal Casinos Hor"
+    },
+    "connecticut": {
+      "status": 404,
+      "finalUrl": "https://portal.ct.gov/dcp/division-of-special-revenue/online-sports-wagering/online-casino",
+      "bytes": 56180,
+      "title": "404",
+      "kind": "table",
+      "licenceMentions": 0,
+      "tableRows": 2,
+      "anchorCount": 53,
+      "domainSample": [
+        "surveymonkey.com",
+        "linkedin.com"
+      ],
+      "textSample": " 404 webpages 404 --> --> Skip to Content Skip to Chat @media only screen and (max-width: 575.98px) { body:not(.dmv) { .language-widget .dropdown-menu { max-width: 300px !important"
+    },
+    "nj-dge": {
+      "status": 404,
+      "finalUrl": "https://www.nj.gov/oag/ge/onlinegambling.htm",
+      "bytes": 11706,
+      "title": "404 - Page Not Found | The Official Web Site for The State of New Jersey",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 17,
+      "domainSample": [
+        "unpkg.com",
+        "youtube.com",
+        "linkedin.com",
+        "siteimproveanalytics.com"
+      ],
+      "textSample": " 404 - Page Not Found | The Official Web Site for The State of New Jersey Skip to Content Official Site of the state of New Jersey Governor Mikie Sherrill &bull; Lt. Governor Shirl"
+    },
+    "lithuania": {
+      "status": 403,
+      "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
+      "bytes": 5403,
+      "title": "Just a moment...",
+      "kind": "other",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 0,
+      "domainSample": [
+        "lrv.lt"
+      ],
+      "textSample": " Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFon"
+    },
+    "latvia": {
+      "status": 200,
+      "finalUrl": "https://www.vid.gov.lv/lv",
+      "bytes": 540811,
+      "title": "Sākumlapa | Valsts ieņēmumu dienests",
+      "kind": "links",
+      "licenceMentions": 6,
+      "tableRows": 0,
+      "anchorCount": 1249,
+      "domainSample": [
+        "ukraine-latvia.com",
+        "palidziukrainai.lv",
+        "lvportals.lv",
+        "atkrapies.lv",
+        "eparaksts.lv",
+        "europa.eu",
+        "latvija.lv",
+        "instagram.com"
+      ],
+      "textSample": " :root {--font-body: 'RobustaTLPro-Regular';--font-heading: 'RobustaTLPro-Medium';--font-heading-bold: 'RobustaTLPro-Bold';--font-heading-weight: normal;--font-heading-bold-weight:"
+    },
+    "estonia": {
+      "status": 404,
+      "finalUrl": "https://www.emta.ee/en/business-client/licences/operating-licences-games-chance",
+      "bytes": 116155,
+      "title": "Page not found | Estonian Tax and Customs Board",
+      "kind": "links",
+      "licenceMentions": 2,
+      "tableRows": 0,
+      "anchorCount": 159,
+      "domainSample": [
+        "emta.ee",
+        "maaamet.ee",
+        "service.eu",
+        "vportal.ee",
+        "settleinestonia.ee",
+        "workinestonia.com",
+        "youtube.com",
+        "linkedin.com"
+      ],
+      "textSample": " form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; } Page not found | Estonian Tax and Customs Board Skip to main content Accessibil"
+    },
+    "czech": {
+      "status": 404,
+      "finalUrl": "https://mf.gov.cz/cs/rozcestnik/pusobnost-mf/provozovani-hazardnich-her/seznam-provozovatelu",
+      "bytes": 169009,
+      "title": "Stránka nenalezena | Ministerstvo financ&#xED; &#x10C;R",
+      "kind": "table",
+      "licenceMentions": 0,
+      "tableRows": 6,
+      "anchorCount": 368,
+      "domainSample": [
+        "cookiebot.com",
+        "mfcr.cz",
+        "recaptcha.net",
+        "visualstudio.com",
+        "microsoft.com",
+        "azure.com",
+        "celnisprava.cz",
+        "statnipokladna.cz"
+      ],
+      "textSample": " Stránka nenalezena | Ministerstvo financ&#xED; &#x10C;R P&#x159;ej&#xED;t k obsahu | P&#x159;ej&#xED;t k hlavn&#xED;mu menu | P&#x159;ej&#xED;t k vyhled&#xE1;v&#xE1;n&#xED; siteNa"
+    },
+    "romania": {
+      "error": "ETIMEDOUT"
+    },
+    "bulgaria": {
+      "error": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    "ukraine": {
+      "error": "ENOTFOUND"
+    },
+    "brazil": {
+      "status": 200,
+      "finalUrl": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas",
+      "bytes": 178122,
+      "title": "Secretaria de Prêmios e Apostas — Ministério da Fazenda",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 494,
+      "domainSample": [
+        "xmlns.com",
+        "govbr.pt",
+        "instagram.com",
+        "flickr.com",
+        "youtube.com",
+        "linkedin.com",
+        "tiktok.com",
+        "whatsapp.com"
+      ],
+      "textSample": " @import url(https://www.gov.br/fazenda/portal_css/Sunburst%20Theme/resourceplone.app.jquerytools.dateinput-cachekey-7c76bb3390d75b982f2150770dd31222.css); @import url(https://www."
+    },
+    "peru": {
+      "status": 404,
+      "finalUrl": "https://www.mincetur.gob.pe/licencias-juegos-de-casino",
+      "bytes": 196,
+      "title": "404 Not Found",
+      "kind": "other",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 0,
+      "domainSample": [],
+      "textSample": " 404 Not Found Not Found The requested URL was not found on this server. "
+    },
+    "colombia": {
+      "status": 200,
+      "finalUrl": "https://www.coljuegos.gov.co/publicaciones/306930/duro-golpe-contra-las-apuestas-ilegales-en-norte-de-santander/",
+      "bytes": 73002,
+      "title": "Duro golpe contra las apuestas ilegales en Norte de Santander",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 90,
+      "domainSample": [
+        "linkedin.com",
+        "instagram.com",
+        "youtube.com",
+        "nexura.com"
+      ],
+      "textSample": " Duro golpe contra las apuestas ilegales en Norte de Santander Coljuegos Menú Buscar... Buscar --> --> --> --> --> --> --> --> Inicio Coljuegos Nuestra Entidad Contrataci&oacute;n "
+    },
+    "switzerland-esbk": {
+      "status": 404,
+      "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
+      "bytes": 77538,
+      "title": "404 – Seite nicht gefunden",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 12,
+      "domainSample": [
+        "linkedin.com",
+        "swissmedic.ch",
+        "ige.ch",
+        "isdc.ch",
+        "rab-asr.ch",
+        "finma.ch",
+        "publica.ch",
+        "innosuisse.ch"
+      ],
+      "textSample": " 404 – Seite nicht gefunden Zum Hauptinhalt springen Alle Schweizer Bundesbehörden Sprach Dropdown Deutsch ausgewählt DE FR IT EN Eidgenössische Spielbankenkommission&nbsp; ESBK ES"
+    },
+    "malta-register": {
+      "status": 200,
+      "finalUrl": "https://www.mga.org.mt/licensee-hub/licensee-register/",
+      "bytes": 79229,
+      "title": "Licensee Register - Malta Gaming Authority",
+      "kind": "links",
+      "licenceMentions": 15,
+      "tableRows": 0,
+      "anchorCount": 84,
+      "domainSample": [
+        "rankmath.com",
+        "org.mt",
+        "instagram.com",
+        "linkedin.com",
+        "redorange.com",
+        "9hdigital.com"
+      ],
+      "textSample": " Licensee Register - Malta Gaming Authority img:is([sizes=auto i],[sizes^=\"auto,\" i]){contain-intrinsic-size:3000px 1500px} /*# sourceURL=wp-img-auto-sizes-contain-inline-css */ im"
+    },
+    "austria": {
+      "status": 404,
+      "finalUrl": "https://www.bmf.gv.at/glucksspiel.html",
+      "bytes": 38323,
+      "title": "Seite nicht gefunden",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 129,
+      "domainSample": [
+        "gv.at",
+        "instagram.com",
+        "youtube.com",
+        "flickr.com",
+        "linkedin.com",
+        "etracker.com"
+      ],
+      "textSample": " Seite nicht gefunden Zum Inhalt Accesskey [1] Zum Hauptmenü Accesskey [2] Zur Suche Accesskey [4] Jobs &amp; Karriere Services Ämter und Behörden Amtssignatur Berechnungsprogramme"
+    },
+    "poland": {
+      "status": 404,
+      "finalUrl": "https://podatki.gov.pl/hazard",
+      "bytes": 68042,
+      "title": "Serwis o podatkach - 404",
+      "kind": "links",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 226,
+      "domainSample": [
+        "europa.eu"
+      ],
+      "textSample": " Serwis o podatkach - 404 podatki.gov.pl Szukaj Angielski Polski Ukrai&#x144;ski Zaloguj się do eUrzędu Skarbowego Podatki osobiste Od dochodu PIT Informacje podstawowe Ulgi i odli"
+    }
+  }
+}
