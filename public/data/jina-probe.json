@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-12T19:53:48.820Z",
+  "generatedAt": "2026-12-13T19:26:26.844Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 2496,
-      "bytes": 705,
+      "ms": 6125,
+      "bytes": 18354,
       "cors": "https://zmlsaggg.github.io",
-      "title": "Just a moment...",
+      "title": "Game not found",
       "hasRating": false,
       "ratingSamples": [],
       "hasJsonLd": false,
-      "mentionsLicence": false,
+      "mentionsLicence": true,
       "firstLines": [
-        "Title: Just a moment...",
+        "Title: Game not found",
         "URL Source: https://stake.com/casino/games/sweet-bonanza",
-        "Warning: This page maybe requiring CAPTCHA, please make sure you are authorized to access this page.",
+        "Final URL: https://stake.com/casino/games/sweet-bonanza?regionKey=US&country=US&region=OR&dir=redire",
         "Markdown Content:",
-        "![Image 1: Icon for stake.com](https://stake.com/favicon.ico)",
-        "# stake.com"
+        "![Image 1: Stake logo](https://stake.com/_app/immutable/assets/stake-full.B38fTPet.svg)",
+        "## Sorry, Stake.com is not available in your region"
       ]
     },
     "trustpilot": {
       "status": 200,
-      "ms": 6171,
-      "bytes": 31387,
+      "ms": 253,
+      "bytes": 28634,
       "cors": "https://zmlsaggg.github.io",
       "title": "Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
       "hasRating": true,
@@ -32,7 +32,7 @@
         "4 out of 5",
         "5 out of 5",
         "5 out of 5",
-        "1 out of 5",
+        "2 out of 5",
         "5 out of 5"
       ],
       "hasJsonLd": false,
@@ -43,12 +43,12 @@
         "Markdown Content:",
         "[![Image 1: Trustpilot reviews](https://cdn.trustpilot.net/brand-assets/4.3.0/logo-black.svg)](https",
         "#### Suggested searches",
-        "[Sunglasses store near me](https://www.trustpilot.com/search?query=Sunglasses%20store%20near%20me&ex"
+        "[Travel agency in United States](https://www.trustpilot.com/search?query=Travel%20agency%20in%20Unit"
       ]
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 329,
+      "ms": 353,
       "bytes": 239,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -65,13 +65,28 @@
       ]
     },
     "scamadviser": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 30003
+      "status": 200,
+      "ms": 10459,
+      "bytes": 18582,
+      "cors": "https://zmlsaggg.github.io",
+      "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
+      "hasRating": false,
+      "ratingSamples": [],
+      "hasJsonLd": false,
+      "mentionsLicence": false,
+      "firstLines": [
+        "Title: stake.com Reviews | check if the site is a scam or legit | Scamadviser",
+        "URL Source: https://www.scamadviser.com/check-website/stake.com",
+        "Markdown Content:",
+        "[![Image 1: Scamadviser logo](https://www.scamadviser.com/images/static/logo/logo.svg)](https://www.",
+        "*   [Report a Scam](https://www.scamadviser.com/report-a-scam)",
+        "*   [Scam IQ Test](https://scam-iq-test.scamadviser.com/)"
+      ]
     },
     "slotClone": {
       "status": 200,
-      "ms": 5657,
-      "bytes": 19344,
+      "ms": 7256,
+      "bytes": 18535,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

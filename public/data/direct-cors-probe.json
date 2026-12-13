@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-12T19:52:49.266Z",
+  "generatedAt": "2026-12-13T19:25:25.817Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-google": {
       "status": 200,
-      "ms": 93,
-      "bytes": 291,
+      "ms": 118,
+      "bytes": 290,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 62,
+      "ms": 122,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
@@ -20,85 +20,91 @@
     },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 88,
+      "ms": 185,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 221,
+      "bytes": 5426,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "trustpilot": {
       "status": 403,
-      "ms": 202,
+      "ms": 221,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 207,
-      "bytes": 5436,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
-    "rdap-org": {
-      "status": 200,
-      "ms": 260,
-      "bytes": 2710,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
-    },
     "urlhaus": {
       "status": 410,
-      "ms": 271,
+      "ms": 233,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
+    "bing-news": {
+      "status": 200,
+      "ms": 544,
+      "bytes": 5868,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
+    },
+    "rdap-org": {
+      "status": 200,
+      "ms": 697,
+      "bytes": 2710,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
+    },
+    "openphish": {
+      "status": 200,
+      "ms": 879,
+      "bytes": 15281,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "https://dehoofdzaak.eu/images/jgdwfze/wdqsjit/hmqngzt/emailloader.html https://dorkelo-vel"
+    },
     "wayback": {
       "status": 200,
-      "ms": 377,
+      "ms": 989,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
     },
-    "bing-news": {
-      "status": 200,
-      "ms": 385,
-      "bytes": 8089,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
-    },
-    "openphish": {
-      "status": 200,
-      "ms": 554,
-      "bytes": 14164,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "https://www.instagramfollowers7894.blogspot.com/ http://teuku.gamerstored.com/ http://id32"
-    },
     "tranco": {
       "status": 200,
-      "ms": 638,
-      "bytes": 1554,
+      "ms": 1020,
+      "bytes": 1592,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\", \"rank\": 5300}, {\"d"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-12\", \"rank\": 5328}, {\"date\": \"2026-12-11\", \"rank\": 5333}, {\"d"
     },
     "crt-sh": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 20001,
-      "browserOk": false
+      "status": 200,
+      "ms": 2765,
+      "bytes": 522908,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
     },
     "scamadviser": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 20000,
-      "browserOk": false
+      "status": 200,
+      "ms": 4315,
+      "bytes": 130009,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
     }
   }
 }
