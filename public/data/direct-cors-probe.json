@@ -1,42 +1,34 @@
 {
-  "generatedAt": "2026-12-13T19:25:25.817Z",
+  "generatedAt": "2026-12-14T21:18:06.440Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-google": {
-      "status": 200,
-      "ms": 118,
-      "bytes": 290,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
-    "rdap-verisign": {
-      "status": 200,
-      "ms": 122,
-      "bytes": 2710,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
-    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 185,
+      "ms": 50,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 221,
-      "bytes": 5426,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    "rdap-verisign": {
+      "status": 200,
+      "ms": 57,
+      "bytes": 2710,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
+    },
+    "doh-google": {
+      "status": 200,
+      "ms": 100,
+      "bytes": 292,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
     "trustpilot": {
       "status": 403,
-      "ms": 221,
+      "ms": 83,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
@@ -44,23 +36,47 @@
     },
     "urlhaus": {
       "status": 410,
-      "ms": 233,
+      "ms": 91,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 99,
+      "bytes": 5414,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
+    "scamadviser": {
+      "status": 403,
+      "ms": 114,
+      "bytes": 5391,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 544,
-      "bytes": 5868,
+      "ms": 326,
+      "bytes": 8272,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
+    "wayback": {
+      "status": 200,
+      "ms": 483,
+      "bytes": 195,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+    },
     "rdap-org": {
       "status": 200,
-      "ms": 697,
+      "ms": 762,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
@@ -68,43 +84,27 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 879,
-      "bytes": 15281,
+      "ms": 782,
+      "bytes": 15508,
       "cors": "*",
       "browserOk": true,
-      "sample": "https://dehoofdzaak.eu/images/jgdwfze/wdqsjit/hmqngzt/emailloader.html https://dorkelo-vel"
-    },
-    "wayback": {
-      "status": 200,
-      "ms": 989,
-      "bytes": 195,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+      "sample": "http://supportsite.help/Dv8 https://www.tryghjbnbnjn.gt.tc/ https://tryghjbnbnjn.gt.tc/ ht"
     },
     "tranco": {
       "status": 200,
-      "ms": 1020,
-      "bytes": 1592,
+      "ms": 1027,
+      "bytes": 1630,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-12\", \"rank\": 5328}, {\"date\": \"2026-12-11\", \"rank\": 5333}, {\"d"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-13\", \"rank\": 5326}, {\"date\": \"2026-12-12\", \"rank\": 5328}, {\"d"
     },
     "crt-sh": {
-      "status": 200,
-      "ms": 2765,
-      "bytes": 522908,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
-    },
-    "scamadviser": {
-      "status": 200,
-      "ms": 4315,
-      "bytes": 130009,
+      "status": 404,
+      "ms": 2688,
+      "bytes": 253,
       "cors": null,
       "browserOk": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+      "sample": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</titl"
     }
   }
 }

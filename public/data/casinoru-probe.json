@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-13T19:15:05.005Z",
+  "generatedAt": "2026-12-14T21:07:21.269Z",
   "results": {
     "index": {
       "status": 200,
-      "bytes": 1837996,
+      "bytes": 1837649,
       "anchorFound": true,
       "repeated": [
         [
           "item",
-          737
+          736
         ],
         [
           "casinos-item__rating-star",
@@ -32,15 +32,15 @@
         ],
         [
           "menu-item",
-          139
+          140
         ],
         [
           "menu-item-type-post_type",
-          132
+          133
         ],
         [
           "menu-item-object-page",
-          132
+          133
         ],
         [
           "list__characteristics--item",
