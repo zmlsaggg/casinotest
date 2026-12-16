@@ -1,22 +1,13 @@
 {
-  "generatedAt": "2026-12-16T00:40:59.796Z",
+  "generatedAt": "2026-12-16T15:40:24.858Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "allorigins-raw": {
       "usable": 0,
       "targets": {
-        "page": {
-          "status": 520,
-          "ms": 7952,
-          "bytes": 7362,
-          "cors": null,
-          "corsOk": false,
-          "contentOk": false,
-          "sample": "allorigins.win | 520: Web server is returning an unknown error Web server is ret"
-        },
         "trustpilot": {
           "status": 522,
-          "ms": 19474,
+          "ms": 19538,
           "bytes": 7257,
           "cors": null,
           "corsOk": false,
@@ -25,8 +16,17 @@
         },
         "review": {
           "status": 522,
-          "ms": 19799,
+          "ms": 19610,
           "bytes": 7257,
+          "cors": null,
+          "corsOk": false,
+          "contentOk": false,
+          "sample": "allorigins.win | 522: Connection timed out Connection timed out Error code 522 V"
+        },
+        "page": {
+          "status": 522,
+          "ms": 19814,
+          "bytes": 7256,
           "cors": null,
           "corsOk": false,
           "contentOk": false,
@@ -37,39 +37,51 @@
     "allorigins-get": {
       "usable": 0,
       "targets": {
-        "page": {
-          "status": 500,
-          "ms": 80,
-          "bytes": 579,
-          "cors": null,
-          "corsOk": false,
-          "contentOk": false,
-          "sample": "500 Internal Server Error 500 Internal Server Error nginx/1.22.1"
-        },
         "review": {
           "status": 500,
-          "ms": 16743,
+          "ms": 7080,
           "bytes": 579,
           "cors": null,
           "corsOk": false,
           "contentOk": false,
           "sample": "500 Internal Server Error 500 Internal Server Error nginx/1.22.1"
         },
-        "trustpilot": {
-          "error": "TimeoutError: The operation was aborted due to timeout",
-          "ms": 25001,
+        "page": {
+          "status": 522,
+          "ms": 19684,
+          "bytes": 7257,
+          "cors": null,
           "corsOk": false,
-          "contentOk": false
+          "contentOk": false,
+          "sample": "allorigins.win | 522: Connection timed out Connection timed out Error code 522 V"
+        },
+        "trustpilot": {
+          "status": 522,
+          "ms": 19689,
+          "bytes": 7257,
+          "cors": null,
+          "corsOk": false,
+          "contentOk": false,
+          "sample": "allorigins.win | 522: Connection timed out Connection timed out Error code 522 V"
         }
       }
     },
     "codetabs": {
       "usable": 0,
       "targets": {
+        "page": {
+          "status": 521,
+          "ms": 188,
+          "bytes": 6994,
+          "cors": null,
+          "corsOk": false,
+          "contentOk": false,
+          "sample": "codetabs.com | 521: Web server is down Web server is down Error code 521 Visit c"
+        },
         "trustpilot": {
           "status": 521,
-          "ms": 164,
-          "bytes": 6995,
+          "ms": 208,
+          "bytes": 6994,
           "cors": null,
           "corsOk": false,
           "contentOk": false,
@@ -77,17 +89,8 @@
         },
         "review": {
           "status": 521,
-          "ms": 167,
-          "bytes": 6995,
-          "cors": null,
-          "corsOk": false,
-          "contentOk": false,
-          "sample": "codetabs.com | 521: Web server is down Web server is down Error code 521 Visit c"
-        },
-        "page": {
-          "status": 521,
-          "ms": 229,
-          "bytes": 6994,
+          "ms": 239,
+          "bytes": 6993,
           "cors": null,
           "corsOk": false,
           "contentOk": false,
@@ -100,16 +103,7 @@
       "targets": {
         "page": {
           "status": 401,
-          "ms": 63,
-          "bytes": 81,
-          "cors": "*",
-          "corsOk": true,
-          "contentOk": false,
-          "sample": "{\"error\":\"A valid API key is required. Get one at https://console.corsproxy.io/\""
-        },
-        "trustpilot": {
-          "status": 401,
-          "ms": 74,
+          "ms": 109,
           "bytes": 81,
           "cors": "*",
           "corsOk": true,
@@ -118,7 +112,16 @@
         },
         "review": {
           "status": 401,
-          "ms": 78,
+          "ms": 112,
+          "bytes": 81,
+          "cors": "*",
+          "corsOk": true,
+          "contentOk": false,
+          "sample": "{\"error\":\"A valid API key is required. Get one at https://console.corsproxy.io/\""
+        },
+        "trustpilot": {
+          "status": 401,
+          "ms": 140,
           "bytes": 81,
           "cors": "*",
           "corsOk": true,
@@ -132,7 +135,7 @@
       "targets": {
         "trustpilot": {
           "status": 403,
-          "ms": 379,
+          "ms": 332,
           "bytes": 307,
           "cors": "*",
           "corsOk": true,
@@ -141,7 +144,7 @@
         },
         "page": {
           "status": 403,
-          "ms": 388,
+          "ms": 357,
           "bytes": 307,
           "cors": "*",
           "corsOk": true,
@@ -150,7 +153,7 @@
         },
         "review": {
           "status": 403,
-          "ms": 499,
+          "ms": 462,
           "bytes": 307,
           "cors": "*",
           "corsOk": true,
@@ -162,18 +165,18 @@
     "cors-lol": {
       "usable": 0,
       "targets": {
-        "page": {
+        "review": {
           "status": 401,
-          "ms": 330,
+          "ms": 397,
           "bytes": 123,
           "cors": "https://zmlsaggg.github.io",
           "corsOk": true,
           "contentOk": false,
           "sample": "{\"error\":\"api_key_required\",\"message\":\"API key is required. Register at https://"
         },
-        "review": {
+        "page": {
           "status": 401,
-          "ms": 336,
+          "ms": 401,
           "bytes": 123,
           "cors": "https://zmlsaggg.github.io",
           "corsOk": true,
@@ -182,7 +185,7 @@
         },
         "trustpilot": {
           "status": 401,
-          "ms": 422,
+          "ms": 415,
           "bytes": 123,
           "cors": "https://zmlsaggg.github.io",
           "corsOk": true,
@@ -194,64 +197,64 @@
     "cors-eu-org": {
       "usable": 0,
       "targets": {
-        "review": {
-          "status": 403,
-          "ms": 184,
-          "bytes": 5501,
-          "cors": "*",
-          "corsOk": true,
-          "contentOk": false,
-          "sample": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.1"
-        },
         "page": {
-          "status": 403,
-          "ms": 196,
-          "bytes": 44932,
-          "cors": "*",
-          "corsOk": true,
+          "status": 429,
+          "ms": 250,
+          "bytes": 53085,
+          "cors": null,
+          "corsOk": false,
           "contentOk": false,
-          "sample": "Stake under Maintenance @font-face { font-family: \"proxima-nova\"; src: url(\"data"
+          "sample": "This website has been temporarily rate limited | cors.eu.org | Cloudflare #cf-wr"
+        },
+        "review": {
+          "status": 429,
+          "ms": 256,
+          "bytes": 53085,
+          "cors": null,
+          "corsOk": false,
+          "contentOk": false,
+          "sample": "This website has been temporarily rate limited | cors.eu.org | Cloudflare #cf-wr"
         },
         "trustpilot": {
-          "status": 403,
-          "ms": 245,
-          "bytes": 991,
-          "cors": "*",
-          "corsOk": true,
+          "status": 429,
+          "ms": 257,
+          "bytes": 53085,
+          "cors": null,
+          "corsOk": false,
           "contentOk": false,
-          "sample": "Verifying Connection Verifying your connection... Please wait while we verify yo"
+          "sample": "This website has been temporarily rate limited | cors.eu.org | Cloudflare #cf-wr"
         }
       }
     },
     "test-cors-workers": {
       "usable": 0,
       "targets": {
-        "page": {
-          "status": 403,
-          "ms": 111,
-          "bytes": 294,
+        "review": {
+          "status": 429,
+          "ms": 127,
+          "bytes": 5553,
           "cors": null,
           "corsOk": false,
           "contentOk": false,
-          "sample": "Error: banned for abuse. Do not use this proxy! Create your own cors proxy https"
+          "sample": "This website has been temporarily rate limited | test.cors.workers.dev | Cloudfl"
         },
         "trustpilot": {
-          "status": 403,
-          "ms": 112,
-          "bytes": 294,
+          "status": 429,
+          "ms": 133,
+          "bytes": 5553,
           "cors": null,
           "corsOk": false,
           "contentOk": false,
-          "sample": "Error: banned for abuse. Do not use this proxy! Create your own cors proxy https"
+          "sample": "This website has been temporarily rate limited | test.cors.workers.dev | Cloudfl"
         },
-        "review": {
-          "status": 403,
-          "ms": 120,
-          "bytes": 294,
+        "page": {
+          "status": 429,
+          "ms": 140,
+          "bytes": 5553,
           "cors": null,
           "corsOk": false,
           "contentOk": false,
-          "sample": "Error: banned for abuse. Do not use this proxy! Create your own cors proxy https"
+          "sample": "This website has been temporarily rate limited | test.cors.workers.dev | Cloudfl"
         }
       }
     },
@@ -260,19 +263,19 @@
       "targets": {
         "review": {
           "error": "TypeError: fetch failed",
-          "ms": 146,
+          "ms": 69,
           "corsOk": false,
           "contentOk": false
         },
         "page": {
           "error": "TypeError: fetch failed",
-          "ms": 145,
+          "ms": 68,
           "corsOk": false,
           "contentOk": false
         },
         "trustpilot": {
           "error": "TypeError: fetch failed",
-          "ms": 293,
+          "ms": 232,
           "corsOk": false,
           "contentOk": false
         }
@@ -281,9 +284,18 @@
     "whateverorigin": {
       "usable": 1,
       "targets": {
+        "trustpilot": {
+          "status": 200,
+          "ms": 193,
+          "bytes": 10815,
+          "cors": "*",
+          "corsOk": true,
+          "contentOk": false,
+          "sample": "Whatever Origin | The Original Open Source CORS Proxy { \"@context\": \"https://sch"
+        },
         "page": {
           "status": 200,
-          "ms": 141,
+          "ms": 211,
           "bytes": 10815,
           "cors": "*",
           "corsOk": true,
@@ -292,16 +304,7 @@
         },
         "review": {
           "status": 200,
-          "ms": 147,
-          "bytes": 10815,
-          "cors": "*",
-          "corsOk": true,
-          "contentOk": false,
-          "sample": "Whatever Origin | The Original Open Source CORS Proxy { \"@context\": \"https://sch"
-        },
-        "trustpilot": {
-          "status": 200,
-          "ms": 172,
+          "ms": 234,
           "bytes": 10815,
           "cors": "*",
           "corsOk": true,
@@ -313,28 +316,28 @@
     "jina-reader": {
       "usable": 1,
       "targets": {
+        "trustpilot": {
+          "status": 200,
+          "ms": 425,
+          "bytes": 369,
+          "cors": "https://zmlsaggg.github.io",
+          "corsOk": true,
+          "contentOk": false,
+          "sample": "Title: Verifying Connection URL Source: https://www.trustpilot.com/review/stake."
+        },
         "review": {
           "status": 200,
-          "ms": 585,
+          "ms": 788,
           "bytes": 280,
           "cors": "https://zmlsaggg.github.io",
           "corsOk": true,
           "contentOk": false,
           "sample": "Title: Just a moment... URL Source: https://casino.guru/en/online-casinos/stake/"
         },
-        "trustpilot": {
-          "status": 200,
-          "ms": 2169,
-          "bytes": 412,
-          "cors": "https://zmlsaggg.github.io",
-          "corsOk": true,
-          "contentOk": false,
-          "sample": "Title: Verifying Connection URL Source: https://www.trustpilot.com/review/stake."
-        },
         "page": {
           "status": 200,
-          "ms": 7289,
-          "bytes": 19610,
+          "ms": 5101,
+          "bytes": 31034,
           "cors": "https://zmlsaggg.github.io",
           "corsOk": true,
           "contentOk": true,

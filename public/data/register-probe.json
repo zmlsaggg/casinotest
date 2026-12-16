@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T00:32:21.395Z",
+  "generatedAt": "2026-12-16T15:30:50.533Z",
   "out": {
     "kahnawake": {
       "url": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
@@ -185,7 +185,7 @@
     "denmark": {
       "url": "https://www.spillemyndigheden.dk/en/licence-holders",
       "status": 200,
-      "bytes": 112047,
+      "bytes": 112053,
       "tableCount": 0,
       "htmlClassHints": [
         "Navigation_Navigation_list__bbEcS",

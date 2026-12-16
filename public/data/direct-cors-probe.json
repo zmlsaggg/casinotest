@@ -1,50 +1,50 @@
 {
-  "generatedAt": "2026-12-16T00:40:05.599Z",
+  "generatedAt": "2026-12-16T15:39:38.034Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-cloudflare": {
-      "status": 400,
-      "ms": 52,
-      "bytes": 0,
-      "cors": "*",
-      "browserOk": false,
-      "sample": ""
-    },
     "doh-google": {
       "status": 200,
-      "ms": 86,
-      "bytes": 291,
+      "ms": 118,
+      "bytes": 292,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 82,
+      "ms": 122,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 373,
-      "bytes": 5424,
-      "cors": null,
+    "doh-cloudflare": {
+      "status": 400,
+      "ms": 130,
+      "bytes": 0,
+      "cors": "*",
       "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+      "sample": ""
     },
     "urlhaus": {
       "status": 410,
-      "ms": 430,
+      "ms": 223,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 237,
+      "bytes": 5410,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "trustpilot": {
       "status": 403,
-      "ms": 449,
+      "ms": 247,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
@@ -52,39 +52,39 @@
     },
     "rdap-org": {
       "status": 200,
-      "ms": 518,
+      "ms": 420,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "bing-news": {
+      "status": 200,
+      "ms": 461,
+      "bytes": 8109,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
+    },
     "tranco": {
       "status": 200,
-      "ms": 558,
+      "ms": 624,
       "bytes": 1440,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"ranks\": [{\"date\": \"2026-12-15\", \"rank\": 5347}, {\"date\": \"2026-12-14\", \"rank\": 5328}, {\"d"
     },
-    "bing-news": {
-      "status": 200,
-      "ms": 641,
-      "bytes": 7430,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
-    },
     "openphish": {
       "status": 200,
-      "ms": 745,
-      "bytes": 14077,
+      "ms": 630,
+      "bytes": 18075,
       "cors": "*",
       "browserOk": true,
-      "sample": "http://sp5ct12-lurvako-biz-528.pages.dev/ http://04x5w-808-kwnz-qgolu-10-10-2026-hh.pages."
+      "sample": "https://neew-recoovery.id-id.net/P4 https://neew-recoovery.id-id.net/P4/Proses1.php https:"
     },
     "wayback": {
       "status": 200,
-      "ms": 844,
+      "ms": 915,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
@@ -92,7 +92,7 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 4822,
+      "ms": 3886,
       "bytes": 130072,
       "cors": null,
       "browserOk": false,
@@ -100,7 +100,7 @@
     },
     "crt-sh": {
       "status": 200,
-      "ms": 17716,
+      "ms": 7361,
       "bytes": 522908,
       "cors": "*",
       "browserOk": true,
