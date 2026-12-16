@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-14T21:08:23.772Z",
+  "generatedAt": "2026-12-16T00:32:21.395Z",
   "out": {
     "kahnawake": {
       "url": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
       "status": 200,
-      "bytes": 151881,
+      "bytes": 151882,
       "tableCount": 2,
       "htmlClassHints": [
         "active menu-item menu-permit-holders",
@@ -79,7 +79,7 @@
     "alderney": {
       "url": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
       "status": 200,
-      "bytes": 619809,
+      "bytes": 609769,
       "tableCount": 0,
       "htmlClassHints": [],
       "headerRow": "",
@@ -171,21 +171,21 @@
         "wix.com",
         "wixstatic.com",
         "parastorage.com",
+        "wixpress.com",
+        "wixapps.net",
+        "editorx.io",
+        "filesusr.com",
+        "wix-code.com",
         "platinumplaycasino.com",
         "royalvegascasino.com",
         "alljackpotscasino.com",
-        "jackpotcity.com",
-        "gamingclub.com",
-        "jackpotcitycasino.com",
-        "riverbellecasino.com",
-        "spinpalacecasino.com",
-        "europalace.com"
+        "jackpotcity.com"
       ]
     },
     "denmark": {
       "url": "https://www.spillemyndigheden.dk/en/licence-holders",
       "status": 200,
-      "bytes": 111957,
+      "bytes": 112047,
       "tableCount": 0,
       "htmlClassHints": [
         "Navigation_Navigation_list__bbEcS",

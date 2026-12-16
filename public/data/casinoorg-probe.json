@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-14T21:07:13.472Z",
+  "generatedAt": "2026-12-16T00:31:14.251Z",
   "results": {
     "stake": {
       "url": "https://www.casino.org/reviews/stake/",
       "status": 200,
-      "bytes": 596256,
+      "bytes": 596304,
       "ratings": [
         "4.8/5",
         "4.8/5"
@@ -31,7 +31,7 @@
     "bet365": {
       "url": "https://www.casino.org/reviews/bet365/",
       "status": 200,
-      "bytes": 597233,
+      "bytes": 597281,
       "ratings": [
         "4.4/5",
         "4.4/5",
