@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T15:29:52.870Z",
+  "generatedAt": "2026-12-17T11:03:55.536Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 119,
+      "ms": 373,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 120,
+      "ms": 28,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 493,
-      "bytes": 18075,
+      "ms": 457,
+      "bytes": 15385,
       "cors": "*",
       "lines": 301,
-      "sample": "https://neew-recoovery.id-id.net/P4 | https://neew-recoovery.id-id.net/P4/Proses1.php | https://neew-recoovery.id-id.net/P4/Proses2.php"
+      "sample": "http://www.sklsckkslkss.weebly.com/ | http://3ewkg-gjk-kopq-g3ehz-17-09-2026-hh.pages.dev/ | https://mobilelegendsbangbang.blogspot.com/"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 5,
-      "bytes": 18075,
+      "ms": 6,
+      "bytes": 15385,
       "cors": "*",
       "lines": 301,
-      "sample": "https://neew-recoovery.id-id.net/P4 | https://neew-recoovery.id-id.net/P4/Proses1.php | https://neew-recoovery.id-id.net/P4/Proses2.php"
+      "sample": "http://www.sklsckkslkss.weebly.com/ | http://3ewkg-gjk-kopq-g3ehz-17-09-2026-hh.pages.dev/ | https://mobilelegendsbangbang.blogspot.com/"
     }
   }
 }

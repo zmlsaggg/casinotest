@@ -1,10 +1,18 @@
 {
-  "generatedAt": "2026-12-16T15:39:38.034Z",
+  "generatedAt": "2026-12-17T11:11:50.976Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
+    "doh-cloudflare": {
+      "status": 400,
+      "ms": 46,
+      "bytes": 0,
+      "cors": "*",
+      "browserOk": false,
+      "sample": ""
+    },
     "doh-google": {
       "status": 200,
-      "ms": 118,
+      "ms": 94,
       "bytes": 292,
       "cors": "*",
       "browserOk": true,
@@ -12,99 +20,91 @@
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 122,
+      "ms": 68,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "doh-cloudflare": {
-      "status": 400,
-      "ms": 130,
-      "bytes": 0,
-      "cors": "*",
-      "browserOk": false,
-      "sample": ""
-    },
-    "urlhaus": {
-      "status": 410,
-      "ms": 223,
-      "bytes": 283,
-      "cors": null,
-      "browserOk": false,
-      "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
-    },
-    "casino-guru": {
-      "status": 403,
-      "ms": 237,
-      "bytes": 5410,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "trustpilot": {
       "status": 403,
-      "ms": 247,
+      "ms": 233,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 241,
+      "bytes": 5432,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
+    "urlhaus": {
+      "status": 410,
+      "ms": 306,
+      "bytes": 283,
+      "cors": null,
+      "browserOk": false,
+      "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
+    },
     "rdap-org": {
       "status": 200,
-      "ms": 420,
+      "ms": 322,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "crt-sh": {
+      "status": 502,
+      "ms": 382,
+      "bytes": 552,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
+    },
+    "openphish": {
+      "status": 200,
+      "ms": 587,
+      "bytes": 15385,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "http://www.sklsckkslkss.weebly.com/ http://3ewkg-gjk-kopq-g3ehz-17-09-2026-hh.pages.dev/ h"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 461,
-      "bytes": 8109,
+      "ms": 605,
+      "bytes": 2258,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
     "tranco": {
       "status": 200,
-      "ms": 624,
-      "bytes": 1440,
+      "ms": 926,
+      "bytes": 1478,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-15\", \"rank\": 5347}, {\"date\": \"2026-12-14\", \"rank\": 5328}, {\"d"
-    },
-    "openphish": {
-      "status": 200,
-      "ms": 630,
-      "bytes": 18075,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "https://neew-recoovery.id-id.net/P4 https://neew-recoovery.id-id.net/P4/Proses1.php https:"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-16\", \"rank\": 5348}, {\"date\": \"2026-12-15\", \"rank\": 5347}, {\"d"
     },
     "wayback": {
       "status": 200,
-      "ms": 915,
+      "ms": 1180,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"204\", \"available\": true"
     },
     "scamadviser": {
       "status": 200,
-      "ms": 3886,
+      "ms": 6211,
       "bytes": 130072,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
-    },
-    "crt-sh": {
-      "status": 200,
-      "ms": 7361,
-      "bytes": 522908,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
     }
   }
 }

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-16T15:29:20.157Z",
+  "generatedAt": "2026-12-17T11:03:23.705Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "casino-guru": {
       "status": 403,
       "ok": false,
-      "ms": 350,
-      "bytes": 5554,
+      "ms": 243,
+      "bytes": 5565,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
@@ -17,8 +17,8 @@
     "casino-guru-alt": {
       "status": 403,
       "ok": false,
-      "ms": 38,
-      "bytes": 5544,
+      "ms": 20,
+      "bytes": 5562,
       "cors": null,
       "type": "text/html; charset=UTF-8",
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" "
@@ -26,27 +26,27 @@
     "bing-news-rss": {
       "status": 200,
       "ok": true,
-      "ms": 270,
-      "bytes": 10742,
+      "ms": 254,
+      "bytes": 11396,
       "cors": null,
       "type": "application/xml; charset=utf-8",
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com/news/search?q=%22stake%22%20casino&amp;format=rss\"><channel><title>&quot;stake&quot; casino - BingNews</title><link>https://www.bing.com/news/search?q=%22stake%22%20casi",
-      "items": 11
+      "items": 12
     },
     "wayback": {
       "status": 200,
       "ok": true,
-      "ms": 337,
+      "ms": 441,
       "bytes": 195,
       "cors": "*",
       "type": "application/json",
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true, \"url\": \"http://web.archive.org/web/20261214065405/https://stake.com/\", \"timestamp\": \"20261214065405\"}}}",
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"204\", \"available\": true, \"url\": \"http://web.archive.org/web/20261217074234/https://stake.com/\", \"timestamp\": \"20261217074234\"}}}",
       "snapshot": true
     },
     "scamadviser": {
       "status": 200,
       "ok": true,
-      "ms": 5409,
+      "ms": 5228,
       "bytes": 130433,
       "cors": null,
       "type": "text/html; charset=utf-8",
@@ -55,16 +55,16 @@
     "tranco": {
       "status": 200,
       "ok": true,
-      "ms": 470,
-      "bytes": 1440,
+      "ms": 1328,
+      "bytes": 1478,
       "cors": "*",
       "type": "application/json; charset=utf-8",
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-15\", \"rank\": 5347}, {\"date\": \"2026-12-14\", \"rank\": 5328}, {\"date\": \"2026-12-13\", \"rank\": 5326}, {\"date\": \"2026-12-12\", \"rank\": 5328}, {\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\", \"rank\": 5300}, {\"date\": \"2026-12-09\""
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-16\", \"rank\": 5348}, {\"date\": \"2026-12-15\", \"rank\": 5347}, {\"date\": \"2026-12-14\", \"rank\": 5328}, {\"date\": \"2026-12-13\", \"rank\": 5326}, {\"date\": \"2026-12-12\", \"rank\": 5328}, {\"date\": \"2026-12-11\", \"rank\": 5333}, {\"date\": \"2026-12-10\""
     },
     "rdap": {
       "status": 200,
       "ok": true,
-      "ms": 190,
+      "ms": 239,
       "bytes": 2710,
       "cors": "*",
       "type": "application/rdap+json",

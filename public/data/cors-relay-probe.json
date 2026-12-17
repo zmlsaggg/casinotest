@@ -1,22 +1,10 @@
 {
-  "generatedAt": "2026-12-16T15:29:41.961Z",
+  "generatedAt": "2026-12-17T11:03:44.424Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 370
-    },
-    "codetabs": {
-      "status": 521,
-      "ms": 487,
-      "bytes": 6994,
-      "cors": null,
-      "usable": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
-    },
     "corsproxy": {
       "status": 403,
-      "ms": 533,
+      "ms": 286,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -24,40 +12,52 @@
     },
     "cors-anywhere": {
       "status": 403,
-      "ms": 557,
+      "ms": 315,
       "bytes": 550,
       "cors": null,
       "usable": false,
       "sample": "<form><p>This demo of CORS Anywhere should only be used for development purposes, see <a href=\"https://github.com/Rob--W/cors-anywhere/issue"
     },
+    "codetabs": {
+      "status": 521,
+      "ms": 321,
+      "bytes": 6995,
+      "cors": null,
+      "usable": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
+    },
     "whateverorigin": {
       "status": 200,
-      "ms": 724,
+      "ms": 379,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 412
+    },
     "jina": {
       "status": 200,
-      "ms": 5054,
+      "ms": 5747,
       "bytes": 315,
       "cors": null,
       "usable": false,
       "sample": "Title: https://match.adsrvr.org/track/cmf/rubicon URL Source: https://www.casino.org/reviews/stake/ Final URL: https://match.adsrvr.org/trac"
     },
-    "allorigins-get": {
+    "allorigins-raw": {
       "status": 522,
-      "ms": 19890,
-      "bytes": 7257,
+      "ms": 19647,
+      "bytes": 7258,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "allorigins-raw": {
+    "allorigins-get": {
       "status": 522,
-      "ms": 20040,
-      "bytes": 7257,
+      "ms": 19621,
+      "bytes": 7258,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"

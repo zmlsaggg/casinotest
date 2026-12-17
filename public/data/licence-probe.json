@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:30:44.710Z",
+  "generatedAt": "2026-12-17T11:04:50.572Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -90,7 +90,7 @@
     "ontario-agco": {
       "status": 404,
       "finalUrl": "https://www.agco.ca/iGaming/igaming-ontario-operators",
-      "bytes": 379491,
+      "bytes": 379487,
       "title": "Page not found | Alcohol and Gaming Commission of Ontario",
       "kind": "links",
       "licenceMentions": 82,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5391,
+      "bytes": 5413,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -209,7 +209,7 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 541532,
+      "bytes": 541526,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
@@ -390,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68041,
+      "bytes": 68042,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,

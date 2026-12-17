@@ -1,8 +1,8 @@
 {
-  "startedAt": "2026-12-16T15:39:17.415Z",
+  "startedAt": "2026-12-17T11:11:28.983Z",
   "pages": 19,
-  "cards": 744,
-  "rated": 744,
+  "cards": 742,
+  "rated": 742,
   "withLicence": 205,
   "matched": 60,
   "sample": [
@@ -44,5 +44,5 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-16T15:39:30.479Z"
+  "finishedAt": "2026-12-17T11:11:44.572Z"
 }
