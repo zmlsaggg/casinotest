@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T11:03:47.627Z",
+  "generatedAt": "2026-12-18T10:39:52.133Z",
   "results": {
     "stake": {
       "url": "https://www.casino.org/reviews/stake/",
       "status": 200,
-      "bytes": 595948,
+      "bytes": 597180,
       "ratings": [
         "4.8/5",
         "4.8/5"
@@ -31,7 +31,7 @@
     "bet365": {
       "url": "https://www.casino.org/reviews/bet365/",
       "status": 200,
-      "bytes": 596205,
+      "bytes": 597437,
       "ratings": [
         "4.4/5",
         "4.4/5",
@@ -62,7 +62,7 @@
     "roobet": {
       "url": "https://www.casino.org/reviews/roobet/",
       "status": 404,
-      "bytes": 14821,
+      "bytes": 15229,
       "ratings": [],
       "reviewCounts": [],
       "themes": [],
@@ -74,7 +74,7 @@
     "casumo": {
       "url": "https://www.casino.org/online-casinos/casumo/",
       "status": 404,
-      "bytes": 14835,
+      "bytes": 15243,
       "ratings": [],
       "reviewCounts": [],
       "themes": [],

@@ -1,22 +1,28 @@
 {
-  "generatedAt": "2026-12-17T11:12:49.326Z",
+  "generatedAt": "2026-12-18T10:49:43.548Z",
   "results": {
     "casinoPage": {
-      "status": 403,
-      "ms": 162,
-      "bytes": 406,
+      "status": 200,
+      "ms": 7714,
+      "bytes": 29108,
       "cors": "https://zmlsaggg.github.io",
+      "title": "Game not found",
       "hasRating": false,
       "ratingSamples": [],
       "hasJsonLd": false,
-      "mentionsLicence": false,
+      "mentionsLicence": true,
       "firstLines": [
-        "AbuseAlleviationError: Anonymous access to domain stake.com blocked until Thu Dec 17 2026 07:03:05 G"
+        "Title: Game not found",
+        "URL Source: https://stake.com/casino/games/sweet-bonanza",
+        "Final URL: https://stake.com/casino/games/sweet-bonanza?regionKey=US&country=US&region=SC&dir=redire",
+        "Markdown Content:",
+        "![Image 1: Stake logo](https://stake.com/_app/immutable/assets/stake-full.B38fTPet.svg)",
+        "## Sorry, Stake.com is not available in your region"
       ]
     },
     "trustpilot": {
       "status": 200,
-      "ms": 339,
+      "ms": 249,
       "bytes": 412,
       "cors": "https://zmlsaggg.github.io",
       "title": "Verifying Connection",
@@ -35,7 +41,7 @@
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 306,
+      "ms": 324,
       "bytes": 239,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -53,7 +59,7 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 4785,
+      "ms": 5247,
       "bytes": 18612,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
@@ -72,8 +78,8 @@
     },
     "slotClone": {
       "status": 200,
-      "ms": 5687,
-      "bytes": 20523,
+      "ms": 6160,
+      "bytes": 16670,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,
