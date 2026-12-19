@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:40:51.444Z",
+  "generatedAt": "2026-12-19T10:10:54.335Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 609769,
+      "bytes": 610823,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -28,12 +28,12 @@
     "kahnawake": {
       "status": 200,
       "finalUrl": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
-      "bytes": 151882,
+      "bytes": 151771,
       "title": "Permit Holders - Kahnawà:ke Gaming Commission",
       "kind": "table",
       "licenceMentions": 7,
-      "tableRows": 231,
-      "anchorCount": 289,
+      "tableRows": 230,
+      "anchorCount": 288,
       "domainSample": [
         "gamingcommission.ca",
         "typekit.net",
@@ -49,12 +49,12 @@
     "iom": {
       "status": 200,
       "finalUrl": "https://www.isleofmangsc.com/gambling/supervision/online-gambling-licensee-register/",
-      "bytes": 109292,
+      "bytes": 109409,
       "title": "GSC Online Gambling Licence Holders",
       "kind": "table",
       "licenceMentions": 209,
       "tableRows": 257,
-      "anchorCount": 170,
+      "anchorCount": 171,
       "domainSample": [
         "cookiebot.com",
         "expertrec.com",
@@ -90,7 +90,7 @@
     "ontario-agco": {
       "status": 404,
       "finalUrl": "https://www.agco.ca/iGaming/igaming-ontario-operators",
-      "bytes": 379525,
+      "bytes": 379521,
       "title": "Page not found | Alcohol and Gaming Commission of Ontario",
       "kind": "links",
       "licenceMentions": 82,
@@ -178,7 +178,7 @@
     "nj-dge": {
       "status": 404,
       "finalUrl": "https://www.nj.gov/oag/ge/onlinegambling.htm",
-      "bytes": 11707,
+      "bytes": 11706,
       "title": "404 - Page Not Found | The Official Web Site for The State of New Jersey",
       "kind": "links",
       "licenceMentions": 0,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5404,
+      "bytes": 5410,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -209,7 +209,7 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 541573,
+      "bytes": 541615,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
@@ -251,12 +251,12 @@
     "czech": {
       "status": 404,
       "finalUrl": "https://mf.gov.cz/cs/rozcestnik/pusobnost-mf/provozovani-hazardnich-her/seznam-provozovatelu",
-      "bytes": 169009,
+      "bytes": 168825,
       "title": "Stránka nenalezena | Ministerstvo financ&#xED; &#x10C;R",
       "kind": "table",
       "licenceMentions": 0,
       "tableRows": 6,
-      "anchorCount": 368,
+      "anchorCount": 367,
       "domainSample": [
         "cookiebot.com",
         "mfcr.cz",
@@ -297,7 +297,7 @@
         "tiktok.com",
         "whatsapp.com"
       ],
-      "textSample": " @import url(https://www.gov.br/fazenda/portal_css/Sunburst%20Theme/resourceplone.app.jquerytools.dateinput-cachekey-1d19312f008564004c39c5499f9f8c89.css); @import url(https://www."
+      "textSample": " @import url(https://www.gov.br/fazenda/portal_css/Sunburst%20Theme/resourceplone.app.jquerytools.dateinput-cachekey-e907b16f6622e6439a701670baa57ca5.css); @import url(https://www."
     },
     "peru": {
       "status": 404,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77537,
+      "bytes": 77538,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,

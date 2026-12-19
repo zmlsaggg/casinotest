@@ -1,11 +1,11 @@
 {
-  "startedAt": "2026-12-18T10:40:56.723Z",
+  "startedAt": "2026-12-19T10:11:01.278Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
-      "records": 4501,
-      "ms": 948,
+      "records": 4497,
+      "ms": 1373,
       "extra": [],
       "debug": {
         "headers": {
@@ -34,20 +34,20 @@
           ]
         },
         "rows": {
-          "businesses": 2624,
+          "businesses": 2623,
           "trading": 2408,
           "domains": 2203,
-          "licences": 4501
+          "licences": 4497
         },
-        "withDomains": 1099,
-        "withTradingNames": 2163
+        "withDomains": 1093,
+        "withTradingNames": 2162
       }
     },
     {
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 1415,
+      "ms": 2606,
       "extra": [
         "30 enforcement records"
       ],
@@ -60,10 +60,10 @@
       "code": "SPELINSPEKTIONEN",
       "status": "ok",
       "records": 184,
-      "ms": 1508,
+      "ms": 2051,
       "extra": [],
       "debug": {
-        "bytes": 191636,
+        "bytes": 191394,
         "rows": 2164,
         "headers": [
           "adress1",
@@ -95,7 +95,7 @@
       "code": "GGL",
       "status": "ok",
       "records": 135,
-      "ms": 1468,
+      "ms": 1625,
       "extra": [],
       "debug": {
         "providers": 50,
@@ -107,7 +107,7 @@
       "code": "KSA",
       "status": "ok",
       "records": 512,
-      "ms": 37471,
+      "ms": 38772,
       "extra": [],
       "debug": {
         "mode": "id-scan",
@@ -115,41 +115,41 @@
         "misses": 201,
         "requests": 700,
         "records": 512,
-        "elapsedMs": 37469
+        "elapsedMs": 38770
       }
     },
     {
       "code": "KGC",
       "status": "ok",
-      "records": 214,
-      "ms": 35,
+      "records": 213,
+      "ms": 67,
       "extra": [],
       "debug": {
-        "records": 214,
-        "bytes": 151882
+        "records": 213,
+        "bytes": 151771
       }
     },
     {
       "code": "AGCC",
       "status": "ok",
       "records": 95,
-      "ms": 239,
+      "ms": 56,
       "extra": [],
       "debug": {
         "records": 95,
         "withDomain": 87,
-        "bytes": 609769
+        "bytes": 610823
       }
     },
     {
       "code": "MGA",
       "status": "ok",
       "warnings": 261,
-      "ms": 39
+      "ms": 66
     }
   ],
-  "cgaDomainsResolved": 7,
-  "finishedAt": "2026-12-18T10:42:48.194Z",
-  "licenceCount": 5137,
+  "cgaDomainsResolved": 0,
+  "finishedAt": "2026-12-19T10:13:24.230Z",
+  "licenceCount": 5134,
   "warningCount": 292
 }

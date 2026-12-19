@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-18T10:48:37.874Z",
+  "generatedAt": "2026-12-19T10:19:24.745Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-google": {
-      "status": 200,
-      "ms": 88,
-      "bytes": 292,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 66,
+      "ms": 46,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
+    "doh-google": {
+      "status": 200,
+      "ms": 100,
+      "bytes": 292,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 64,
+      "ms": 161,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
@@ -28,80 +28,83 @@
     },
     "urlhaus": {
       "status": 410,
-      "ms": 368,
+      "ms": 625,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 376,
-      "bytes": 5418,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "trustpilot": {
       "status": 403,
-      "ms": 376,
+      "ms": 662,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
+    "wayback": {
+      "status": 200,
+      "ms": 694,
+      "bytes": 195,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+    },
+    "casino-guru": {
+      "status": 403,
+      "ms": 694,
+      "bytes": 5419,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "crt-sh": {
       "status": 502,
-      "ms": 507,
+      "ms": 734,
       "bytes": 552,
       "cors": null,
       "browserOk": false,
       "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
     },
+    "rdap-org": {
+      "status": 200,
+      "ms": 776,
+      "bytes": 2710,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 589,
-      "bytes": 8212,
+      "ms": 866,
+      "bytes": 8910,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
     "openphish": {
       "status": 200,
-      "ms": 714,
-      "bytes": 15440,
+      "ms": 1015,
+      "bytes": 13432,
       "cors": "*",
       "browserOk": true,
-      "sample": "http://www.hepislot88.co/ https://4sytelending.uk/feder.php http://kervmari-rulvuko-cu12.p"
+      "sample": "https://reviewonevent.shop/ http://melaniemcallister.com/PQJtkKCZjSG/2FEWg0AVc9BiRvJ90qD h"
     },
     "tranco": {
       "status": 200,
-      "ms": 786,
-      "bytes": 1516,
+      "ms": 1340,
+      "bytes": 1554,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-17\", \"rank\": 5343}, {\"date\": \"2026-12-16\", \"rank\": 5348}, {\"d"
-    },
-    "wayback": {
-      "status": 200,
-      "ms": 1483,
-      "bytes": 195,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-18\", \"rank\": 5342}, {\"date\": \"2026-12-17\", \"rank\": 5343}, {\"d"
     },
     "scamadviser": {
       "status": 200,
-      "ms": 3042,
+      "ms": 4444,
       "bytes": 130072,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
-    },
-    "rdap-org": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 20000,
-      "browserOk": false
     }
   }
 }

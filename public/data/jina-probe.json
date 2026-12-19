@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T10:49:43.548Z",
+  "generatedAt": "2026-12-19T10:20:22.673Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 7714,
-      "bytes": 29108,
+      "ms": 7731,
+      "bytes": 28655,
       "cors": "https://zmlsaggg.github.io",
       "title": "Game not found",
       "hasRating": false,
@@ -14,7 +14,7 @@
       "firstLines": [
         "Title: Game not found",
         "URL Source: https://stake.com/casino/games/sweet-bonanza",
-        "Final URL: https://stake.com/casino/games/sweet-bonanza?regionKey=US&country=US&region=SC&dir=redire",
+        "Final URL: https://stake.com/casino/games/sweet-bonanza?regionKey=US&country=US&region=OR&dir=redire",
         "Markdown Content:",
         "![Image 1: Stake logo](https://stake.com/_app/immutable/assets/stake-full.B38fTPet.svg)",
         "## Sorry, Stake.com is not available in your region"
@@ -22,26 +22,33 @@
     },
     "trustpilot": {
       "status": 200,
-      "ms": 249,
-      "bytes": 412,
+      "ms": 283,
+      "bytes": 34376,
       "cors": "https://zmlsaggg.github.io",
-      "title": "Verifying Connection",
-      "hasRating": false,
-      "ratingSamples": [],
+      "title": "Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
+      "hasRating": true,
+      "ratingSamples": [
+        "3.9 / 5",
+        "4 out of 5",
+        "2 out of 5",
+        "5 out of 5",
+        "5 out of 5",
+        "5 out of 5"
+      ],
       "hasJsonLd": false,
-      "mentionsLicence": false,
+      "mentionsLicence": true,
       "firstLines": [
-        "Title: Verifying Connection",
+        "Title: Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
         "URL Source: https://www.trustpilot.com/review/stake.com",
-        "Warning: Target URL returned error 403: Forbidden",
-        "Warning: This page maybe not yet fully loaded, consider explicitly specify a timeout.",
         "Markdown Content:",
-        "# Verifying your connection..."
+        "[![Image 1: Trustpilot reviews](https://cdn.trustpilot.net/brand-assets/4.3.0/logo-black.svg)](https",
+        "#### Suggested searches",
+        "[Furniture store in New York](https://www.trustpilot.com/search?query=Furniture%20store%20in%20New%2"
       ]
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 324,
+      "ms": 330,
       "bytes": 239,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -59,7 +66,7 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 5247,
+      "ms": 3319,
       "bytes": 18612,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
@@ -78,8 +85,8 @@
     },
     "slotClone": {
       "status": 200,
-      "ms": 6160,
-      "bytes": 16670,
+      "ms": 7230,
+      "bytes": 20647,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

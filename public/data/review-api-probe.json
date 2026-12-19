@@ -1,17 +1,21 @@
 {
-  "generatedAt": "2026-12-18T10:39:28.601Z",
+  "generatedAt": "2026-12-19T10:09:20.947Z",
   "results": {
-    "trustpilot-uk": {
+    "itchy-top100": {
+      "error": "TypeError: fetch failed",
+      "ms": 127
+    },
+    "trustpilot-www": {
       "status": 403,
-      "ms": 43,
+      "ms": 160,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>Verifying Connection</title><link rel=\"stylesheet\" href=\"/in"
     },
-    "trustpilot-www": {
+    "trustpilot-uk": {
       "status": 403,
-      "ms": 89,
+      "ms": 131,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
@@ -19,91 +23,87 @@
     },
     "casino-guru-api": {
       "status": 403,
-      "ms": 92,
-      "bytes": 5372,
+      "ms": 131,
+      "bytes": 5379,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
     "askgamblers": {
       "status": 403,
-      "ms": 97,
-      "bytes": 5395,
+      "ms": 157,
+      "bytes": 5412,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
-    "itchy-top100": {
-      "error": "TypeError: fetch failed",
-      "ms": 267
-    },
-    "casinoorg": {
-      "status": 200,
-      "ms": 330,
-      "bytes": 597180,
-      "cors": null,
-      "hasRatingPattern": true,
-      "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:none\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"view"
-    },
-    "searx": {
-      "status": 200,
-      "ms": 636,
-      "bytes": 11324,
+    "brave-search-html": {
+      "status": 429,
+      "ms": 561,
+      "bytes": 99862,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" content=\"noindex, nofollow\" /> <title>Verify"
-    },
-    "casinomeister": {
-      "status": 403,
-      "ms": 771,
-      "bytes": 4552,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
+      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
     },
     "reddit-search": {
       "status": 403,
-      "ms": 768,
+      "ms": 615,
       "bytes": 190238,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<body class=theme-beta><div><style>.theme-light,:root{--rem360:22.5rem;--rem320:20rem;--rem192:12rem;--rem144:9rem;--rem128:8rem;--rem96:6rem;--rem90:5.625rem;--rem88:5.5rem;--rem64:4rem;--rem56:3.5re"
     },
-    "yandex-suggest": {
-      "status": 200,
-      "ms": 784,
-      "bytes": 314,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "[\"stake.com\",[\"stake.com\",\"stake.com us\",\"stake.com reddit\",\"stake.com sign up bonus\",\"stake.come\",\"stake.com referral code\",\"stake.com vs stake.us\",\"stake.com bonus codes\",\"stake.com casino\",\"stake.c"
-    },
     "startpage": {
       "status": 200,
-      "ms": 807,
+      "ms": 633,
       "bytes": 22085,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"anubis_version\" type=\"application/json\">\"v1.26.4\" </script><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"fast\",\"diffi"
     },
-    "brave-search-html": {
-      "status": 429,
-      "ms": 863,
-      "bytes": 99654,
+    "casinomeister": {
+      "status": 403,
+      "ms": 661,
+      "bytes": 4552,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
     },
-    "duckduckgo-html": {
+    "yandex-suggest": {
       "status": 200,
-      "ms": 879,
-      "bytes": 32217,
+      "ms": 672,
+      "bytes": 314,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
+      "sample": "[\"stake.com\",[\"stake.com\",\"stake.com us\",\"stake.com sign up bonus\",\"stake.com reddit\",\"stake.come\",\"stake.com referral code\",\"stake.com vs stake.us\",\"stake.com bonus codes\",\"stake.com casino\",\"stake.c"
+    },
+    "lcb": {
+      "status": 404,
+      "ms": 826,
+      "bytes": 82548,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
+    },
+    "wildjackpots": {
+      "status": 404,
+      "ms": 837,
+      "bytes": 159668,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
+    },
+    "searx": {
+      "status": 200,
+      "ms": 851,
+      "bytes": 11324,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" content=\"noindex, nofollow\" /> <title>Verify"
     },
     "mojeek": {
       "status": 403,
-      "ms": 926,
+      "ms": 906,
       "bytes": 344,
       "cors": "*",
       "hasRatingPattern": false,
@@ -111,27 +111,27 @@
     },
     "duckduckgo-lite": {
       "status": 200,
-      "ms": 935,
-      "bytes": 23246,
+      "ms": 910,
+      "bytes": 23386,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta name=\"vie"
     },
-    "lcb": {
-      "status": 404,
-      "ms": 1082,
-      "bytes": 82392,
+    "duckduckgo-html": {
+      "status": 200,
+      "ms": 911,
+      "bytes": 32801,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
+      "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
     },
-    "wildjackpots": {
-      "status": 404,
-      "ms": 1701,
-      "bytes": 159673,
+    "casinoorg": {
+      "status": 200,
+      "ms": 1766,
+      "bytes": 596528,
       "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
+      "hasRatingPattern": true,
+      "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:none\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"view"
     }
   }
 }
