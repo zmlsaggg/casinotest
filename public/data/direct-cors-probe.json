@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T10:19:24.745Z",
+  "generatedAt": "2026-12-20T10:22:44.326Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-cloudflare": {
       "status": 400,
-      "ms": 46,
+      "ms": 36,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
@@ -12,7 +12,7 @@
     },
     "doh-google": {
       "status": 200,
-      "ms": 100,
+      "ms": 91,
       "bytes": 292,
       "cors": "*",
       "browserOk": true,
@@ -20,7 +20,7 @@
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 161,
+      "ms": 70,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
@@ -28,7 +28,7 @@
     },
     "urlhaus": {
       "status": 410,
-      "ms": 625,
+      "ms": 218,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
@@ -36,71 +36,71 @@
     },
     "trustpilot": {
       "status": 403,
-      "ms": 662,
+      "ms": 221,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "wayback": {
-      "status": 200,
-      "ms": 694,
-      "bytes": 195,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
-    },
     "casino-guru": {
       "status": 403,
-      "ms": 694,
-      "bytes": 5419,
+      "ms": 231,
+      "bytes": 5424,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
     },
-    "crt-sh": {
-      "status": 502,
-      "ms": 734,
-      "bytes": 552,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
-    },
     "rdap-org": {
       "status": 200,
-      "ms": 776,
+      "ms": 365,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "wayback": {
+      "status": 200,
+      "ms": 394,
+      "bytes": 195,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"204\", \"available\": true"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 866,
-      "bytes": 8910,
+      "ms": 406,
+      "bytes": 6826,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
     "openphish": {
       "status": 200,
-      "ms": 1015,
-      "bytes": 13432,
+      "ms": 749,
+      "bytes": 13719,
       "cors": "*",
       "browserOk": true,
-      "sample": "https://reviewonevent.shop/ http://melaniemcallister.com/PQJtkKCZjSG/2FEWg0AVc9BiRvJ90qD h"
+      "sample": "https://binance.crn452t99.support/ https://www.roblox.com.ss/communities/3086969899/Giveaw"
     },
     "tranco": {
       "status": 200,
-      "ms": 1340,
-      "bytes": 1554,
+      "ms": 796,
+      "bytes": 1592,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-18\", \"rank\": 5342}, {\"date\": \"2026-12-17\", \"rank\": 5343}, {\"d"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-19\", \"rank\": 5322}, {\"date\": \"2026-12-18\", \"rank\": 5342}, {\"d"
+    },
+    "crt-sh": {
+      "status": 200,
+      "ms": 2175,
+      "bytes": 517912,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
     },
     "scamadviser": {
       "status": 200,
-      "ms": 4444,
+      "ms": 2538,
       "bytes": 130072,
       "cors": null,
       "browserOk": false,

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T10:11:00.897Z",
+  "generatedAt": "2026-12-20T10:16:09.715Z",
   "out": {
     "kahnawake": {
       "url": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
       "status": 200,
-      "bytes": 151771,
+      "bytes": 151770,
       "tableCount": 2,
       "htmlClassHints": [
         "active menu-item menu-permit-holders",

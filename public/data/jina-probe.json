@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T10:20:22.673Z",
+  "generatedAt": "2026-12-20T10:23:52.912Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 7731,
-      "bytes": 28655,
+      "ms": 5183,
+      "bytes": 27709,
       "cors": "https://zmlsaggg.github.io",
       "title": "Game not found",
       "hasRating": false,
@@ -22,8 +22,8 @@
     },
     "trustpilot": {
       "status": 200,
-      "ms": 283,
-      "bytes": 34376,
+      "ms": 255,
+      "bytes": 33123,
       "cors": "https://zmlsaggg.github.io",
       "title": "Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
       "hasRating": true,
@@ -43,31 +43,32 @@
         "Markdown Content:",
         "[![Image 1: Trustpilot reviews](https://cdn.trustpilot.net/brand-assets/4.3.0/logo-black.svg)](https",
         "#### Suggested searches",
-        "[Furniture store in New York](https://www.trustpilot.com/search?query=Furniture%20store%20in%20New%2"
+        "[Vitamin and supplements store near me](https://www.trustpilot.com/search?query=Vitamin%20and%20supp"
       ]
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 330,
-      "bytes": 239,
+      "ms": 3593,
+      "bytes": 95645,
       "cors": "https://zmlsaggg.github.io",
-      "title": "Just a moment...",
-      "hasRating": false,
+      "title": "TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
+      "hasRating": true,
       "ratingSamples": [],
       "hasJsonLd": false,
-      "mentionsLicence": false,
+      "mentionsLicence": true,
       "firstLines": [
-        "Title: Just a moment...",
+        "Title: TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
         "URL Source: https://casino.guru/en/online-casinos/stake/",
-        "Warning: Target URL returned error 403: Forbidden",
-        "Warning: This page maybe not yet fully loaded, consider explicitly specify a timeout.",
-        "Markdown Content:"
+        "Final URL: https://casino.guru/top-online-casinos",
+        "Markdown Content:",
+        "[![Image 1: TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]](https://static.casino.guru/",
+        "EN| ![Image 2: us](https://static.casino.guru/res/3d04bea65d952f1b92ebea0de8fdd7d2a/images/shared/fl"
       ]
     },
     "scamadviser": {
       "status": 200,
-      "ms": 3319,
-      "bytes": 18612,
+      "ms": 6180,
+      "bytes": 18870,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
       "hasRating": false,
@@ -85,8 +86,8 @@
     },
     "slotClone": {
       "status": 200,
-      "ms": 7230,
-      "bytes": 20647,
+      "ms": 3576,
+      "bytes": 7066,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

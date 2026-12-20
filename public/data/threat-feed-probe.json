@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-19T10:09:52.293Z",
+  "generatedAt": "2026-12-20T10:15:00.807Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 600,
+      "ms": 283,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 171,
+      "ms": 12,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 705,
-      "bytes": 13432,
+      "ms": 659,
+      "bytes": 13719,
       "cors": "*",
       "lines": 301,
-      "sample": "https://reviewonevent.shop/ | http://melaniemcallister.com/PQJtkKCZjSG/2FEWg0AVc9BiRvJ90qD | https://misaldodepuntos.click/bac.pa"
+      "sample": "https://binance.crn452t99.support/ | https://www.roblox.com.ss/communities/3086969899/GiveawayGroup | http://www.tailwind-facebook-project.vercel.app/"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 8,
-      "bytes": 13432,
+      "ms": 4,
+      "bytes": 13719,
       "cors": "*",
       "lines": 301,
-      "sample": "https://reviewonevent.shop/ | http://melaniemcallister.com/PQJtkKCZjSG/2FEWg0AVc9BiRvJ90qD | https://misaldodepuntos.click/bac.pa"
+      "sample": "https://binance.crn452t99.support/ | https://www.roblox.com.ss/communities/3086969899/GiveawayGroup | http://www.tailwind-facebook-project.vercel.app/"
     }
   }
 }
