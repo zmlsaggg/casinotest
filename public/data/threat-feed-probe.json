@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T10:15:00.807Z",
+  "generatedAt": "2026-12-21T11:58:52.562Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 283,
+      "ms": 266,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 12,
+      "ms": 172,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 659,
-      "bytes": 13719,
+      "ms": 553,
+      "bytes": 15455,
       "cors": "*",
       "lines": 301,
-      "sample": "https://binance.crn452t99.support/ | https://www.roblox.com.ss/communities/3086969899/GiveawayGroup | http://www.tailwind-facebook-project.vercel.app/"
+      "sample": "https://www.roblox.com.ss/users/7052906203/profile | https://support-wallet-ledger-live-login-cd-five.vercel.app/ledger%20form/index.html | https://tetes-air.pa"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 4,
-      "bytes": 13719,
+      "ms": 16,
+      "bytes": 15455,
       "cors": "*",
       "lines": 301,
-      "sample": "https://binance.crn452t99.support/ | https://www.roblox.com.ss/communities/3086969899/GiveawayGroup | http://www.tailwind-facebook-project.vercel.app/"
+      "sample": "https://www.roblox.com.ss/users/7052906203/profile | https://support-wallet-ledger-live-login-cd-five.vercel.app/ledger%20form/index.html | https://tetes-air.pa"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:14:59.802Z",
+  "generatedAt": "2026-12-21T11:58:51.171Z",
   "domain": "sneket.net",
   "direct": {
     "status": 200,
@@ -48,8 +48,8 @@
   "reader": {
     "status": 200,
     "finalUrl": "https://r.jina.ai/https://sneket.net/",
-    "bytes": 28243,
-    "textBytes": 27775,
+    "bytes": 27903,
+    "textBytes": 27456,
     "title": null,
     "ogSiteName": null,
     "licenceNumbers": [],
@@ -63,7 +63,7 @@
       },
       {
         "word": "sneket",
-        "count": 239
+        "count": 238
       }
     ],
     "outboundBrands": [],
@@ -72,6 +72,6 @@
   "registry": {
     "domainHits": [],
     "nameHits": [],
-    "totalRecords": 5134
+    "totalRecords": 5133
   }
 }

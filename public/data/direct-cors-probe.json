@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-20T10:22:44.326Z",
+  "generatedAt": "2026-12-21T12:08:40.875Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-cloudflare": {
       "status": 400,
-      "ms": 36,
+      "ms": 54,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
@@ -12,7 +12,7 @@
     },
     "doh-google": {
       "status": 200,
-      "ms": 91,
+      "ms": 116,
       "bytes": 292,
       "cors": "*",
       "browserOk": true,
@@ -20,15 +20,23 @@
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 70,
+      "ms": 210,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 240,
+      "bytes": 5437,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "urlhaus": {
       "status": 410,
-      "ms": 218,
+      "ms": 248,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
@@ -36,75 +44,67 @@
     },
     "trustpilot": {
       "status": 403,
-      "ms": 221,
+      "ms": 301,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 231,
-      "bytes": 5424,
+    "bing-news": {
+      "status": 200,
+      "ms": 483,
+      "bytes": 6791,
       "cors": null,
       "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
+    },
+    "crt-sh": {
+      "status": 502,
+      "ms": 511,
+      "bytes": 552,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
     },
     "rdap-org": {
       "status": 200,
-      "ms": 365,
+      "ms": 629,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "wayback": {
-      "status": 200,
-      "ms": 394,
-      "bytes": 195,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"204\", \"available\": true"
-    },
-    "bing-news": {
-      "status": 200,
-      "ms": 406,
-      "bytes": 6826,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
-    },
     "openphish": {
       "status": 200,
-      "ms": 749,
-      "bytes": 13719,
+      "ms": 750,
+      "bytes": 15072,
       "cors": "*",
       "browserOk": true,
-      "sample": "https://binance.crn452t99.support/ https://www.roblox.com.ss/communities/3086969899/Giveaw"
+      "sample": "https://www.roblox.com.ss/users/9183729360/profile https://verification-access-center.verc"
     },
     "tranco": {
       "status": 200,
-      "ms": 796,
-      "bytes": 1592,
+      "ms": 833,
+      "bytes": 1630,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-19\", \"rank\": 5322}, {\"date\": \"2026-12-18\", \"rank\": 5342}, {\"d"
-    },
-    "crt-sh": {
-      "status": 200,
-      "ms": 2175,
-      "bytes": 517912,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-20\", \"rank\": 5307}, {\"date\": \"2026-12-19\", \"rank\": 5322}, {\"d"
     },
     "scamadviser": {
       "status": 200,
-      "ms": 2538,
+      "ms": 2585,
       "bytes": 130072,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+    },
+    "wayback": {
+      "status": 200,
+      "ms": 2731,
+      "bytes": 195,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
     }
   }
 }
