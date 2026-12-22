@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:00:09.481Z",
+  "generatedAt": "2026-12-22T11:46:55.229Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 609769,
+      "bytes": 610823,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -28,12 +28,12 @@
     "kahnawake": {
       "status": 200,
       "finalUrl": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
-      "bytes": 151771,
+      "bytes": 152265,
       "title": "Permit Holders - Kahnawà:ke Gaming Commission",
       "kind": "table",
-      "licenceMentions": 7,
+      "licenceMentions": 10,
       "tableRows": 230,
-      "anchorCount": 288,
+      "anchorCount": 291,
       "domainSample": [
         "gamingcommission.ca",
         "typekit.net",
@@ -49,12 +49,12 @@
     "iom": {
       "status": 200,
       "finalUrl": "https://www.isleofmangsc.com/gambling/supervision/online-gambling-licensee-register/",
-      "bytes": 109409,
+      "bytes": 109648,
       "title": "GSC Online Gambling Licence Holders",
       "kind": "table",
       "licenceMentions": 209,
       "tableRows": 257,
-      "anchorCount": 171,
+      "anchorCount": 159,
       "domainSample": [
         "cookiebot.com",
         "expertrec.com",
@@ -90,12 +90,12 @@
     "ontario-agco": {
       "status": 404,
       "finalUrl": "https://www.agco.ca/iGaming/igaming-ontario-operators",
-      "bytes": 379503,
+      "bytes": 380099,
       "title": "Page not found | Alcohol and Gaming Commission of Ontario",
       "kind": "links",
       "licenceMentions": 82,
       "tableRows": 0,
-      "anchorCount": 485,
+      "anchorCount": 486,
       "domainSample": [
         "agco.ca",
         "arcgis.com",
@@ -144,7 +144,21 @@
       "textSample": " div#sliding-popup, div#sliding-popup .eu-cookie-withdraw-banner, .eu-cookie-withdraw-tab {background: #154481} div#sliding-popup.eu-cookie-withdraw-wrapper { background: transpare"
     },
     "michigan": {
-      "error": "TimeoutError: The operation was aborted due to timeout"
+      "status": 404,
+      "finalUrl": "https://www.michigan.gov/mgcb/404",
+      "bytes": 72338,
+      "title": "404",
+      "kind": "links",
+      "licenceMentions": 1,
+      "tableRows": 0,
+      "anchorCount": 93,
+      "domainSample": [
+        "apple.com",
+        "microsoft.com",
+        "instagram.com",
+        "linkedin.com"
+      ],
+      "textSample": " 404 Skip to main content MGCB Michigan Gaming Control Board Michigan Gaming Control Board Detroit Casinos Internet Gaming and Fantasy Contests Millionaire Party Tribal Casinos Hor"
     },
     "connecticut": {
       "status": 404,
@@ -164,7 +178,7 @@
     "nj-dge": {
       "status": 404,
       "finalUrl": "https://www.nj.gov/oag/ge/onlinegambling.htm",
-      "bytes": 11706,
+      "bytes": 11707,
       "title": "404 - Page Not Found | The Official Web Site for The State of New Jersey",
       "kind": "links",
       "licenceMentions": 0,
@@ -181,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5416,
+      "bytes": 5409,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -195,12 +209,12 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 541609,
+      "bytes": 542070,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
       "tableRows": 0,
-      "anchorCount": 1249,
+      "anchorCount": 1251,
       "domainSample": [
         "ukraine-latvia.com",
         "palidziukrainai.lv",
@@ -376,7 +390,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68042,
+      "bytes": 68041,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T12:08:40.875Z",
+  "generatedAt": "2026-12-22T11:55:29.625Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-cloudflare": {
       "status": 400,
-      "ms": 54,
+      "ms": 74,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
@@ -12,31 +12,23 @@
     },
     "doh-google": {
       "status": 200,
-      "ms": 116,
-      "bytes": 292,
+      "ms": 142,
+      "bytes": 290,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 210,
+      "ms": 188,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 240,
-      "bytes": 5437,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "urlhaus": {
       "status": 410,
-      "ms": 248,
+      "ms": 251,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
@@ -44,67 +36,75 @@
     },
     "trustpilot": {
       "status": 403,
-      "ms": 301,
+      "ms": 266,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
+    "tranco": {
+      "status": 200,
+      "ms": 497,
+      "bytes": 1402,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-21\", \"rank\": 5280}, {\"date\": \"2026-12-20\", \"rank\": 5307}, {\"d"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 483,
-      "bytes": 6791,
+      "ms": 546,
+      "bytes": 7774,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
     "crt-sh": {
       "status": 502,
-      "ms": 511,
+      "ms": 584,
       "bytes": 552,
       "cors": null,
       "browserOk": false,
       "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 591,
+      "bytes": 5427,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "rdap-org": {
       "status": 200,
-      "ms": 629,
+      "ms": 703,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "openphish": {
-      "status": 200,
-      "ms": 750,
-      "bytes": 15072,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "https://www.roblox.com.ss/users/9183729360/profile https://verification-access-center.verc"
-    },
-    "tranco": {
-      "status": 200,
-      "ms": 833,
-      "bytes": 1630,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-20\", \"rank\": 5307}, {\"date\": \"2026-12-19\", \"rank\": 5322}, {\"d"
-    },
-    "scamadviser": {
-      "status": 200,
-      "ms": 2585,
-      "bytes": 130072,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
-    },
     "wayback": {
       "status": 200,
-      "ms": 2731,
+      "ms": 745,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+    },
+    "openphish": {
+      "status": 200,
+      "ms": 752,
+      "bytes": 14438,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "https://macrojimperiousk7-c0a0emagccgxe2b6.z03.azurefd.net/index.html https://www.roblox.c"
+    },
+    "scamadviser": {
+      "status": 200,
+      "ms": 2926,
+      "bytes": 130072,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
     }
   }
 }

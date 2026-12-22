@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-21T12:09:51.191Z",
+  "generatedAt": "2026-12-22T11:56:36.616Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 5587,
+      "ms": 5485,
       "bytes": 755,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -22,27 +22,34 @@
     },
     "trustpilot": {
       "status": 200,
-      "ms": 274,
-      "bytes": 506,
+      "ms": 335,
+      "bytes": 38655,
       "cors": "https://zmlsaggg.github.io",
-      "title": "Verifying Connection",
-      "hasRating": false,
-      "ratingSamples": [],
+      "title": "Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
+      "hasRating": true,
+      "ratingSamples": [
+        "3.9 / 5",
+        "4 out of 5",
+        "2 out of 5",
+        "5 out of 5",
+        "5 out of 5",
+        "5 out of 5"
+      ],
       "hasJsonLd": false,
-      "mentionsLicence": false,
+      "mentionsLicence": true,
       "firstLines": [
-        "Title: Verifying Connection",
+        "Title: Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
         "URL Source: https://www.trustpilot.com/review/stake.com",
-        "Warning: Target URL returned error 403: Forbidden",
-        "Warning: This page maybe not yet fully loaded, consider explicitly specify a timeout.",
-        "Warning: This is a cached snapshot of the original page, consider retry with caching opt-out.",
-        "Markdown Content:"
+        "Markdown Content:",
+        "[![Image 1: Trustpilot reviews](https://cdn.trustpilot.net/brand-assets/4.3.0/logo-black.svg)](https",
+        "#### Suggested searches",
+        "[Best website designer](https://www.trustpilot.com/search?query=Best%20website%20designer&experiment"
       ]
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 4026,
-      "bytes": 96285,
+      "ms": 3444,
+      "bytes": 96231,
       "cors": "https://zmlsaggg.github.io",
       "title": "TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
       "hasRating": true,
@@ -55,13 +62,13 @@
         "Final URL: https://casino.guru/top-online-casinos",
         "Markdown Content:",
         "[![Image 1: TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]](https://static.casino.guru/",
-        "EN| ![Image 2: us](https://static.casino.guru/res/3d04bea65d952f1b92ebea0de8fdd7d2a/images/shared/fl"
+        "EN| ![Image 2: us](https://static.casino.guru/res/18d832f631c4b33a01e003973203adc4a/images/shared/fl"
       ]
     },
     "scamadviser": {
       "status": 200,
-      "ms": 4716,
-      "bytes": 19057,
+      "ms": 3181,
+      "bytes": 18800,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
       "hasRating": false,
@@ -72,15 +79,15 @@
         "Title: stake.com Reviews | check if the site is a scam or legit | Scamadviser",
         "URL Source: https://www.scamadviser.com/check-website/stake.com",
         "Markdown Content:",
-        "[](https://www.scamadviser.com/cdn-cgi/content?id=qOIxIH.oF6FQO3sv_tDE_wjWx_hxlCEDus1wPu9XHuY-179785",
+        "[](https://www.scamadviser.com/cdn-cgi/content?id=eLgZn4RRKJJyozS14Irnud5AkFh13OF4xnUB7VTC4hg-179794",
         "[![Image 1: Scamadviser logo](https://www.scamadviser.com/images/static/logo/logo.svg)](https://www.",
         "*   [Report a Scam](https://www.scamadviser.com/report-a-scam)"
       ]
     },
     "slotClone": {
       "status": 200,
-      "ms": 7841,
-      "bytes": 20689,
+      "ms": 6834,
+      "bytes": 20345,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

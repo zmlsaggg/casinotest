@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-21T11:58:52.562Z",
+  "generatedAt": "2026-12-22T11:45:51.752Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 266,
+      "ms": 169,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 172,
+      "ms": 164,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 553,
-      "bytes": 15455,
+      "ms": 606,
+      "bytes": 14438,
       "cors": "*",
       "lines": 301,
-      "sample": "https://www.roblox.com.ss/users/7052906203/profile | https://support-wallet-ledger-live-login-cd-five.vercel.app/ledger%20form/index.html | https://tetes-air.pa"
+      "sample": "https://macrojimperiousk7-c0a0emagccgxe2b6.z03.azurefd.net/index.html | https://www.roblox.com.mw/users/981684418/profile | http://bxt6l-r32wx10y-es4d3077j-2225"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 16,
-      "bytes": 15455,
+      "ms": 15,
+      "bytes": 14438,
       "cors": "*",
       "lines": 301,
-      "sample": "https://www.roblox.com.ss/users/7052906203/profile | https://support-wallet-ledger-live-login-cd-five.vercel.app/ledger%20form/index.html | https://tetes-air.pa"
+      "sample": "https://macrojimperiousk7-c0a0emagccgxe2b6.z03.azurefd.net/index.html | https://www.roblox.com.mw/users/981684418/profile | http://bxt6l-r32wx10y-es4d3077j-2225"
     }
   }
 }

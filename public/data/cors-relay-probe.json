@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T11:58:39.506Z",
+  "generatedAt": "2026-12-22T11:45:42.496Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
     "corsproxy": {
       "status": 403,
-      "ms": 134,
+      "ms": 351,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -12,19 +12,19 @@
     },
     "codetabs": {
       "status": 521,
-      "ms": 235,
-      "bytes": 7000,
+      "ms": 475,
+      "bytes": 6992,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "thingproxy": {
       "error": "TypeError: fetch failed",
-      "ms": 268
+      "ms": 491
     },
     "whateverorigin": {
       "status": 200,
-      "ms": 343,
+      "ms": 592,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
@@ -32,7 +32,7 @@
     },
     "cors-anywhere": {
       "status": 403,
-      "ms": 378,
+      "ms": 679,
       "bytes": 550,
       "cors": null,
       "usable": false,
@@ -40,24 +40,24 @@
     },
     "jina": {
       "status": 200,
-      "ms": 4363,
-      "bytes": 69917,
+      "ms": 6133,
+      "bytes": 69918,
       "cors": null,
       "usable": true,
       "sample": "Title: Stake Review 2026 - Unmissable online crypto casino URL Source: https://www.casino.org/reviews/stake/ Markdown Content: Skip to conte"
     },
     "allorigins-raw": {
       "status": 522,
-      "ms": 19355,
-      "bytes": 7263,
+      "ms": 19748,
+      "bytes": 7255,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "allorigins-get": {
       "status": 522,
-      "ms": 19521,
-      "bytes": 7263,
+      "ms": 19816,
+      "bytes": 7255,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
