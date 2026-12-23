@@ -1,55 +1,48 @@
 {
-  "generatedAt": "2026-12-22T11:56:36.616Z",
+  "generatedAt": "2026-12-23T11:49:11.337Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 5485,
-      "bytes": 755,
+      "ms": 8548,
+      "bytes": 11409,
       "cors": "https://zmlsaggg.github.io",
-      "title": "Just a moment...",
+      "title": "Game not found",
+      "hasRating": false,
+      "ratingSamples": [],
+      "hasJsonLd": false,
+      "mentionsLicence": true,
+      "firstLines": [
+        "Title: Game not found",
+        "URL Source: https://stake.com/casino/games/sweet-bonanza",
+        "Markdown Content:",
+        "[Skip to content](https://stake.com/casino/games/sweet-bonanza#scrollable)",
+        "![Image 1: loading](blob:http://localhost/46a59101ce1e45699d37933508047129)",
+        "[](https://stake.com/)"
+      ]
+    },
+    "trustpilot": {
+      "status": 200,
+      "ms": 4784,
+      "bytes": 326,
+      "cors": "https://zmlsaggg.github.io",
+      "title": "Verifying Connection",
       "hasRating": false,
       "ratingSamples": [],
       "hasJsonLd": false,
       "mentionsLicence": false,
       "firstLines": [
-        "Title: Just a moment...",
-        "URL Source: https://stake.com/casino/games/sweet-bonanza",
-        "Warning: Target URL returned error 403: Forbidden",
-        "Warning: This page maybe requiring CAPTCHA, please make sure you are authorized to access this page.",
-        "Markdown Content:",
-        "![Image 1: Icon for stake.com](https://stake.com/favicon.ico)"
-      ]
-    },
-    "trustpilot": {
-      "status": 200,
-      "ms": 335,
-      "bytes": 38655,
-      "cors": "https://zmlsaggg.github.io",
-      "title": "Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
-      "hasRating": true,
-      "ratingSamples": [
-        "3.9 / 5",
-        "4 out of 5",
-        "2 out of 5",
-        "5 out of 5",
-        "5 out of 5",
-        "5 out of 5"
-      ],
-      "hasJsonLd": false,
-      "mentionsLicence": true,
-      "firstLines": [
-        "Title: Stake is rated \"Great\" with 3.9 / 5 on Trustpilot",
+        "Title: Verifying Connection",
         "URL Source: https://www.trustpilot.com/review/stake.com",
+        "Warning: Target URL returned error 403: Forbidden",
         "Markdown Content:",
-        "[![Image 1: Trustpilot reviews](https://cdn.trustpilot.net/brand-assets/4.3.0/logo-black.svg)](https",
-        "#### Suggested searches",
-        "[Best website designer](https://www.trustpilot.com/search?query=Best%20website%20designer&experiment"
+        "# Verifying your connection...",
+        "Please wait while we verify your browser."
       ]
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 3444,
-      "bytes": 96231,
+      "ms": 441,
+      "bytes": 96264,
       "cors": "https://zmlsaggg.github.io",
       "title": "TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
       "hasRating": true,
@@ -67,7 +60,7 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 3181,
+      "ms": 7757,
       "bytes": 18800,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
@@ -79,15 +72,15 @@
         "Title: stake.com Reviews | check if the site is a scam or legit | Scamadviser",
         "URL Source: https://www.scamadviser.com/check-website/stake.com",
         "Markdown Content:",
-        "[](https://www.scamadviser.com/cdn-cgi/content?id=eLgZn4RRKJJyozS14Irnud5AkFh13OF4xnUB7VTC4hg-179794",
+        "[](https://www.scamadviser.com/cdn-cgi/content?id=tGOmeL78iJc5o6fTlBpdo2G5misxt9Ggi.7Ww0HJNnw-179802",
         "[![Image 1: Scamadviser logo](https://www.scamadviser.com/images/static/logo/logo.svg)](https://www.",
         "*   [Report a Scam](https://www.scamadviser.com/report-a-scam)"
       ]
     },
     "slotClone": {
       "status": 200,
-      "ms": 6834,
-      "bytes": 20345,
+      "ms": 7727,
+      "bytes": 20642,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

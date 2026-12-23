@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T11:45:55.685Z",
+  "generatedAt": "2026-12-23T11:38:24.014Z",
   "results": {
     "casino.ru": {
       "status": 200,
-      "bytes": 910573,
-      "title": "Все о казино - 757 обзоров, 5 380 бонусов, 5 751 игра, 27 257 отзывов | Casino.ru",
+      "bytes": 910580,
+      "title": "Все о казино - 757 обзоров, 5 380 бонусов, 5 751 игра, 27 264 отзыва | Casino.ru",
       "casinoLinks": [
         "assets",
         "wp-content",
@@ -51,7 +51,7 @@
     },
     "casinoz": {
       "status": 200,
-      "bytes": 251096,
+      "bytes": 251090,
       "title": "The Best Online Casino Guide ♛ Casinoz",
       "casinoLinks": [
         "images",
@@ -61,7 +61,7 @@
         "manufacture",
         "game"
       ],
-      "linkCount": 252,
+      "linkCount": 254,
       "disallow": null
     },
     "casinoz-robots": {
@@ -87,7 +87,7 @@
     },
     "gambling.com": {
       "status": 200,
-      "bytes": 2583493,
+      "bytes": 2582952,
       "title": "Your Trusted Global Source For Online Gambling | Gambling.com",
       "casinoLinks": [
         "bonus",
@@ -101,12 +101,12 @@
         "bonuses",
         "reviews"
       ],
-      "linkCount": 144,
+      "linkCount": 146,
       "disallow": null
     },
     "askgamblers-home": {
       "status": 403,
-      "bytes": 5277,
+      "bytes": 5272,
       "title": "Just a moment...",
       "casinoLinks": [],
       "linkCount": 0,

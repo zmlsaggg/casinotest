@@ -1,13 +1,22 @@
 {
-  "generatedAt": "2026-12-22T11:46:55.229Z",
+  "generatedAt": "2026-12-23T11:39:16.969Z",
   "results": {
     "gibraltar": {
-      "error": "UND_ERR_SOCKET"
+      "status": 202,
+      "finalUrl": "https://gamblingdivision.gov.gi/licence-holders",
+      "bytes": 182,
+      "title": null,
+      "kind": "other",
+      "licenceMentions": 0,
+      "tableRows": 0,
+      "anchorCount": 0,
+      "domainSample": [],
+      "textSample": " "
     },
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 610823,
+      "bytes": 613623,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -90,7 +99,7 @@
     "ontario-agco": {
       "status": 404,
       "finalUrl": "https://www.agco.ca/iGaming/igaming-ontario-operators",
-      "bytes": 380099,
+      "bytes": 380111,
       "title": "Page not found | Alcohol and Gaming Commission of Ontario",
       "kind": "links",
       "licenceMentions": 82,
@@ -195,7 +204,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5409,
+      "bytes": 5399,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -209,12 +218,12 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 542070,
+      "bytes": 540519,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
       "tableRows": 0,
-      "anchorCount": 1251,
+      "anchorCount": 1250,
       "domainSample": [
         "ukraine-latvia.com",
         "palidziukrainai.lv",
@@ -281,7 +290,7 @@
     "brazil": {
       "status": 200,
       "finalUrl": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas",
-      "bytes": 178530,
+      "bytes": 178536,
       "title": "Secretaria de Prêmios e Apostas — Ministério da Fazenda",
       "kind": "links",
       "licenceMentions": 0,
@@ -390,7 +399,7 @@
     "poland": {
       "status": 404,
       "finalUrl": "https://podatki.gov.pl/hazard",
-      "bytes": 68041,
+      "bytes": 68042,
       "title": "Serwis o podatkach - 404",
       "kind": "links",
       "licenceMentions": 0,
