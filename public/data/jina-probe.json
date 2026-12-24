@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-23T11:49:11.337Z",
+  "generatedAt": "2026-12-24T11:50:29.120Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 8548,
-      "bytes": 11409,
+      "ms": 4763,
+      "bytes": 1818,
       "cors": "https://zmlsaggg.github.io",
-      "title": "Game not found",
-      "hasRating": false,
+      "title": "Just a moment...",
+      "hasRating": true,
       "ratingSamples": [],
       "hasJsonLd": false,
-      "mentionsLicence": true,
+      "mentionsLicence": false,
       "firstLines": [
-        "Title: Game not found",
+        "Title: Just a moment...",
         "URL Source: https://stake.com/casino/games/sweet-bonanza",
+        "Warning: Target URL returned error 403: Forbidden",
         "Markdown Content:",
-        "[Skip to content](https://stake.com/casino/games/sweet-bonanza#scrollable)",
-        "![Image 1: loading](blob:http://localhost/46a59101ce1e45699d37933508047129)",
-        "[](https://stake.com/)"
+        "![Image 1: Icon for stake.com](https://stake.com/favicon.ico)",
+        "# stake.com"
       ]
     },
     "trustpilot": {
       "status": 200,
-      "ms": 4784,
+      "ms": 4993,
       "bytes": 326,
       "cors": "https://zmlsaggg.github.io",
       "title": "Verifying Connection",
@@ -41,8 +41,8 @@
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 441,
-      "bytes": 96264,
+      "ms": 342,
+      "bytes": 96344,
       "cors": "https://zmlsaggg.github.io",
       "title": "TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
       "hasRating": true,
@@ -60,8 +60,8 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 7757,
-      "bytes": 18800,
+      "ms": 5825,
+      "bytes": 18920,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
       "hasRating": false,
@@ -72,15 +72,15 @@
         "Title: stake.com Reviews | check if the site is a scam or legit | Scamadviser",
         "URL Source: https://www.scamadviser.com/check-website/stake.com",
         "Markdown Content:",
-        "[](https://www.scamadviser.com/cdn-cgi/content?id=tGOmeL78iJc5o6fTlBpdo2G5misxt9Ggi.7Ww0HJNnw-179802",
+        "[](https://www.scamadviser.com/cdn-cgi/content?id=fXzBfIStVIvMIokwHzIXHZUCZXiry6v7ReZP9.ws3Tc-179811",
         "[![Image 1: Scamadviser logo](https://www.scamadviser.com/images/static/logo/logo.svg)](https://www.",
         "*   [Report a Scam](https://www.scamadviser.com/report-a-scam)"
       ]
     },
     "slotClone": {
       "status": 200,
-      "ms": 7727,
-      "bytes": 20642,
+      "ms": 5464,
+      "bytes": 18904,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

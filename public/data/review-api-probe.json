@@ -1,9 +1,17 @@
 {
-  "generatedAt": "2026-12-23T11:37:48.499Z",
+  "generatedAt": "2026-12-24T11:40:48.851Z",
   "results": {
     "trustpilot-uk": {
       "status": 403,
-      "ms": 53,
+      "ms": 49,
+      "bytes": 991,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>Verifying Connection</title><link rel=\"stylesheet\" href=\"/in"
+    },
+    "trustpilot-www": {
+      "status": 403,
+      "ms": 88,
       "bytes": 991,
       "cors": null,
       "hasRatingPattern": false,
@@ -11,27 +19,19 @@
     },
     "itchy-top100": {
       "error": "TypeError: fetch failed",
-      "ms": 54
-    },
-    "trustpilot-www": {
-      "status": 403,
-      "ms": 81,
-      "bytes": 991,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>Verifying Connection</title><link rel=\"stylesheet\" href=\"/in"
+      "ms": 60
     },
     "casino-guru-api": {
       "status": 403,
-      "ms": 66,
-      "bytes": 5370,
+      "ms": 60,
+      "bytes": 5376,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
     },
     "askgamblers": {
       "status": 403,
-      "ms": 65,
+      "ms": 92,
       "bytes": 5397,
       "cors": null,
       "hasRatingPattern": false,
@@ -39,71 +39,55 @@
     },
     "casinoorg": {
       "status": 200,
-      "ms": 119,
-      "bytes": 599293,
+      "ms": 195,
+      "bytes": 599243,
       "cors": null,
       "hasRatingPattern": true,
       "sample": "<!DOCTYPE html><html lang=\"en-us\" class=\"scroll-smooth scroll-pt-[106px] md:scroll-pt-[126px] lg:scroll-pt-[180px]\" style=\"overflow-anchor:none\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"view"
     },
-    "casinomeister": {
-      "status": 403,
-      "ms": 178,
-      "bytes": 4551,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
-    },
     "reddit-search": {
       "status": 403,
-      "ms": 177,
+      "ms": 396,
       "bytes": 190238,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<body class=theme-beta><div><style>.theme-light,:root{--rem360:22.5rem;--rem320:20rem;--rem192:12rem;--rem144:9rem;--rem128:8rem;--rem96:6rem;--rem90:5.625rem;--rem88:5.5rem;--rem64:4rem;--rem56:3.5re"
     },
+    "brave-search-html": {
+      "status": 429,
+      "ms": 399,
+      "bytes": 99863,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
+    },
+    "casinomeister": {
+      "status": 403,
+      "ms": 418,
+      "bytes": 4551,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8"
+    },
     "yandex-suggest": {
       "status": 200,
-      "ms": 187,
+      "ms": 423,
       "bytes": 314,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "[\"stake.com\",[\"stake.com\",\"stake.com us\",\"stake.com reddit\",\"stake.com sign up bonus\",\"stake.come\",\"stake.com referral code\",\"stake.com vs stake.us\",\"stake.com casino\",\"stake.com bonus codes\",\"stake.c"
+      "sample": "[\"stake.com\",[\"stake.com\",\"stake.com us\",\"stake.com sign up bonus\",\"stake.com reddit\",\"stake.com referral code\",\"stake.come\",\"stake.com vs stake.us\",\"stake.com bonus codes\",\"stake.com casino\",\"stake.c"
     },
     "startpage": {
       "status": 200,
-      "ms": 189,
+      "ms": 430,
       "bytes": 22084,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"anubis_version\" type=\"application/json\">\"v1.26.4\" </script><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"fast\",\"diffi"
     },
-    "brave-search-html": {
-      "status": 429,
-      "ms": 191,
-      "bytes": 99862,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html> <html class=\"\" lang=\"en-us\"> <head> <meta charset=\"utf-8\" /> <!-- The page's url-cloak sid nonce, for the head script below (empty off the SERP). --> <meta name=\"url-cloak-nonce\" conte"
-    },
-    "lcb": {
-      "status": 404,
-      "ms": 231,
-      "bytes": 83260,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
-    },
-    "wildjackpots": {
-      "status": 404,
-      "ms": 242,
-      "bytes": 159697,
-      "cors": null,
-      "hasRatingPattern": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
-    },
     "searx": {
       "status": 200,
-      "ms": 554,
+      "ms": 449,
       "bytes": 11324,
       "cors": null,
       "hasRatingPattern": false,
@@ -111,27 +95,43 @@
     },
     "mojeek": {
       "status": 403,
-      "ms": 602,
+      "ms": 557,
       "bytes": 344,
       "cors": "*",
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html><html><head><title>403 - Forbidden</title></head><body><h1>403 - Forbidden</h1><h2>Sorry your network appears to be sending automated queries so we can't process your search at this tim"
     },
-    "duckduckgo-lite": {
-      "status": 200,
-      "ms": 692,
-      "bytes": 23238,
+    "lcb": {
+      "status": 404,
+      "ms": 674,
+      "bytes": 83301,
       "cors": null,
       "hasRatingPattern": false,
-      "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta name=\"vie"
+      "sample": "<!doctype html> <html lang=\"en\"> <head> <meta name=\"robots\" content=\"max-image-preview:large\"> <meta charset=\"utf-8\" /> <title>Latest Casino Bonuses</title> <meta name=\"description\" content=\"All the o"
+    },
+    "wildjackpots": {
+      "status": 404,
+      "ms": 710,
+      "bytes": 159701,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <link rel=\"preload\" as=\"image\" media=\"(min-width: 1024px)\" href=\"/"
     },
     "duckduckgo-html": {
       "status": 200,
-      "ms": 707,
-      "bytes": 32744,
+      "ms": 767,
+      "bytes": 32280,
       "cors": null,
       "hasRatingPattern": false,
       "sample": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if IE 6]><html class=\"ie6\" xmlns=\"http://www.w3.org/1999/xhtml\"><![endif]"
+    },
+    "duckduckgo-lite": {
+      "status": 200,
+      "ms": 767,
+      "bytes": 23108,
+      "cors": null,
+      "hasRatingPattern": false,
+      "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta name=\"vie"
     }
   }
 }

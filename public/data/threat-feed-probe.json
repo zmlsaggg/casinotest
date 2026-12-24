@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T11:38:20.214Z",
+  "generatedAt": "2026-12-24T11:41:21.522Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 206,
+      "ms": 260,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 170,
+      "ms": 14,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 787,
-      "bytes": 15619,
+      "ms": 431,
+      "bytes": 15706,
       "cors": "*",
       "lines": 301,
-      "sample": "http://www.verification-protection-center.vercel.app/ | https://info-facebook.blogspot.com/ | https://www.dhlreggio.andrewebsite.it/"
+      "sample": "https://misty-tweak-646487.framer.app/ | http://reproduction-proportion-0dfb.s2485176.workers.dev/ | https://kucuoimlogxn.gitbook.io/"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 11,
-      "bytes": 15619,
+      "ms": 5,
+      "bytes": 15706,
       "cors": "*",
       "lines": 301,
-      "sample": "http://www.verification-protection-center.vercel.app/ | https://info-facebook.blogspot.com/ | https://www.dhlreggio.andrewebsite.it/"
+      "sample": "https://misty-tweak-646487.framer.app/ | http://reproduction-proportion-0dfb.s2485176.workers.dev/ | https://kucuoimlogxn.gitbook.io/"
     }
   }
 }
