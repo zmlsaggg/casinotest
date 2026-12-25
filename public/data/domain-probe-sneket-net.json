@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:41:20.759Z",
+  "generatedAt": "2026-12-25T11:39:12.213Z",
   "domain": "sneket.net",
   "direct": {
     "status": 200,
@@ -48,8 +48,8 @@
   "reader": {
     "status": 200,
     "finalUrl": "https://r.jina.ai/https://sneket.net/",
-    "bytes": 29098,
-    "textBytes": 28611,
+    "bytes": 28861,
+    "textBytes": 28381,
     "title": null,
     "ogSiteName": null,
     "licenceNumbers": [],
@@ -63,15 +63,15 @@
       },
       {
         "word": "sneket",
-        "count": 245
+        "count": 244
       }
     ],
     "outboundBrands": [],
-    "sample": "Title: Sneket - Progressive Crypto Casino URL Source: https://sneket.net/ Final URL: https://sneket.net/main Markdown Content: Find games [Home](https://sneket.net/main)[Bonuses](https://sneket.net/bonus)[VIP](https://sneket.net/vip)[Tournaments](https://sneket.net/tournaments)[Partnership](https://sneket.net/partners) ### Casino [Slots](https://sneket.net/casino/slots)[Quick Games](https://sneket.net/casino/quick-games)[New](https://sneket.net/casino/new)[Hot](https://sneket.net/casino/hot)[Popular](https://sneket.net/casino/popular) ### Live Casino [Live games](https://sneket.net/live-casino/live) ![Image 2](https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/1x1/gb.svg) EN UA"
+    "sample": "Title: Sneket - Progressive Crypto Casino URL Source: https://sneket.net/ Final URL: https://sneket.net/main Published Time: Sat, 19 Dec 2026 22:19:05 GMT Markdown Content: Find games [Home](https://sneket.net/main)[Bonuses](https://sneket.net/bonus)[VIP](https://sneket.net/vip)[Tournaments](https://sneket.net/tournaments)[Partnership](https://sneket.net/partners) ### Casino [Slots](https://sneket.net/casino/slots)[Quick Games](https://sneket.net/casino/quick-games)[New](https://sneket.net/casino/new)[Hot](https://sneket.net/casino/hot)[Popular](https://sneket.net/casino/popular) ### Live Casino [Live games](https://sneket.net/live-casino/live) ![Image 2](https://cdnjs.cloudflare.com/ajax/li"
   },
   "registry": {
     "domainHits": [],
     "nameHits": [],
-    "totalRecords": 5135
+    "totalRecords": 5139
   }
 }

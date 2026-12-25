@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T11:41:21.522Z",
+  "generatedAt": "2026-12-25T11:39:13.023Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 260,
+      "ms": 274,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 14,
+      "ms": 29,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 431,
-      "bytes": 15706,
+      "ms": 455,
+      "bytes": 16523,
       "cors": "*",
       "lines": 301,
-      "sample": "https://misty-tweak-646487.framer.app/ | http://reproduction-proportion-0dfb.s2485176.workers.dev/ | https://kucuoimlogxn.gitbook.io/"
+      "sample": "https://mail-cpec-gov-pk-2faregistration.pages.dev/ | https://syshub.com.au/?r=99e7ed2e-f0cd-4746-90b6-0d28d69e1995&rg=us | http://mrityunjaydeepak.github.io/Ne"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 5,
-      "bytes": 15706,
+      "ms": 8,
+      "bytes": 16523,
       "cors": "*",
       "lines": 301,
-      "sample": "https://misty-tweak-646487.framer.app/ | http://reproduction-proportion-0dfb.s2485176.workers.dev/ | https://kucuoimlogxn.gitbook.io/"
+      "sample": "https://mail-cpec-gov-pk-2faregistration.pages.dev/ | https://syshub.com.au/?r=99e7ed2e-f0cd-4746-90b6-0d28d69e1995&rg=us | http://mrityunjaydeepak.github.io/Ne"
     }
   }
 }

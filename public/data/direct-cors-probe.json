@@ -1,34 +1,34 @@
 {
-  "generatedAt": "2026-12-24T11:49:15.918Z",
+  "generatedAt": "2026-12-25T11:45:52.007Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-cloudflare": {
       "status": 400,
-      "ms": 37,
+      "ms": 43,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
-    "doh-google": {
-      "status": 200,
-      "ms": 81,
-      "bytes": 291,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 52,
+      "ms": 58,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "doh-google": {
+      "status": 200,
+      "ms": 95,
+      "bytes": 292,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "urlhaus": {
       "status": 410,
-      "ms": 108,
+      "ms": 346,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
@@ -36,15 +36,15 @@
     },
     "casino-guru": {
       "status": 403,
-      "ms": 114,
-      "bytes": 5426,
+      "ms": 349,
+      "bytes": 5432,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
     },
     "trustpilot": {
       "status": 403,
-      "ms": 131,
+      "ms": 368,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
@@ -52,59 +52,59 @@
     },
     "rdap-org": {
       "status": 200,
-      "ms": 171,
+      "ms": 407,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "tranco": {
-      "status": 200,
-      "ms": 312,
-      "bytes": 1478,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-23\", \"rank\": 5257}, {\"date\": \"2026-12-22\", \"rank\": 5274}, {\"d"
-    },
     "crt-sh": {
       "status": 502,
-      "ms": 381,
+      "ms": 507,
       "bytes": 552,
       "cors": null,
       "browserOk": false,
       "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
     },
+    "tranco": {
+      "status": 200,
+      "ms": 615,
+      "bytes": 1516,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-24\", \"rank\": 5242}, {\"date\": \"2026-12-23\", \"rank\": 5257}, {\"d"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 435,
-      "bytes": 9159,
+      "ms": 693,
+      "bytes": 10560,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
     "openphish": {
       "status": 200,
-      "ms": 441,
-      "bytes": 15706,
+      "ms": 761,
+      "bytes": 16523,
       "cors": "*",
       "browserOk": true,
-      "sample": "https://misty-tweak-646487.framer.app/ http://reproduction-proportion-0dfb.s2485176.worker"
-    },
-    "scamadviser": {
-      "status": 200,
-      "ms": 5282,
-      "bytes": 130427,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+      "sample": "https://mail-cpec-gov-pk-2faregistration.pages.dev/ https://syshub.com.au/?r=99e7ed2e-f0cd"
     },
     "wayback": {
       "status": 200,
-      "ms": 6741,
+      "ms": 985,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+    },
+    "scamadviser": {
+      "status": 200,
+      "ms": 5474,
+      "bytes": 130422,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
     }
   }
 }

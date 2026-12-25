@@ -1,14 +1,10 @@
 {
-  "generatedAt": "2026-12-24T11:41:08.853Z",
+  "generatedAt": "2026-12-25T11:38:53.035Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 240
-    },
     "corsproxy": {
       "status": 403,
-      "ms": 278,
+      "ms": 133,
       "bytes": 322,
       "cors": "*",
       "usable": false,
@@ -16,48 +12,52 @@
     },
     "codetabs": {
       "status": 521,
-      "ms": 353,
-      "bytes": 6993,
+      "ms": 159,
+      "bytes": 6995,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "whateverorigin": {
-      "status": 200,
-      "ms": 416,
-      "bytes": 10815,
-      "cors": "*",
-      "usable": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
-    },
     "cors-anywhere": {
       "status": 404,
-      "ms": 471,
+      "ms": 165,
       "bytes": 555,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta charset=\"utf-8\"> <title>No such app"
     },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 242
+    },
+    "whateverorigin": {
+      "status": 200,
+      "ms": 307,
+      "bytes": 10815,
+      "cors": "*",
+      "usable": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
+    },
     "jina": {
       "status": 200,
-      "ms": 5536,
-      "bytes": 70189,
+      "ms": 3063,
+      "bytes": 70236,
       "cors": null,
       "usable": true,
-      "sample": "Title: Stake Review 2026 - Unmissable online crypto casino URL Source: https://www.casino.org/reviews/stake/ Markdown Content: Skip to conte"
+      "sample": "Title: Stake Review 2026 - Unmissable online crypto casino URL Source: https://www.casino.org/reviews/stake/ Published Time: Thu, 24 Dec 202"
     },
-    "allorigins-get": {
+    "allorigins-raw": {
       "status": 522,
-      "ms": 19873,
-      "bytes": 7256,
+      "ms": 19688,
+      "bytes": 7258,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "allorigins-raw": {
+    "allorigins-get": {
       "status": 522,
-      "ms": 19954,
-      "bytes": 7256,
+      "ms": 19659,
+      "bytes": 7258,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
