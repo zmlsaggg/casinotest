@@ -2,9 +2,9 @@
   "https://www.spelinspektionen.se/api/export/licenseRegistryExcel": {
     "status": 200,
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "bytes": 191272,
-    "ms": 1960,
-    "sample": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000�d�]����\u0000\u0000\u0000�\u0001\u0000\u0000\u000f\u0000\u0000\u0000xl/workbook.xml�PMo�0 �+Q�#�\u0012�TQ�pA��IC�9$\u000e�h��\u000eП?�P�v���\u001f�����\u0010:q\u0006$�b#�gs) �d}<4��ӛ\\��C}Ixܧt\u0014<\u001f��F�9��RdZ\b�f���=�0��)\u001eTr�\u001b�$s \u0010����\u0017���̻��=ɛ��\u001f5�\u0011��\u0016 ��*\u0016�����' �\u000e\u001f:@#w���[C U� ��p�GR)\b��W\u0011o$�@��ϰ��1c��C\u001e}ܑ���w�7\u0012�acuk��R`�\u0019��V�ԝm��\b�8��G�;S��0��k������/PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000�d�]j\u0000�?Y\u0001\u0000\u0000=\u0003\u0000\u0000\u0010\u0000\u0000\u0000docProps/app.xml���N�0 �_��~k7&��6�\u0004H\\p�\u0018�K\u0014Rw�h�(����'��Vv@�;��\u0017�w\u000e�xY�A \u000e��)\u001b�#\u0016��&Wz��\u0005\u0015�K6扰q�\u0005G 0�K4�5�lNd�0D9�J`�\u0013�\u0017 �*A>u��\u0014��pm�\u0002M�0�.��Ȧ\u001b�<�, ��\u0013���`I�s�{v둵�'֖J ��{%�ASPp��P&�^��\u0015���E&\u001c!Oj�k�d\\�.\u0010\u001a�)+-�c\u0001�O���\u0016j5~�}i\u0004L­tX<˜��6q �­ u�pk�Ǉ��r ���L(wb�Z8%4}O1ZO�Q;f^���9\u0000\u001d:��X���\u0005|",
+    "bytes": 191905,
+    "ms": 2354,
+    "sample": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000h`�]����\u0000\u0000\u0000�\u0001\u0000\u0000\u000f\u0000\u0000\u0000xl/workbook.xml�PMo�0 �+Q�#�\u0012�TQ�pA��IC�9$\u000e�h��\u000eП?�P�v���\u001f�����\u0010:q\u0006$�b#�gs) �d}<4��ӛ\\��C}Ixܧt\u0014<\u001f��F�9��RdZ\b�f���=�0��)\u001eTr�\u001b�$s \u0010����\u0017���̻��=ɛ��\u001f5�\u0011��\u0016 ��*\u0016�����' �\u000e\u001f:@#w���[C U� ��p�GR)\b��W\u0011o$�@��ϰ��1c��C\u001e}ܑ���w�7\u0012�acuk��R`�\u0019��V�ԝm��\b�8��G�;S��0��k������/PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000h`�]j\u0000�?Y\u0001\u0000\u0000=\u0003\u0000\u0000\u0010\u0000\u0000\u0000docProps/app.xml���N�0 �_��~k7&��6�\u0004H\\p�\u0018�K\u0014Rw�h�(����'��Vv@�;��\u0017�w\u000e�xY�A \u000e��)\u001b�#\u0016��&Wz��\u0005\u0015�K6扰q�\u0005G 0�K4�5�lNd�0D9�J`�\u0013�\u0017 �*A>u��\u0014��pm�\u0002M�0�.��Ȧ\u001b�<�, ��\u0013���`I�s�{v둵�'֖J ��{%�ASPp��P&�^��\u0015���E&\u001c!Oj�k�d\\�.\u0010\u001a�)+-�c\u0001�O���\u0016j5~�}i\u0004L­tX<˜��6q �­ u�pk�Ǉ��r ���L(wb�Z8%4}O1ZO�Q;f^���9\u0000\u001d:��X���\u0005|",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -16,8 +16,8 @@
     "status": 404,
     "type": "text/html; charset=utf-8",
     "bytes": 86480,
-    "ms": 710,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-lhakjlCHhr8WO/44DGxOWM8CvS4GtQ1vfop1rHGS+r0=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
+    "ms": 2229,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-0l+MG62HZ/jn4SrnUkwMh6nzdqVGkO6WC2SPKYyN7Vs=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -28,9 +28,9 @@
   "https://www.spelinspektionen.se/api/licenseRegistry/typeahead?query=leovegas": {
     "status": 404,
     "type": "text/html; charset=utf-8",
-    "bytes": 86465,
-    "ms": 178,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-9btLNmedAeFdTdaMHjbURdOTCtTL9JNvjsAQ0vKp0OI=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
+    "bytes": 86480,
+    "ms": 177,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-1KdsQnZWZIKvi3rvIc/Eiv8C5vEbbdeEAD2sEp+NTCM=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inline' https://storage.gra.cloud.ovh",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -41,9 +41,9 @@
   "https://www.spelinspektionen.se/sok-licens/": {
     "status": 200,
     "type": "text/html; charset=utf-8",
-    "bytes": 101831,
-    "ms": 285,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-CZWpWdL1gDPOdDKrZPkksZfJ2v9NKw+3BFH1Hv4L9yY=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
+    "bytes": 101806,
+    "ms": 262,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-5DdoadJK1RjJ6/e/S7PfIQGVCJOZI/PcoH1dFc40M50=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -54,9 +54,9 @@
   "https://www.spelinspektionen.se/licens-o-tillstand/licensregister/?licenseTypes=21&tab=2&page=1": {
     "status": 200,
     "type": "text/html; charset=utf-8",
-    "bytes": 101831,
-    "ms": 287,
-    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-RZgtfaFt88lFGC2VHKF2snpOzkYiohPbFc2kv7k+nuE=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
+    "bytes": 101806,
+    "ms": 269,
+    "sample": " <!DOCTYPE html> <html lang=\"sv\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=yes\"> <link href=\"https://www.spelinspektionen.se/licens-o-tillstand/licensregister/\" rel=\"canonical\" /> <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-v27Sv9kxypSiB16eNyAbyH0XVffSWVJMxHh/UwYwg44=' 'self' https://www.youtube-nocookie.com https://www.youtube.com https://storage.gra.cloud.ovh.net https://ebbot.eu/api https://analytics.spelinspektionen.se; style-src 'unsafe-inl",
     "markers": {
       "hasProviders": false,
       "hasHolderLinks": false,
@@ -66,7 +66,7 @@
   },
   "https://openovergokken.nl/kansspelwijzer/21": {
     "error": "TypeError: fetch failed",
-    "ms": 280
+    "ms": 293
   },
   "https://openovergokken.nl/jsonapi": {
     "error": "TypeError: fetch failed",
@@ -78,7 +78,7 @@
   },
   "https://openovergokken.nl/api/kansspelwijzer": {
     "error": "TypeError: fetch failed",
-    "ms": 254
+    "ms": 252
   },
   "https://openovergokken.nl/sitemap.xml": {
     "error": "TypeError: fetch failed",
@@ -86,7 +86,7 @@
   },
   "xlsx-inspection": {
     "status": 200,
-    "bytes": 191272,
+    "bytes": 191905,
     "names": [
       "xl/workbook.xml",
       "docProps/app.xml",
@@ -94,13 +94,13 @@
       "xl/styles.xml",
       "xl/worksheets/sheet1.xml",
       "xl/theme/theme1.xml",
-      "package/services/metadata/core-properties/18e755c14c8444aaba0366e8db86ad07.psmdcp",
+      "package/services/metadata/core-properties/2c32eadd607c4df1baddc7f13bab04f6.psmdcp",
       "_rels/.rels",
       "xl/_rels/workbook.xml.rels",
       "[Content_Types].xml"
     ],
     "sheetSample": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?><x:worksheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" mc:Ignorable=\"x14ac\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:outlinePr summaryBelow=\"1\" summaryRight=\"1\" /></x:sheetPr><x:dimension ref=\"A1:V2166\" /><x:sheetViews><x:sheetView workbookViewId=\"0\" /></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\" /><x:cols><x:col min=\"1\" max=\"1\" width=\"81.567768\" style=\"0\" customWidth=\"1\" /><x:col min=\"2\" max=\"2\" width=\"8.424911\" style=\"0\" customWidth=\"1\" /><x:col min=\"3\" max=\"3\" width=\"41.424911\" style=\"0\" customWidth=\"1\" /><x:col min=\"4\" max=\"4\" width=\"8.996339\" style=\"0\" customWidth=\"1\" /><x:col min=\"5\" max=\"5\" width=\"10.282054\" style=\"0\" customWidth=\"1\" /><x:col min=\"6\" max=\"6\" width=\"14.282054\" style=\"0\" customWidth=\"1\" /><x:col min=\"7\" max=\"7\" width=\"12.424911\" style=\"0\" customWidth=\"1\" /><x:col min=\"8\" max=\"8\" width=\"11.567768\" style=\"0\" customWidth=\"1\" /><x:col min=\"9\" max=\"9\" width=\"25.424911\" style=\"0\" customWidth=\"1\" /><x:col min=\"10\" max=\"10\" width=\"8.710625\" style=\"0\" customWidth=\"1\" /><x:col min=\"11\" max=\"11\" width=\"12.710625\" style=\"0\" customWidth=\"1\" /><x:col min=\"12\" max=\"12\" width=\"20.424911\" style=\"0\" customWidth=\"1\" /><x:col min=\"13\" max=\"13\" width=\"40.853482\" style=\"0\" customWidth=\"1\" /><x:col min=\"14\" max=\"14\" width=\"12.710625\" style=\"0\" customWidth=\"1\" /><x:col min=\"15\" max=\"15\" width=\"9.139196\" style=\"0\" customWidth=\"1\" /><x:col min=\"16\" max=\"16\" width=\"51.567768\" style=\"0\" customWidth=\"1\" /><x:col min=\"17\" max=\"17\" width=\"11.139196\" style=\"0\" customWidth=\"1\" /><x:col min=\"18\" max=\"18\" width=\"15.282054\" style=\"0\" customWidth=\"1\" /><x:col min=\"19\" max=\"19\" width=\"14.853482\" style=\"0\" customWidth=\"1\" /><x:col min=\"20\" max=\"20\" width=\"30.567768\" style=\"0\" customWidth=\"1\" /><x:col min=\"21\" max=\"21\" width=\"6.424911\" style=\"0\" customWidth=\"1\" /><x:col min=\"22\" max=\"22\" width=\"23.710625\" style=\"0\" customWidth=\"1\" /></x:cols><x:sheetData><x:row r=\"1\" spans=\"1:22\"><x:c r=\"A1\" s=\"0\" t=\"s\"><x:v>0</x:v></x:c><x:c r=\"B1\" s=\"0\" t=\"s\"><x:v>1</x:v></x:c><x:c r=\"C1\" s=\"0\" t=\"s\"><x:v>2</x:v></x:c><x:c r=\"D1\" s=\"0\" t=\"s\"><x:v>3</x:v></x:c><x:c r=\"E1\" s=\"0\" t=\"s\"><x:v>4</x:v></x:c><x:c r=\"F1\" s=\"0\" t=\"s\"><x:v>5</x:v></x:c><x:c r=\"G1\" s=\"0\" t=\"s\"><x:v>6</x:v></x:c><x:c r=\"H1\" s=\"0\" t=\"s\"><",
-    "sharedSample": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:sst xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:si><x:t>Adress 1</x:t></x:si><x:si><x:t>Adress 2</x:t></x:si><x:si><x:t>Aktör</x:t></x:si><x:si><x:t>Butiks-ID</x:t></x:si><x:si><x:t>Inlösar-ID</x:t></x:si><x:si><x:t>Land</x:t></x:si><x:si><x:t>Licens fr.o.m</x:t></x:si><x:si><x:t>Licens t.o.m</x:t></x:si><x:si><x:t>Licenstyp</x:t></x:si><x:si><x:t>Notering</x:t></x:si><x:si><x:t>Noteringstyp</x:t></x:si><x:si><x:t>Noteringswebbadress</x:t></x:si><x:si><x:t>Platsadress 1</x:t></x:si><x:si><x:t>Platsadress 2</x:t></x:si><x:si><x:t>Platsland</x:t></x:si><x:si><x:t>Platsnamn</x:t></x:si><x:si><x:t>Platspostnr</x:t></x:si><x:si><x:t>Platsstad</x:t></x:si><x:si><x:t>Postnr</x:t></x:si><x:si><x:t>Stad</x:t></x:si><x:si><x:t>Status</x:t></x:si><x:si><x:t>Webbadress</x:t></x:si><x:si><x:t>Norra Hansegatan 17</x:t></x:si><x:si><x:t></x:t></x:si><x:si><x:t>AB Svenska Spel</x:t></x:si><x:si><x:t>Sverige</x:t></x:si><x:si><x:t>2019-01-01</x:t></x:si><x:si><x:t>Statligt värdeautomater</x:t></x:si><x:si><x:t>Lundavägen 65</x:t></x:si><x:si><x:t>Kina Floden</x:t></x:si><x:si><x:t>21224</x:t></x:si><x:si><x:t>Malmö</x:t></x:si><x:si><x:t xml:space=\"preserve\">621 80 </x:t></x:si><x:si><x:t>Visby</x:t></x:si><x:si><x:t>Aktiv</x:t></x:si><x:si><x:t>Nils Ebbesgårdsgatan 85</x:t></x:si><x:si><x:t>Tölö IF</x:t></x:si><x:si><x:t>2025-01-01</x:t></x:si><x:si><x:t>2029-12-31</x:t></x:si><x:si><x:t>Allmännytta bingo</x:t></x:si><x:si><"
+    "sharedSample": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:sst xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:si><x:t>Adress 1</x:t></x:si><x:si><x:t>Adress 2</x:t></x:si><x:si><x:t>Aktör</x:t></x:si><x:si><x:t>Butiks-ID</x:t></x:si><x:si><x:t>Inlösar-ID</x:t></x:si><x:si><x:t>Land</x:t></x:si><x:si><x:t>Licens fr.o.m</x:t></x:si><x:si><x:t>Licens t.o.m</x:t></x:si><x:si><x:t>Licenstyp</x:t></x:si><x:si><x:t>Notering</x:t></x:si><x:si><x:t>Noteringstyp</x:t></x:si><x:si><x:t>Noteringswebbadress</x:t></x:si><x:si><x:t>Platsadress 1</x:t></x:si><x:si><x:t>Platsadress 2</x:t></x:si><x:si><x:t>Platsland</x:t></x:si><x:si><x:t>Platsnamn</x:t></x:si><x:si><x:t>Platspostnr</x:t></x:si><x:si><x:t>Platsstad</x:t></x:si><x:si><x:t>Postnr</x:t></x:si><x:si><x:t>Stad</x:t></x:si><x:si><x:t>Status</x:t></x:si><x:si><x:t>Webbadress</x:t></x:si><x:si><x:t>Skvadronvägen 2</x:t></x:si><x:si><x:t></x:t></x:si><x:si><x:t>Lions Club Bålsta</x:t></x:si><x:si><x:t>Sverige</x:t></x:si><x:si><x:t>2025-01-01</x:t></x:si><x:si><x:t>2029-12-31</x:t></x:si><x:si><x:t>Allmännytta bingo</x:t></x:si><x:si><x:t>74652</x:t></x:si><x:si><x:t>Bålsta</x:t></x:si><x:si><x:t>Aktiv</x:t></x:si><x:si><x:t>Norra Hansegatan 17</x:t></x:si><x:si><x:t>AB Svenska Spel</x:t></x:si><x:si><x:t>2019-01-01</x:t></x:si><x:si><x:t>Statligt värdeautomater</x:t></x:si><x:si><x:t>Hornsgatan 136</x:t></x:si><x:si><x:t>Retro/Hirschenkeller</x:t></x:si><x:si><x:t>11726</x:t></x:si><x:si><x:t>Stockholm</x:t></x:si><x:si><x:t>62"
   },
   "ggl-markup": {
     "status": 200,

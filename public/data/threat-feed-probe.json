@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T11:39:13.023Z",
+  "generatedAt": "2026-12-26T11:05:01.263Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 274,
+      "ms": 212,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 29,
+      "ms": 113,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 455,
-      "bytes": 16523,
+      "ms": 471,
+      "bytes": 15960,
       "cors": "*",
       "lines": 301,
-      "sample": "https://mail-cpec-gov-pk-2faregistration.pages.dev/ | https://syshub.com.au/?r=99e7ed2e-f0cd-4746-90b6-0d28d69e1995&rg=us | http://mrityunjaydeepak.github.io/Ne"
+      "sample": "http://kelmari-zovkelo-ravzani.pages.dev/ | http://instagramfeed.pages.dev/ | https://7716dsboards-91123sttingsdvice.74-163-88-173.cpanel.site/?microcok"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 8,
-      "bytes": 16523,
+      "ms": 6,
+      "bytes": 15960,
       "cors": "*",
       "lines": 301,
-      "sample": "https://mail-cpec-gov-pk-2faregistration.pages.dev/ | https://syshub.com.au/?r=99e7ed2e-f0cd-4746-90b6-0d28d69e1995&rg=us | http://mrityunjaydeepak.github.io/Ne"
+      "sample": "http://kelmari-zovkelo-ravzani.pages.dev/ | http://instagramfeed.pages.dev/ | https://7716dsboards-91123sttingsdvice.74-163-88-173.cpanel.site/?microcok"
     }
   }
 }

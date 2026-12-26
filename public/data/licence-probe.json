@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:40:06.891Z",
+  "generatedAt": "2026-12-26T11:06:11.753Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -68,21 +68,18 @@
       "textSample": " GSC Online Gambling Licence Holders What We Do About the GSC AML/CFT Enforcement GSC News GSC Regulatory Videos Protecting Players Player Protection Responsible Gambling Unlicense"
     },
     "denmark": {
-      "status": 200,
-      "finalUrl": "https://spillemyndigheden.dk/en-us/licensed-gambling-operators",
-      "bytes": 112053,
-      "title": "Licensed gambling operators",
+      "status": 504,
+      "finalUrl": "https://spillemyndigheden.dk/en/licence-holders",
+      "bytes": 2061,
+      "title": "Service unavailable",
       "kind": "links",
-      "licenceMentions": 9,
+      "licenceMentions": 0,
       "tableRows": 0,
-      "anchorCount": 31,
+      "anchorCount": 1,
       "domainSample": [
-        "instagram.com",
-        "linkedin.com",
-        "cookieinformation.com",
-        "azure.com"
+        "microsoft.com"
       ],
-      "textSample": " Licensed gambling operators Go to content Spillemyndigheden .logo-crown_svg__st3{fill:#fff} Spillemyndigheden .logo-crown_svg__st3{fill:#fff} Spillemyndigheden Spillemyndigheden B"
+      "textSample": " body { font-family: Arial; margin-left: 40px; } img { border: 0 none; } #content { margin-left: auto; margin-right: auto } #message h1 { font-size: 24px; font-weight: normal; colo"
     },
     "jersey": {
       "error": "UND_ERR_CONNECT_TIMEOUT"
@@ -90,7 +87,7 @@
     "ontario-agco": {
       "status": 404,
       "finalUrl": "https://www.agco.ca/iGaming/igaming-ontario-operators",
-      "bytes": 363858,
+      "bytes": 363868,
       "title": "Page not found | Alcohol and Gaming Commission of Ontario",
       "kind": "links",
       "licenceMentions": 82,
@@ -144,21 +141,16 @@
       "textSample": " div#sliding-popup, div#sliding-popup .eu-cookie-withdraw-banner, .eu-cookie-withdraw-tab {background: #154481} div#sliding-popup.eu-cookie-withdraw-wrapper { background: transpare"
     },
     "michigan": {
-      "status": 404,
-      "finalUrl": "https://www.michigan.gov/mgcb/404",
-      "bytes": 72338,
-      "title": "404",
-      "kind": "links",
-      "licenceMentions": 1,
+      "status": 403,
+      "finalUrl": "https://www.michigan.gov/mgcb/online-gaming/operators",
+      "bytes": 410,
+      "title": "Access Denied",
+      "kind": "other",
+      "licenceMentions": 0,
       "tableRows": 0,
-      "anchorCount": 93,
-      "domainSample": [
-        "apple.com",
-        "microsoft.com",
-        "instagram.com",
-        "linkedin.com"
-      ],
-      "textSample": " 404 Skip to main content MGCB Michigan Gaming Control Board Michigan Gaming Control Board Detroit Casinos Internet Gaming and Fantasy Contests Millionaire Party Tribal Casinos Hor"
+      "anchorCount": 0,
+      "domainSample": [],
+      "textSample": " Access Denied Access Denied You don't have permission to access \"http&#58;&#47;&#47;www&#46;michigan&#46;gov&#47;mgcb&#47;online&#45;gaming&#47;operators\" on this server. Referenc"
     },
     "connecticut": {
       "status": 404,
@@ -195,7 +187,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5416,
+      "bytes": 5406,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -331,7 +323,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77537,
+      "bytes": 77538,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,

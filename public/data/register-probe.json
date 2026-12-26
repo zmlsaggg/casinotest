@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:40:12.313Z",
+  "generatedAt": "2026-12-26T11:06:15.425Z",
   "out": {
     "kahnawake": {
       "url": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
@@ -185,81 +185,15 @@
     },
     "denmark": {
       "url": "https://www.spillemyndigheden.dk/en/licence-holders",
-      "status": 200,
-      "bytes": 112053,
+      "status": 429,
+      "bytes": 1484,
       "tableCount": 0,
-      "htmlClassHints": [
-        "Navigation_Navigation_list__bbEcS",
-        "Breadcrumb_Breadcrumb_list__gWiKg",
-        "PermitHoldersPage_PermitHoldersPage_currentDate__gsH8Y",
-        "Heading_Heading___xl__jbmhi PermitHoldersPage_DocumentCatalogPage_heading__i49Ve",
-        "PermitHoldersPage_PermitHoldersPage_filters__3KNcV",
-        "ListFilters_ListFilters__kTAus",
-        "ListFilters_ListFilters_wrapper__E_eqF listFilters_wrapper--global",
-        "ListFilters_ListFilters_inputs__Yn8NU",
-        "ListFilters_ListFilters_search__9OXtq",
-        "LinkLists_LinkLists__9YBmf",
-        "LinkLists_LinkLists_wrapper__DAUzc",
-        "LinkList_LinkList__tMONa LinkLists_LinkLists_list__jxkYW"
-      ],
+      "htmlClassHints": [],
       "headerRow": "",
       "bodyRows": [],
-      "anchors": [
-        {
-          "attrs": " href=\"#main\" title=\"Click to skip navigations and go directly to content section\" class=\"SkipToMain_SkipToMain__CNLpy\"",
-          "text": "Go to content"
-        },
-        {
-          "attrs": " href=\"/en-us/public-and-players\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
-          "text": "Public and players"
-        },
-        {
-          "attrs": " href=\"/en-us/statistics\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
-          "text": "Statistics"
-        },
-        {
-          "attrs": " href=\"/en-us/publications\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
-          "text": "Publications"
-        },
-        {
-          "attrs": " href=\"/en-us/contact\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
-          "text": "Contact"
-        },
-        {
-          "attrs": " href=\"/en-us/about-us\" class=\"Link_Link__QpTno NavigationItem_NavigationItem_link__lkMFU\"",
-          "text": "About us"
-        },
-        {
-          "attrs": " href=\"/en-us\" class=\"Link_Link__QpTno Breadcrumb_Breadcrumb_link__7hFG1\"",
-          "text": "The Danish Gambling Authority"
-        },
-        {
-          "attrs": " href=\"/en-us/businesses-and-associations/games-which-require-a-licence/slot-machines/list-of-licence-holders\" title=\"List of licence holders\" data-destination-id=\"f79c2631-ee06-48ce-90d1-d06a50b81df1",
-          "text": "See the list of licensed operators of slot machines"
-        },
-        {
-          "attrs": " href=\"/en-us/businesses-and-associations/game-supplier/list-of-licensed-game-suppliers\" title=\"List of licensed game suppliers\" data-destination-id=\"b7686e64-be2d-4966-a390-fc91d566fb43\" data-destina",
-          "text": "See the list of licensed game suppliers"
-        },
-        {
-          "attrs": " href=\"/en-us/contact/contact\" class=\"Link_Link__QpTno Link_Link___arrow__HeVA1 LinkList_LinkList_link__9lljo LinkList_LinkList_linkLight__8Zk2T\"",
-          "text": "Contact"
-        }
-      ],
-      "domainCount": 11,
-      "domainSample": [
-        "instagram.com",
-        "linkedin.com",
-        "cookieinformation.com",
-        "digst.dk",
-        "skat.dk",
-        "stopspillet.dk",
-        "styrpaaspillet.dk",
-        "spillet.dk",
-        "lotteriregler.dk",
-        "azure.com",
-        "ccta.dk"
-      ]
+      "anchors": [],
+      "domainCount": 0,
+      "domainSample": []
     }
   }
 }

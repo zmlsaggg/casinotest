@@ -1,10 +1,18 @@
 {
-  "generatedAt": "2026-12-25T11:45:52.007Z",
+  "generatedAt": "2026-12-26T11:12:11.700Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
+    "doh-google": {
+      "status": 200,
+      "ms": 132,
+      "bytes": 290,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 43,
+      "ms": 177,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
@@ -12,23 +20,15 @@
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 58,
+      "ms": 252,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "doh-google": {
-      "status": 200,
-      "ms": 95,
-      "bytes": 292,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "urlhaus": {
       "status": 410,
-      "ms": 346,
+      "ms": 389,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
@@ -36,75 +36,72 @@
     },
     "casino-guru": {
       "status": 403,
-      "ms": 349,
-      "bytes": 5432,
+      "ms": 398,
+      "bytes": 5425,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
     },
     "trustpilot": {
       "status": 403,
-      "ms": 368,
+      "ms": 408,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "rdap-org": {
-      "status": 200,
-      "ms": 407,
-      "bytes": 2710,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
-    },
-    "crt-sh": {
-      "status": 502,
-      "ms": 507,
-      "bytes": 552,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
-    },
     "tranco": {
       "status": 200,
-      "ms": 615,
-      "bytes": 1516,
+      "ms": 514,
+      "bytes": 1554,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-24\", \"rank\": 5242}, {\"date\": \"2026-12-23\", \"rank\": 5257}, {\"d"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-25\", \"rank\": 5241}, {\"date\": \"2026-12-24\", \"rank\": 5242}, {\"d"
+    },
+    "openphish": {
+      "status": 200,
+      "ms": 708,
+      "bytes": 15960,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "http://kelmari-zovkelo-ravzani.pages.dev/ http://instagramfeed.pages.dev/ https://7716dsbo"
     },
     "bing-news": {
       "status": 200,
-      "ms": 693,
-      "bytes": 10560,
+      "ms": 719,
+      "bytes": 5914,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
-    "openphish": {
-      "status": 200,
-      "ms": 761,
-      "bytes": 16523,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "https://mail-cpec-gov-pk-2faregistration.pages.dev/ https://syshub.com.au/?r=99e7ed2e-f0cd"
-    },
     "wayback": {
       "status": 200,
-      "ms": 985,
+      "ms": 2206,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
     },
+    "crt-sh": {
+      "status": 200,
+      "ms": 4995,
+      "bytes": 522908,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
+    },
     "scamadviser": {
       "status": 200,
-      "ms": 5474,
-      "bytes": 130422,
+      "ms": 5663,
+      "bytes": 130425,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+    },
+    "rdap-org": {
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 20000,
+      "browserOk": false
     }
   }
 }

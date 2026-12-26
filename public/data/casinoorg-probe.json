@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-25T11:38:56.586Z",
+  "generatedAt": "2026-12-26T11:04:55.636Z",
   "results": {
     "stake": {
       "url": "https://www.casino.org/reviews/stake/",
       "status": 200,
-      "bytes": 599243,
+      "bytes": 496480,
       "ratings": [
-        "4.8/5",
-        "4.8/5"
+        "4.5/5",
+        "4.5/5"
       ],
       "reviewCounts": [
         ","
@@ -18,23 +18,23 @@
       ],
       "ratingCount": null,
       "starWidget": [],
-      "complaintSample": " Stake Review 2026 - Unmissable online crypto casino Skip to content Online casinos Popular in the US Real money casinos Instant withdrawal casinos Best payout online casinos Casino apps Online gambling New online casinos Card rips New Legal US Casinos US casino reviews Parimutuel casinos PA online casinos NJ online casinos MI online casinos WV online casinos Real Money Casinos BetMGM Casino DraftKings Casino Golden Nugget Online Casino Fanatics Casino Bally Casino Payment options PayPal casinos CashApp ",
+      "complaintSample": " Stake Review 2026 - Unmissable online crypto casino Skip to content Online casinos Real money casinos All real money casinos Online gambling Casino apps Best casino payouts New casinos Payment options Fastest withdrawals Crypto casinos PayPal casinos Paysafecard casinos Pay by phone casinos Casino payment methods Casino games Online slots Slot apps Roulette Blackjack Casino games Casino bonuses Bonuses Casino bonuses No deposit bonuses Free spins Free bets Crypto promo codes BitStarz promo code Cloudbet promo code Vavada promo code 1win pr",
       "slugLinks": [
         "stake",
-        "betmgm-casino",
-        "draftkings-casino",
-        "golden-nugget-casino",
-        "fanatics-casino",
-        "bally"
+        "jackpot-city-casino",
+        "spin-casino",
+        "amazon-slots",
+        "luckydreams-casino",
+        "10bet-sports"
       ]
     },
     "bet365": {
       "url": "https://www.casino.org/reviews/bet365/",
       "status": 200,
-      "bytes": 601354,
+      "bytes": 495397,
       "ratings": [
-        "4.4/5",
-        "4.4/5",
+        "4.8/5",
+        "4.8/5",
         "4.5/5"
       ],
       "reviewCounts": [
@@ -49,14 +49,14 @@
       ],
       "ratingCount": null,
       "starWidget": [],
-      "complaintSample": " Bet365 Casino Review 2026 - 200 free spins for new players! Skip to content Online casinos Popular in the US Real money casinos Instant withdrawal casinos Best payout online casinos Casino apps Online gambling New online casinos Card rips New Legal US Casinos US casino reviews Parimutuel casinos PA online casinos NJ online casinos MI online casinos WV online casinos Real Money Casinos BetMGM Casino DraftKings Casino Golden Nugget Online Casino Fanatics Casino Bally Casino Payment options PayPal casinos CashApp ",
+      "complaintSample": " Bet365 Casino Review 2026 - 200 free spins for new players! Skip to content Online casinos Real money casinos All real money casinos Online gambling Casino apps Best casino payouts New casinos Payment options Fastest withdrawals Crypto casinos PayPal casinos Paysafecard casinos Pay by phone casinos Casino payment methods Casino games Online slots Slot apps Roulette Blackjack Casino games Casino bonuses Bonuses Casino bonuses No deposit bonuses Free spins Free bets Crypto promo codes BitStarz promo code Cloudbet promo code Vavada promo code 1win pr",
       "slugLinks": [
         "bet365",
-        "betmgm-casino",
-        "draftkings-casino",
-        "golden-nugget-casino",
-        "fanatics-casino",
-        "bally"
+        "jackpot-city-casino",
+        "spin-casino",
+        "stake",
+        "amazon-slots",
+        "luckydreams-casino"
       ]
     },
     "roobet": {

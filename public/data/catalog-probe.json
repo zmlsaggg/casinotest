@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-25T11:39:16.495Z",
+  "generatedAt": "2026-12-26T11:05:06.654Z",
   "results": {
     "casino.ru": {
       "status": 200,
-      "bytes": 906483,
-      "title": "Все о казино - 756 обзоров, 5 371 бонус, 5 751 игра, 27 131 отзыв | Casino.ru",
+      "bytes": 910501,
+      "title": "Все о казино - 756 обзоров, 5 374 бонуса, 5 751 игра, 27 133 отзыва | Casino.ru",
       "casinoLinks": [
         "assets",
         "wp-content",
-        "casino-riobet",
         "pokerdom-casino",
         "casino-pinco",
+        "casino-riobet",
         "casino-norm",
         "casino-dragon-mani",
         "vse-bonusy-onlajn-kazino",
@@ -19,7 +19,7 @@
         "litsenzionnye-kazino-onlajn",
         "nadezhnye-kazino"
       ],
-      "linkCount": 714,
+      "linkCount": 718,
       "disallow": null
     },
     "casino.ru-robots": {
@@ -51,7 +51,7 @@
     },
     "casinoz": {
       "status": 200,
-      "bytes": 251055,
+      "bytes": 270550,
       "title": "The Best Online Casino Guide ♛ Casinoz",
       "casinoLinks": [
         "images",
@@ -87,7 +87,7 @@
     },
     "gambling.com": {
       "status": 200,
-      "bytes": 2582905,
+      "bytes": 2583096,
       "title": "Your Trusted Global Source For Online Gambling | Gambling.com",
       "casinoLinks": [
         "bonus",
@@ -106,7 +106,7 @@
     },
     "askgamblers-home": {
       "status": 403,
-      "bytes": 5292,
+      "bytes": 5277,
       "title": "Just a moment...",
       "casinoLinks": [],
       "linkCount": 0,

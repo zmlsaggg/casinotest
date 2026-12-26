@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T11:47:04.489Z",
+  "generatedAt": "2026-12-26T11:13:22.918Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 4578,
+      "ms": 4669,
       "bytes": 1818,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -22,7 +22,7 @@
     },
     "trustpilot": {
       "status": 200,
-      "ms": 5386,
+      "ms": 6911,
       "bytes": 326,
       "cors": "https://zmlsaggg.github.io",
       "title": "Verifying Connection",
@@ -41,7 +41,7 @@
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 356,
+      "ms": 433,
       "bytes": 1828,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -60,8 +60,8 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 7799,
-      "bytes": 18730,
+      "ms": 5431,
+      "bytes": 18731,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
       "hasRating": false,
@@ -79,8 +79,8 @@
     },
     "slotClone": {
       "status": 200,
-      "ms": 7224,
-      "bytes": 20500,
+      "ms": 7014,
+      "bytes": 20141,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,
