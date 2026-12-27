@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-26T11:12:11.700Z",
+  "generatedAt": "2026-12-27T11:22:03.121Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
     "doh-google": {
       "status": 200,
-      "ms": 132,
-      "bytes": 290,
+      "ms": 90,
+      "bytes": 293,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
     },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 177,
+      "ms": 139,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
@@ -20,7 +20,7 @@
     },
     "rdap-verisign": {
       "status": 200,
-      "ms": 252,
+      "ms": 156,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
@@ -28,55 +28,63 @@
     },
     "urlhaus": {
       "status": 410,
-      "ms": 389,
+      "ms": 216,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 398,
-      "bytes": 5425,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "trustpilot": {
       "status": 403,
-      "ms": 408,
+      "ms": 219,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "tranco": {
-      "status": 200,
-      "ms": 514,
-      "bytes": 1554,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-25\", \"rank\": 5241}, {\"date\": \"2026-12-24\", \"rank\": 5242}, {\"d"
-    },
-    "openphish": {
-      "status": 200,
-      "ms": 708,
-      "bytes": 15960,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "http://kelmari-zovkelo-ravzani.pages.dev/ http://instagramfeed.pages.dev/ https://7716dsbo"
+    "casino-guru": {
+      "status": 403,
+      "ms": 223,
+      "bytes": 5413,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
     },
     "bing-news": {
       "status": 200,
-      "ms": 719,
-      "bytes": 5914,
+      "ms": 433,
+      "bytes": 9280,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
+    "openphish": {
+      "status": 200,
+      "ms": 570,
+      "bytes": 14205,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "https://aramex.track-ek.com/ https://www.roblox.com.et/games/135402310967020/Slap-to-AI-Mi"
+    },
+    "tranco": {
+      "status": 200,
+      "ms": 664,
+      "bytes": 1592,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-26\", \"rank\": 5223}, {\"date\": \"2026-12-25\", \"rank\": 5241}, {\"d"
+    },
+    "scamadviser": {
+      "status": 200,
+      "ms": 5061,
+      "bytes": 130425,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+    },
     "wayback": {
       "status": 200,
-      "ms": 2206,
+      "ms": 5875,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
@@ -84,23 +92,15 @@
     },
     "crt-sh": {
       "status": 200,
-      "ms": 4995,
-      "bytes": 522908,
+      "ms": 8489,
+      "bytes": 517912,
       "cors": "*",
       "browserOk": true,
       "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
     },
-    "scamadviser": {
-      "status": 200,
-      "ms": 5663,
-      "bytes": 130425,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
-    },
     "rdap-org": {
       "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 20000,
+      "ms": 20001,
       "browserOk": false
     }
   }

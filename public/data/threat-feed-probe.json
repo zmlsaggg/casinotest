@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T11:05:01.263Z",
+  "generatedAt": "2026-12-27T11:15:24.390Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 212,
+      "ms": 370,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 113,
+      "ms": 102,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 471,
-      "bytes": 15960,
+      "ms": 397,
+      "bytes": 14205,
       "cors": "*",
-      "lines": 301,
-      "sample": "http://kelmari-zovkelo-ravzani.pages.dev/ | http://instagramfeed.pages.dev/ | https://7716dsboards-91123sttingsdvice.74-163-88-173.cpanel.site/?microcok"
+      "lines": 285,
+      "sample": "https://aramex.track-ek.com/ | https://www.roblox.com.et/games/135402310967020/Slap-to-AI-Mimi?privateServerLinkCode=29776265187243320540779985243582 | https://"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 6,
-      "bytes": 15960,
+      "ms": 5,
+      "bytes": 14205,
       "cors": "*",
-      "lines": 301,
-      "sample": "http://kelmari-zovkelo-ravzani.pages.dev/ | http://instagramfeed.pages.dev/ | https://7716dsboards-91123sttingsdvice.74-163-88-173.cpanel.site/?microcok"
+      "lines": 285,
+      "sample": "https://aramex.track-ek.com/ | https://www.roblox.com.et/games/135402310967020/Slap-to-AI-Mimi?privateServerLinkCode=29776265187243320540779985243582 | https://"
     }
   }
 }
