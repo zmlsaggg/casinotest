@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:16:13.028Z",
+  "generatedAt": "2026-12-28T13:21:14.785Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 613667,
+      "bytes": 613623,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -28,7 +28,7 @@
     "kahnawake": {
       "status": 200,
       "finalUrl": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
-      "bytes": 152265,
+      "bytes": 152264,
       "title": "Permit Holders - Kahnawà:ke Gaming Commission",
       "kind": "table",
       "licenceMentions": 10,
@@ -90,7 +90,7 @@
     "ontario-agco": {
       "status": 404,
       "finalUrl": "https://www.agco.ca/iGaming/igaming-ontario-operators",
-      "bytes": 363864,
+      "bytes": 363850,
       "title": "Page not found | Alcohol and Gaming Commission of Ontario",
       "kind": "links",
       "licenceMentions": 82,
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5396,
+      "bytes": 5419,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -209,12 +209,12 @@
     "latvia": {
       "status": 200,
       "finalUrl": "https://www.vid.gov.lv/lv",
-      "bytes": 540537,
+      "bytes": 541887,
       "title": "Sākumlapa | Valsts ieņēmumu dienests",
       "kind": "links",
       "licenceMentions": 6,
       "tableRows": 0,
-      "anchorCount": 1250,
+      "anchorCount": 1251,
       "domainSample": [
         "ukraine-latvia.com",
         "palidziukrainai.lv",
@@ -281,7 +281,7 @@
     "brazil": {
       "status": 200,
       "finalUrl": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas",
-      "bytes": 178530,
+      "bytes": 178536,
       "title": "Secretaria de Prêmios e Apostas — Ministério da Fazenda",
       "kind": "links",
       "licenceMentions": 0,
@@ -331,7 +331,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77537,
+      "bytes": 77670,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,

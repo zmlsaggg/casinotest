@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-27T11:22:03.121Z",
+  "generatedAt": "2026-12-28T13:28:43.594Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-google": {
-      "status": 200,
-      "ms": 90,
-      "bytes": 293,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 139,
+      "ms": 55,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
+    "doh-google": {
+      "status": 200,
+      "ms": 94,
+      "bytes": 291,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 156,
+      "ms": 106,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
@@ -28,7 +28,7 @@
     },
     "urlhaus": {
       "status": 410,
-      "ms": 216,
+      "ms": 174,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
@@ -36,7 +36,7 @@
     },
     "trustpilot": {
       "status": 403,
-      "ms": 219,
+      "ms": 174,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
@@ -44,64 +44,67 @@
     },
     "casino-guru": {
       "status": 403,
-      "ms": 223,
-      "bytes": 5413,
+      "ms": 180,
+      "bytes": 5430,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
     },
+    "tranco": {
+      "status": 200,
+      "ms": 594,
+      "bytes": 1630,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-27\", \"rank\": 5217}, {\"date\": \"2026-12-26\", \"rank\": 5223}, {\"d"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 433,
-      "bytes": 9280,
+      "ms": 594,
+      "bytes": 8316,
       "cors": null,
       "browserOk": false,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
+    "crt-sh": {
+      "status": 502,
+      "ms": 649,
+      "bytes": 552,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
+    },
     "openphish": {
       "status": 200,
-      "ms": 570,
-      "bytes": 14205,
+      "ms": 714,
+      "bytes": 11364,
       "cors": "*",
       "browserOk": true,
-      "sample": "https://aramex.track-ek.com/ https://www.roblox.com.et/games/135402310967020/Slap-to-AI-Mi"
+      "sample": "https://liveoffice.framer.website/ https://u.gy/cV8G72 https://www.roblox.com.ss/games/125"
     },
-    "tranco": {
+    "rdap-org": {
       "status": 200,
-      "ms": 664,
-      "bytes": 1592,
+      "ms": 930,
+      "bytes": 2710,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-26\", \"rank\": 5223}, {\"date\": \"2026-12-25\", \"rank\": 5241}, {\"d"
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
     "scamadviser": {
       "status": 200,
-      "ms": 5061,
-      "bytes": 130425,
+      "ms": 5452,
+      "bytes": 130424,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
     },
     "wayback": {
       "status": 200,
-      "ms": 5875,
+      "ms": 5617,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
-    },
-    "crt-sh": {
-      "status": 200,
-      "ms": 8489,
-      "bytes": 517912,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
-    },
-    "rdap-org": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 20001,
-      "browserOk": false
     }
   }
 }
