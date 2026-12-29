@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T13:20:17.911Z",
+  "generatedAt": "2026-12-29T12:45:47.879Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 332,
+      "ms": 147,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 170,
+      "ms": 128,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 708,
-      "bytes": 11364,
+      "ms": 440,
+      "bytes": 15298,
       "cors": "*",
-      "lines": 220,
-      "sample": "https://liveoffice.framer.website/ | https://u.gy/cV8G72 | https://www.roblox.com.ss/games/125466848790058/UPDFur-Infection-Lite-VR?privateServerLinkCode=672908"
+      "lines": 301,
+      "sample": "https://register-facebook.blogspot.com/ | http://kavzari-mavdoro-zulkelo.pages.dev/ | https://rulmuko-zavkari-zermari.pages.dev/"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 5,
-      "bytes": 11364,
+      "ms": 9,
+      "bytes": 15298,
       "cors": "*",
-      "lines": 220,
-      "sample": "https://liveoffice.framer.website/ | https://u.gy/cV8G72 | https://www.roblox.com.ss/games/125466848790058/UPDFur-Infection-Lite-VR?privateServerLinkCode=672908"
+      "lines": 301,
+      "sample": "https://register-facebook.blogspot.com/ | http://kavzari-mavdoro-zulkelo.pages.dev/ | https://rulmuko-zavkari-zermari.pages.dev/"
     }
   }
 }

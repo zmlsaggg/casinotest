@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:21:14.785Z",
+  "generatedAt": "2026-12-29T12:46:34.999Z",
   "results": {
     "gibraltar": {
       "error": "UND_ERR_SOCKET"
@@ -7,7 +7,7 @@
     "alderney": {
       "status": 200,
       "finalUrl": "https://www.gamblingcontrol.org/applications-guidance/egambling-licensees",
-      "bytes": 613623,
+      "bytes": 613667,
       "title": "eGambling Licensees | AGCC",
       "kind": "links",
       "licenceMentions": 28,
@@ -28,7 +28,7 @@
     "kahnawake": {
       "status": 200,
       "finalUrl": "https://gamingcommission.ca/interactive-gaming/permit-holders/",
-      "bytes": 152264,
+      "bytes": 152265,
       "title": "Permit Holders - Kahnawà:ke Gaming Commission",
       "kind": "table",
       "licenceMentions": 10,
@@ -163,12 +163,12 @@
     "connecticut": {
       "status": 404,
       "finalUrl": "https://portal.ct.gov/dcp/division-of-special-revenue/online-sports-wagering/online-casino",
-      "bytes": 56547,
+      "bytes": 54572,
       "title": "404",
       "kind": "table",
       "licenceMentions": 0,
       "tableRows": 2,
-      "anchorCount": 54,
+      "anchorCount": 53,
       "domainSample": [
         "surveymonkey.com",
         "linkedin.com"
@@ -195,7 +195,7 @@
     "lithuania": {
       "status": 403,
       "finalUrl": "https://lpt.lrv.lt/lt/veikla/licencijavimas/licenciju-sarasas",
-      "bytes": 5419,
+      "bytes": 5410,
       "title": "Just a moment...",
       "kind": "other",
       "licenceMentions": 0,
@@ -300,16 +300,7 @@
       "textSample": " @import url(https://www.gov.br/fazenda/portal_css/Sunburst%20Theme/resourceplone.app.jquerytools.dateinput-cachekey-e907b16f6622e6439a701670baa57ca5.css); @import url(https://www."
     },
     "peru": {
-      "status": 404,
-      "finalUrl": "https://www.mincetur.gob.pe/licencias-juegos-de-casino",
-      "bytes": 196,
-      "title": "404 Not Found",
-      "kind": "other",
-      "licenceMentions": 0,
-      "tableRows": 0,
-      "anchorCount": 0,
-      "domainSample": [],
-      "textSample": " 404 Not Found Not Found The requested URL was not found on this server. "
+      "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     "colombia": {
       "status": 200,
@@ -331,7 +322,7 @@
     "switzerland-esbk": {
       "status": 404,
       "finalUrl": "https://www.esbk.admin.ch/esbk/de/home/geldspiele/konzessionen.html",
-      "bytes": 77670,
+      "bytes": 77535,
       "title": "404 – Seite nicht gefunden",
       "kind": "links",
       "licenceMentions": 0,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T13:29:54.735Z",
+  "generatedAt": "2026-12-29T12:53:28.167Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 4615,
+      "ms": 4624,
       "bytes": 1818,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -22,7 +22,7 @@
     },
     "trustpilot": {
       "status": 200,
-      "ms": 4768,
+      "ms": 4551,
       "bytes": 326,
       "cors": "https://zmlsaggg.github.io",
       "title": "Verifying Connection",
@@ -41,8 +41,8 @@
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 287,
-      "bytes": 1828,
+      "ms": 257,
+      "bytes": 1867,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
       "hasRating": true,
@@ -52,15 +52,15 @@
       "firstLines": [
         "Title: Just a moment...",
         "URL Source: https://casino.guru/en/online-casinos/stake/",
+        "Final URL: https://casino.guru/top-online-casinos",
         "Warning: Target URL returned error 403: Forbidden",
         "Markdown Content:",
-        "![Image 1: Icon for casino.guru](https://casino.guru/favicon.ico)",
-        "# casino.guru"
+        "![Image 1: Icon for casino.guru](https://casino.guru/favicon.ico)"
       ]
     },
     "scamadviser": {
       "status": 200,
-      "ms": 6587,
+      "ms": 2058,
       "bytes": 18731,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
@@ -79,8 +79,8 @@
     },
     "slotClone": {
       "status": 200,
-      "ms": 8340,
-      "bytes": 20151,
+      "ms": 6192,
+      "bytes": 20214,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,
