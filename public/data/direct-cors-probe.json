@@ -1,110 +1,104 @@
 {
-  "generatedAt": "2026-12-29T12:52:18.766Z",
+  "generatedAt": "2026-12-30T12:08:17.404Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
+    "doh-google": {
+      "status": 200,
+      "ms": 171,
+      "bytes": 292,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 52,
+      "ms": 232,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
-    "doh-google": {
-      "status": 200,
-      "ms": 97,
-      "bytes": 249,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 68,
+      "ms": 248,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
-    "trustpilot": {
-      "status": 403,
-      "ms": 238,
-      "bytes": 991,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
-    },
-    "casino-guru": {
-      "status": 403,
-      "ms": 245,
-      "bytes": 5428,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "urlhaus": {
       "status": 410,
-      "ms": 302,
+      "ms": 449,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "crt-sh": {
-      "status": 502,
-      "ms": 441,
-      "bytes": 552,
+    "casino-guru": {
+      "status": 403,
+      "ms": 454,
+      "bytes": 5431,
       "cors": null,
       "browserOk": false,
-      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
+    "trustpilot": {
+      "status": 403,
+      "ms": 466,
+      "bytes": 991,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
     "bing-news": {
       "status": 200,
-      "ms": 457,
-      "bytes": 7514,
+      "ms": 631,
+      "bytes": 361,
       "cors": null,
       "browserOk": false,
-      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
+      "sample": "<!DOCTYPE html><html xml:lang=\"en\" xmlns=http://www.w3.org/1999/xhtml xmlns:Web=http://sch"
     },
     "tranco": {
       "status": 200,
-      "ms": 580,
-      "bytes": 1402,
+      "ms": 739,
+      "bytes": 1440,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-28\", \"rank\": 5209}, {\"date\": \"2026-12-27\", \"rank\": 5217}, {\"d"
-    },
-    "openphish": {
-      "status": 200,
-      "ms": 623,
-      "bytes": 15298,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "https://register-facebook.blogspot.com/ http://kavzari-mavdoro-zulkelo.pages.dev/ https://"
-    },
-    "rdap-org": {
-      "status": 200,
-      "ms": 947,
-      "bytes": 2710,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
-    },
-    "scamadviser": {
-      "status": 200,
-      "ms": 1542,
-      "bytes": 130425,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-29\", \"rank\": 5176}, {\"date\": \"2026-12-28\", \"rank\": 5209}, {\"d"
     },
     "wayback": {
       "status": 200,
-      "ms": 3391,
+      "ms": 785,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+    },
+    "openphish": {
+      "status": 200,
+      "ms": 1013,
+      "bytes": 18136,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "https://hashycp0.vercel.app/ http://ivana-familya.blogspot.com/?m=1 https://gamma.s3-websi"
+    },
+    "scamadviser": {
+      "status": 200,
+      "ms": 1755,
+      "bytes": 130512,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+    },
+    "rdap-org": {
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 20001,
+      "browserOk": false
+    },
+    "crt-sh": {
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 20000,
+      "browserOk": false
     }
   }
 }

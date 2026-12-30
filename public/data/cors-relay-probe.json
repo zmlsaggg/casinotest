@@ -1,62 +1,62 @@
 {
-  "generatedAt": "2026-12-29T12:45:37.850Z",
+  "generatedAt": "2026-12-30T11:59:16.214Z",
   "target": "https://www.casino.org/reviews/stake/",
   "results": {
     "corsproxy": {
       "status": 403,
-      "ms": 305,
+      "ms": 211,
       "bytes": 322,
       "cors": "*",
       "usable": false,
       "sample": "{\"success\":false,\"status\":403,\"error\":\"keyless_legacy_url\",\"message\":\"Anonymous legacy proxy URLs are no longer supported. Use the CORSPROXY"
     },
+    "thingproxy": {
+      "error": "TypeError: fetch failed",
+      "ms": 243
+    },
     "codetabs": {
       "status": 521,
-      "ms": 323,
+      "ms": 283,
       "bytes": 6994,
       "cors": null,
       "usable": false,
       "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
-    "cors-anywhere": {
-      "status": 404,
-      "ms": 331,
-      "bytes": 555,
-      "cors": null,
-      "usable": false,
-      "sample": "<!DOCTYPE html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta charset=\"utf-8\"> <title>No such app"
-    },
-    "thingproxy": {
-      "error": "TypeError: fetch failed",
-      "ms": 408
-    },
     "whateverorigin": {
       "status": 200,
-      "ms": 474,
+      "ms": 489,
       "bytes": 10815,
       "cors": "*",
       "usable": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <t"
     },
-    "allorigins-raw": {
-      "status": 408,
-      "ms": 5143,
-      "bytes": 24,
-      "cors": "*",
+    "cors-anywhere": {
+      "status": 404,
+      "ms": 810,
+      "bytes": 555,
+      "cors": null,
       "usable": false,
-      "sample": "Oops... Request Timeout."
+      "sample": "<!DOCTYPE html> <html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta charset=\"utf-8\"> <title>No such app"
     },
     "jina": {
       "status": 200,
-      "ms": 8587,
-      "bytes": 70192,
+      "ms": 2497,
+      "bytes": 66731,
       "cors": null,
       "usable": true,
-      "sample": "Title: Stake Review 2026 - Unmissable online crypto casino URL Source: https://www.casino.org/reviews/stake/ Markdown Content: Skip to conte"
+      "sample": "Title: Stake Review 2026 - Unmissable online crypto casino URL Source: https://www.casino.org/reviews/stake/ Published Time: Wed, 30 Dec 202"
+    },
+    "allorigins-raw": {
+      "status": 522,
+      "ms": 19669,
+      "bytes": 7257,
+      "cors": null,
+      "usable": false,
+      "sample": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang"
     },
     "allorigins-get": {
       "status": 522,
-      "ms": 19786,
+      "ms": 19654,
       "bytes": 7257,
       "cors": null,
       "usable": false,

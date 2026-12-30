@@ -1,10 +1,10 @@
 {
-  "startedAt": "2026-12-29T12:51:58.266Z",
+  "startedAt": "2026-12-30T12:07:39.612Z",
   "pages": 19,
-  "cards": 744,
-  "rated": 744,
+  "cards": 743,
+  "rated": 743,
   "withLicence": 206,
-  "matched": 60,
+  "matched": 59,
   "sample": [
     {
       "slug": "pokerdom-casino",
@@ -19,9 +19,9 @@
       "licenceHint": null
     },
     {
-      "slug": "stake-casino",
-      "name": "Stake",
-      "rating": 100,
+      "slug": "casino-riobet",
+      "name": "Riobet",
+      "rating": 96,
       "licenceHint": null
     },
     {
@@ -44,5 +44,5 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-29T12:52:15.189Z"
+  "finishedAt": "2026-12-30T12:07:57.225Z"
 }
