@@ -1,22 +1,28 @@
 {
-  "generatedAt": "2026-12-30T12:09:39.279Z",
+  "generatedAt": "2026-12-31T12:36:37.645Z",
   "results": {
     "casinoPage": {
-      "status": 403,
-      "ms": 218,
-      "bytes": 421,
+      "status": 200,
+      "ms": 5257,
+      "bytes": 1818,
       "cors": "https://zmlsaggg.github.io",
-      "hasRating": false,
+      "title": "Just a moment...",
+      "hasRating": true,
       "ratingSamples": [],
       "hasJsonLd": false,
       "mentionsLicence": false,
       "firstLines": [
-        "AbuseAlleviationError: Anonymous access to domain stake.com blocked until Wed Dec 30 2026 06:50:04 G"
+        "Title: Just a moment...",
+        "URL Source: https://stake.com/casino/games/sweet-bonanza",
+        "Warning: Target URL returned error 403: Forbidden",
+        "Markdown Content:",
+        "![Image 1: Icon for stake.com](https://stake.com/favicon.ico)",
+        "# stake.com"
       ]
     },
     "trustpilot": {
       "status": 200,
-      "ms": 4832,
+      "ms": 4167,
       "bytes": 326,
       "cors": "https://zmlsaggg.github.io",
       "title": "Verifying Connection",
@@ -35,27 +41,27 @@
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 688,
-      "bytes": 96235,
+      "ms": 250,
+      "bytes": 1828,
       "cors": "https://zmlsaggg.github.io",
-      "title": "TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
+      "title": "Just a moment...",
       "hasRating": true,
       "ratingSamples": [],
       "hasJsonLd": false,
-      "mentionsLicence": true,
+      "mentionsLicence": false,
       "firstLines": [
-        "Title: TOP 10 Online Casinos 2026 [7,000+ Real Money Sites Tested]",
+        "Title: Just a moment...",
         "URL Source: https://casino.guru/en/online-casinos/stake/",
-        "Final URL: https://casino.guru/top-online-casinos",
+        "Warning: Target URL returned error 403: Forbidden",
         "Markdown Content:",
-        "[![Image 1: TOP 10 Online Casinos 2026 \\[7,000+ Real Money Sites Tested\\]](https://static.casino.gur",
-        "EN| ![Image 2: us](https://static.casino.guru/res/18d832f631c4b33a01e003973203adc4a/images/shared/fl"
+        "![Image 1: Icon for casino.guru](https://casino.guru/favicon.ico)",
+        "# casino.guru"
       ]
     },
     "scamadviser": {
       "status": 200,
-      "ms": 14295,
-      "bytes": 18742,
+      "ms": 2539,
+      "bytes": 18731,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
       "hasRating": false,
@@ -73,8 +79,8 @@
     },
     "slotClone": {
       "status": 200,
-      "ms": 14180,
-      "bytes": 20844,
+      "ms": 3933,
+      "bytes": 7233,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

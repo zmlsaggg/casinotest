@@ -1,50 +1,50 @@
 {
-  "generatedAt": "2026-12-30T12:08:17.404Z",
+  "generatedAt": "2026-12-31T12:35:43.852Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-google": {
-      "status": 200,
-      "ms": 171,
-      "bytes": 292,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 232,
+      "ms": 48,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
+    "doh-google": {
+      "status": 200,
+      "ms": 103,
+      "bytes": 293,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 248,
+      "ms": 116,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 249,
+      "bytes": 5433,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "urlhaus": {
       "status": 410,
-      "ms": 449,
+      "ms": 254,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 454,
-      "bytes": 5431,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "trustpilot": {
       "status": 403,
-      "ms": 466,
+      "ms": 283,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
@@ -52,23 +52,23 @@
     },
     "bing-news": {
       "status": 200,
-      "ms": 631,
-      "bytes": 361,
+      "ms": 452,
+      "bytes": 8878,
       "cors": null,
       "browserOk": false,
-      "sample": "<!DOCTYPE html><html xml:lang=\"en\" xmlns=http://www.w3.org/1999/xhtml xmlns:Web=http://sch"
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
-    "tranco": {
-      "status": 200,
-      "ms": 739,
-      "bytes": 1440,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-29\", \"rank\": 5176}, {\"date\": \"2026-12-28\", \"rank\": 5209}, {\"d"
+    "crt-sh": {
+      "status": 502,
+      "ms": 524,
+      "bytes": 552,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
     },
     "wayback": {
       "status": 200,
-      "ms": 785,
+      "ms": 584,
       "bytes": 195,
       "cors": "*",
       "browserOk": true,
@@ -76,29 +76,35 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 1013,
-      "bytes": 18136,
+      "ms": 730,
+      "bytes": 15240,
       "cors": "*",
       "browserOk": true,
-      "sample": "https://hashycp0.vercel.app/ http://ivana-familya.blogspot.com/?m=1 https://gamma.s3-websi"
+      "sample": "https://booking-clone-lilac.vercel.app/ http://booking-dotcom.netlify.app/ https://soboote"
+    },
+    "tranco": {
+      "status": 200,
+      "ms": 790,
+      "bytes": 1478,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-30\", \"rank\": 5160}, {\"date\": \"2026-12-29\", \"rank\": 5176}, {\"d"
+    },
+    "rdap-org": {
+      "status": 200,
+      "ms": 1154,
+      "bytes": 2710,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
     "scamadviser": {
       "status": 200,
-      "ms": 1755,
+      "ms": 2895,
       "bytes": 130512,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
-    },
-    "rdap-org": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 20001,
-      "browserOk": false
-    },
-    "crt-sh": {
-      "error": "TimeoutError: The operation was aborted due to timeout",
-      "ms": 20000,
-      "browserOk": false
     }
   }
 }
