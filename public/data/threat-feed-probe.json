@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T12:28:14.672Z",
+  "generatedAt": "2027-01-01T12:56:09.375Z",
   "results": {
     "urlhaus-hostfile": {
       "status": 410,
-      "ms": 408,
+      "ms": 252,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -11,7 +11,7 @@
     },
     "urlhaus-text": {
       "status": 410,
-      "ms": 157,
+      "ms": 176,
       "bytes": 283,
       "cors": null,
       "lines": 8,
@@ -19,19 +19,19 @@
     },
     "openphish": {
       "status": 200,
-      "ms": 601,
-      "bytes": 15240,
+      "ms": 569,
+      "bytes": 15606,
       "cors": "*",
       "lines": 301,
-      "sample": "https://booking-clone-lilac.vercel.app/ | http://booking-dotcom.netlify.app/ | https://sobootelstwebmaiaisyncc.framer.wiki/"
+      "sample": "https://opts.trave-ling.com/ | https://ayushkeshari07.github.io/Music-Streaming-Web-Player-UI/ | https://wwwl-roblox.com/login?returlUrl=600072954"
     },
     "phishtank-openphish-txt": {
       "status": 200,
-      "ms": 16,
-      "bytes": 15240,
+      "ms": 12,
+      "bytes": 15606,
       "cors": "*",
       "lines": 301,
-      "sample": "https://booking-clone-lilac.vercel.app/ | http://booking-dotcom.netlify.app/ | https://sobootelstwebmaiaisyncc.framer.wiki/"
+      "sample": "https://opts.trave-ling.com/ | https://ayushkeshari07.github.io/Music-Streaming-Web-Player-UI/ | https://wwwl-roblox.com/login?returlUrl=600072954"
     }
   }
 }

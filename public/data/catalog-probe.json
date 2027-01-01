@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:28:19.059Z",
+  "generatedAt": "2027-01-01T12:56:14.073Z",
   "results": {
     "casino.ru": {
       "status": 200,
@@ -51,7 +51,7 @@
     },
     "casinoz": {
       "status": 200,
-      "bytes": 270360,
+      "bytes": 251468,
       "title": "The Best Online Casino Guide ♛ Casinoz",
       "casinoLinks": [
         "images",
@@ -61,7 +61,7 @@
         "manufacture",
         "game"
       ],
-      "linkCount": 258,
+      "linkCount": 255,
       "disallow": null
     },
     "casinoz-robots": {
@@ -87,7 +87,7 @@
     },
     "gambling.com": {
       "status": 200,
-      "bytes": 2582819,
+      "bytes": 2582762,
       "title": "Your Trusted Global Source For Online Gambling | Gambling.com",
       "casinoLinks": [
         "bonus",
@@ -106,7 +106,7 @@
     },
     "askgamblers-home": {
       "status": 403,
-      "bytes": 5283,
+      "bytes": 5279,
       "title": "Just a moment...",
       "casinoLinks": [],
       "linkCount": 0,

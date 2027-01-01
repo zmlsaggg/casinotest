@@ -1,110 +1,110 @@
 {
-  "generatedAt": "2026-12-31T12:35:43.852Z",
+  "generatedAt": "2027-01-01T13:07:31.313Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
+    "doh-google": {
+      "status": 200,
+      "ms": 88,
+      "bytes": 290,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 48,
+      "ms": 132,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
-    "doh-google": {
-      "status": 200,
-      "ms": 103,
-      "bytes": 293,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 116,
+      "ms": 204,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "trustpilot": {
+      "status": 403,
+      "ms": 424,
+      "bytes": 991,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
+    },
     "casino-guru": {
       "status": 403,
-      "ms": 249,
-      "bytes": 5433,
+      "ms": 432,
+      "bytes": 5422,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
     },
     "urlhaus": {
       "status": 410,
-      "ms": 254,
+      "ms": 453,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "trustpilot": {
-      "status": 403,
-      "ms": 283,
-      "bytes": 991,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
-    },
-    "bing-news": {
-      "status": 200,
-      "ms": 452,
-      "bytes": 8878,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
-    },
-    "crt-sh": {
-      "status": 502,
-      "ms": 524,
-      "bytes": 552,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
-    },
-    "wayback": {
-      "status": 200,
-      "ms": 584,
-      "bytes": 195,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
-    },
-    "openphish": {
-      "status": 200,
-      "ms": 730,
-      "bytes": 15240,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "https://booking-clone-lilac.vercel.app/ http://booking-dotcom.netlify.app/ https://soboote"
-    },
     "tranco": {
       "status": 200,
-      "ms": 790,
-      "bytes": 1478,
+      "ms": 479,
+      "bytes": 1516,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-30\", \"rank\": 5160}, {\"date\": \"2026-12-29\", \"rank\": 5176}, {\"d"
+      "sample": "{\"ranks\": [{\"date\": \"2026-12-31\", \"rank\": 5146}, {\"date\": \"2026-12-30\", \"rank\": 5160}, {\"d"
     },
     "rdap-org": {
       "status": 200,
-      "ms": 1154,
+      "ms": 484,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "bing-news": {
+      "status": 200,
+      "ms": 570,
+      "bytes": 361,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html xml:lang=\"en\" xmlns=http://www.w3.org/1999/xhtml xmlns:Web=http://sch"
+    },
+    "crt-sh": {
+      "status": 502,
+      "ms": 658,
+      "bytes": 552,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
+    },
+    "openphish": {
+      "status": 200,
+      "ms": 828,
+      "bytes": 15606,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "https://opts.trave-ling.com/ https://ayushkeshari07.github.io/Music-Streaming-Web-Player-U"
+    },
     "scamadviser": {
       "status": 200,
-      "ms": 2895,
+      "ms": 1392,
       "bytes": 130512,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
+    },
+    "wayback": {
+      "status": 200,
+      "ms": 2788,
+      "bytes": 195,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
     }
   }
 }
