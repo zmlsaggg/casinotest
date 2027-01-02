@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:56:08.323Z",
+  "generatedAt": "2027-01-02T11:36:26.504Z",
   "domain": "sneket.net",
   "direct": {
     "status": 200,
@@ -48,8 +48,8 @@
   "reader": {
     "status": 200,
     "finalUrl": "https://r.jina.ai/https://sneket.net/",
-    "bytes": 28377,
-    "textBytes": 27917,
+    "bytes": 28428,
+    "textBytes": 27963,
     "title": null,
     "ogSiteName": null,
     "licenceNumbers": [],
@@ -72,6 +72,6 @@
   "registry": {
     "domainHits": [],
     "nameHits": [],
-    "totalRecords": 5138
+    "totalRecords": 5139
   }
 }

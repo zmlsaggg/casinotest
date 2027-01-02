@@ -1,110 +1,110 @@
 {
-  "generatedAt": "2027-01-01T13:07:31.313Z",
+  "generatedAt": "2027-01-02T11:44:17.614Z",
   "origin": "https://zmlsaggg.github.io",
   "results": {
-    "doh-google": {
-      "status": 200,
-      "ms": 88,
-      "bytes": 290,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
-    },
     "doh-cloudflare": {
       "status": 400,
-      "ms": 132,
+      "ms": 47,
       "bytes": 0,
       "cors": "*",
       "browserOk": false,
       "sample": ""
     },
+    "doh-google": {
+      "status": 200,
+      "ms": 90,
+      "bytes": 290,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"stak"
+    },
     "rdap-verisign": {
       "status": 200,
-      "ms": 204,
+      "ms": 70,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "casino-guru": {
+      "status": 403,
+      "ms": 224,
+      "bytes": 5420,
+      "cors": null,
+      "browserOk": false,
+      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
+    },
     "trustpilot": {
       "status": 403,
-      "ms": 424,
+      "ms": 241,
       "bytes": 991,
       "cors": null,
       "browserOk": false,
       "sample": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><meta name=\"viewport\" content"
     },
-    "casino-guru": {
-      "status": 403,
-      "ms": 432,
-      "bytes": 5422,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
-    },
     "urlhaus": {
       "status": 410,
-      "ms": 453,
+      "ms": 270,
       "bytes": 283,
       "cors": null,
       "browserOk": false,
       "sample": "410 Gone: legacy URLhaus file exports are no longer available at this URL. Since 21 Octobe"
     },
-    "tranco": {
-      "status": 200,
-      "ms": 479,
-      "bytes": 1516,
-      "cors": "*",
-      "browserOk": true,
-      "sample": "{\"ranks\": [{\"date\": \"2026-12-31\", \"rank\": 5146}, {\"date\": \"2026-12-30\", \"rank\": 5160}, {\"d"
-    },
     "rdap-org": {
       "status": 200,
-      "ms": 484,
+      "ms": 333,
       "bytes": 2710,
       "cors": "*",
       "browserOk": true,
       "sample": "{\"objectClassName\":\"domain\",\"handle\":\"5587428_DOMAIN_COM-VRSN\",\"ldhName\":\"STAKE.COM\",\"link"
     },
+    "tranco": {
+      "status": 200,
+      "ms": 381,
+      "bytes": 1554,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"ranks\": [{\"date\": \"2027-01-01\", \"rank\": 5134}, {\"date\": \"2026-12-31\", \"rank\": 5146}, {\"d"
+    },
     "bing-news": {
       "status": 200,
-      "ms": 570,
-      "bytes": 361,
+      "ms": 561,
+      "bytes": 8219,
       "cors": null,
       "browserOk": false,
-      "sample": "<!DOCTYPE html><html xml:lang=\"en\" xmlns=http://www.w3.org/1999/xhtml xmlns:Web=http://sch"
-    },
-    "crt-sh": {
-      "status": 502,
-      "ms": 658,
-      "bytes": 552,
-      "cors": null,
-      "browserOk": false,
-      "sample": "<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1>"
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\" ?><rss version=\"2.0\" xmlns:News=\"https://www.bing.com"
     },
     "openphish": {
       "status": 200,
-      "ms": 828,
-      "bytes": 15606,
+      "ms": 583,
+      "bytes": 12654,
       "cors": "*",
       "browserOk": true,
-      "sample": "https://opts.trave-ling.com/ https://ayushkeshari07.github.io/Music-Streaming-Web-Player-U"
+      "sample": "https://s.teaqwg.homes/p/bas-egi/jmencser/ https://trewzorisoestart.gitbook.io/us https://"
+    },
+    "wayback": {
+      "status": 200,
+      "ms": 667,
+      "bytes": 195,
+      "cors": "*",
+      "browserOk": true,
+      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
     },
     "scamadviser": {
       "status": 200,
-      "ms": 1392,
+      "ms": 1166,
       "bytes": 130512,
       "cors": null,
       "browserOk": false,
       "sample": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" conte"
     },
-    "wayback": {
+    "crt-sh": {
       "status": 200,
-      "ms": 2788,
-      "bytes": 195,
+      "ms": 1997,
+      "bytes": 522908,
       "cors": "*",
       "browserOk": true,
-      "sample": "{\"url\": \"stake.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true"
+      "sample": "[{\"issuer_ca_id\":286236,\"issuer_name\":\"C=US, O=Google Trust Services, CN=WE1\",\"common_name"
     }
   }
 }

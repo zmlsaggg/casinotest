@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T13:08:41.325Z",
+  "generatedAt": "2027-01-02T11:45:18.304Z",
   "results": {
     "casinoPage": {
       "status": 200,
-      "ms": 4482,
+      "ms": 5277,
       "bytes": 1818,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -22,8 +22,8 @@
     },
     "trustpilot": {
       "status": 200,
-      "ms": 4644,
-      "bytes": 326,
+      "ms": 199,
+      "bytes": 506,
       "cors": "https://zmlsaggg.github.io",
       "title": "Verifying Connection",
       "hasRating": false,
@@ -34,14 +34,14 @@
         "Title: Verifying Connection",
         "URL Source: https://www.trustpilot.com/review/stake.com",
         "Warning: Target URL returned error 403: Forbidden",
-        "Markdown Content:",
-        "# Verifying your connection...",
-        "Please wait while we verify your browser."
+        "Warning: This page maybe not yet fully loaded, consider explicitly specify a timeout.",
+        "Warning: This is a cached snapshot of the original page, consider retry with caching opt-out.",
+        "Markdown Content:"
       ]
     },
     "casinoGuru": {
       "status": 200,
-      "ms": 917,
+      "ms": 209,
       "bytes": 1828,
       "cors": "https://zmlsaggg.github.io",
       "title": "Just a moment...",
@@ -60,7 +60,7 @@
     },
     "scamadviser": {
       "status": 200,
-      "ms": 3308,
+      "ms": 1794,
       "bytes": 18731,
       "cors": "https://zmlsaggg.github.io",
       "title": "stake.com Reviews | check if the site is a scam or legit | Scamadviser",
@@ -79,8 +79,8 @@
     },
     "slotClone": {
       "status": 200,
-      "ms": 7734,
-      "bytes": 20603,
+      "ms": 8524,
+      "bytes": 7066,
       "cors": "https://zmlsaggg.github.io",
       "title": "HOTSKINS – the best winnings are only here!",
       "hasRating": false,

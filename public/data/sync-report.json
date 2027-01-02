@@ -1,11 +1,11 @@
 {
-  "startedAt": "2027-01-01T12:57:07.261Z",
+  "startedAt": "2027-01-02T11:37:24.913Z",
   "sources": [
     {
       "code": "UKGC",
       "status": "ok",
       "records": 4513,
-      "ms": 1197,
+      "ms": 969,
       "extra": [],
       "debug": {
         "headers": {
@@ -47,7 +47,7 @@
       "code": "CGA",
       "status": "ok",
       "records": 605,
-      "ms": 1530,
+      "ms": 1863,
       "extra": [
         "30 enforcement records"
       ],
@@ -60,10 +60,10 @@
       "code": "SPELINSPEKTIONEN",
       "status": "ok",
       "records": 194,
-      "ms": 1913,
+      "ms": 1631,
       "extra": [],
       "debug": {
-        "bytes": 188165,
+        "bytes": 188191,
         "rows": 2175,
         "headers": [
           "adress1",
@@ -95,7 +95,7 @@
       "code": "GGL",
       "status": "ok",
       "records": 135,
-      "ms": 1539,
+      "ms": 1269,
       "extra": [],
       "debug": {
         "providers": 50,
@@ -106,33 +106,33 @@
     {
       "code": "KSA",
       "status": "error",
-      "error": "Kansspelwijzer produced zero records ({\"mode\":\"id-scan\",\"hits\":0,\"misses\":700,\"requests\":700,\"records\":0,\"elapsedMs\":22304})",
-      "ms": 22304,
+      "error": "Kansspelwijzer produced zero records ({\"mode\":\"id-scan\",\"hits\":0,\"misses\":700,\"requests\":700,\"records\":0,\"elapsedMs\":22241})",
+      "ms": 22241,
       "debug": {
         "mode": "id-scan",
         "hits": 0,
         "misses": 700,
         "requests": 700,
         "records": 0,
-        "elapsedMs": 22304
+        "elapsedMs": 22241
       }
     },
     {
       "code": "KGC",
       "status": "ok",
       "records": 213,
-      "ms": 50,
+      "ms": 48,
       "extra": [],
       "debug": {
         "records": 213,
-        "bytes": 152265
+        "bytes": 152264
       }
     },
     {
       "code": "AGCC",
       "status": "ok",
       "records": 95,
-      "ms": 98,
+      "ms": 64,
       "extra": [],
       "debug": {
         "records": 95,
@@ -144,11 +144,11 @@
       "code": "MGA",
       "status": "ok",
       "warnings": 264,
-      "ms": 82
+      "ms": 60
     }
   ],
   "cgaDomainsResolved": 0,
-  "finishedAt": "2027-01-01T12:58:58.760Z",
+  "finishedAt": "2027-01-02T11:39:02.888Z",
   "licenceCount": 5139,
   "warningCount": 295
 }
